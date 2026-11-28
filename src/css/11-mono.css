@@ -89,3 +89,5 @@ dl.defs dd{margin:0;padding:10px 0;border-bottom:1px solid var(--line);line-heig
 .hero h1{font-size:clamp(32px,4vw,48px);letter-spacing:-.03em;line-height:1.08}.hero-lead{font-size:18.5px;max-width:560px}
 .sec-head h2{font-size:clamp(23px,2.6vw,29px)}.glossary h1{font-size:clamp(28px,3.4vw,38px)}
 .hero-facts{gap:26px}.hero-facts b{font-size:20px}
+.formula{padding:16px 18px;border-radius:12px}.formula-main{font-size:clamp(17px,1.9vw,20px);gap:8px}.f{padding:2px 10px;border-radius:8px}.formula small{margin-top:6px;font-size:14.5px}
+.calc{font-size:17px}

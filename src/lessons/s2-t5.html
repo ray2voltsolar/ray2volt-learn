@@ -1,21 +1,45 @@
-<p class="lede">The inverter has done its job and the electricity is now AC. Before it joins the building's wiring it passes through one more safety box. This one protects the solar feeder and gives the electrician a place to switch it off.</p>
+<p class="lede">After the inverter the electricity is AC. Before it joins the building’s installation it passes through the AC distribution box (ACDB), which protects the solar AC feeder against overcurrent and surges and provides the means of disconnecting it. This lesson explains these functions and the devices that perform them, what happens when the solar feeder is disconnected, and why AC devices and DC devices are not interchangeable.</p>
 
 <div class="s2-here" data-lab="s2-here" data-on="acdb"></div>
 
-<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p>The ACDB is the <b>AC-side twin of the DCDB</b>. It protects and switches the solar feeder. Switching solar off here does <b>not</b> switch the building off.</p></div>
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>Learning objectives</b><ul>
+ <li>State the position and the functions of the ACDB and distinguish it from the DCDB and the distribution board.</li>
+ <li>Explain how a circuit breaker responds to overload and short circuit, and identify the source of fault current on the AC side.</li>
+ <li>Explain why disconnecting the solar feeder neither switches off the building nor de-energises the DC side.</li>
+ <li>Explain why a DC circuit is harder to interrupt than an AC circuit.</li>
+</ul></div></div>
 
-<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>After this lesson you can</b><p>Describe what the ACDB protects against, tell it apart from the DCDB and the main distribution board, and explain what happens when the solar feeder is disconnected.</p></div></div>
+<div class="bigidea"><span class="bigidea-tag">Key concept</span><p>The ACDB provides <b>overcurrent protection</b>, <b>isolation</b> and <b>surge protection</b> for the solar AC feeder between the inverter and the distribution board. Because the board has a second source, the grid, disconnecting solar at the ACDB does not switch off the building, and it does not make the DC side dead.</p></div>
 
-<section class="blk s2">
-<h2><span class="n">1</span>See what the box does</h2>
-<p>The factory below needs 80 kW. Press each button and watch both the solar path and the grid path.</p>
+<section class="blk">
+<h2><span class="n">1</span>Position and functions of the ACDB</h2>
+<p>The <b>AC distribution box</b> (ACDB, also called an AC distribution board) is an enclosure on the AC side of the plant, between the output of the inverter and the building’s distribution board. The circuit it serves, from the inverter to the board, is the <b>solar AC feeder</b>. The ACDB provides overcurrent protection for this feeder, a means of switching and isolating it, and surge protection, together with the terminals and busbars that carry the power and, where fitted, indicator lamps or meters that show its status.</p>
+<p>The ACDB is the AC-side counterpart of the DCDB (lesson 2.3) and is distinct from the distribution board (lesson 2.6), which serves the whole building. It does not generate electricity, does not convert DC into AC and does not calculate the bill. In a plant with several inverters, each inverter usually has its own protected feeder, and an AC collection panel combines them before the connection to the site; Figure 1 shows a single path.</p>
+</section>
 
+<section class="blk">
+<h2><span class="n">2</span>Overcurrent protection</h2>
+<p>Overcurrent on the AC side is protected by a <b>circuit breaker</b>: a switching device that opens automatically when the current exceeds its setting and can be closed again once the cause has been removed. Unlike a fuse, it is not destroyed by operating. A typical breaker responds to two kinds of overcurrent through two mechanisms. A moderate, sustained <b>overload</b> heats a thermal element, which trips the breaker after a delay that is shorter the larger the overload. A <b>short circuit</b>, in which the current rises to many times its normal value, operates a magnetic element that trips the breaker almost instantly. When the contacts open, the arc between them is drawn into an arc chute, where it is cooled and extinguished.</p>
+<p>A breaker is characterised by its <b>rated current</b>, the current it carries continuously without tripping, and its <b>breaking capacity</b>, the largest fault current it can interrupt safely. The breaking capacity must be at least the <b>fault level</b> at its point of installation, which is the largest current the supply can deliver into a short circuit there. The fault level is a property of the site’s supply and is determined in the design.</p>
+<p>The source of fault current on the AC side needs explanation. The distribution network has a low impedance and can deliver into a short circuit a current many times the normal current of the feeder, limited mainly by the impedance of the transformer and cables between the source and the fault. The inverter, by contrast, limits its own output current electronically to a value close to its rated current, and it stops when the grid voltage collapses. For a short circuit on the cable between the inverter and the ACDB, the fault current therefore comes from the grid side, flowing through the distribution board and the ACDB breaker into the fault, and it is this current that trips the breaker.</p>
+</section>
+
+<section class="blk">
+<h2><span class="n">3</span>Isolation, residual current and surge protection</h2>
+<p>The ACDB contains a device that allows the solar AC feeder to be disconnected and locked off for work. In many designs the circuit breaker performs this function as well as protection, but not every switching device has a protective function, and not every protective device is suitable for isolation; the design specifies which device does which. Isolation is carried out by authorised staff under a defined procedure.</p>
+<p>A <b>residual-current device</b> (RCD) measures the currents in all the live conductors of a circuit, the phases and the neutral, together. In a healthy circuit the current flowing out equals the current returning, so the sum is zero; a difference, the residual current, means that current is leaking to earth, for example through damaged insulation or a person, and the RCD trips. Where an RCD is required, its type must suit the inverter and the installation.</p>
+<p>An AC-rated <b>SPD</b> limits transient overvoltages on the AC side, which can arrive from the grid as a result of switching operations or lightning on overhead lines. It works on the same principle as the DC-side SPD (lesson 2.3): it is connected between the conductors and earth, conducts only above its threshold voltage, and is a function separate from overcurrent protection.</p>
+</section>
+
+<section class="blk">
+<h2><span class="n">4</span>The ACDB in operation</h2>
+<p>Figure 1 shows a factory with an 80 kW load supplied by a solar feeder through an ACDB and by the grid through the net meter. The four buttons select normal operation, a short circuit on the inverter-side cable, isolation of the solar feeder, and a voltage surge. Both the solar path and the grid path should be observed in each case.</p>
 <figure class="fig">
- <header class="fig-head"><div><p class="eyebrow">Interactive</p><h3>The solar feeder on four different days</h3></div></header>
+ <header class="fig-head"><div><p class="eyebrow">Interactive diagram</p><h3>Operation of the AC distribution box</h3></div></header>
  <div class="fig-controls" style="display:block;padding-bottom:0"><div class="seg" data-seg="event">
-  <button type="button" data-v="normal" aria-pressed="true"><svg class="ic"><use href="#i-sun"/></svg>Normal day</button>
-  <button type="button" data-v="trip"><svg class="ic"><use href="#i-alert"/></svg>Cable fault</button>
-  <button type="button" data-v="off"><svg class="ic"><use href="#i-wrench"/></svg>Switched off for work</button>
+  <button type="button" data-v="normal" aria-pressed="true"><svg class="ic"><use href="#i-sun"/></svg>Normal operation</button>
+  <button type="button" data-v="trip"><svg class="ic"><use href="#i-alert"/></svg>Short circuit</button>
+  <button type="button" data-v="off"><svg class="ic"><use href="#i-wrench"/></svg>Isolation</button>
   <button type="button" data-v="surge"><svg class="ic"><use href="#i-bolt"/></svg>Voltage surge</button>
  </div></div>
  <div class="fig-stage"><div class="scroll-x">
@@ -37,8 +61,8 @@
   <g data-when="event:normal|surge"><rect x="216" y="134" width="60" height="60" rx="10" class="eq-box"/><rect x="238" y="146" width="16" height="22" rx="4" class="fill-ink"/><text x="246" y="186" text-anchor="middle" class="eq-txt">ON</text></g>
   <g data-when="event:trip|off"><rect x="216" y="134" width="60" height="60" rx="10" class="fill-soft st-ink" stroke-width="2.600" stroke-dasharray="6 4"/><rect x="238" y="160" width="16" height="22" rx="4" class="fill-ink"/><text x="246" y="154" text-anchor="middle" class="eq-txt">OFF</text></g>
   <text x="246" y="122" text-anchor="middle" class="d-label">Circuit breaker</text>
-  <text x="246" y="214" text-anchor="middle" class="d-sub" style="font-weight:700" data-when="event:trip">TRIPPED by itself</text>
-  <text x="246" y="214" text-anchor="middle" class="d-sub" style="font-weight:700" data-when="event:off">opened and locked</text>
+  <text x="246" y="214" text-anchor="middle" class="d-sub" style="font-weight:700" data-when="event:trip">TRIPPED</text>
+  <text x="246" y="214" text-anchor="middle" class="d-sub" style="font-weight:700" data-when="event:off">opened and locked off</text>
   <!-- SPD -->
   <rect x="328" y="200" width="56" height="40" rx="8" class="eq-box"/><text x="356" y="225" text-anchor="middle" class="eq-txt" style="font-size:13px">SPD</text>
   <path d="M340 262h32M346 269h20" class="nofill st-ink rnd" stroke-width="3"/>
@@ -59,76 +83,73 @@
   <g data-when="event:trip|off"><rect x="676" y="56" width="160" height="28" rx="14" class="fill-grid-soft"/><text x="756" y="75" text-anchor="middle" class="d-val tx-grid">← 80 kW import</text></g>
  </svg></div></div>
  <figcaption>
-  <span data-when="event:normal"><b>Normal day: the breaker is closed and solar flows through.</b> Solar brings 50 kW, the grid adds 30 kW and the factory gets its 80 kW.</span>
-  <span data-when="event:trip"><b>The breaker trips by itself.</b> The cable from the inverter has a short circuit. A huge current rushes in from the grid side, so the breaker opens in a fraction of a second and cuts the faulty cable off. The inverter stops too. The grid now supplies the full 80 kW and the factory keeps running.</span>
-  <span data-when="event:off"><b>An electrician has switched the solar feeder off.</b> The same breaker, opened by hand under an authorised procedure. Solar is disconnected. The healthy grid carries the full 80 kW. The panels and DC side upstream can still be live.</span>
-  <span data-when="event:surge"><b>The AC-side SPD diverts the spike to earth.</b> Normal power is not interrupted.</span>
-  <span class="fine">One simplified inverter path. Real pole counts, ratings and the SPD arrangement come from the approved design. This is not a switching procedure.</span></figcaption>
+  <span data-when="event:normal"><b>Normal operation.</b> The breaker is closed and the solar feeder delivers 50 kW to the distribution board. The grid supplies the remaining 30 kW, and the factory receives 80 kW.</span>
+  <span data-when="event:trip"><b>Short circuit on the inverter-side cable.</b> A short circuit on the cable between the inverter and the ACDB draws a very large current, fed from the grid side through the distribution board. The breaker detects it and opens automatically within a fraction of a second, disconnecting the faulty cable. The inverter also stops. The grid now supplies the full 80 kW and the factory continues to operate.</span>
+  <span data-when="event:off"><b>Solar feeder isolated.</b> The same breaker has been opened by hand under an authorised procedure, and the solar feeder is disconnected. The grid, which remains healthy, supplies the full 80 kW. The modules and the DC side upstream of the inverter can still be live.</span>
+  <span data-when="event:surge"><b>Voltage surge.</b> The AC-side SPD conducts during the surge and diverts the surge current to earth. The normal supply is not interrupted.</span>
+  <span class="fine">One simplified inverter path. The number of poles, the ratings and the SPD arrangement on a real site come from the approved design. This is not a switching procedure.</span></figcaption>
 </figure>
-
-<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common mix-up</span><p>“If solar is switched off, the factory goes dark.” No. The board has <b>two sources</b>. With a healthy grid of adequate capacity still connected, the building carries on exactly as it did before the plant was built.</p></div></div>
+<p>In normal operation the solar feeder delivers 50 kW and the grid 30 kW, as in lesson 2.1. When the breaker trips on the short circuit, or is opened for isolation, the solar contribution falls to zero and the import at the net meter rises from 30 kW to 80 kW. The factory continues to operate, because the distribution board has two sources and the grid alone can supply the load. During the surge the SPD conducts briefly and the power flows are unchanged.</p>
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common misconception</span><p>It is sometimes assumed that the building goes dark if solar is switched off. It does not: with a healthy grid of adequate capacity still connected, the building operates exactly as it did before the plant was built. The opposite assumption is equally mistaken. An open solar AC breaker interrupts only the AC path; the sunlit modules and the DC wiring upstream of the inverter remain live.</p></div></div>
 </section>
 
-<section class="blk s2">
-<h2><span class="n">2</span>What is inside, by job</h2>
-<div class="tiles t2">
- <div class="tile bad"><span class="tile-ic"><svg class="ic"><use href="#i-alert"/></svg></span><h4>Overcurrent protection</h4><p>A circuit breaker trips on the overloads and short circuits it is designed and set for. Unlike a fuse, it can be reset once the cause is fixed.</p></div>
- <div class="tile"><span class="tile-ic"><svg class="ic"><use href="#i-key"/></svg></span><h4>Switching and isolation</h4><p>A device that lets the solar AC feeder be disconnected. Not every switch also has a protection function.</p></div>
- <div class="tile"><span class="tile-ic"><svg class="ic"><use href="#i-bolt"/></svg></span><h4>Surge protection</h4><p>An AC-rated SPD limits brief voltage spikes. It does a different job from overcurrent protection.</p></div>
- <div class="tile"><span class="tile-ic"><svg class="ic"><use href="#i-board"/></svg></span><h4>Terminals, bars, indication</h4><p>Connections carry the power. Lamps or meters, if fitted, show status. They never replace proper electrical testing.</p></div>
-</div>
-<p>Notice what is missing from the list. The ACDB does <b>not</b> generate electricity, does <b>not</b> convert DC to AC and does <b>not</b> work out the bill.</p>
-
-<h3>Words you will see on the equipment list</h3>
+<section class="blk">
+<h2><span class="n">5</span>Device designations</h2>
+<p>The equipment schedule of an ACDB uses a set of abbreviations, listed below. They identify the <b>family</b> to which a device belongs, not its rating, which is set by the design.</p>
 <div class="tblwrap"><table class="tbl">
- <thead><tr><th scope="col">Short form</th><th scope="col">Full name</th><th scope="col">Plain meaning</th></tr></thead>
+ <thead><tr><th scope="col">Abbreviation</th><th scope="col">Full name</th><th scope="col">Description</th></tr></thead>
  <tbody>
-  <tr><th scope="row">MCB</th><td>Miniature circuit-breaker</td><td>A small breaker family, used on smaller circuits.</td></tr>
-  <tr><th scope="row">MCCB</th><td>Moulded-case circuit-breaker</td><td>A larger breaker family, used on bigger feeders.</td></tr>
-  <tr><th scope="row">SPD</th><td>Surge protective device</td><td>Diverts short voltage spikes to earth.</td></tr>
-  <tr><th scope="row">RCD</th><td>Residual-current device</td><td>Switches off when it detects current leaking to earth. Where one is required, its type must suit the inverter and the installation.</td></tr>
+  <tr><th scope="row">MCB</th><td>Miniature circuit-breaker</td><td>A compact breaker family used on smaller circuits.</td></tr>
+  <tr><th scope="row">MCCB</th><td>Moulded-case circuit-breaker</td><td>A larger breaker family used on bigger feeders.</td></tr>
+  <tr><th scope="row">SPD</th><td>Surge protective device</td><td>Diverts transient overvoltages to earth.</td></tr>
+  <tr><th scope="row">RCD</th><td>Residual-current device</td><td>Trips when it detects current leaking to earth. Where one is required, its type must suit the inverter and the installation.</td></tr>
  </tbody></table></div>
-<p>These names tell you the <b>family</b> of a device. They do not tell you its rating. Ratings come from the design.</p>
 </section>
 
-<section class="blk s2">
-<h2><span class="n">3</span>DCDB and ACDB: similar boxes, different worlds</h2>
+<section class="blk">
+<h2><span class="n">6</span>Differences between DC-side and AC-side devices</h2>
+<p>The DCDB and the ACDB contain devices with similar functions, but the two sides of the inverter impose different electrical conditions, and each device must be rated for the side on which it is used.</p>
 <div class="vs">
- <div class="sun"><h4><span class="unit">DC</span>DCDB</h4><p><b>Before</b> the inverter.</p><p>Handles steady DC from the strings. Its parts must be rated for DC.</p></div>
- <div class="vs-mid"><span>VS</span></div>
- <div class="ac"><h4><span class="unit">AC</span>ACDB</h4><p><b>After</b> the inverter.</p><p>Handles the inverter's AC output. Its parts must be rated for AC.</p></div>
+ <div class="sun"><h4><span class="unit">DC</span>DCDB</h4><p>Located <b>before</b> the inverter.</p><p>Carries direct current from the strings. Its devices must be rated for DC.</p></div>
+ <div class="vs-mid"><span>and</span></div>
+ <div class="ac"><h4><span class="unit">AC</span>ACDB</h4><p>Located <b>after</b> the inverter.</p><p>Carries the inverter’s AC output. Its devices must be rated for AC.</p></div>
 </div>
-<p>Why does the rating matter so much? When a switch opens, a spark jumps across the gap. AC drops to zero a hundred times every second, which helps the spark die out. DC never drops to zero, so a DC spark is much harder to put out. A DC switch is built for that harder job.</p>
-<div class="note warn"><svg class="ic"><use href="#i-shield"/></svg><div><span class="note-tag">Safety</span><p>An AC switch and a DC switch that look alike are <b>not interchangeable</b>. Device selection also depends on the voltage, the current and the fault level available at that point. That is engineering's decision.</p></div></div>
-<div class="note tip"><svg class="ic"><use href="#i-layers"/></svg><div><span class="note-tag">On bigger plants</span><p>With several inverters, each one usually gets its own protected feeder. An AC collection panel then combines them before the connection to the site. The drawing above shows just one path.</p></div></div>
+<p>The difference lies in interrupting current. When the contacts of a switch separate while current flows, the current continues for a moment through an <b>arc</b>, a column of ionised air between the contacts. The arc goes out when the current falls to zero and the gap recovers its insulating strength. An alternating current passes through zero twice in every cycle, 100 times a second on a 50 Hz supply, so an AC arc has frequent natural opportunities to extinguish itself. A direct current never passes through zero, so a DC arc must be lengthened, cooled and broken by the construction of the device itself. DC switches and fuses are built for this harder duty.</p>
+<div class="note warn"><svg class="ic"><use href="#i-shield"/></svg><div><span class="note-tag">Safety</span><p>An AC switch and a DC switch that look alike are not interchangeable. A device used outside its rating may fail to interrupt the current and sustain a dangerous arc. Device selection also depends on the voltage, the current and the fault level available at the point of installation, and is the responsibility of the design engineer.</p></div></div>
 </section>
 
 <div class="quiz" data-quiz>
- <div class="q"><p class="q-text">Where does the ACDB sit, and what kind of electricity does it handle?</p>
-  <button class="opt" data-correct>After the inverter, handling AC</button>
-  <button class="opt">Before the inverter, handling DC</button>
-  <button class="opt">After the net meter, handling grid power only</button>
-  <p class="q-why">Everything after the inverter on the solar branch is AC. The ACDB is the first box on that side, between the inverter and the distribution board.</p></div>
- <div class="q"><p class="q-text">During working hours the solar feeder is switched off at the ACDB for maintenance. The grid is healthy. What happens to the factory's 80 kW load?</p>
-  <button class="opt">It shuts down until solar is switched back on</button>
-  <button class="opt">It drops to whatever the panels can still supply</button>
-  <button class="opt" data-correct>It keeps running, with the grid supplying all 80 kW</button>
-  <p class="q-why">The distribution board has two sources. Removing solar leaves the grid, which supplies the load through the net meter and the board, as long as it is healthy and adequately rated.</p></div>
- <div class="q"><p class="q-text">The solar AC breaker is open. Does that prove the panels and the DCDB are dead?</p>
-  <button class="opt">Yes, an open breaker makes the whole solar side safe</button>
-  <button class="opt" data-correct>No, it only interrupts the AC path. The sunlit DC side can still have voltage</button>
-  <button class="opt">Yes, but only on cloudy days</button>
-  <p class="q-why">The breaker cuts the AC feeder. Upstream, sunlit modules and DC wiring can still be live. Isolation and proving dead are jobs for authorised technical staff.</p></div>
+ <div class="q"><p class="q-text">Where is the ACDB located, and what form of electricity does it carry?</p>
+  <button class="opt">Before the inverter, carrying DC</button>
+  <button class="opt" data-correct>After the inverter, carrying AC</button>
+  <button class="opt">After the net meter, carrying grid power only</button>
+  <p class="q-why">Everything downstream of the inverter on the solar branch carries AC. The ACDB is the first enclosure on that side, between the inverter and the distribution board. The first option describes the DCDB; the net meter is on the grid branch, not the solar branch.</p></div>
+ <div class="q"><p class="q-text">During working hours the solar feeder is isolated at the ACDB for maintenance. The grid is healthy. What happens to the factory’s 80 kW load?</p>
+  <button class="opt">It stops until the solar feeder is reconnected</button>
+  <button class="opt">It falls to whatever the modules can still supply</button>
+  <button class="opt" data-correct>It continues, with the grid supplying all 80 kW</button>
+  <p class="q-why">The distribution board has two sources. With the solar feeder disconnected, the grid supplies the whole load through the net meter and the board, provided it is healthy and adequately rated. The modules cannot supply anything through an open feeder.</p></div>
+ <div class="q"><p class="q-text">The solar AC breaker is open. Does this show that the modules and the DCDB are de-energised?</p>
+  <button class="opt" data-correct>No. It interrupts only the AC path, and the sunlit DC side can still be live</button>
+  <button class="opt">Yes. An open AC breaker makes the whole solar plant safe</button>
+  <button class="opt">Yes, except on very sunny days</button>
+  <p class="q-why">The breaker opens the AC feeder. Upstream of the inverter, the modules produce voltage whenever light falls on them, so the DC wiring remains live in any daylight, not only in strong sun. Isolation and proving dead are tasks for authorised technical staff.</p></div>
+ <div class="q"><p class="q-text">A short circuit occurs on the cable between the inverter and the ACDB. From where does most of the fault current come?</p>
+  <button class="opt">From the inverter, which raises its output to feed the fault</button>
+  <button class="opt" data-correct>From the grid, through the distribution board and the ACDB breaker</button>
+  <button class="opt">From the modules, through the inverter</button>
+  <p class="q-why">The grid has a low impedance and can deliver a fault current many times the normal current, whereas the inverter limits its output current electronically to about its rating and stops when the grid voltage collapses. The fault current therefore flows from the grid side and trips the ACDB breaker.</p></div>
 </div>
 
-<div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Remember</h3><ul>
- <li>The ACDB sits on the AC side, between the inverter and the distribution board.</li>
- <li>Protection, switching and surge protection are separate jobs.</li>
- <li>AC and DC devices are not interchangeable, even when they look the same.</li>
- <li>Isolating solar does not isolate the building, and it does not make the DC side dead.</li>
+<div class="recap"><h3>Summary</h3><ul>
+ <li>The ACDB lies on the AC side between the inverter and the distribution board and protects, switches and isolates the solar AC feeder.</li>
+ <li>A circuit breaker trips after a delay on overload and almost instantly on short circuit; its breaking capacity must be at least the fault level at its location.</li>
+ <li>On the AC side, fault current comes mainly from the grid, because the inverter limits its own output current.</li>
+ <li>Disconnecting the solar feeder leaves the building supplied by the grid and leaves the DC side live in daylight.</li>
+ <li>AC and DC devices are not interchangeable, because a direct current has no zero crossings to help extinguish the arc.</li>
 </ul></div>
 
-<details class="sources"><summary>Sources and further reading</summary><p>The lesson works offline. These optional links need an internet connection.</p><ul>
+<details class="sources"><summary>References and further reading</summary><p>The lesson works offline. These links require an internet connection.</p><ul>
  <li><a href="https://www.electrical-installation.org/enwiki/Fundamental_characteristics_of_a_circuit-breaker" target="_blank" rel="noopener noreferrer">Schneider Electric · Circuit-breaker protection functions</a></li>
  <li><a href="https://www.electrical-installation.org/enwiki/Elementary_switching_devices" target="_blank" rel="noopener noreferrer">Schneider Electric · Switching and isolation devices</a></li>
  <li><a href="https://www.electrical-installation.org/enwiki/SPD_for_photovoltaic_applications" target="_blank" rel="noopener noreferrer">Schneider Electric · PV surge protection and bonding</a></li>

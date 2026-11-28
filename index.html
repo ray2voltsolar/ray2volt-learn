@@ -679,6 +679,8 @@ dl.defs dd{margin:0;padding:10px 0;border-bottom:1px solid var(--line);line-heig
 .hero h1{font-size:clamp(32px,4vw,48px);letter-spacing:-.03em;line-height:1.08}.hero-lead{font-size:18.5px;max-width:560px}
 .sec-head h2{font-size:clamp(23px,2.6vw,29px)}.glossary h1{font-size:clamp(28px,3.4vw,38px)}
 .hero-facts{gap:26px}.hero-facts b{font-size:20px}
+.formula{padding:16px 18px;border-radius:12px}.formula-main{font-size:clamp(17px,1.9vw,20px);gap:8px}.f{padding:2px 10px;border-radius:8px}.formula small{margin-top:6px;font-size:14.5px}
+.calc{font-size:17px}
 
 /* ============ SHARED SCENE PIECES (sky, building, sun, clouds): used by plant scenes in several sections.
    A scene reacts to data-mode on its .fig: sunny | cloudy | night | outage. ============ */
@@ -3503,24 +3505,48 @@ svg .s3-pop{transform-box:fill-box;transform-origin:center}
  <li><a href="https://www.energy.gov/cmei/systems/solar-integration-inverters-and-grid-services-basics" target="_blank" rel="noopener noreferrer">US Department of Energy · Inverters and grid services</a></li>
  <li><a href="https://samrepo.nlr.gov/help/pvwatts_system_design.html" target="_blank" rel="noopener noreferrer">National Laboratory of the Rockies · PVWatts system inputs and losses</a></li>
 </ul></details></template>
-<template id="lesson-s2-t5"><p class="lede">The inverter has done its job and the electricity is now AC. Before it joins the building's wiring it passes through one more safety box. This one protects the solar feeder and gives the electrician a place to switch it off.</p>
+<template id="lesson-s2-t5"><p class="lede">After the inverter the electricity is AC. Before it joins the building’s installation it passes through the AC distribution box (ACDB), which protects the solar AC feeder against overcurrent and surges and provides the means of disconnecting it. This lesson explains these functions and the devices that perform them, what happens when the solar feeder is disconnected, and why AC devices and DC devices are not interchangeable.</p>
 
 <div class="s2-here" data-lab="s2-here" data-on="acdb"></div>
 
-<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p>The ACDB is the <b>AC-side twin of the DCDB</b>. It protects and switches the solar feeder. Switching solar off here does <b>not</b> switch the building off.</p></div>
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>Learning objectives</b><ul>
+ <li>State the position and the functions of the ACDB and distinguish it from the DCDB and the distribution board.</li>
+ <li>Explain how a circuit breaker responds to overload and short circuit, and identify the source of fault current on the AC side.</li>
+ <li>Explain why disconnecting the solar feeder neither switches off the building nor de-energises the DC side.</li>
+ <li>Explain why a DC circuit is harder to interrupt than an AC circuit.</li>
+</ul></div></div>
 
-<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>After this lesson you can</b><p>Describe what the ACDB protects against, tell it apart from the DCDB and the main distribution board, and explain what happens when the solar feeder is disconnected.</p></div></div>
+<div class="bigidea"><span class="bigidea-tag">Key concept</span><p>The ACDB provides <b>overcurrent protection</b>, <b>isolation</b> and <b>surge protection</b> for the solar AC feeder between the inverter and the distribution board. Because the board has a second source, the grid, disconnecting solar at the ACDB does not switch off the building, and it does not make the DC side dead.</p></div>
 
-<section class="blk s2">
-<h2><span class="n">1</span>See what the box does</h2>
-<p>The factory below needs 80 kW. Press each button and watch both the solar path and the grid path.</p>
+<section class="blk">
+<h2><span class="n">1</span>Position and functions of the ACDB</h2>
+<p>The <b>AC distribution box</b> (ACDB, also called an AC distribution board) is an enclosure on the AC side of the plant, between the output of the inverter and the building’s distribution board. The circuit it serves, from the inverter to the board, is the <b>solar AC feeder</b>. The ACDB provides overcurrent protection for this feeder, a means of switching and isolating it, and surge protection, together with the terminals and busbars that carry the power and, where fitted, indicator lamps or meters that show its status.</p>
+<p>The ACDB is the AC-side counterpart of the DCDB (lesson 2.3) and is distinct from the distribution board (lesson 2.6), which serves the whole building. It does not generate electricity, does not convert DC into AC and does not calculate the bill. In a plant with several inverters, each inverter usually has its own protected feeder, and an AC collection panel combines them before the connection to the site; Figure 1 shows a single path.</p>
+</section>
 
+<section class="blk">
+<h2><span class="n">2</span>Overcurrent protection</h2>
+<p>Overcurrent on the AC side is protected by a <b>circuit breaker</b>: a switching device that opens automatically when the current exceeds its setting and can be closed again once the cause has been removed. Unlike a fuse, it is not destroyed by operating. A typical breaker responds to two kinds of overcurrent through two mechanisms. A moderate, sustained <b>overload</b> heats a thermal element, which trips the breaker after a delay that is shorter the larger the overload. A <b>short circuit</b>, in which the current rises to many times its normal value, operates a magnetic element that trips the breaker almost instantly. When the contacts open, the arc between them is drawn into an arc chute, where it is cooled and extinguished.</p>
+<p>A breaker is characterised by its <b>rated current</b>, the current it carries continuously without tripping, and its <b>breaking capacity</b>, the largest fault current it can interrupt safely. The breaking capacity must be at least the <b>fault level</b> at its point of installation, which is the largest current the supply can deliver into a short circuit there. The fault level is a property of the site’s supply and is determined in the design.</p>
+<p>The source of fault current on the AC side needs explanation. The distribution network has a low impedance and can deliver into a short circuit a current many times the normal current of the feeder, limited mainly by the impedance of the transformer and cables between the source and the fault. The inverter, by contrast, limits its own output current electronically to a value close to its rated current, and it stops when the grid voltage collapses. For a short circuit on the cable between the inverter and the ACDB, the fault current therefore comes from the grid side, flowing through the distribution board and the ACDB breaker into the fault, and it is this current that trips the breaker.</p>
+</section>
+
+<section class="blk">
+<h2><span class="n">3</span>Isolation, residual current and surge protection</h2>
+<p>The ACDB contains a device that allows the solar AC feeder to be disconnected and locked off for work. In many designs the circuit breaker performs this function as well as protection, but not every switching device has a protective function, and not every protective device is suitable for isolation; the design specifies which device does which. Isolation is carried out by authorised staff under a defined procedure.</p>
+<p>A <b>residual-current device</b> (RCD) measures the currents in all the live conductors of a circuit, the phases and the neutral, together. In a healthy circuit the current flowing out equals the current returning, so the sum is zero; a difference, the residual current, means that current is leaking to earth, for example through damaged insulation or a person, and the RCD trips. Where an RCD is required, its type must suit the inverter and the installation.</p>
+<p>An AC-rated <b>SPD</b> limits transient overvoltages on the AC side, which can arrive from the grid as a result of switching operations or lightning on overhead lines. It works on the same principle as the DC-side SPD (lesson 2.3): it is connected between the conductors and earth, conducts only above its threshold voltage, and is a function separate from overcurrent protection.</p>
+</section>
+
+<section class="blk">
+<h2><span class="n">4</span>The ACDB in operation</h2>
+<p>Figure 1 shows a factory with an 80 kW load supplied by a solar feeder through an ACDB and by the grid through the net meter. The four buttons select normal operation, a short circuit on the inverter-side cable, isolation of the solar feeder, and a voltage surge. Both the solar path and the grid path should be observed in each case.</p>
 <figure class="fig">
- <header class="fig-head"><div><p class="eyebrow">Interactive</p><h3>The solar feeder on four different days</h3></div></header>
+ <header class="fig-head"><div><p class="eyebrow">Interactive diagram</p><h3>Operation of the AC distribution box</h3></div></header>
  <div class="fig-controls" style="display:block;padding-bottom:0"><div class="seg" data-seg="event">
-  <button type="button" data-v="normal" aria-pressed="true"><svg class="ic"><use href="#i-sun"/></svg>Normal day</button>
-  <button type="button" data-v="trip"><svg class="ic"><use href="#i-alert"/></svg>Cable fault</button>
-  <button type="button" data-v="off"><svg class="ic"><use href="#i-wrench"/></svg>Switched off for work</button>
+  <button type="button" data-v="normal" aria-pressed="true"><svg class="ic"><use href="#i-sun"/></svg>Normal operation</button>
+  <button type="button" data-v="trip"><svg class="ic"><use href="#i-alert"/></svg>Short circuit</button>
+  <button type="button" data-v="off"><svg class="ic"><use href="#i-wrench"/></svg>Isolation</button>
   <button type="button" data-v="surge"><svg class="ic"><use href="#i-bolt"/></svg>Voltage surge</button>
  </div></div>
  <div class="fig-stage"><div class="scroll-x">
@@ -3542,8 +3568,8 @@ svg .s3-pop{transform-box:fill-box;transform-origin:center}
   <g data-when="event:normal|surge"><rect x="216" y="134" width="60" height="60" rx="10" class="eq-box"/><rect x="238" y="146" width="16" height="22" rx="4" class="fill-ink"/><text x="246" y="186" text-anchor="middle" class="eq-txt">ON</text></g>
   <g data-when="event:trip|off"><rect x="216" y="134" width="60" height="60" rx="10" class="fill-soft st-ink" stroke-width="2.600" stroke-dasharray="6 4"/><rect x="238" y="160" width="16" height="22" rx="4" class="fill-ink"/><text x="246" y="154" text-anchor="middle" class="eq-txt">OFF</text></g>
   <text x="246" y="122" text-anchor="middle" class="d-label">Circuit breaker</text>
-  <text x="246" y="214" text-anchor="middle" class="d-sub" style="font-weight:700" data-when="event:trip">TRIPPED by itself</text>
-  <text x="246" y="214" text-anchor="middle" class="d-sub" style="font-weight:700" data-when="event:off">opened and locked</text>
+  <text x="246" y="214" text-anchor="middle" class="d-sub" style="font-weight:700" data-when="event:trip">TRIPPED</text>
+  <text x="246" y="214" text-anchor="middle" class="d-sub" style="font-weight:700" data-when="event:off">opened and locked off</text>
   <!-- SPD -->
   <rect x="328" y="200" width="56" height="40" rx="8" class="eq-box"/><text x="356" y="225" text-anchor="middle" class="eq-txt" style="font-size:13px">SPD</text>
   <path d="M340 262h32M346 269h20" class="nofill st-ink rnd" stroke-width="3"/>
@@ -3564,76 +3590,73 @@ svg .s3-pop{transform-box:fill-box;transform-origin:center}
   <g data-when="event:trip|off"><rect x="676" y="56" width="160" height="28" rx="14" class="fill-grid-soft"/><text x="756" y="75" text-anchor="middle" class="d-val tx-grid">← 80 kW import</text></g>
  </svg></div></div>
  <figcaption>
-  <span data-when="event:normal"><b>Normal day: the breaker is closed and solar flows through.</b> Solar brings 50 kW, the grid adds 30 kW and the factory gets its 80 kW.</span>
-  <span data-when="event:trip"><b>The breaker trips by itself.</b> The cable from the inverter has a short circuit. A huge current rushes in from the grid side, so the breaker opens in a fraction of a second and cuts the faulty cable off. The inverter stops too. The grid now supplies the full 80 kW and the factory keeps running.</span>
-  <span data-when="event:off"><b>An electrician has switched the solar feeder off.</b> The same breaker, opened by hand under an authorised procedure. Solar is disconnected. The healthy grid carries the full 80 kW. The panels and DC side upstream can still be live.</span>
-  <span data-when="event:surge"><b>The AC-side SPD diverts the spike to earth.</b> Normal power is not interrupted.</span>
-  <span class="fine">One simplified inverter path. Real pole counts, ratings and the SPD arrangement come from the approved design. This is not a switching procedure.</span></figcaption>
+  <span data-when="event:normal"><b>Normal operation.</b> The breaker is closed and the solar feeder delivers 50 kW to the distribution board. The grid supplies the remaining 30 kW, and the factory receives 80 kW.</span>
+  <span data-when="event:trip"><b>Short circuit on the inverter-side cable.</b> A short circuit on the cable between the inverter and the ACDB draws a very large current, fed from the grid side through the distribution board. The breaker detects it and opens automatically within a fraction of a second, disconnecting the faulty cable. The inverter also stops. The grid now supplies the full 80 kW and the factory continues to operate.</span>
+  <span data-when="event:off"><b>Solar feeder isolated.</b> The same breaker has been opened by hand under an authorised procedure, and the solar feeder is disconnected. The grid, which remains healthy, supplies the full 80 kW. The modules and the DC side upstream of the inverter can still be live.</span>
+  <span data-when="event:surge"><b>Voltage surge.</b> The AC-side SPD conducts during the surge and diverts the surge current to earth. The normal supply is not interrupted.</span>
+  <span class="fine">One simplified inverter path. The number of poles, the ratings and the SPD arrangement on a real site come from the approved design. This is not a switching procedure.</span></figcaption>
 </figure>
-
-<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common mix-up</span><p>“If solar is switched off, the factory goes dark.” No. The board has <b>two sources</b>. With a healthy grid of adequate capacity still connected, the building carries on exactly as it did before the plant was built.</p></div></div>
+<p>In normal operation the solar feeder delivers 50 kW and the grid 30 kW, as in lesson 2.1. When the breaker trips on the short circuit, or is opened for isolation, the solar contribution falls to zero and the import at the net meter rises from 30 kW to 80 kW. The factory continues to operate, because the distribution board has two sources and the grid alone can supply the load. During the surge the SPD conducts briefly and the power flows are unchanged.</p>
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common misconception</span><p>It is sometimes assumed that the building goes dark if solar is switched off. It does not: with a healthy grid of adequate capacity still connected, the building operates exactly as it did before the plant was built. The opposite assumption is equally mistaken. An open solar AC breaker interrupts only the AC path; the sunlit modules and the DC wiring upstream of the inverter remain live.</p></div></div>
 </section>
 
-<section class="blk s2">
-<h2><span class="n">2</span>What is inside, by job</h2>
-<div class="tiles t2">
- <div class="tile bad"><span class="tile-ic"><svg class="ic"><use href="#i-alert"/></svg></span><h4>Overcurrent protection</h4><p>A circuit breaker trips on the overloads and short circuits it is designed and set for. Unlike a fuse, it can be reset once the cause is fixed.</p></div>
- <div class="tile"><span class="tile-ic"><svg class="ic"><use href="#i-key"/></svg></span><h4>Switching and isolation</h4><p>A device that lets the solar AC feeder be disconnected. Not every switch also has a protection function.</p></div>
- <div class="tile"><span class="tile-ic"><svg class="ic"><use href="#i-bolt"/></svg></span><h4>Surge protection</h4><p>An AC-rated SPD limits brief voltage spikes. It does a different job from overcurrent protection.</p></div>
- <div class="tile"><span class="tile-ic"><svg class="ic"><use href="#i-board"/></svg></span><h4>Terminals, bars, indication</h4><p>Connections carry the power. Lamps or meters, if fitted, show status. They never replace proper electrical testing.</p></div>
-</div>
-<p>Notice what is missing from the list. The ACDB does <b>not</b> generate electricity, does <b>not</b> convert DC to AC and does <b>not</b> work out the bill.</p>
-
-<h3>Words you will see on the equipment list</h3>
+<section class="blk">
+<h2><span class="n">5</span>Device designations</h2>
+<p>The equipment schedule of an ACDB uses a set of abbreviations, listed below. They identify the <b>family</b> to which a device belongs, not its rating, which is set by the design.</p>
 <div class="tblwrap"><table class="tbl">
- <thead><tr><th scope="col">Short form</th><th scope="col">Full name</th><th scope="col">Plain meaning</th></tr></thead>
+ <thead><tr><th scope="col">Abbreviation</th><th scope="col">Full name</th><th scope="col">Description</th></tr></thead>
  <tbody>
-  <tr><th scope="row">MCB</th><td>Miniature circuit-breaker</td><td>A small breaker family, used on smaller circuits.</td></tr>
-  <tr><th scope="row">MCCB</th><td>Moulded-case circuit-breaker</td><td>A larger breaker family, used on bigger feeders.</td></tr>
-  <tr><th scope="row">SPD</th><td>Surge protective device</td><td>Diverts short voltage spikes to earth.</td></tr>
-  <tr><th scope="row">RCD</th><td>Residual-current device</td><td>Switches off when it detects current leaking to earth. Where one is required, its type must suit the inverter and the installation.</td></tr>
+  <tr><th scope="row">MCB</th><td>Miniature circuit-breaker</td><td>A compact breaker family used on smaller circuits.</td></tr>
+  <tr><th scope="row">MCCB</th><td>Moulded-case circuit-breaker</td><td>A larger breaker family used on bigger feeders.</td></tr>
+  <tr><th scope="row">SPD</th><td>Surge protective device</td><td>Diverts transient overvoltages to earth.</td></tr>
+  <tr><th scope="row">RCD</th><td>Residual-current device</td><td>Trips when it detects current leaking to earth. Where one is required, its type must suit the inverter and the installation.</td></tr>
  </tbody></table></div>
-<p>These names tell you the <b>family</b> of a device. They do not tell you its rating. Ratings come from the design.</p>
 </section>
 
-<section class="blk s2">
-<h2><span class="n">3</span>DCDB and ACDB: similar boxes, different worlds</h2>
+<section class="blk">
+<h2><span class="n">6</span>Differences between DC-side and AC-side devices</h2>
+<p>The DCDB and the ACDB contain devices with similar functions, but the two sides of the inverter impose different electrical conditions, and each device must be rated for the side on which it is used.</p>
 <div class="vs">
- <div class="sun"><h4><span class="unit">DC</span>DCDB</h4><p><b>Before</b> the inverter.</p><p>Handles steady DC from the strings. Its parts must be rated for DC.</p></div>
- <div class="vs-mid"><span>VS</span></div>
- <div class="ac"><h4><span class="unit">AC</span>ACDB</h4><p><b>After</b> the inverter.</p><p>Handles the inverter's AC output. Its parts must be rated for AC.</p></div>
+ <div class="sun"><h4><span class="unit">DC</span>DCDB</h4><p>Located <b>before</b> the inverter.</p><p>Carries direct current from the strings. Its devices must be rated for DC.</p></div>
+ <div class="vs-mid"><span>and</span></div>
+ <div class="ac"><h4><span class="unit">AC</span>ACDB</h4><p>Located <b>after</b> the inverter.</p><p>Carries the inverter’s AC output. Its devices must be rated for AC.</p></div>
 </div>
-<p>Why does the rating matter so much? When a switch opens, a spark jumps across the gap. AC drops to zero a hundred times every second, which helps the spark die out. DC never drops to zero, so a DC spark is much harder to put out. A DC switch is built for that harder job.</p>
-<div class="note warn"><svg class="ic"><use href="#i-shield"/></svg><div><span class="note-tag">Safety</span><p>An AC switch and a DC switch that look alike are <b>not interchangeable</b>. Device selection also depends on the voltage, the current and the fault level available at that point. That is engineering's decision.</p></div></div>
-<div class="note tip"><svg class="ic"><use href="#i-layers"/></svg><div><span class="note-tag">On bigger plants</span><p>With several inverters, each one usually gets its own protected feeder. An AC collection panel then combines them before the connection to the site. The drawing above shows just one path.</p></div></div>
+<p>The difference lies in interrupting current. When the contacts of a switch separate while current flows, the current continues for a moment through an <b>arc</b>, a column of ionised air between the contacts. The arc goes out when the current falls to zero and the gap recovers its insulating strength. An alternating current passes through zero twice in every cycle, 100 times a second on a 50 Hz supply, so an AC arc has frequent natural opportunities to extinguish itself. A direct current never passes through zero, so a DC arc must be lengthened, cooled and broken by the construction of the device itself. DC switches and fuses are built for this harder duty.</p>
+<div class="note warn"><svg class="ic"><use href="#i-shield"/></svg><div><span class="note-tag">Safety</span><p>An AC switch and a DC switch that look alike are not interchangeable. A device used outside its rating may fail to interrupt the current and sustain a dangerous arc. Device selection also depends on the voltage, the current and the fault level available at the point of installation, and is the responsibility of the design engineer.</p></div></div>
 </section>
 
 <div class="quiz" data-quiz>
- <div class="q"><p class="q-text">Where does the ACDB sit, and what kind of electricity does it handle?</p>
-  <button class="opt" data-correct>After the inverter, handling AC</button>
-  <button class="opt">Before the inverter, handling DC</button>
-  <button class="opt">After the net meter, handling grid power only</button>
-  <p class="q-why">Everything after the inverter on the solar branch is AC. The ACDB is the first box on that side, between the inverter and the distribution board.</p></div>
- <div class="q"><p class="q-text">During working hours the solar feeder is switched off at the ACDB for maintenance. The grid is healthy. What happens to the factory's 80 kW load?</p>
-  <button class="opt">It shuts down until solar is switched back on</button>
-  <button class="opt">It drops to whatever the panels can still supply</button>
-  <button class="opt" data-correct>It keeps running, with the grid supplying all 80 kW</button>
-  <p class="q-why">The distribution board has two sources. Removing solar leaves the grid, which supplies the load through the net meter and the board, as long as it is healthy and adequately rated.</p></div>
- <div class="q"><p class="q-text">The solar AC breaker is open. Does that prove the panels and the DCDB are dead?</p>
-  <button class="opt">Yes, an open breaker makes the whole solar side safe</button>
-  <button class="opt" data-correct>No, it only interrupts the AC path. The sunlit DC side can still have voltage</button>
-  <button class="opt">Yes, but only on cloudy days</button>
-  <p class="q-why">The breaker cuts the AC feeder. Upstream, sunlit modules and DC wiring can still be live. Isolation and proving dead are jobs for authorised technical staff.</p></div>
+ <div class="q"><p class="q-text">Where is the ACDB located, and what form of electricity does it carry?</p>
+  <button class="opt">Before the inverter, carrying DC</button>
+  <button class="opt" data-correct>After the inverter, carrying AC</button>
+  <button class="opt">After the net meter, carrying grid power only</button>
+  <p class="q-why">Everything downstream of the inverter on the solar branch carries AC. The ACDB is the first enclosure on that side, between the inverter and the distribution board. The first option describes the DCDB; the net meter is on the grid branch, not the solar branch.</p></div>
+ <div class="q"><p class="q-text">During working hours the solar feeder is isolated at the ACDB for maintenance. The grid is healthy. What happens to the factory’s 80 kW load?</p>
+  <button class="opt">It stops until the solar feeder is reconnected</button>
+  <button class="opt">It falls to whatever the modules can still supply</button>
+  <button class="opt" data-correct>It continues, with the grid supplying all 80 kW</button>
+  <p class="q-why">The distribution board has two sources. With the solar feeder disconnected, the grid supplies the whole load through the net meter and the board, provided it is healthy and adequately rated. The modules cannot supply anything through an open feeder.</p></div>
+ <div class="q"><p class="q-text">The solar AC breaker is open. Does this show that the modules and the DCDB are de-energised?</p>
+  <button class="opt" data-correct>No. It interrupts only the AC path, and the sunlit DC side can still be live</button>
+  <button class="opt">Yes. An open AC breaker makes the whole solar plant safe</button>
+  <button class="opt">Yes, except on very sunny days</button>
+  <p class="q-why">The breaker opens the AC feeder. Upstream of the inverter, the modules produce voltage whenever light falls on them, so the DC wiring remains live in any daylight, not only in strong sun. Isolation and proving dead are tasks for authorised technical staff.</p></div>
+ <div class="q"><p class="q-text">A short circuit occurs on the cable between the inverter and the ACDB. From where does most of the fault current come?</p>
+  <button class="opt">From the inverter, which raises its output to feed the fault</button>
+  <button class="opt" data-correct>From the grid, through the distribution board and the ACDB breaker</button>
+  <button class="opt">From the modules, through the inverter</button>
+  <p class="q-why">The grid has a low impedance and can deliver a fault current many times the normal current, whereas the inverter limits its output current electronically to about its rating and stops when the grid voltage collapses. The fault current therefore flows from the grid side and trips the ACDB breaker.</p></div>
 </div>
 
-<div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Remember</h3><ul>
- <li>The ACDB sits on the AC side, between the inverter and the distribution board.</li>
- <li>Protection, switching and surge protection are separate jobs.</li>
- <li>AC and DC devices are not interchangeable, even when they look the same.</li>
- <li>Isolating solar does not isolate the building, and it does not make the DC side dead.</li>
+<div class="recap"><h3>Summary</h3><ul>
+ <li>The ACDB lies on the AC side between the inverter and the distribution board and protects, switches and isolates the solar AC feeder.</li>
+ <li>A circuit breaker trips after a delay on overload and almost instantly on short circuit; its breaking capacity must be at least the fault level at its location.</li>
+ <li>On the AC side, fault current comes mainly from the grid, because the inverter limits its own output current.</li>
+ <li>Disconnecting the solar feeder leaves the building supplied by the grid and leaves the DC side live in daylight.</li>
+ <li>AC and DC devices are not interchangeable, because a direct current has no zero crossings to help extinguish the arc.</li>
 </ul></div>
 
-<details class="sources"><summary>Sources and further reading</summary><p>The lesson works offline. These optional links need an internet connection.</p><ul>
+<details class="sources"><summary>References and further reading</summary><p>The lesson works offline. These links require an internet connection.</p><ul>
  <li><a href="https://www.electrical-installation.org/enwiki/Fundamental_characteristics_of_a_circuit-breaker" target="_blank" rel="noopener noreferrer">Schneider Electric · Circuit-breaker protection functions</a></li>
  <li><a href="https://www.electrical-installation.org/enwiki/Elementary_switching_devices" target="_blank" rel="noopener noreferrer">Schneider Electric · Switching and isolation devices</a></li>
  <li><a href="https://www.electrical-installation.org/enwiki/SPD_for_photovoltaic_applications" target="_blank" rel="noopener noreferrer">Schneider Electric · PV surge protection and bonding</a></li>
@@ -7168,29 +7191,48 @@ svg .s3-pop{transform-box:fill-box;transform-origin:center}
 <details class="sources"><summary>References and further reading</summary><p>The lesson works offline. These links require an internet connection.</p><ul>
 <li><a href="https://pvwatts.nlr.gov/" target="_blank" rel="noopener noreferrer">National Laboratory of the Rockies · PVWatts: site-specific PV energy estimation</a></li>
 <li><a href="https://aperc.gov.in/upload/RSTO_FY2026-27.pdf" target="_blank" rel="noopener noreferrer">APERC · corrected retail supply tariff order FY 2026–27, dated 21 April 2026</a></li></ul></details></template>
-<template id="lesson-s4-t11"><p class="lede">A solar plant does not edit the bill. It changes where the electricity physically comes from. The meter records the new flows, and the bill is then worked out from those readings under the rules of that connection.</p>
+<template id="lesson-s4-t11"><p class="lede">A solar plant does not alter a bill directly. It changes the physical flows of energy at the site; the meter records the resulting quantities; and the bill is calculated from those quantities under the tariff and the arrangement that apply to the connection. This lesson works a before-and-after comparison in that order, shows why only the generation used on site reduces the energy charge in the example, examines which lines of a bill can change, and sets out how bills before and after commissioning are compared fairly.</p>
 
-<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p>Only solar that is <b>used on site</b> cuts the units you buy. Surplus is a separate question with its own rules.</p></div>
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>Learning objectives</b><ul>
+ <li>Distinguish physical energy flows, bill quantities and settlement.</li>
+ <li>Calculate imports, surplus and the change in current-period charges from an energy balance and a flat tariff.</li>
+ <li>Explain why multiplying total generation by the energy rate overstates the reduction in charges.</li>
+ <li>Identify the conditions for a fair comparison of bills before and after commissioning.</li>
+</ul></div></div>
 
-<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>After this lesson you can</b><p>Build an honest before-and-after bill comparison, and explain why on-site use, export and demand charges each need their own line.</p></div></div>
+<div class="bigidea"><span class="bigidea-tag">Key concept</span><p>Generation used on site reduces the energy imported through the meter, and therefore the charges proportional to imported energy: under a flat rate, the reduction equals on-site use × rate. Surplus is a separate quantity whose treatment depends on the metering and settlement arrangement of the connection, and charges independent of energy, together with account movements, are not reduced by it.</p></div>
 
 <section class="blk">
-<h2><span class="n">1</span>Energy first, rupees second</h2>
-<p>A fully worked example. A business needs 30,000 kWh in a 30-day month. Its plant generates 24,000 kWh, and hour-by-hour matching shows 18,000 kWh of that is used on site. Switch between before and after.</p>
+<h2><span class="n">1</span>Physical flows, bill quantities and settlement</h2>
+<p>Three records describe a site with a solar plant, and most confusion about solar bills arises from mixing them.</p>
+<dl class="defs">
+ <dt>Physical flows</dt><dd>The energy generated, used on site, imported from the grid and exported to it, in kWh. These are measured or modelled and obey the balances of lesson 4.7: generation = on-site use + surplus and consumption = on-site use + import.</dd>
+ <dt>Bill quantities</dt><dd>The quantities on which each charge is calculated: imported kWh or kVAh, the energy in each time-of-day band, and the billing demand. They are derived from the meter registers.</dd>
+ <dt>Settlement</dt><dd>The credits, offsets, carry-forward of balances and payments determined under the arrangement that applies to the connection, including any treatment of exported energy.</dd>
+</dl>
+<p>The physical flows follow from the hourly balance and are the same whatever the tariff. The bill quantities follow from the flows and the metering. Settlement depends on the arrangement that applies to the particular connection: in Andhra Pradesh it is established from the current regulation and its amendments, the tariff category and the connection’s own metering records. A teaching model cannot determine which arrangement applies to a real customer.</p>
+</section>
+
+<section class="blk">
+<h2><span class="n">2</span>A worked before-and-after comparison</h2>
+<p>Consider a business that consumes 30,000 kWh in a 30-day month. A plant generates 24,000 kWh in the same month, and hourly matching shows that 18,000 kWh of this is used on site. These totals are supplied for the example and are not the default result of the model in lesson 4.9. The bill is a flat teaching bill: ₹8 per kWh imported plus ₹12,000 of other charges that do not change, with no value assigned to surplus. The energy balance is established first.</p>
+<div class="formula"><div class="formula-main"><span class="f grid">I</span> = <span class="f load">L</span> − <span class="f ac">U</span></div><div class="formula-main" style="margin-top:10px"><span class="f">S</span> = <span class="f sun">G</span> − <span class="f ac">U</span></div><small>I import, L consumption, U on-site use, S surplus, G generation, all in kWh for the period.</small></div>
+<div class="eg"><div class="eg-tag">Worked example</div><h4>Energy balance and charges</h4><p class="calc">Import = 30,000 − 18,000 = <b>12,000 kWh</b><br>Surplus = 24,000 − 18,000 = <b>6,000 kWh</b><br>Charges before = 30,000 × ₹8 + ₹12,000 = <b>₹2,52,000</b><br>Charges after = 12,000 × ₹8 + ₹12,000 = <b>₹1,08,000</b><br>Reduction = 2,52,000 − 1,08,000 = ₹1,44,000 = 18,000 × ₹8</p><p>The site still imports 12,000 kWh because part of its consumption occurs when the plant generates less than the load or nothing at all.</p></div>
+<p>Figure 1 shows the same comparison as flows of energy and as a division of the bill.</p>
 <figure class="fig">
- <header class="fig-head"><div><p class="eyebrow">Before and after</p><h3>Same business, same month</h3></div>
+ <header class="fig-head"><div><p class="eyebrow">Diagram</p><h3>Energy flows and charges before and after solar</h3></div>
   <div class="fig-tools"><div class="seg" data-seg="view"><button type="button" data-v="before" aria-pressed="true">Before solar</button><button type="button" data-v="after"><svg class="ic"><use href="#i-sun"/></svg>After solar</button></div></div></header>
  <div class="fig-stage"><div class="scroll-x"><svg viewBox="0 0 720 250" role="img" aria-label="Before solar, the grid supplies all 30,000 kilowatt-hours. After solar, the plant supplies 18,000 directly, the grid supplies 12,000, and 6,000 of surplus flows out.">
   <g data-when="view:after">
    <use href="#eq-sun" x="20" y="6" width="54" height="54"/>
    <use href="#eq-panel" x="46" y="66" width="104" height="104"/>
-   <text x="98" y="222" text-anchor="middle" class="d-label">Solar plant</text><text x="98" y="239" text-anchor="middle" class="d-sub">makes 24,000 kWh</text>
+   <text x="98" y="222" text-anchor="middle" class="d-label">Solar plant</text><text x="98" y="239" text-anchor="middle" class="d-sub">generates 24,000 kWh</text>
    <path class="wire" d="M150 112H268"/><path class="flow ac" d="M150 112H268"/>
    <rect x="150" y="70" width="118" height="28" rx="14" class="fill-ac-soft"/><text x="209" y="89" text-anchor="middle" class="d-val tx-ac">18,000 kWh</text>
   </g>
-  <g data-when="view:before"><rect x="40" y="76" width="116" height="84" rx="14" class="nofill st-line" stroke-width="2" stroke-dasharray="6 6"/><text x="98" y="123" text-anchor="middle" class="d-sub">no plant yet</text></g>
+  <g data-when="view:before"><rect x="40" y="76" width="116" height="84" rx="14" class="nofill st-line" stroke-width="2" stroke-dasharray="6 6"/><text x="98" y="123" text-anchor="middle" class="d-sub">no plant</text></g>
   <use href="#eq-factory" x="268" y="62" width="110" height="110"/>
-  <text x="323" y="222" text-anchor="middle" class="d-label">The business</text><text x="323" y="239" text-anchor="middle" class="d-sub">needs 30,000 kWh</text>
+  <text x="323" y="222" text-anchor="middle" class="d-label">Site load</text><text x="323" y="239" text-anchor="middle" class="d-sub">consumes 30,000 kWh</text>
   <use href="#eq-meter" x="474" y="74" width="80" height="80"/>
   <text x="514" y="222" text-anchor="middle" class="d-label">Meter</text>
   <use href="#eq-tower" x="622" y="56" width="82" height="110"/>
@@ -7204,101 +7246,87 @@ svg .s3-pop{transform-box:fill-box;transform-origin:center}
    <rect x="418" y="172" width="180" height="28" rx="14" class="fill-sun-soft"/><text x="508" y="191" text-anchor="middle" class="d-val tx-sun">6,000 kWh surplus →</text>
   </g>
  </svg></div></div>
- <div class="legend"><span><i class="ac"></i>Solar used on site</span><span><i class="grid"></i>Bought from the grid</span><span><i class="sun"></i>Surplus</span></div>
+ <div class="legend"><span><i class="ac"></i>On-site use</span><span><i class="grid"></i>Import</span><span><i class="sun"></i>Surplus</span></div>
  <div class="s4-ba">
-  <div class="s4-bar2"><b>Where the 30,000 kWh comes from</b><div class="s4-split"><i class="on" style="--b:0%;--a:60%"></i><i class="imp" style="--b:100%;--a:40%"></i></div></div>
-  <div class="s4-bar2"><b>The bill<small>out of ₹2,52,000</small></b><div class="s4-split"><i class="imp" style="--b:95.24%;--a:38.1%"></i><i class="oth" style="--b:4.76%;--a:4.76%"></i></div></div>
-  <div class="s4-keys"><span><i class="on"></i>Solar used on site</span><span><i class="imp"></i>Grid units, and what they cost</span><span><i class="oth"></i>Other charges, ₹12,000</span></div>
+  <div class="s4-bar2"><b>Supply of the 30,000 kWh</b><div class="s4-split"><i class="on" style="--b:0%;--a:60%"></i><i class="imp" style="--b:100%;--a:40%"></i></div></div>
+  <div class="s4-bar2"><b>Current-period charges<small>as a share of ₹2,52,000</small></b><div class="s4-split"><i class="imp" style="--b:95.24%;--a:38.1%"></i><i class="oth" style="--b:4.76%;--a:4.76%"></i></div></div>
+  <div class="s4-keys"><span><i class="on"></i>On-site use</span><span><i class="imp"></i>Imported energy and its charge</span><span><i class="oth"></i>Other charges, ₹12,000</span></div>
  </div>
  <div class="fig-read">
-  <div class="grid"><span>Units bought</span><strong><span data-when="view:before">30,000</span><span data-when="view:after">12,000</span><small>kWh</small></strong><em data-when="view:before">Everything comes from the grid</em><em data-when="view:after">30,000 − 18,000 used on site</em></div>
-  <div class="sun"><span>Surplus</span><strong><span data-when="view:before">0</span><span data-when="view:after">6,000</span><small>kWh</small></strong><em data-when="view:before">Nothing is generated</em><em data-when="view:after">24,000 − 18,000. No credit here</em></div>
+  <div class="grid"><span>Import</span><strong><span data-when="view:before">30,000</span><span data-when="view:after">12,000</span><small>kWh</small></strong><em data-when="view:before">All consumption from the grid</em><em data-when="view:after">30,000 − 18,000 used on site</em></div>
+  <div class="sun"><span>Surplus</span><strong><span data-when="view:before">0</span><span data-when="view:after">6,000</span><small>kWh</small></strong><em data-when="view:before">No generation</em><em data-when="view:after">24,000 − 18,000; no credit here</em></div>
   <div><span>Current charges</span><strong><span data-when="view:before">₹2,52,000</span><span data-when="view:after">₹1,08,000</span></strong><em data-when="view:before">30,000 × ₹8 + ₹12,000</em><em data-when="view:after">12,000 × ₹8 + ₹12,000</em></div>
  </div>
- <figcaption><span data-when="view:before"><b>Before:</b> every unit passes through the meter and is charged.</span><span data-when="view:after"><b>After: the bill falls by ₹1,44,000.</b> That is exactly the 18,000 kWh used on site × ₹8. The business still imports, because its demand and the solar output happen at different times.</span><span class="fine">Supplied example totals with a flat ₹8 rate. They are not the default result of the lab in lesson 4.9, and not a real settlement.</span></figcaption>
+ <figcaption><span data-when="view:before"><b>Before solar:</b> all consumption passes through the meter and is charged.</span><span data-when="view:after"><b>After solar:</b> charges fall by ₹1,44,000, equal to the 18,000 kWh used on site × ₹8. The site still imports because its load and the plant’s output occur at different times.</span><span class="fine">Supplied example totals with a flat ₹8 rate. They are not the default result of the model in lesson 4.9 and do not represent any real settlement.</span></figcaption>
 </figure>
-
+<p>The table sets out each component of the comparison with the assumption made for it.</p>
 <div class="tblwrap"><table class="tbl"><thead><tr><th scope="col">Charge</th><th scope="col" class="r">Before solar</th><th scope="col" class="r">After solar</th><th scope="col">Assumption in this example</th></tr></thead><tbody>
- <tr><th scope="row">Imported energy</th><td class="r">30,000 × ₹8 = ₹2,40,000</td><td class="r">12,000 × ₹8 = ₹96,000</td><td>Flat kWh rate. On-site use reduces imports.</td></tr>
- <tr><th scope="row">Other charge</th><td class="r">₹12,000</td><td class="r">₹12,000</td><td>Held constant. No demand reduction assumed.</td></tr>
- <tr><th scope="row">Export credit</th><td class="r">₹0</td><td class="r">₹0</td><td>No value given to surplus.</td></tr>
- <tr><th scope="row">Adjustments, tax, arrears</th><td class="r">₹0</td><td class="r">₹0</td><td>Left out so the mechanism is visible.</td></tr>
+ <tr><th scope="row">Imported energy</th><td class="r">30,000 × ₹8 = ₹2,40,000</td><td class="r">12,000 × ₹8 = ₹96,000</td><td>Flat kWh rate; on-site use reduces imports.</td></tr>
+ <tr><th scope="row">Other charge</th><td class="r">₹12,000</td><td class="r">₹12,000</td><td>Held constant; no reduction in demand is assumed.</td></tr>
+ <tr><th scope="row">Export credit</th><td class="r">₹0</td><td class="r">₹0</td><td>No value assigned to surplus.</td></tr>
+ <tr><th scope="row">Adjustments, tax, arrears</th><td class="r">₹0</td><td class="r">₹0</td><td>Omitted so that the mechanism is visible.</td></tr>
  <tr class="total"><th scope="row">Current charges</th><td class="r">₹2,52,000</td><td class="r">₹1,08,000</td><td>Reduction = ₹1,44,000</td></tr>
 </tbody></table></div>
 </section>
 
 <section class="blk">
-<h2><span class="n">2</span>The tempting shortcut</h2>
-<p>The plant made 24,000 units, so surely it saved 24,000 units’ worth?</p>
-<div class="vs">
- <div class="bad"><h4><svg class="ic k-bad"><use href="#i-x"/></svg>The shortcut</h4><p>Multiply everything generated by the rate.</p><p class="calc">24,000 × ₹8 = <b>₹1,92,000</b></p><p>Overstates this example by ₹48,000.</p></div>
- <div class="vs-mid"><span>vs</span></div>
- <div class="ok"><h4><svg class="ic k-ok"><use href="#i-check"/></svg>The honest sum</h4><p>Multiply only what was used on site.</p><p class="calc">18,000 × ₹8 = <b>₹1,44,000</b></p><p>The 6,000 kWh of surplus is counted, but earns nothing here.</p></div>
-</div>
-<div class="note warn"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">About that zero</span><p>Giving surplus no value is a <b>choice we made for this example</b>. It is not an AP export rule. Where an approved arrangement does value exported energy, work out that credit from its own eligible quantity, rate, period, carry-forward and settlement rules. Never assume exports are paid at the purchase rate, or that all surplus may be exported.</p></div></div>
+<h2><span class="n">3</span>Generation is not the reduction in charges</h2>
+<p>A common shortcut values all the energy generated at the energy rate. In this example it gives 24,000 × ₹8 = ₹1,92,000, which overstates the reduction by ₹1,92,000 − ₹1,44,000 = ₹48,000. The excess is exactly the surplus valued at the energy rate, 6,000 × ₹8 = ₹48,000. Under the stated assumptions only the 18,000 kWh used on site displaces imports; the 6,000 kWh of surplus is counted in the energy balance but earns nothing.</p>
+<div class="formula"><div class="formula-main"><span class="f">Reduction</span> = <span class="f ac">U</span> × <span class="f">rate</span> + <span class="f">credit for surplus</span></div><small>Under a flat rate with no credit for surplus: reduction = U × rate. The credit term is zero in this example and, where it is not zero, is calculated under the applicable arrangement.</small></div>
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common misconception</span><p>The zero value for surplus is a modelling choice made for this example; it is not an export rule. Where an approved arrangement does value exported energy, the credit is calculated from that arrangement’s own eligible quantity, rate, period, carry-forward and settlement rules. Exported energy is not assumed to be valued at the import rate, and not all surplus can be assumed to be exportable.</p></div></div>
 </section>
 
 <section class="blk">
-<h2><span class="n">3</span>Keep three records apart</h2>
-<p>Most confusion about solar bills comes from mixing these up.</p>
-<div class="tiles t3">
- <div class="tile ac"><span class="tile-big">1</span><h4>Physical flows</h4><p>What was generated, used on site, imported and exported. Measured or modelled, in kWh.</p></div>
- <div class="tile grid"><span class="tile-big">2</span><h4>Bill quantities</h4><p>The kWh or kVAh, the time bands and the demand that each charge is worked out on.</p></div>
- <div class="tile sun"><span class="tile-big">3</span><h4>Settlement</h4><p>Credits, offsets, carry-forward and payments under the arrangement that applies.</p></div>
-</div>
-<p>For Andhra Pradesh, the third record comes from the current regulation and its amendments, the tariff category and the connection’s own metering records. A teaching model cannot tell you which arrangement applies to a real customer.</p>
-</section>
-
-<section class="blk">
-<h2><span class="n">4</span>Which lines of the bill can move?</h2>
-<div class="tblwrap"><table class="tbl"><thead><tr><th scope="col">Bill line</th><th scope="col">After solar</th><th scope="col">What you have to check</th></tr></thead><tbody>
- <tr><th scope="row">Energy</th><td><span class="s4-st ok">Usually falls</span></td><td>How much import is avoided and when, the billing unit, and the rates that apply.</td></tr>
- <tr><th scope="row">Demand or fixed</th><td><span class="s4-st est">Check</span></td><td>The actual recorded peak, billing minimums and the agreed capacity. It does not fall in step with kWh.</td></tr>
- <tr><th scope="row">Time of day</th><td><span class="s4-st est">Check</span></td><td>Imports and exports in each real time band, not a whole-month average.</td></tr>
- <tr><th scope="row">Duty and adjustments</th><td><span class="s4-st est">Check</span></td><td>Whether the quantity they are charged on changes under their own rule.</td></tr>
- <tr><th scope="row">Arrears and payments</th><td><span class="s4-st">No change</span></td><td>Account history. Solar does not clear an old balance.</td></tr>
+<h2><span class="n">4</span>The response of each bill line</h2>
+<p>The classification of lesson 4.3 determines which lines of a bill can change after commissioning. Only the lines calculated on imported energy respond directly to on-site use; every other line must be assessed under its own rule.</p>
+<div class="tblwrap"><table class="tbl"><thead><tr><th scope="col">Bill line</th><th scope="col">After solar</th><th scope="col">What must be established</th></tr></thead><tbody>
+ <tr><th scope="row">Energy</th><td><span class="s4-st ok">Usually falls</span></td><td>The imports avoided and their timing, the billing unit (kWh or kVAh) and the applicable rates.</td></tr>
+ <tr><th scope="row">Demand or fixed</th><td><span class="s4-st est">Assess</span></td><td>The recorded maximum demand after installation, any minimum billing demand and the contracted capacity. It does not fall in proportion to kWh.</td></tr>
+ <tr><th scope="row">Time of day</th><td><span class="s4-st est">Assess</span></td><td>Imports and exports in each actual band, not a monthly average.</td></tr>
+ <tr><th scope="row">Duty and adjustments</th><td><span class="s4-st est">Assess</span></td><td>Whether the quantity on which each is calculated changes under its own rule.</td></tr>
+ <tr><th scope="row">Arrears and payments</th><td><span class="s4-st">No change</span></td><td>Account history. Generation does not clear an earlier balance.</td></tr>
 </tbody></table></div>
-<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common mix-up</span><p>Using this flat ₹8 sum to promise an after-solar figure for an HT bill. HT bill C charges energy on kVAh and has demand and time-of-day lines. Its after-solar bill needs those quantities and their real treatment, not just the solar kWh.</p></div></div>
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common misconception</span><p>The flat ₹8 calculation of this lesson does not give the after-solar bill of an HT connection. HT bill C charges energy on kVAh and has demand and time-of-day lines; its after-solar bill requires the kVAh, the band energies and the billing demand after installation, and their actual treatment, not only the solar kWh.</p></div></div>
 </section>
 
 <section class="blk">
-<h2><span class="n">5</span>A fair before-and-after comparison</h2>
-<p>After commissioning, the customer will hold up a new bill next to an old one. A lower bill is good news, but on its own it does not measure what solar saved.</p>
+<h2><span class="n">5</span>Comparison of bills before and after commissioning</h2>
+<p>After commissioning, a customer will naturally compare a new bill with an earlier one. A lower bill is consistent with a working plant but does not by itself measure the effect of solar, because other factors also change between periods. A fair comparison meets three conditions.</p>
 <ul class="yesno">
- <li class="y"><svg class="ic"><use href="#i-check"/></svg><span><b>Compare like with like.</b> The same length of period, and the same level of production or occupancy.</span></li>
- <li class="y"><svg class="ic"><use href="#i-check"/></svg><span><b>Check what else changed.</b> Weather, the tariff, new machines, a shutdown, or a late adjustment can all move a bill.</span></li>
- <li class="y"><svg class="ic"><use href="#i-check"/></svg><span><b>Reconcile the meters.</b> Line up the grid meter with the plant’s generation records, and explain any change in the business load.</span></li>
+ <li class="y"><svg class="ic"><use href="#i-check"/></svg><span><b>Like periods.</b> The periods compared have the same length, or are normalised per day (lesson 4.6), and a similar level of production or occupancy.</span></li>
+ <li class="y"><svg class="ic"><use href="#i-check"/></svg><span><b>Other changes identified.</b> Weather, tariff revisions, new equipment, shutdowns and delayed adjustments are recorded, since each can change a bill independently of solar.</span></li>
+ <li class="y"><svg class="ic"><use href="#i-check"/></svg><span><b>Meters reconciled.</b> The grid meter is compared with the plant’s generation records, so that on-site use can be calculated as generation minus export and any change in the site’s own consumption explained.</span></li>
 </ul>
-<div class="note say"><svg class="ic"><use href="#i-chat"/></svg><div><span class="note-tag">Say it to a customer</span><p class="say-q">“The saving comes from the solar units your building uses directly. We will show you that number from the meters, month by month, next to anything else that changed.”</p></div></div>
-<p>This lesson covers how the monthly charges change. What the plant costs, maintenance, loans and payback come in Section 6.</p>
+<div class="note say"><svg class="ic"><use href="#i-chat"/></svg><div><span class="note-tag">In practice</span><p>The effect of the plant is reported to the customer from the meter and generation records, month by month: the energy used on site, the imports and the resulting change in the charges proportional to energy, presented alongside any other change at the site. The investment cost, maintenance, financing and payback of a plant are outside this lesson and are treated in Section 6.</p></div></div>
 </section>
 
 <div class="quiz" data-quiz>
- <div class="q"><p class="q-text">A site needs 10,000 kWh in a month. Its plant generates 8,000 kWh, of which 5,000 kWh is used on site. Imports cost ₹8 per kWh, other charges are ₹4,000 and there is no export credit. What are the after-solar charges?</p>
+ <div class="q"><p class="q-text">A site consumes 10,000 kWh in a month. Its plant generates 8,000 kWh, of which 5,000 kWh is used on site. Imports cost ₹8 per kWh, other charges are ₹4,000 and there is no export credit. What are the current-period charges after solar?</p>
   <button class="opt">₹20,000</button>
   <button class="opt">₹40,000</button>
   <button class="opt" data-correct>₹44,000</button>
-  <p class="q-why">Imports = 10,000 − 5,000 = 5,000 kWh. Charges = 5,000 × ₹8 + ₹4,000 = ₹44,000. Subtracting all 8,000 generated units would give ₹20,000, which wrongly counts the 3,000 kWh of surplus as a saving. ₹40,000 forgets the other charges.</p></div>
- <div class="q"><p class="q-text">A customer asks, “You will pay me the same ₹8 for every unit I send to the grid, right?” What is the accurate answer?</p>
-  <button class="opt">Yes, exported units are always valued at the purchase rate</button>
-  <button class="opt" data-correct>Not automatically. It depends on the approved arrangement for that connection</button>
-  <button class="opt">No, exported units never have any value</button>
-  <p class="q-why">Whether export is allowed, how much counts, at what rate and over what period all come from the arrangement that applies. This lesson’s zero credit was a modelling choice, not a rule in either direction.</p></div>
- <div class="q"><p class="q-text">The first bill after commissioning is 30% lower than the month before. Production was also down that month. Is the solar saving 30%?</p>
-  <button class="opt" data-correct>Not on its own. Compare like periods and reconcile the meter and generation records</button>
-  <button class="opt">Yes, the bill is the proof</button>
-  <button class="opt">No, solar cannot be the reason a bill falls</button>
-  <p class="q-why">Two things changed at once: the plant started and the factory used less. Only the generation and import records, compared on the same operating basis, can separate them.</p></div>
+  <p class="q-why">Import = 10,000 − 5,000 = 5,000 kWh. Charges = 5,000 × ₹8 + ₹4,000 = ₹44,000. Subtracting all 8,000 kWh generated gives 2,000 × ₹8 + ₹4,000 = ₹20,000, which wrongly counts the 3,000 kWh of surplus as a saving. ₹40,000 omits the other charges.</p></div>
+ <div class="q"><p class="q-text">A customer asks whether every unit sent to the grid will be credited at the same ₹8 paid for imported units. Which answer is accurate?</p>
+  <button class="opt">Yes; exported units are always valued at the import rate</button>
+  <button class="opt" data-correct>Not necessarily; it depends on the approved arrangement for the connection</button>
+  <button class="opt">No; exported units never have any value</button>
+  <p class="q-why">Whether export is permitted, how much counts, at what rate and over what period are all determined by the arrangement that applies. The zero credit in this lesson was a modelling choice, not a rule in either direction.</p></div>
+ <div class="q"><p class="q-text">The first bill after commissioning is 30% lower than the previous month’s, and production was also lower that month. Is the solar saving 30%?</p>
+  <button class="opt" data-correct>Not on this evidence; like periods must be compared and the meter and generation records reconciled</button>
+  <button class="opt">Yes; the bill is the measurement</button>
+  <button class="opt">No; solar cannot cause a bill to fall</button>
+  <p class="q-why">Two things changed at once: the plant began operating and the site consumed less. Only the generation and import records, compared on the same operating basis, can separate the two effects.</p></div>
 </div>
 
-<div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Remember</h3><ul>
- <li>Work out the energy balance first. Do the rupees after.</li>
- <li>On-site use reduces imports. Surplus follows its own settlement rules.</li>
- <li>Demand, time-of-day and duty lines each need their own check.</li>
- <li>A lower bill is not automatically a measured solar saving.</li>
+<div class="recap"><h3>Summary</h3><ul>
+ <li>Physical flows, bill quantities and settlement are separate records; settlement depends on the arrangement that applies to the connection.</li>
+ <li>Import = consumption − on-site use and surplus = generation − on-site use; in the example, 12,000 kWh and 6,000 kWh.</li>
+ <li>Under a flat rate with no credit for surplus, the reduction in charges is on-site use × rate: 18,000 × ₹8 = ₹1,44,000, not 24,000 × ₹8 = ₹1,92,000.</li>
+ <li>Demand, time-of-day and duty lines each require their own assessment, and arrears are not affected by generation.</li>
+ <li>A lower bill after commissioning is not a measured solar saving until like periods are compared and the meter and generation records reconciled.</li>
 </ul></div>
 
-<details class="sources"><summary>Sources and further reading</summary><p>The lesson works offline. These optional links need an internet connection. The example in this lesson is fictional and does not describe any settlement rule.</p><ul>
+<details class="sources"><summary>References and further reading</summary><p>The lesson works offline. These links require an internet connection. The example in this lesson is fictional and does not describe any settlement rule.</p><ul>
 <li><a href="https://aperc.gov.in/upload/REgulation10of2025.pdf" target="_blank" rel="noopener noreferrer">APERC · rooftop solar regulation amendment, Regulation 10 of 2025 (check applicable base regulation and errata)</a></li>
 <li><a href="https://aperc.gov.in/upload/RSTO_FY2026-27.pdf" target="_blank" rel="noopener noreferrer">APERC · corrected retail supply tariff order FY 2026–27, dated 21 April 2026</a></li></ul></details></template>
 <template id="lesson-s4-t12"><p class="lede">Twelve questions, one for each idea in this section. Work each one out on paper before you tap an answer. Every explanation shows the full working, so a wrong answer still teaches you something.</p>

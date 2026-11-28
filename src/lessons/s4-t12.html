@@ -1,111 +1,118 @@
-<p class="lede">Twelve questions, one for each idea in this section. Work each one out on paper before you tap an answer. Every explanation shows the full working, so a wrong answer still teaches you something.</p>
+<p class="lede">This lesson reviews Section 4. It collects the quantities and equations used in the section, poses one review question on each lesson, sets four problems that require explanation rather than calculation, and closes with a worked case that takes one bill to one candidate capacity. Each problem should be worked on paper before the answer or explanation is opened; every explanation shows the full working.</p>
 
-<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p>Getting the number is half of it. If you can say <b>why</b> each answer is right, you can read a bill in front of a customer.</p></div>
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>Learning objectives</b><ul>
+ <li>Calculate energy, demand charges, bill totals and per-day figures from the section’s fictional bills.</li>
+ <li>Apply the hourly energy balance and the preliminary capacity equation.</li>
+ <li>Explain the limits of a preliminary estimate and identify the information still required.</li>
+</ul></div></div>
 
-<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>What this check covers</b><p>Meter readings, demand, bill totals, LT and HT bills, yearly history, timing, starting size, the lab, constraints and after-solar bills. Nothing is scored or stored beyond marking the lesson complete.</p></div></div>
+<div class="bigidea"><span class="bigidea-tag">Key concept</span><p>Reading a bill and justifying a preliminary size depend on keeping each quantity separate: <b>energy</b> (kWh or kVAh) for the period, <b>demand</b> and connection capacity (kW or kVA), <b>rupees</b> for charges and account movements, and the solar quantities of <b>generation, on-site use, surplus and import</b>. A correct answer is one whose working uses the right quantity at each step.</p></div>
 
 <section class="blk">
-<h2><span class="n">1</span>Your pocket reference</h2>
-<p>Six quantities carried this whole section. Keep each one on its own line whenever you calculate.</p>
-<div class="tblwrap"><table class="tbl"><thead><tr><th scope="col">Quantity</th><th scope="col">Where it comes from</th><th scope="col">Use it for</th></tr></thead><tbody>
- <tr><th scope="row">kWh</th><td>Active-energy reading difference × MF</td><td>Consumption history, and energy charges billed on kWh.</td></tr>
- <tr><th scope="row">kVAh</th><td>Apparent-energy reading difference × MF</td><td>Energy charges where the tariff bills on kVAh.</td></tr>
- <tr><th scope="row">kW or kVA</th><td>Sanctioned load, contract demand, recorded or billing demand</td><td>Fixed and demand charges. Use the billed quantity.</td></tr>
- <tr><th scope="row">Amount payable (₹)</th><td>Current charges plus arrears, minus credits</td><td>Payment only. It does not measure consumption.</td></tr>
- <tr><th scope="row">Solar generation (kWh)</th><td>Capacity × assumed yield × days</td><td>A starting estimate. It is not on-site use or a bill reduction.</td></tr>
- <tr><th scope="row">On-site use, surplus, import</th><td>Solar and load matched hour by hour</td><td>Showing which energy replaces grid units and which is surplus.</td></tr>
+<h2><span class="n">1</span>Quantities and equations of the section</h2>
+<p>The table lists the quantities used in Section 4, how each is obtained and the purpose for which it is used. Each is kept on its own line in any calculation, with its period and unit.</p>
+<div class="tblwrap"><table class="tbl"><thead><tr><th scope="col">Quantity</th><th scope="col">Source or equation</th><th scope="col">Use</th></tr></thead><tbody>
+ <tr><th scope="row">kWh</th><td>(Present − previous reading of the active-energy register) × MF</td><td>Consumption history, and energy charges billed on kWh (lesson 4.1).</td></tr>
+ <tr><th scope="row">kVAh</th><td>(Present − previous reading of the apparent-energy register) × MF; equals kWh ÷ average power factor</td><td>Energy charges where the tariff bills on kVAh (lesson 4.5).</td></tr>
+ <tr><th scope="row">kW or kVA</th><td>Sanctioned load, contract demand, recorded maximum demand or billing demand</td><td>Fixed and demand charges; demand charge = billing demand × rate (lesson 4.2).</td></tr>
+ <tr><th scope="row">Amount payable (₹)</th><td>Current-period charges + arrears − credits</td><td>Payment only; not a measure of consumption (lesson 4.3).</td></tr>
+ <tr><th scope="row">Energy per day (kWh/day)</th><td>Energy of the period ÷ days billed; annual average = total energy ÷ total days</td><td>Comparison of periods of different length (lesson 4.6).</td></tr>
+ <tr><th scope="row">Generation (kWh)</th><td>Capacity × specific yield × days</td><td>An estimate of output; not on-site use or a bill reduction (lesson 4.8).</td></tr>
+ <tr><th scope="row">On-site use, surplus, import</th><td>In each interval U = min(G, L), S = G − U, I = L − U</td><td>The energy that replaces imports and the energy that is surplus (lesson 4.7).</td></tr>
+ <tr><th scope="row">Preliminary capacity (kWp)</th><td>Energy target ÷ (yield × days)</td><td>A candidate to be tested against timing, roof and connection (lesson 4.8).</td></tr>
 </tbody></table></div>
 </section>
 
-<div class="quiz" data-quiz data-title="Section 4 check">
+<div class="quiz" data-quiz data-title="Section 4 review questions">
  <div class="q"><p class="q-text">A kWh register rises from 8,200 to 8,575 and the bill states MF 80. What is the energy for the period?</p>
   <button class="opt">375 kWh</button>
   <button class="opt" data-correct>30,000 kWh</button>
   <button class="opt">6,86,000 kWh</button>
-  <p class="q-why"><b>Lesson 4.1.</b> (8,575 − 8,200) × 80 = 375 × 80 = 30,000 kWh. These are raw readings, so the multiplier applies once. If a bill already shows multiplied units, do not multiply again.</p></div>
- <div class="q"><p class="q-text">Contract demand is 300 kVA, recorded maximum demand is 240 kVA and the bill gives a billing demand of 270 kVA. At ₹400 per kVA, what is the demand charge?</p>
+  <p class="q-why"><b>Lesson 4.1.</b> (8,575 − 8,200) × 80 = 375 × 80 = 30,000 kWh. The readings are raw, so the multiplying factor is applied once. 375 kWh omits the factor; 6,86,000 kWh multiplies the present reading itself, which counts all energy since installation. If a bill already shows multiplied units, they are not multiplied again.</p></div>
+ <div class="q"><p class="q-text">Contract demand is 300 kVA, recorded maximum demand 240 kVA and the bill gives a billing demand of 270 kVA. At ₹400 per kVA, what is the demand charge?</p>
   <button class="opt">₹96,000</button>
   <button class="opt">₹1,20,000</button>
   <button class="opt" data-correct>₹1,08,000</button>
-  <p class="q-why"><b>Lesson 4.2.</b> 270 × ₹400 = ₹1,08,000. The charge is worked on billing demand. The tariff and the agreement explain why it differs from the recorded 240 kVA.</p></div>
- <div class="q"><p class="q-text">Current charges are ₹25,330. There are arrears of ₹1,200 and a credit of ₹200 already recorded. What is payable?</p>
+  <p class="q-why"><b>Lesson 4.2.</b> 270 × ₹400 = ₹1,08,000. The charge is calculated on the billing demand. Using the recorded 240 kVA gives ₹96,000 and using the contract 300 kVA gives ₹1,20,000. The tariff and the agreement explain why billing demand differs from the recorded value.</p></div>
+ <div class="q"><p class="q-text">Current-period charges are ₹25,330. There are arrears of ₹1,200 and a credit of ₹200 already recorded. What is the amount payable?</p>
   <button class="opt" data-correct>₹26,330</button>
   <button class="opt">₹24,330</button>
   <button class="opt">₹26,730</button>
-  <p class="q-why"><b>Lesson 4.3.</b> 25,330 + 1,200 − 200 = ₹26,330. The net ₹1,000 of account history is not this month’s electricity, so do not use the resulting ₹ per kWh as what a solar unit saves.</p></div>
- <div class="q"><p class="q-text">Bill A uses 3,000 kWh and bill B uses 2,400 kWh. Each kWh carries ₹8 energy, ₹0.06 duty and ₹0.05 adjustment, and the fixed charge is unchanged. By how much do current charges fall?</p>
+  <p class="q-why"><b>Lesson 4.3.</b> 25,330 + 1,200 − 200 = ₹26,330. Subtracting the arrears gives ₹24,330; adding the credit gives ₹26,730. The net ₹1,000 of account movements is not electricity consumed in the period, so the resulting ₹ per kWh is not the value of a unit replaced by solar.</p></div>
+ <div class="q"><p class="q-text">Bill A records 3,000 kWh and bill B 2,400 kWh. Each kWh carries ₹8 energy, ₹0.06 duty and ₹0.05 adjustment, and the fixed charge is unchanged. By how much do the current-period charges fall?</p>
   <button class="opt">₹4,800</button>
   <button class="opt" data-correct>₹4,866</button>
   <button class="opt">₹5,866</button>
-  <p class="q-why"><b>Lesson 4.4.</b> 600 × (8 + 0.06 + 0.05) = 600 × ₹8.11 = ₹4,866. ₹4,800 leaves out the two small per-unit lines. ₹5,866 is the difference in amounts payable, which also includes bill A’s old balance.</p></div>
- <div class="q"><p class="q-text">An HT bill shows 30,000 kWh and 32,000 kVAh. Energy is charged at ₹7.50 per kVAh. What is the energy charge?</p>
+  <p class="q-why"><b>Lesson 4.4.</b> 600 × (8 + 0.06 + 0.05) = 600 × ₹8.11 = ₹4,866. ₹4,800 omits the two small per-kWh lines. ₹5,866 is the difference in amounts payable, which also contains bill A’s net ₹1,000 account movement.</p></div>
+ <div class="q"><p class="q-text">An HT bill shows 30,000 kWh and 32,000 kVAh, and energy is charged at ₹7.50 per kVAh. What is the energy charge?</p>
   <button class="opt" data-correct>₹2,40,000</button>
   <button class="opt">₹2,25,000</button>
   <button class="opt">₹4,65,000</button>
-  <p class="q-why"><b>Lesson 4.5.</b> The rate is per kVAh, so 32,000 × ₹7.50 = ₹2,40,000. Using kWh gives ₹2,25,000, which is ₹15,000 too low. This is also why solar kWh cannot simply be subtracted from kVAh.</p></div>
- <div class="q"><p class="q-text">February shows 26,600 kWh in 28 days. August shows 29,450 kWh in 31 days. Which month had the higher use per day?</p>
+  <p class="q-why"><b>Lesson 4.5.</b> The rate is per kVAh, so 32,000 × ₹7.50 = ₹2,40,000. Using kWh gives ₹2,25,000, which is ₹15,000 too low. Adding the two registers gives 62,000 × ₹7.50 = ₹4,65,000. For the same reason, solar kWh cannot simply be subtracted from billed kVAh.</p></div>
+ <div class="q"><p class="q-text">February records 26,600 kWh in 28 days and August 29,450 kWh in 31 days. Which month had the higher energy per day?</p>
   <button class="opt">August</button>
   <button class="opt">February</button>
-  <button class="opt" data-correct>Neither. They are the same</button>
-  <p class="q-why"><b>Lesson 4.6.</b> 26,600 ÷ 28 = 950 and 29,450 ÷ 31 = 950 kWh per day. Put months on the same footing before deciding that the business changed.</p></div>
- <div class="q"><p class="q-text">In one hour there is 120 kWh of solar and 80 kWh of load. In a later hour there is 20 kWh of solar and 80 kWh of load. What are the totals across both hours?</p>
-  <button class="opt">140 on site, 0 surplus, 20 bought</button>
-  <button class="opt">100 on site, 0 surplus, 60 bought</button>
-  <button class="opt" data-correct>100 on site, 40 surplus, 60 bought</button>
-  <p class="q-why"><b>Lesson 4.7.</b> First hour: 80 on site, 40 surplus. Second hour: 20 on site, 60 bought. Totals: 100 on site, 40 surplus, 60 bought. Comparing the totals of 140 and 160 would wrongly claim 140 kWh used on site.</p></div>
- <div class="q"><p class="q-text">A target of 2,80,000 kWh a year is divided by an assumed yield of 1,460 kWh per kWp per year. What does the answer give you?</p>
-  <button class="opt">The final design size: 191.8 kWp</button>
-  <button class="opt" data-correct>An energy-based starting candidate of about 191.8 kWp</button>
+  <button class="opt" data-correct>Neither; the rates are equal</button>
+  <p class="q-why"><b>Lesson 4.6.</b> 26,600 ÷ 28 = 950 and 29,450 ÷ 31 = 950 kWh per day. Comparing the totals suggests August; the difference is due only to August’s three additional days. Periods are normalised before any change in the business is inferred.</p></div>
+ <div class="q"><p class="q-text">One hour has 120 kWh of generation and 80 kWh of load. A later hour has 20 kWh of generation and 80 kWh of load. What are the totals over both hours?</p>
+  <button class="opt">140 on site, 0 surplus, 20 import</button>
+  <button class="opt">100 on site, 0 surplus, 60 import</button>
+  <button class="opt" data-correct>100 on site, 40 surplus, 60 import</button>
+  <p class="q-why"><b>Lesson 4.7.</b> First hour: U = 80, S = 40, I = 0. Second hour: U = 20, S = 0, I = 60. Totals: 100 on site, 40 surplus, 60 import. Applying the minimum to the totals, min(140, 160), wrongly gives 140 kWh on site; the second option omits the first hour’s surplus.</p></div>
+ <div class="q"><p class="q-text">An annual target of 2,80,000 kWh is divided by an assumed yield of 1,460 kWh per kWp per year. What does the result represent?</p>
+  <button class="opt">The design capacity: 191.8 kWp</button>
+  <button class="opt" data-correct>An energy-based candidate capacity of about 191.8 kWp</button>
   <button class="opt">The inverter rating: 191.8 kW AC</button>
-  <p class="q-why"><b>Lesson 4.8.</b> 2,80,000 ÷ 1,460 ≈ 191.8 kWp of panels (DC). It is a starting point under that yield. Hourly overlap, usable area, structure and the connection still have to be reviewed, and the inverter is sized separately.</p></div>
- <div class="q"><p class="q-text">In the lab at 200 kWp, a yield of 4 and a 30-day month, you switch only from day shift to night shift. Which figure does not change?</p>
-  <button class="opt" data-correct>Solar generation</button>
-  <button class="opt">Solar used on site</button>
-  <button class="opt">Grid import</button>
-  <p class="q-why"><b>Lesson 4.9.</b> Generation stays at 200 × 4 × 30 = 24,000 kWh, and the monthly demand you entered stays too. On-site use, surplus and import all change, because the load has moved to different hours.</p></div>
- <div class="q"><p class="q-text">The energy sum suggests 200 kWp. A first survey gives 900 m² of usable roof, with an assumed allowance of 6 m² per kWp. Can 200 kWp be confirmed?</p>
-  <button class="opt">Yes. The energy sum decides the size</button>
+  <p class="q-why"><b>Lesson 4.8.</b> 2,80,000 ÷ 1,460 ≈ 191.8 kWp of modules (DC) under that yield. It is a candidate: hourly coincidence, usable area, structure and the connection remain to be reviewed, and the inverter is sized separately in the design.</p></div>
+ <div class="q"><p class="q-text">In the sizing model at 200 kWp, a yield of 4 and a 30-day month, only the load profile is changed from day shift to night shift. Which figure does not change?</p>
+  <button class="opt" data-correct>Generation</button>
+  <button class="opt">On-site use</button>
+  <button class="opt">Import</button>
+  <p class="q-why"><b>Lesson 4.9.</b> Generation remains 200 × 4 × 30 = 24,000 kWh, and the monthly consumption entered remains the same. On-site use, surplus and import all change, because the load has moved to different hours.</p></div>
+ <div class="q"><p class="q-text">The energy calculation suggests 200 kWp. A first survey gives 900 m² of usable roof, with an assumed allowance of 6 m² per kWp. Can 200 kWp be confirmed?</p>
+  <button class="opt">Yes; the energy calculation determines the size</button>
   <button class="opt">Yes, if the modules are tilted more steeply</button>
-  <button class="opt" data-correct>No. The space check gives 150 kWp, so record the conflict and get a technical assessment</button>
-  <p class="q-why"><b>Lesson 4.10.</b> 900 ÷ 6 = 150 kWp under that allowance. Neither figure proves the structure or the electrical side. Do not quietly treat 200 kWp as approved.</p></div>
- <div class="q"><p class="q-text">Load is 30,000 kWh, solar is 24,000 kWh and 18,000 kWh is used on site. Imports cost ₹8 per kWh, other charges stay at ₹12,000 and there is no export credit. What are the after-solar charges?</p>
+  <button class="opt" data-correct>No; the space check gives 150 kWp, so the conflict is recorded and referred for technical assessment</button>
+  <p class="q-why"><b>Lesson 4.10.</b> 900 ÷ 6 = 150 kWp under that allowance, so the roof is the binding constraint. Neither figure establishes structural or electrical suitability, and 200 kWp is not treated as approved.</p></div>
+ <div class="q"><p class="q-text">Consumption is 30,000 kWh, generation 24,000 kWh and on-site use 18,000 kWh. Imports cost ₹8 per kWh, other charges remain ₹12,000 and there is no export credit. What are the current-period charges after solar?</p>
   <button class="opt">₹60,000</button>
   <button class="opt" data-correct>₹1,08,000</button>
   <button class="opt">₹96,000</button>
-  <p class="q-why"><b>Lesson 4.11.</b> Imports = 30,000 − 18,000 = 12,000 kWh. After = 12,000 × ₹8 + ₹12,000 = ₹1,08,000. Before was ₹2,52,000, so the reduction is ₹1,44,000. ₹60,000 subtracts all 24,000 generated units. ₹96,000 forgets the other charges.</p></div>
- <div class="q"><p class="q-text">Solar reduces a factory’s imported kWh by 40%. Can you reduce its HT kVAh energy charge and its demand charge by 40% as well?</p>
-  <button class="opt" data-correct>No. kVAh and billing demand are separate quantities with their own treatment</button>
-  <button class="opt">Yes, every line falls in step with kWh</button>
-  <button class="opt">Yes for the kVAh charge, no for demand</button>
-  <p class="q-why"><b>Across the section.</b> The kWh percentage says nothing certain about kVAh, peak kVA or billing demand. Solar timing, reactive power and any billing minimum all matter, and each needs its own assessment.</p></div>
+  <p class="q-why"><b>Lesson 4.11.</b> Import = 30,000 − 18,000 = 12,000 kWh. Charges = 12,000 × ₹8 + ₹12,000 = ₹1,08,000. Before solar they were ₹2,52,000, so the reduction is ₹1,44,000. ₹60,000 subtracts all 24,000 kWh generated; ₹96,000 omits the other charges.</p></div>
+ <div class="q"><p class="q-text">Solar reduces a factory’s imported kWh by 40%. Can its HT kVAh energy charge and its demand charge be reduced by 40% as well?</p>
+  <button class="opt" data-correct>No; kVAh and billing demand are separate quantities with their own treatment</button>
+  <button class="opt">Yes; every line falls in proportion to kWh</button>
+  <button class="opt">Yes for the kVAh charge, but not for demand</button>
+  <p class="q-why"><b>Across the section.</b> The percentage reduction in kWh establishes nothing certain about kVAh, maximum demand or billing demand. The timing of generation, the power factor and any minimum billing demand all affect them, and each requires its own assessment.</p></div>
 </div>
 
 <section class="blk">
-<h2><span class="n">2</span>Think it through</h2>
-<p>These four have no options. Say your answer out loud, as if a customer had asked, then open the explanation.</p>
-<details class="reveal"><summary>The yearly total is 3,50,000 kWh over 365 days. What are the daily and monthly averages, and what important input is still missing?</summary><div class="reveal-body"><p>Daily: 3,50,000 ÷ 365 ≈ 958.9 kWh per day. Average calendar month: 3,50,000 ÷ 12 ≈ 29,166.7 kWh. Neither says anything about the hourly pattern or what closed days use. You still need representative timing data.</p></div></details>
-<details class="reveal"><summary>In the lab you lower the working days but leave monthly kWh unchanged. Is that the same as the LT workshop using less in a holiday month?</summary><div class="reveal-body"><p>No. The lab packs the same monthly energy into fewer working days, applying its closed-day assumption. A holiday that really lowers consumption means changing the monthly kWh as well.</p></div></details>
-<details class="reveal"><summary>At a yield of 4, a 750 kWp plant generates 90,000 kWh in 30 days. Can it wipe out the grid bill of a business that uses 90,000 kWh?</summary><div class="reveal-body"><p>Matching monthly totals says nothing about matching hours. Night-time imports and daytime surplus can exist side by side. Fixed and demand charges may remain, export settlement has its own rules, and the roof and connection are separate checks.</p></div></details>
-<details class="reveal"><summary>A business says “we run nine to six” and gives you one monthly bill. Can you state its exact share of solar used on site?</summary><div class="reveal-body"><p>No. Working hours help, but how hard the machines run, what stays on standby, weekends and seasons are all unknown. Mark the profile as <b>estimated</b>, and ask for representative interval data and a fuller bill history.</p></div></details>
+<h2><span class="n">2</span>Problems for discussion</h2>
+<p>These four problems have no options. Each should be answered in complete sentences, as an explanation to a colleague, before the explanation is opened.</p>
+<details class="reveal"><summary>The annual consumption is 3,50,000 kWh over 365 days. What are the daily and monthly averages, and what important input is still missing?</summary><div class="reveal-body"><p>The weighted daily average is 3,50,000 ÷ 365 ≈ 958.9 kWh per day, and the mean monthly energy is 3,50,000 ÷ 12 ≈ 29,166.7 kWh. Neither describes the hourly load profile or the consumption on closed days, which determine how much generation can be used on site. Representative timing data is still required.</p></div></details>
+<details class="reveal"><summary>In the sizing model the operating days are reduced while monthly consumption is unchanged. Is this equivalent to the LT workshop consuming less in a holiday month?</summary><div class="reveal-body"><p>No. The model redistributes the same monthly energy over fewer operating days, applying its closed-day assumption, so each operating day becomes more heavily loaded. A holiday month that actually reduces consumption is represented by reducing the monthly consumption as well.</p></div></details>
+<details class="reveal"><summary>At a yield of 4, a 750 kWp plant generates 90,000 kWh in 30 days. Can it eliminate the grid bill of a business that consumes 90,000 kWh in the month?</summary><div class="reveal-body"><p>Equality of monthly totals does not establish hourly coincidence. Night-time imports and daytime surplus can occur in the same month. Fixed and demand charges may remain, the treatment of exported energy depends on the arrangement for the connection, and the roof and the connection are separate checks.</p></div></details>
+<details class="reveal"><summary>A business states that it operates from nine to six and supplies one monthly bill. Can its exact share of generation used on site be stated?</summary><div class="reveal-body"><p>No. Operating hours are useful evidence, but the loading of equipment, standby consumption, weekends and seasonal variation are unknown. The profile is recorded as <b>estimated</b>, and representative interval data and a fuller bill history are requested.</p></div></details>
 </section>
 
 <section class="blk">
-<h2><span class="n">3</span>Put it together: one bill to one candidate</h2>
+<h2><span class="n">3</span>Worked case: from one bill to one candidate</h2>
 <div class="eg"><div class="eg-tag">Worked case</div><h4>The daytime workshop and a 30 kWp candidate</h4>
-<p>Go back to LT bill A: 3,000 kWh in 30 days, a 25 kW sanctioned load and ₹25,330 of current charges. The site reports day-shift work on 26 of those days. The team wants to look at 30 kWp at the teaching yield of 4.</p>
-<p>Open the <a href="#s4-t9">sizing lab in lesson 4.9</a> and load <b>Small daytime workshop</b>. It enters 30 kWp, 3,000 kWh, day shift, 26 working days and a yield of 4. Then answer these three.</p></div>
-<details class="reveal"><summary>A. How much does 30 kWp generate in the 30-day month, and how much of it does the workshop use on site?</summary><div class="reveal-body"><p class="calc">30 × 4 × 30 = <b>3,600 kWh</b> generated</p><p>The lab matches about <b>2,480.4 kWh</b> to the workshop’s load hour by hour. The other 1,119.6 kWh is possible surplus. And 519.6 kWh is still bought, mainly at night and around sunrise and sunset. Making more than the month’s 3,000 kWh did not remove the imports.</p></div></details>
-<details class="reveal"><summary>B. Work the bill by hand using bill A’s structure: ₹8 energy, ₹0.06 duty and ₹0.05 adjustment per imported kWh, the same ₹1,000 fixed charge, and no export credit. What are current charges before and after?</summary><div class="reveal-body"><p class="calc">Before: 3,000 × ₹8.11 + ₹1,000 = <b>₹25,330</b><br>After: 519.6 × ₹8.11 + ₹1,000 ≈ <b>₹5,214</b></p><p>The reduction of about ₹20,116 equals the 2,480.4 kWh used on site × ₹8.11. It is not all 3,600 generated kWh. Here the duty and adjustment are assumed to apply to imported kWh. Their real basis must be checked, and arrears or credits stay as account history.</p><p>The lab’s own bill panel shows different rupee figures, because it uses its flat ₹8 plus ₹12,000 teaching bill.</p></div></details>
-<details class="reveal"><summary>C. Why is 30 kWp still only a candidate for this workshop?</summary><div class="reveal-body"><p>About 31% of its output, 1,119.6 of 3,600 kWh, is possible surplus with no value in this example, and export needs an approved arrangement. The daytime pattern is reported, not measured. The 15% closed-day load and the yield of 4 are teaching assumptions. One bill is not a twelve-month history. Usable roof area, and whether a 25 kW LT connection can take the plant, are unconfirmed. Try a smaller capacity in the lab too. Engineering review decides the design.</p></div></details>
+<p>LT bill A records 3,000 kWh in 30 days, a sanctioned load of 25 kW and current-period charges of ₹25,330. The site reports day-shift operation on 26 of the 30 days. A capacity of 30 kWp is to be examined at the teaching yield of 4.</p>
+<p>In the <a href="#s4-t9">sizing model of lesson 4.9</a>, the case <b>Small daytime workshop</b> enters 30 kWp, 3,000 kWh, day shift, 26 operating days and a yield of 4. The three parts below use its results.</p></div>
+<details class="reveal"><summary>A. How much does 30 kWp generate in the 30-day month, and how much of that generation does the workshop use on site?</summary><div class="reveal-body"><p class="calc">Generation = 30 × 4 × 30 = <b>3,600 kWh</b></p><p>Hourly matching gives about <b>2,480.4 kWh</b> of on-site use. The remaining 3,600 − 2,480.4 = 1,119.6 kWh is possible surplus, and the workshop still imports 3,000 − 2,480.4 = 519.6 kWh, mainly at night and around sunrise and sunset. Generation greater than the month’s consumption has not eliminated imports.</p></div></details>
+<details class="reveal"><summary>B. Using bill A’s structure, with ₹8 energy, ₹0.06 duty and ₹0.05 adjustment per imported kWh, the same ₹1,000 fixed charge and no export credit, what are the current-period charges before and after solar?</summary><div class="reveal-body"><p class="calc">Before: 3,000 × ₹8.11 + ₹1,000 = <b>₹25,330</b><br>After: 519.6 × ₹8.11 + ₹1,000 ≈ <b>₹5,214</b></p><p>The reduction of about ₹20,116 equals the 2,480.4 kWh used on site × ₹8.11, not the 3,600 kWh generated. The calculation assumes that the duty and adjustment are charged on imported kWh; their actual basis must be confirmed, and any arrears or credits remain as account movements.</p><p>The bill panel of the sizing model shows different rupee figures, because it uses its own flat teaching bill of ₹8 per kWh plus ₹12,000.</p></div></details>
+<details class="reveal"><summary>C. Why is 30 kWp still only a candidate for this workshop?</summary><div class="reveal-body"><p>About 31% of the output, 1,119.6 of 3,600 kWh, is possible surplus, which has no value in this example, and export requires an approved arrangement. The daytime profile is reported, not measured. The 15% closed-day load and the yield of 4 are teaching assumptions, and one bill is not a twelve-month history. The usable roof area, and whether the 25 kW LT connection can accept the plant, are unconfirmed. A smaller capacity should also be examined in the model, and the design is decided by engineering review.</p></div></details>
 </section>
 
-<div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Remember</h3><ul>
- <li>Read the bill’s units and period before its rupees.</li>
- <li>Match solar and demand inside each hour, never across the month.</li>
- <li>Use the quantity each charge is actually billed on.</li>
- <li>Make every assumption and every open question visible.</li>
+<div class="recap"><h3>Summary</h3><ul>
+ <li>A bill is read for its quantities and period before its rupees: energy from register differences × MF, demand from the billing demand, and the amount payable as charges plus account movements.</li>
+ <li>Periods are compared per calendar day, and an annual history is summarised by total energy ÷ total days.</li>
+ <li>Generation and load are matched within each interval; on-site use cannot exceed either, and surplus in one hour cannot supply load in another without storage.</li>
+ <li>Each charge is assessed on the quantity on which it is billed; only charges proportional to imported energy respond directly to on-site use.</li>
+ <li>A preliminary capacity is energy target ÷ (yield × days), recorded with the status of every input and the questions that remain open.</li>
 </ul></div>
 
-<details class="sources"><summary>Sources and further reading</summary><p>The lesson works offline. These optional links need an internet connection. All bills and figures in this section are fictional.</p><ul>
+<details class="sources"><summary>References and further reading</summary><p>The lesson works offline. These links require an internet connection. All bills and figures in this section are fictional.</p><ul>
 <li><a href="https://aperc.gov.in/upload/RSTO_FY2026-27.pdf" target="_blank" rel="noopener noreferrer">APERC · corrected retail supply tariff order FY 2026–27, dated 21 April 2026</a></li>
 <li><a href="https://www.apeasternpower.com/MqKfcSkRsjsSlg0NlDDHYCT7dKQ%3D?fileName=TSFY2026-27.pdf&amp;filePath=%2Fupload%2FExternal_Files%2F%2FRegulatory%2FTARIFFORDERS%2F" target="_blank" rel="noopener noreferrer">APEPDCL · FY 2026–27 tariff schedule (printed pages 172–173: category, voltage, billing units and time-of-day distinctions)</a></li></ul></details>
