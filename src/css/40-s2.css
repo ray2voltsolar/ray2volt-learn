@@ -7,7 +7,7 @@
 .s2-here .chain-node svg{width:32px;height:32px}.s2-here .chain-node b{font-size:12.5px}
 .s2-here .chain-node.is-on{opacity:1;border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink),0 0 0 4px var(--surface-3);background:var(--surface)}
 /* the strip is navigation, not a diagram: equipment icons and the links between them are drawn in grey */
-.s2-here .chain-node svg{filter:grayscale(1)}
+.s2-here{--pv:var(--surface-3);--pv-line:var(--muted);--led:var(--muted);--led-anim:none}.s2-here .chain-node svg{filter:grayscale(1)}
 .s2-here .chain-link,.s2-here .chain-link.ac,.s2-here .chain-link.grid,.s2-here .chain-link.two{--c:var(--line-2);background:repeating-linear-gradient(90deg,var(--c) 0 6px,transparent 6px 14px);background-size:14px 6px}
 .s2-here .chain-link{flex:0 0 18px;height:5px}
 .js .s2-here .chain-node.rv{transform:none}
