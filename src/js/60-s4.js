@@ -29,9 +29,9 @@ window.Section4Model=Object.freeze({calculate,profiles,solarWeights,constants});
 /* one day as a chart: load split into "solar used on site" + "grid import", with the solar curve on top */
 function drawDay(svg,rows,yMax){
  return plot(svg,{xLabels:hours,xEvery:3,xTitle:'Hour',yUnit:'kWh',stacked:true,yMax,h:280,series:[
-  {name:'Solar used on site',data:rows.map(r=>r.onsite),color:'ac',type:'bar'},
-  {name:'Bought from grid',data:rows.map(r=>r.imports),color:'grid',type:'bar'},
-  {name:'Solar generation',data:rows.map(r=>r.solar),color:'sun',type:'line'}]});
+  {name:'On-site use',data:rows.map(r=>r.onsite),color:'ac',type:'bar'},
+  {name:'Import',data:rows.map(r=>r.imports),color:'grid',type:'bar'},
+  {name:'Generation',data:rows.map(r=>r.solar),color:'sun',type:'line'}]});
 }
 /* round for display so the shown parts always add up to the shown whole: a = b + (a - b) */
 const r1=v=>Math.round(v*10)/10;

@@ -139,12 +139,12 @@ lab('s2-board',root=>{
   const gp=$('[data-out=gridP]',root);gp.setAttribute('class','d-val '+(net>0?'tx-grid':net<0?'tx-ac':'tx-muted'));
   out(root,'solarT',solar+' kW');out(root,'loadT',load+' kW');out(root,'solar',solar);out(root,'load',load);out(root,'grid',imp+exp);
   out(root,'solarP',solar+' kW →');out(root,'loadP',load+' kW load');out(root,'gridP',net>0?'← '+imp+' kW import':net<0?exp+' kW export →':'0 kW · balanced');
-  out(root,'gridLabel','Net meter sees: '+(net>0?'import':net<0?'export':'nothing'));keyCell(root,net>0?'grid':net<0?'ac':'');
-  out(root,'gridNote',net>0?'The grid makes up the shortfall':net<0?'The surplus leaves the site':'Solar exactly matches the load');
-  $('[data-out=story]',root).innerHTML=solar===0?'<b>No solar: the grid carries everything.</b> All '+load+' kW comes in through the net meter, as it did before the plant existed.'
-   :net>0?'<b>Both sources feed the loads together.</b> All '+solar+' kW of solar is used inside the building. The net meter sees only the '+imp+' kW the grid adds.'
-   :net<0?'<b>The direction at the meter has reversed.</b> The loads take '+load+' kW of the solar. The remaining '+exp+' kW flows out through the net meter.'
-   :'<b>A perfect match.</b> Solar equals the load, so nothing crosses the net meter in either direction.';
+  out(root,'gridLabel','At the net meter: '+(net>0?'import':net<0?'export':'no exchange'));keyCell(root,net>0?'grid':net<0?'ac':'');
+  out(root,'gridNote',net>0?'The grid supplies the shortfall':net<0?'The surplus is exported':'Solar output equals the load');
+  $('[data-out=story]',root).innerHTML=solar===0?'<b>No solar output.</b> The grid supplies the whole load of '+load+' kW through the net meter, as it did before the plant was installed.'
+   :net>0?'<b>Solar output below the load.</b> All '+solar+' kW of solar output is consumed in the building, and the grid supplies the remaining '+imp+' kW through the net meter: import = '+load+' − '+solar+' = '+imp+' kW.'
+   :net<0?'<b>Solar output above the load.</b> The loads consume '+load+' kW of the solar output, and the surplus flows out through the net meter: export = '+solar+' − '+load+' = '+exp+' kW.'
+   :'<b>Solar output equal to the load.</b> No power crosses the net meter in either direction.';
   $('[data-out=balance]',root).innerHTML=net>=0?chip('ac',solar+' kW solar')+'+'+chip('grid',imp+' kW import')+'='+chip('load',load+' kW load'):chip('ac',solar+' kW solar')+'='+chip('load',load+' kW load')+'+'+chip('ac',exp+' kW export');
  }
  root.addEventListener('input',draw);draw();
@@ -167,7 +167,7 @@ lab('s2-meter',root=>{
   const hh=Math.floor(t)%24,mm=Math.round((t%1)*60);out(root,'tT',String(t===24?24:hh).padStart(2,'0')+':'+String(mm).padStart(2,'0'));
   const now=$('[data-now]',root),r=Math.round(Math.abs(n));now.dataset.dir=r===0?'none':n>0?'in':'out';
   out(root,'arrow',r===0?'•':n>0?'←':'→');out(root,'nowT',r===0?'Balanced: 0 kW':n>0?'Importing '+r+' kW':'Exporting '+r+' kW');
-  const s=at(DAY_SOLAR,Math.min(t,23.999));out(root,'nowNote',s<1?'No solar: the grid supplies the whole load':n>0?'Solar is helping, the grid adds the rest':'Solar covers the load and the surplus goes out');
+  const s=at(DAY_SOLAR,Math.min(t,23.999));out(root,'nowNote',s<1?'No solar: the grid supplies the whole load':n>0?'Solar supplies part of the load; the grid supplies the rest':r===0?'Solar output equals the load':'Solar output exceeds the load; the surplus is exported');
   out(root,'imp',(12400+ci).toLocaleString('en-IN',{minimumFractionDigits:1,maximumFractionDigits:1}));out(root,'exp',(3000+ce).toLocaleString('en-IN',{minimumFractionDigits:1,maximumFractionDigits:1}));
   out(root,'impD','+'+fmt(ci)+' kWh today');out(root,'expD','+'+fmt(ce)+' kWh today');
  }
@@ -193,14 +193,14 @@ lab('s2-day',root=>{
  function draw(){
   const {heat,dust}=vals(root),sky=root.dataset.sky||'clear',shade=root.dataset.shade==='true';
   const today=CLEAR.map((v,i)=>{let f={clear:1,haze:.82,clouds:CL[i],overcast:.25}[sky];f*=1-heat*.012;f*=1-dust*.012;if(shade&&HS[i]<10)f*=HS[i]<8.5?.35:.35+(HS[i]-8.5)/1.5*.65;return v*f;});
-  plot(svg,{...P(290,4),xLabels:HL,yUnit:'kW',yMax:160,dec:0,series:[{name:'A perfect day',data:CLEAR,color:'muted',type:'line',dash:true},{name:'Today',data:today,color:'ac',type:'area'}]});
+  plot(svg,{...P(290,4),xLabels:HL,yUnit:'kW',yMax:160,dec:0,series:[{name:'Reference day',data:CLEAR,color:'muted',type:'line',dash:true},{name:'Selected conditions',data:today,color:'ac',type:'area'}]});
   const e=sumE(today),e0=sumE(CLEAR),pct=Math.round(e/e0*100);
-  out(root,'heatT',words(heat,['Cool','Warm','Hot','Very hot']));out(root,'dustT',words(dust,['Just cleaned','Light dust','Dusty','Very dusty']));
+  out(root,'heatT',words(heat,['Cool','Warm','Hot','Very hot']));out(root,'dustT',words(dust,['Clean','Light dust','Dusty','Very dusty']));
   out(root,'peak',fmt(Math.max(...today)));out(root,'kwh',fmt(e));out(root,'pct',pct);
-  const why=[];if(sky!=='clear')why.push({haze:'haze',clouds:'passing clouds',overcast:'thick cloud'}[sky]);if(heat)why.push('heat');if(dust)why.push('dust');if(shade)why.push('morning shade');
-  out(root,'pctNote',why.length?'Held back by '+why.join(', '):'Nothing is holding it back');
-  $('[data-out=story]',root).innerHTML=!why.length?'<b>A perfect day.</b> Output rises with the sun, peaks around midday and falls away in the afternoon.'
-   :'<b>Same plant, '+(100-pct)+'% less energy.</b> Nothing is broken. '+(sky==='clouds'?'Each passing cloud bites a notch out of the curve. ':sky==='overcast'?'Even under thick cloud the plant still produces. ':'')+(shade?'The shade removes most of the early morning. ':'')+(heat&&dust?'Heat and dust shave a little off every hour.':heat?'Heat shaves a little off every hour.':dust?'Dust shaves a little off every hour.':'');
+  const why=[];if(sky!=='clear')why.push({haze:'haze',clouds:'passing clouds',overcast:'overcast sky'}[sky]);if(heat)why.push('cell temperature');if(dust)why.push('soiling');if(shade)why.push('morning shade');
+  out(root,'pctNote',why.length?'Reduced by '+why.join(', '):'Reference conditions');
+  $('[data-out=story]',root).innerHTML=!why.length?'<b>Reference day.</b> Clear sky, cool modules, clean glass and no shading. Output rises with the sun, peaks around midday and falls in the afternoon.'
+   :'<b>Daily energy '+(100-pct)+'% below the reference day.</b> The plant is operating normally; the reduction is caused by the selected conditions. '+(sky==='haze'?'Haze scatters part of the light and lowers the whole curve. ':sky==='clouds'?'Each passing cloud reduces the irradiance briefly and cuts a notch in the curve. ':sky==='overcast'?'Under overcast sky the plant still produces from scattered light, at a much lower level. ':'')+(shade?'The parapet shade removes most of the early-morning output. ':'')+(heat&&dust?'Higher cell temperature and soiling each reduce the output by a fraction in every hour.':heat?'Higher cell temperature reduces the output by a fraction in every hour.':dust?'Soiling reduces the output by a fraction in every hour.':'');
  }
  root.addEventListener('input',draw);root.addEventListener('seg',draw);root.addEventListener('tog',draw);draw();
 });
@@ -209,7 +209,7 @@ lab('s2-terms',root=>{
  function draw(){
   const t=root.dataset.term||'loss';
   const del=CLEAR.map((v,i)=>{const h=HS[i];return t==='loss'?v*.9:t==='clip'?Math.min(v,115):t==='curtail'?(h>=12&&h<=13.5?Math.min(v,70):v):(h>=10.5&&h<=12.5?0:v);});
-  plot(svg,{...P(270,4),xLabels:HL,yUnit:'kW',yMax:160,dec:0,series:[{name:'Sun could give',data:CLEAR,color:'sun',type:'line',dash:true},{name:'Delivered',data:del,color:'ac',type:'area'}]});
+  plot(svg,{...P(270,4),xLabels:HL,yUnit:'kW',yMax:160,dec:0,series:[{name:'Power available',data:CLEAR,color:'sun',type:'line',dash:true},{name:'Power delivered',data:del,color:'ac',type:'area'}]});
  }
  root.addEventListener('seg',draw);draw();
 });
@@ -217,7 +217,7 @@ lab('s2-loss',root=>{
  function draw(){
   const {a,b}=vals(root),x=100*(1-a/100),y=x*(1-b/100),b1=$('[data-bar="1"]',root),b2=$('[data-bar="2"]',root);
   out(root,'aT',a+'%');out(root,'bT',b+'%');b1.style.width=x+'%';b1.textContent=fmt(x,1)+' kWh';b2.style.width=y+'%';b2.textContent=fmt(y,1)+' kWh';
-  $('[data-out=story]',root).innerHTML='<b>100 → '+fmt(x,1)+' → '+fmt(y,1)+' kWh.</b> '+(a&&b?'The second loss takes '+b+'% of '+fmt(x,1)+', which is '+fmt(x*b/100,2)+', not '+b+'. Simply adding the percentages would give '+fmt(100-a-b,1)+'.':'Set both losses above zero to see them stack.');
+  $('[data-out=story]',root).innerHTML='<b>100 → '+fmt(x,1)+' → '+fmt(y,1)+' kWh.</b> '+(a&&b?'The second loss is '+b+'% of '+fmt(x,1)+' kWh, which is '+fmt(x*b/100,2)+' kWh, not '+b+' kWh. Adding the percentages would give '+fmt(100-a-b,1)+' kWh.':'Set both losses above zero to see how they combine.');
  }
  root.addEventListener('input',draw);draw();
 });

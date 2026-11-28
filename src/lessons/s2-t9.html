@@ -1,15 +1,19 @@
-<p class="lede">A customer calls: “Yesterday the plant made 800 units. Today only 500. Is something broken?” Usually nothing is. A solar plant's output is meant to change. This lesson shows you why, so you can answer calmly.</p>
+<p class="lede">The rated capacity of a plant is fixed, but its output changes from minute to minute and its daily energy from one day to the next. This lesson explains the factors that determine output: the light reaching the cells, the condition of the modules, the losses in the system, and the limits and interruptions imposed on the plant. It also shows how successive losses combine and how a reported fall in output should be interpreted.</p>
 
-<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p>The plant's rating never changes. Its output changes <b>every minute</b>, because it depends on the light reaching the cells, the condition of the modules, and any limits on the way out.</p></div>
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>Learning objectives</b><ul>
+ <li>Explain how irradiance, angle of incidence, shading, soiling and cell temperature affect the output of a plant.</li>
+ <li>Distinguish loss, clipping, curtailment and downtime by their cause and their effect on the daily output curve.</li>
+ <li>Calculate the combined effect of successive percentage losses.</li>
+ <li>Identify the checks to make before a lower reading is treated as a fault.</li>
+</ul></div></div>
 
-<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>After this lesson you can</b><p>Name the main reasons output goes up and down, and tell apart a normal change, a loss, clipping, curtailment and downtime.</p></div></div>
+<div class="bigidea"><span class="bigidea-tag">Key concept</span><p>The output of a plant depends on the <b>light reaching the cells</b>, the <b>temperature and condition of the modules</b>, the <b>losses</b> between the modules and the point of measurement, and any <b>limits or interruptions</b>. Successive losses combine by multiplication, not addition, and the energy for a day is the area under the power curve.</p></div>
 
-<section class="blk s2">
-<h2><span class="n">1</span>Same plant, different days</h2>
-<p>The dashed line is this plant on a perfect day: clear sky, cool, clean, no shade. The filled shape is today. Change the conditions and see what happens to today's energy.</p>
-
+<section class="blk">
+<h2><span class="n">1</span>Rated capacity and actual output</h2>
+<p>The capacity of a plant in kWp is the sum of the rated powers of its modules under standard test conditions (lesson 1.5). The actual output, in kW, is lower at almost every moment and changes continuously, and the energy delivered in a day, in kWh, is the area under the curve of output against time (lesson 1.4). Figure 1 compares the output of a 200 kWp plant on a reference day, with clear sky, cool modules, clean glass and no shading, with its output under conditions selected by the controls.</p>
 <figure class="fig" data-lab="s2-day">
- <header class="fig-head"><div><p class="eyebrow">Lab</p><h3>Make your own weather</h3></div></header>
+ <header class="fig-head"><div><p class="eyebrow">Interactive model</p><h3>Daily output under different conditions</h3></div></header>
  <div class="fig-controls" style="display:block;padding-bottom:0"><div class="seg" data-seg="sky">
   <button type="button" data-v="clear" aria-pressed="true"><svg class="ic"><use href="#i-sun"/></svg>Clear</button>
   <button type="button" data-v="haze">Hazy</button>
@@ -18,65 +22,74 @@
  </div></div>
  <div class="fig-controls">
   <label class="slider"><span class="slider-top"><span>Module temperature</span><output data-out="heatT">Cool</output></span><input type="range" min="0" max="10" step="1" value="0" data-in="heat"><span class="slider-ends"><span>cool</span><span>very hot</span></span></label>
-  <label class="slider"><span class="slider-top"><span>Dust on the glass</span><output data-out="dustT">Just cleaned</output></span><input type="range" min="0" max="10" step="1" value="0" data-in="dust"><span class="slider-ends"><span>clean</span><span>very dusty</span></span></label>
+  <label class="slider"><span class="slider-top"><span>Soiling of the glass</span><output data-out="dustT">Just cleaned</output></span><input type="range" min="0" max="10" step="1" value="0" data-in="dust"><span class="slider-ends"><span>clean</span><span>very dusty</span></span></label>
  </div>
  <div class="fig-controls" style="display:flex;flex-wrap:wrap;gap:8px;padding-top:6px"><button class="tog" type="button" data-tog="shade" aria-pressed="false"><svg class="ic"><use href="#i-home"/></svg>Morning shade from a parapet wall</button></div>
- <div class="fig-stage"><svg data-plot role="img" aria-label="Plant output through the day. A dashed reference line shows a perfect day. The filled area shows output under the chosen conditions."></svg></div>
- <div class="legend"><span><i class="bg-s-muted"></i>A perfect day</span><span><i class="bg-s-ac"></i>Today</span></div>
+ <div class="fig-stage"><svg data-plot role="img" aria-label="Plant output through the day. A dashed line shows the reference day. The filled area shows output under the selected conditions."></svg></div>
+ <div class="legend"><span><i class="bg-s-muted"></i>Reference day</span><span><i class="bg-s-ac"></i>Selected conditions</span></div>
  <div class="fig-read">
-  <div class="ac"><span>Highest output today</span><strong><span data-out="peak">150</span><small>kW</small></strong></div>
-  <div class="ac"><span>Energy today</span><strong><span data-out="kwh">0</span><small>kWh</small></strong><em>the area under the curve</em></div>
-  <div><span>Compared with a perfect day</span><strong><span data-out="pct">100</span><small>%</small></strong><em data-out="pctNote">Nothing is holding it back</em></div>
+  <div class="ac"><span>Peak output</span><strong><span data-out="peak">150</span><small>kW</small></strong></div>
+  <div class="ac"><span>Daily energy</span><strong><span data-out="kwh">0</span><small>kWh</small></strong><em>the area under the curve</em></div>
+  <div><span>Relative to the reference day</span><strong><span data-out="pct">100</span><small>%</small></strong><em data-out="pctNote">Reference conditions</em></div>
  </div>
- <figcaption><span data-out="story"><b>A perfect day.</b> Output rises with the sun, peaks around midday and falls away in the afternoon.</span><span class="fine">Illustrative shapes and sizes for a 200 kWp plant. Not a forecast or a guaranteed yield.</span></figcaption>
+ <figcaption><span data-out="story"><b>Reference day.</b> Clear sky, cool modules, clean glass and no shading. Output rises with the sun, peaks around midday and falls in the afternoon.</span><span class="fine">Illustrative shapes and sizes for a 200 kWp plant. Not a forecast or a guaranteed yield.</span></figcaption>
 </figure>
-<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Two surprises</span><p><b>Cloudy is not “off”.</b> A plant under cloud still produces, just less. And <b>hotter is not better.</b> Solar cells run on light, not heat. For ordinary crystalline-silicon modules, a hotter cell gives less power in the same light.</p></div></div>
+<p>The model shows that each factor changes the curve in a characteristic way. Haze and overcast sky lower the whole curve; passing clouds cut notches in it; morning shade removes the early part of the day; heat and soiling reduce every hour by a fraction. A plant that delivers less energy under these conditions is operating normally. Two results run against common expectation: a plant under cloud still produces, at a lower level, and a hot day is not a better solar day.</p>
 </section>
 
-<section class="blk s2">
-<h2><span class="n">2</span>Everything that moves the curve</h2>
-<h3>Before the light reaches the cells</h3>
-<div class="tiles t4">
- <div class="tile sun"><span class="tile-ic"><svg class="ic"><use href="#i-sun"/></svg></span><h4>Time and season</h4><p>The sun's height in the sky changes through the day and the year.</p></div>
- <div class="tile sun"><span class="tile-ic"><svg class="ic"><use href="#i-cloud"/></svg></span><h4>Weather</h4><p>Clouds and haze cut the light. Monsoon months are lower.</p></div>
- <div class="tile sun"><span class="tile-ic"><svg class="ic"><use href="#i-ruler"/></svg></span><h4>Tilt and direction</h4><p>Which way the modules face decides how squarely the light lands.</p></div>
- <div class="tile sun"><span class="tile-ic"><svg class="ic"><use href="#i-home"/></svg></span><h4>Shade</h4><p>A parapet, tree, tank or the next row. The loss can exceed the shaded area.</p></div>
-</div>
-<h3>After the light arrives</h3>
-<div class="tiles t4">
- <div class="tile"><span class="tile-ic"><svg class="ic"><use href="#i-temp"/></svg></span><h4>Module heat</h4><p>Hotter cells give less power in the same light.</p></div>
- <div class="tile"><span class="tile-ic"><svg class="ic"><use href="#i-drop"/></svg></span><h4>Dirt</h4><p>Dust, soot and bird droppings block light until cleaned off.</p></div>
- <div class="tile"><span class="tile-ic"><svg class="ic"><use href="#i-cable"/></svg></span><h4>Electrical losses</h4><p>Cables, connections, mismatched modules and DC-to-AC conversion.</p></div>
- <div class="tile"><span class="tile-ic"><svg class="ic"><use href="#i-sliders"/></svg></span><h4>Limits and outages</h4><p>Inverter limits, export limits, breakdowns and grid failures.</p></div>
-</div>
+<section class="blk">
+<h2><span class="n">2</span>The light reaching the cells</h2>
+<p><b>Irradiance</b> is the power of sunlight falling on a unit area of a surface, measured in watts per square metre (W/m²). The current of a module, and therefore its power, is approximately proportional to the irradiance on it (lesson 2.2). Irradiance changes with the time of day and the season, because the height of the sun determines how much atmosphere the light must cross, and with the weather, because clouds and haze absorb and scatter it. Scattered light still reaches the modules from the whole sky, which is why a plant produces under cloud; monsoon months nevertheless give markedly lower output.</p>
+<p>The <b>angle of incidence</b> is the angle between the sun’s rays and the perpendicular to the module surface. A beam of light striking a surface obliquely spreads over a larger area, so the power received per square metre is proportional to the cosine of the angle of incidence; in addition, the glass reflects more light at shallow angles. The tilt and orientation of the modules therefore determine how much of the available light is received through the day and the year.</p>
+<p><b>Shading</b> from a parapet, a tree, a water tank or an adjacent row of modules removes direct light from part of the array. Because modules in a string carry a common current, the loss can exceed the shaded fraction of the array area (lesson 2.2). <b>Soiling</b>, the deposit of dust, soot or bird droppings on the glass, absorbs and scatters light before it reaches the cells. A uniform layer of dust reduces output gradually, while a concentrated deposit such as a bird dropping acts like a small shadow on individual cells. The effect depends on what accumulates and where, and cleaning restores the output.</p>
 </section>
 
-<section class="blk s2">
-<h2><span class="n">3</span>Four words people use loosely</h2>
-<p>All four mean “less than the sun could have given”, but for different reasons. Each one leaves a different fingerprint on the curve.</p>
+<section class="blk">
+<h2><span class="n">3</span>Cell temperature and system losses</h2>
+<p>For ordinary crystalline-silicon modules, the voltage of a cell falls as its temperature rises, and the power falls with it, so a hotter cell gives less power in the same light. In sunlight the cells are considerably hotter than the surrounding air, by an amount that depends on the irradiance, the wind and how freely air circulates behind the modules. Solar cells convert light, not heat, and on a hot clear afternoon the high irradiance and the high cell temperature act in opposite directions.</p>
+<p>Between the cells and the point at which output is measured, part of the energy is lost. The principal <b>system losses</b> are the I² × R losses in cables and connections, <b>mismatch</b> between modules whose characteristics are not identical, so that a string cannot operate every module at its own best point, and the conversion loss in the inverter (lesson 2.4). These losses reduce the output throughout the day without changing the shape of the curve.</p>
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common misconception</span><p>Strong sun and high temperature are often treated as the same thing. They are separate influences: irradiance raises output, while cell temperature lowers it. A cool, clear day can therefore give a higher peak output than a hot one with the same sunshine.</p></div></div>
+</section>
 
+<section class="blk">
+<h2><span class="n">4</span>Limits and unavailability</h2>
+<p>Four terms describe output below what the available sunlight could provide. They are often used loosely, but they have different causes and leave different marks on the daily curve.</p>
+<dl class="defs">
+ <dt>Loss</dt><dd>A reduction between the available input and the useful output, such as conversion or wiring loss. It is present throughout the day.</dd>
+ <dt>Clipping</dt><dd>Limitation of output by the inverter’s AC rating when more solar power is available (lesson 2.4).</dd>
+ <dt>Curtailment</dt><dd>A deliberate reduction of production by a control instruction or operating constraint, such as an export limit (lesson 2.7).</dd>
+ <dt>Downtime</dt><dd>A period during which the plant, or part of it, is unavailable, for example after a trip or fault, during maintenance or during a grid outage, when anti-islanding stops the inverter.</dd>
+</dl>
+<p>Figure 2 shows the mark that each leaves on a clear-day curve for the same plant.</p>
 <figure class="fig" data-lab="s2-terms">
- <header class="fig-head"><div><p class="eyebrow">Spot the difference</p><h3>Loss, clipping, curtailment, downtime</h3></div></header>
+ <header class="fig-head"><div><p class="eyebrow">Comparison</p><h3>Loss, clipping, curtailment and downtime</h3></div></header>
  <div class="fig-controls" style="display:block;padding-bottom:0"><div class="seg" data-seg="term">
   <button type="button" data-v="loss" aria-pressed="true">Loss</button><button type="button" data-v="clip">Clipping</button><button type="button" data-v="curtail">Curtailment</button><button type="button" data-v="down">Downtime</button>
  </div></div>
  <div class="fig-stage"><svg data-plot role="img" aria-label="A day curve showing what the sun could give and what was delivered, for the selected case."></svg></div>
- <div class="legend"><span><i class="bg-s-sun"></i>What the sun could give</span><span><i class="bg-s-ac"></i>What was delivered</span></div>
+ <div class="legend"><span><i class="bg-s-sun"></i>Power available</span><span><i class="bg-s-ac"></i>Power delivered</span></div>
  <figcaption>
-  <span data-when="term:loss"><b>Loss: a little less, all day long.</b> Energy that disappears on the way, mostly as heat in cables and in the inverter. The delivered curve has the same shape, just slightly lower.</span>
-  <span data-when="term:clip"><b>Clipping: a flat top.</b> The panels could give more than the inverter can deliver, so the output stays at the inverter's limit for a while.</span>
-  <span data-when="term:curtail"><b>Curtailment: a deliberate hold-back.</b> A control tells the inverter to produce less, for example because of an export limit while the factory is on its lunch break.</span>
-  <span data-when="term:down"><b>Downtime: a hole.</b> The plant, or part of it, is not available: a tripped breaker, a fault, maintenance, or a grid outage.</span>
+  <span data-when="term:loss"><b>Loss.</b> A reduction throughout the day, mostly heat dissipated in cables and in the inverter. The delivered curve has the same shape as the available curve, slightly lower.</span>
+  <span data-when="term:clip"><b>Clipping.</b> While the available power exceeds the inverter’s AC rating, the output is held flat at the rating.</span>
+  <span data-when="term:curtail"><b>Curtailment.</b> A control instruction reduces the inverter output for a period, for example to respect an export limit while the factory’s load drops during the lunch break.</span>
+  <span data-when="term:down"><b>Downtime.</b> The plant, or part of it, is unavailable, and output falls to zero for the period: a tripped breaker, an equipment fault, maintenance or a grid outage.</span>
   <span class="fine">Illustrative shapes for a 200 kWp plant.</span></figcaption>
 </figure>
+<p>The comparison gives a way of reading a monitoring curve. A loss lowers the curve uniformly; clipping produces a flat top at the inverter rating; curtailment produces a flat section at a lower, controlled level for a limited period; and downtime produces a gap that falls to zero.</p>
 </section>
 
-<section class="blk s2">
-<h2><span class="n">4</span>Percent losses stack, they do not add</h2>
-<p>Losses happen one after another. Each one takes its share of <b>whatever is left</b>, not of the original amount.</p>
-
+<section class="blk">
+<h2><span class="n">5</span>Combining successive losses</h2>
+<p>Losses occur one after another. Each stage loses a fraction of the energy it receives, which is what remains after the previous stages, not a fraction of the original amount. If losses l<sub>1</sub>, l<sub>2</sub> and so on are expressed as fractions, the remaining energy is obtained by multiplication.</p>
+<div class="formula"><div class="formula-main"><span class="f">E<sub>out</sub></span>=<span class="f">E<sub>in</sub> × (1 − l<sub>1</sub>) × (1 − l<sub>2</sub>) × …</span></div><small>Each factor applies to what remains after the previous stage.</small></div>
+<div class="eg"><div class="eg-tag">Worked example</div><h4>Two successive losses</h4>
+ <p>100 kWh passes a stage that loses 5% and then a stage that loses 2%. The percentages are illustrative, not assumed project loss rates.</p>
+ <p class="calc">After the first stage: 100 kWh × 0.95 = <b>95 kWh</b></p>
+ <p class="calc">After the second stage: 95 kWh × 0.98 = <b>93.1 kWh</b></p>
+ <p>The second stage loses 2% of 95 kWh, which is 1.9 kWh. Adding the percentages, 5% + 2% = 7%, would give 93 kWh, which understates the remaining energy slightly; the error grows as the losses grow.</p></div>
+<p>Figure 3 performs the same calculation for any two losses up to 20%.</p>
 <figure class="fig" data-lab="s2-loss">
- <header class="fig-head"><div><p class="eyebrow">Lab</p><h3>Two losses in a row</h3></div></header>
+ <header class="fig-head"><div><p class="eyebrow">Interactive model</p><h3>Combination of two successive losses</h3></div></header>
  <div class="fig-controls">
   <label class="slider"><span class="slider-top"><span>First loss</span><output data-out="aT">5%</output></span><input type="range" min="0" max="20" step="1" value="5" data-in="a"></label>
   <label class="slider"><span class="slider-top"><span>Second loss</span><output data-out="bT">2%</output></span><input type="range" min="0" max="20" step="1" value="2" data-in="b"></label>
@@ -86,49 +99,55 @@
   <div class="s2-barrow"><span>After the first loss</span><div class="s2-track"><i class="ac" data-bar="1" style="width:95%">95 kWh</i></div></div>
   <div class="s2-barrow"><span>After the second loss</span><div class="s2-track"><i class="ac" data-bar="2" style="width:93.100%">93.1 kWh</i></div></div>
  </div></div>
- <figcaption><span data-out="story"><b>100 → 95 → 93.1 kWh.</b> The second loss takes 2% of 95, which is 1.9, not 2.</span><span class="fine">The percentages are for practice. They are not assumed loss rates for any project.</span></figcaption>
+ <figcaption><span data-out="story"><b>100 → 95 → 93.1 kWh.</b> The second loss is 2% of 95 kWh, which is 1.9 kWh, not 2 kWh.</span><span class="fine">The percentages are for practice only. They are not assumed loss rates for any project.</span></figcaption>
 </figure>
-<div class="note tip"><svg class="ic"><use href="#i-calc"/></svg><div><span class="note-tag">On the job</span><p>Never add up loss percentages from different documents. Some may already be inside a number you are using, and you would count them twice. Proper energy estimates come from the engineering team's model.</p></div></div>
+<div class="note tip"><svg class="ic"><use href="#i-calc"/></svg><div><span class="note-tag">Practical note</span><p>Loss percentages from different documents must not be combined without checking what each one already includes. A loss already contained in an energy estimate, such as the inverter loss, would otherwise be counted twice. A real estimate needs compatible assumptions and a consistent measurement boundary, and it is produced by the engineering team’s model.</p></div></div>
 </section>
 
-<section class="blk s2">
-<h2><span class="n">5</span>“Today is lower” is not “something is broken”</h2>
-<p>When someone reports low production, run through these before anyone says the word fault.</p>
+<section class="blk">
+<h2><span class="n">6</span>Interpreting a lower reading</h2>
+<p>A report that a plant generated 800 kWh yesterday and 500 kWh today does not by itself indicate a fault, because output follows the conditions described above. Before a fault is suspected, the following should be checked in order.</p>
 <ol class="steps">
- <li><h4>Compare like with like</h4><p>The same time of day? A full day against a full day? This month against the same month last year?</p></li>
- <li><h4>Check the weather</h4><p>Was it cloudy, hazy or raining at the site, not in your town?</p></li>
- <li><h4>Check the grid</h4><p>Any power cuts? The plant produces nothing while the grid is down.</p></li>
- <li><h4>Check the timestamp</h4><p>Is the monitoring data fresh, or is the screen showing an old reading? Lesson 2.10 goes deeper.</p></li>
+ <li><h4>The comparison</h4><p>The two figures must cover the same kind of period: the same time of day, a full day against a full day, or the same month in different years.</p></li>
+ <li><h4>The weather at the site</h4><p>Cloud, haze or rain at the plant, not at the office, explains most day-to-day differences.</p></li>
+ <li><h4>Grid availability</h4><p>The plant produces nothing while the grid is down, so outages during daylight reduce the day’s energy.</p></li>
+ <li><h4>The monitoring timestamp</h4><p>An out-of-date display can show an old or incomplete figure; lesson 2.10 explains how to recognise it.</p></li>
 </ol>
-<div class="note say"><svg class="ic"><use href="#i-chat"/></svg><div><span class="note-tag">Say it to a customer</span><p class="say-q">“Output follows the weather, so one low day is normal. Let us compare the same period under similar conditions. If it still looks low, our technical team will investigate.”</p></div></div>
+<div class="note say"><svg class="ic"><use href="#i-chat"/></svg><div><span class="note-tag">In practice</span><p>A customer who reports one low day should be told that output follows the weather and that a single day is not a basis for judgement. The appropriate response is to compare the same period under similar conditions and, if the output still appears low, to refer the matter to the technical team with the readings and timestamps.</p></div></div>
 </section>
 
 <div class="quiz" data-quiz>
- <div class="q"><p class="q-text">It is a very hot, clear afternoon in May. Why might the plant produce less than its nameplate rating?</p>
-  <button class="opt">It cannot. Hot sun always gives the most power</button>
-  <button class="opt">Solar panels stop working above room temperature</button>
-  <button class="opt" data-correct>Hot cells give less power in the same light, and there are always some losses and limits</button>
-  <p class="q-why">Output depends on light at the modules, cell temperature, losses and operating limits. Higher cell temperature generally lowers the power of crystalline-silicon modules.</p></div>
- <div class="q"><p class="q-text">The day's curve rises normally, then runs perfectly flat for two hours around noon, then falls normally. What is the most likely explanation?</p>
-  <button class="opt">Dust on the panels</button>
-  <button class="opt" data-correct>Clipping at the inverter's limit, or a production limit</button>
-  <button class="opt">A power cut</button>
-  <p class="q-why">Dust lowers the whole curve. A power cut leaves a hole down to zero. A flat top means output is being held at a ceiling.</p></div>
- <div class="q"><p class="q-text">100 kWh passes through a stage that loses 5%, then a stage that loses 2%. How much is left?</p>
-  <button class="opt" data-correct>93.1 kWh</button>
+ <div class="q"><p class="q-text">On a very hot, clear afternoon in May, why can the plant deliver noticeably less than its rated capacity?</p>
+  <button class="opt" data-correct>Hot cells give less power in the same light, and losses and limits also apply</button>
+  <button class="opt">It cannot; strong, hot sun always gives the maximum output</button>
+  <button class="opt">Modules stop working above room temperature</button>
+  <p class="q-why">Output depends on the irradiance, the cell temperature, the losses and any limits. A higher cell temperature lowers the voltage and power of crystalline-silicon modules, so heat works against the strong sunlight. Modules continue to work at high temperature, at reduced power.</p></div>
+ <div class="q"><p class="q-text">A day’s output curve rises normally, stays perfectly flat for two hours around noon, then falls normally. What is the most likely explanation?</p>
+  <button class="opt">Soiling of the modules</button>
+  <button class="opt" data-correct>Clipping at the inverter’s rating, or a production limit</button>
+  <button class="opt">A grid outage</button>
+  <p class="q-why">Soiling lowers the whole curve by a fraction, and an outage leaves a gap down to zero. A flat top shows that output was held at a ceiling, either the inverter’s AC rating or a controlled limit.</p></div>
+ <div class="q"><p class="q-text">100 kWh passes a stage that loses 5% and then a stage that loses 2%. How much energy remains?</p>
   <button class="opt">93.0 kWh</button>
   <button class="opt">90.0 kWh</button>
-  <p class="q-why">100 × 0.95 = 95. Then 95 × 0.98 = 93.1. The second loss applies to what is left, so the answer is slightly better than subtracting 7%.</p></div>
+  <button class="opt" data-correct>93.1 kWh</button>
+  <p class="q-why">100 × 0.95 = 95 kWh, then 95 × 0.98 = 93.1 kWh. Adding the percentages gives 93.0 kWh, and 90.0 kWh results from multiplying the percentages (5 × 2 = 10%) instead of the remaining fractions. The second loss applies only to what remains.</p></div>
+ <div class="q"><p class="q-text">A shadow covers a small fraction of the array area, yet the output falls by a larger fraction. What is the explanation?</p>
+  <button class="opt">The monitoring system has measured the output incorrectly</button>
+  <button class="opt" data-correct>The shaded modules restrict the current of the strings they belong to</button>
+  <button class="opt">The shadow raises the temperature of the unshaded modules</button>
+  <p class="q-why">Modules in a string carry a common current, so a shaded module limits its whole string, and bypassed cell groups remove voltage. The loss can therefore exceed the shaded fraction of the area. Shading does not heat the other modules.</p></div>
 </div>
 
-<div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Remember</h3><ul>
- <li>Power changes through the day. Energy is the area under the curve.</li>
- <li>Light drives solar. Heat works against it.</li>
- <li>Loss, clipping, curtailment and downtime are four different things.</li>
- <li>Compare the same period and conditions before suspecting a fault.</li>
+<div class="recap"><h3>Summary</h3><ul>
+ <li>Rated capacity is fixed, while output varies continuously; the energy for a day is the area under the power curve.</li>
+ <li>Output rises with irradiance and falls with the angle of incidence, shading and soiling; shading can cost more than the shaded area because of series connection.</li>
+ <li>A higher cell temperature lowers the power of crystalline-silicon modules, and system losses in cables, mismatch and conversion reduce output throughout the day.</li>
+ <li>Loss lowers the curve, clipping gives a flat top at the inverter rating, curtailment a controlled flat section and downtime a gap to zero.</li>
+ <li>Successive losses combine by multiplication, and a single low reading should be checked against a like-for-like comparison, the weather, grid availability and the timestamp before a fault is suspected.</li>
 </ul></div>
 
-<details class="sources"><summary>Sources and further reading</summary><p>The lesson works offline. These optional links need an internet connection.</p><ul>
+<details class="sources"><summary>References and further reading</summary><p>The lesson works offline. These links require an internet connection.</p><ul>
  <li><a href="https://www.energy.gov/cmei/systems/solar-radiation-basics" target="_blank" rel="noopener noreferrer">US Department of Energy · Solar radiation basics</a></li>
  <li><a href="https://pvpmc.sandia.gov/modeling-guide/1-weather-design-inputs/shading-soiling-and-reflection-losses/soiling-losses/" target="_blank" rel="noopener noreferrer">Sandia National Laboratories · Soiling losses</a></li>
  <li><a href="https://pvpmc.sandia.gov/modeling-guide/3-dc-array-iv/" target="_blank" rel="noopener noreferrer">Sandia National Laboratories · DC array relationships</a></li>

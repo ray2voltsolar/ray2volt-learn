@@ -1,17 +1,21 @@
-<p class="lede">Customers notice panels and the inverter. Nobody admires the steel legs, the cable trays or the earth pit. Yet these quiet parts decide whether the plant survives 25 monsoons, and whether people near it stay safe.</p>
+<p class="lede">The modules and the inverter depend on three supporting systems: a mounting structure that holds the array, cables that connect the equipment, and an earthing system that protects people and equipment when something fails. These parts receive less attention than the visible equipment, but they determine whether the plant survives some 25 monsoon seasons on the roof and whether people near it remain safe. This lesson explains the function of each and the principles on which it is designed.</p>
 
-<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p>Three supporting systems wrap around the power path: a <b>structure</b> that holds it, <b>cables</b> that connect it, and <b>earthing</b> that protects people when something fails.</p></div>
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>Learning objectives</b><ul>
+ <li>Describe the loads that a mounting structure must transfer to the roof and the factors that determine its design.</li>
+ <li>Distinguish DC cables, AC cables and data cables, and state the two conditions that determine the size of a power cable.</li>
+ <li>Define bonding and earthing and explain how they protect people under fault conditions.</li>
+ <li>Explain why the earthing system is not part of the normal power path.</li>
+</ul></div></div>
 
-<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>After this lesson you can</b><p>Explain what the mounting structure, the different cables and the earthing system each do, and why earthing is not part of the normal power path.</p></div></div>
+<div class="bigidea"><span class="bigidea-tag">Key concept</span><p>The <b>mounting structure</b> transfers the weight of the array and the forces of the wind to the roof; the <b>cables</b> carry power, DC before the inverter and AC after it, with separate cables for data; and the <b>earthing system</b> provides a path for fault and surge current. An earthing conductor carries significant current only in a fault or surge, never the plant’s normal output.</p></div>
 
-<section class="blk s2">
-<h2><span class="n">1</span>Look behind the panels</h2>
-<p>This is a roof seen from the side. Choose a layer to light it up.</p>
-
+<section class="blk">
+<h2><span class="n">1</span>Supporting equipment</h2>
+<p>Figure 1 is a side view of a roof with two rows of modules. Each button highlights one layer of the supporting equipment: the structure, the DC cables, the AC cables, the earthing and the data link.</p>
 <figure class="fig s2-support">
- <header class="fig-head"><div><p class="eyebrow">Interactive</p><h3>The plant around the plant</h3></div></header>
+ <header class="fig-head"><div><p class="eyebrow">Interactive diagram</p><h3>Supporting equipment of a rooftop plant</h3></div></header>
  <div class="fig-controls" style="display:block;padding-bottom:0"><div class="seg" data-seg="layer">
-  <button type="button" data-v="all" aria-pressed="true">Everything</button>
+  <button type="button" data-v="all" aria-pressed="true">All layers</button>
   <button type="button" data-v="structure"><svg class="ic"><use href="#i-ruler"/></svg>Structure</button>
   <button type="button" data-v="dc"><svg class="ic"><use href="#i-dc"/></svg>DC cables</button>
   <button type="button" data-v="ac"><svg class="ic"><use href="#i-wave"/></svg>AC cables</button>
@@ -39,7 +43,7 @@
   <!-- structure forces -->
   <g data-when="layer:structure">
    <path d="M150 122v52m-8-10 8 10 8-10" class="nofill st-ink rnd" stroke-width="3"/><text x="150" y="112" text-anchor="middle" class="d-sub" style="font-weight:700">weight</text>
-   <path class="flow s2-wind" d="M250 150C290 150 300 196 356 196"/><path class="flow s2-wind" d="M240 120C300 120 330 160 400 166"/><text x="236" y="106" class="d-sub" style="font-weight:700">wind tries to lift and push</text>
+   <path class="flow s2-wind" d="M250 150C290 150 300 196 356 196"/><path class="flow s2-wind" d="M240 120C300 120 330 160 400 166"/><text x="236" y="106" class="d-sub" style="font-weight:700">wind uplift and pressure</text>
    <text x="466" y="216" class="d-sub">rails, legs,</text><text x="466" y="232" class="d-sub">clamps, bases</text>
   </g>
   <!-- DC -->
@@ -70,86 +74,97 @@
   </g>
  </svg></div></div>
  <figcaption>
-  <span data-when="layer:all"><b>Five things besides panels and an inverter.</b> Steel to hold the modules, DC cables to the inverter, AC cables onward, a green earthing path to the ground, and a data link to the monitoring app.</span>
-  <span data-when="layer:structure"><b>Structure: it carries the weight and fights the wind.</b> Rails, legs, clamps and bases work as one system and pass every force down into the roof. The right design depends on the roof type, wind at the site, corrosion and the module maker's requirements.</span>
-  <span data-when="layer:dc"><b>DC cables: from the modules to the inverter.</b> They live outdoors in sun and rain for decades, so they must suit both the electrical and the weather conditions. Trays and conduits keep them supported and out of harm's way.</span>
-  <span data-when="layer:ac"><b>AC cables: from the inverter onward.</b> They carry the inverter's output to the ACDB and then to the connection point in the building.</span>
-  <span data-when="layer:earth"><b>Earthing: the safety path.</b> Frames, structures and metal enclosures are bonded together and connected to earth. In normal running this path carries none of the plant's output. It is there for faults and surges.</span>
-  <span data-when="layer:data"><b>Data: information, not power.</b> A communication link sends readings and status to the monitoring system. If it drops, the screen goes stale. The plant itself keeps producing.</span>
-  <span class="fine">A teaching sketch, not a structural or wiring design.</span></figcaption>
+  <span data-when="layer:all"><b>All layers.</b> Besides the modules and the inverter, the plant contains a mounting structure, DC cables to the inverter, AC cables onward, an earthing path (green) to the earth pit, and a data link to the monitoring system.</span>
+  <span data-when="layer:structure"><b>Mounting structure.</b> Rails, legs, clamps and bases act as one system that carries the weight of the modules and resists the wind, transferring every force into the roof. The design depends on the roof type, the wind at the site, the corrosion environment and the module manufacturer’s requirements.</span>
+  <span data-when="layer:dc"><b>DC cables.</b> They run from the modules to the inverter and remain outdoors in sun and rain for decades, so they must suit both the electrical and the environmental conditions. Trays and conduits support them and protect them from damage.</span>
+  <span data-when="layer:ac"><b>AC cables.</b> They carry the inverter’s output to the ACDB and from there to the connection point in the building.</span>
+  <span data-when="layer:earth"><b>Earthing.</b> Module frames, the structure and metal enclosures are bonded together and connected to earth. In normal operation this path carries none of the plant’s output; it carries significant current only in a fault or a surge.</span>
+  <span data-when="layer:data"><b>Data link.</b> A communication link carries readings and status to the monitoring system. It carries information, not power: if it fails, the monitoring display stops updating while the plant continues to produce.</span>
+  <span class="fine">Schematic side view, not a structural or wiring design.</span></figcaption>
 </figure>
+<p>The layers occupy the same space but serve different purposes, and each is designed separately. Only the DC and AC cables form part of the power path. The structure carries mechanical loads, the earthing system carries current only under abnormal conditions, and the data link carries information. The following sections take them in turn.</p>
 </section>
 
-<section class="blk s2">
-<h2><span class="n">2</span>The structure is engineering, not carpentry</h2>
-<p>A row of panels is a big, light, flat surface. On a windy day it behaves like a kite that wants to take off. The mounting structure has to hold it down, hold it up, and do so on a roof that was built for something else.</p>
-<div class="tiles t3">
- <div class="tile"><span class="tile-ic"><svg class="ic"><use href="#i-home"/></svg></span><h4>The roof</h4><p>Sheet roof or concrete slab? How old? How strong? The fixing method follows from the answers.</p></div>
- <div class="tile"><span class="tile-ic"><svg class="ic"><use href="#i-wave"/></svg></span><h4>The site</h4><p>Wind at that location, and how corrosive the air is near the coast or a chemical plant.</p></div>
- <div class="tile"><span class="tile-ic"><svg class="ic"><use href="#i-ruler"/></svg></span><h4>The layout</h4><p>Room to walk and clean, water still able to drain, and the module maker's clamping rules followed.</p></div>
-</div>
-<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common mix-up</span><p>“The panels fit on the roof, so the roof is suitable.” Fitting is only one observation. Whether the roof can carry the plant is a structural question for the right experts. Section 3 covers roof assessment.</p></div></div>
+<section class="blk">
+<h2><span class="n">2</span>The mounting structure</h2>
+<p>The <b>mounting structure</b> holds the modules at the designed tilt and orientation and transfers the forces acting on them to the roof. It consists of rails or purlins on which the modules are clamped, legs or supports that set the tilt, and bases, anchors or fixings that connect the assembly to the roof. Structures are usually made of steel with a corrosion-protective coating, or of aluminium.</p>
+<p>Two kinds of load act on it. The <b>dead load</b> is the weight of the modules and the structure, acting downwards at all times. The <b>wind load</b> arises because a row of modules is a large, light, inclined surface: wind flowing over and under it creates a pressure difference that pushes it sideways and, depending on direction, presses it down or lifts it. The uplift is often the governing case, because it tends to tear the structure from the roof. Rails, legs, clamps and bases act as one system, and the weakest connection determines its strength.</p>
+<p>The design depends on the site. A metal sheet roof and a reinforced concrete slab require different fixing methods, and the age and strength of the roof limit what it can carry. The wind at the location determines the forces, and the corrosiveness of the air, which is high near the coast or near chemical plants, determines the materials and coatings. The layout must leave room to walk and to clean the modules, must not obstruct drainage, and must follow the module manufacturer’s requirements for where the modules may be clamped.</p>
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common misconception</span><p>That the planned modules fit on the roof is only one observation. Whether the roof can carry the plant and resist the wind forces is a structural question for qualified engineers. Roof assessment is covered in Section 3.</p></div></div>
 </section>
 
-<section class="blk s2">
-<h2><span class="n">3</span>Four kinds of cable, four different jobs</h2>
-<div class="tiles t2">
- <div class="tile sun"><span class="tile-ic"><svg class="ic"><use href="#i-dc"/></svg></span><h4>DC cables and connectors</h4><p>Link the module groups to the inverter through the DC equipment. Rated for DC and for life outdoors.</p></div>
- <div class="tile ac"><span class="tile-ic"><svg class="ic"><use href="#i-wave"/></svg></span><h4>AC cables and feeders</h4><p>Carry the inverter's output to the ACDB and the site connection, and serve the load and grid circuits.</p></div>
- <div class="tile"><span class="tile-ic"><svg class="ic"><use href="#i-cable"/></svg></span><h4>Cable management</h4><p>Trays, conduits and ties. They support and route the cables and protect them from sun, sharp edges and feet.</p></div>
- <div class="tile"><span class="tile-ic"><svg class="ic"><use href="#i-chart"/></svg></span><h4>Data cables</h4><p>Carry measurements and status to the monitoring system. A data cable is never a power cable.</p></div>
-</div>
+<section class="blk">
+<h2><span class="n">3</span>Cables</h2>
+<p>The cables of the plant fall into four groups, summarised in the table.</p>
+<div class="tblwrap"><table class="tbl">
+ <thead><tr><th scope="col">Group</th><th scope="col">Runs between</th><th scope="col">Main requirements</th></tr></thead>
+ <tbody>
+  <tr><th scope="row">DC cables and connectors</th><td>Modules, DCDB and inverter</td><td>Rated for DC at the array voltage; resistant to sunlight, heat and moisture for outdoor use over the life of the plant.</td></tr>
+  <tr><th scope="row">AC cables and feeders</th><td>Inverter, ACDB and distribution board</td><td>Rated for the AC voltage and current, with conductors for each phase and the neutral (lesson 1.7).</td></tr>
+  <tr><th scope="row">Cable management</th><td>Along all cable routes</td><td>Trays, conduits and ties that support and route the cables and protect them from sunlight, sharp edges and foot traffic.</td></tr>
+  <tr><th scope="row">Data cables</th><td>Inverter, meters and monitoring equipment</td><td>Carry measurements and status only. A data cable is never a power cable.</td></tr>
+ </tbody></table></div>
+<p>The size of a power cable is its conductor cross-sectional area. The resistance of a conductor is proportional to its length and inversely proportional to its cross-sectional area, and two conditions follow. First, the cable must carry its maximum current without overheating, since the heat generated is I² × R and the insulation is damaged above its temperature limit; the permissible current is lower when cables are grouped together or run in hot places. Second, the voltage drop along the cable, and the energy it loses as heat, must remain acceptably small, which for long runs often requires a larger conductor than heating alone would. Cable sizes are chosen in the design to satisfy both conditions.</p>
+<p>The data link is functionally separate from the power path. If it fails, the monitoring system stops receiving readings and its display goes out of date, but the plant continues to produce (lesson 2.10).</p>
 </section>
 
-<section class="blk s2">
-<h2><span class="n">4</span>Earthing: the emergency exit</h2>
-<p>A building has corridors that people use all day, and emergency exits that stay empty until there is a fire. The power cables are the corridors. Earthing is the emergency exit.</p>
+<section class="blk">
+<h2><span class="n">4</span>Bonding and earthing</h2>
+<p><b>Bonding</b> is the connection of exposed conductive parts, such as module frames, the mounting structure and metal enclosures, to one another by protective conductors, so that they are at the same potential. <b>Earthing</b> is the connection of the bonded system to the general mass of the earth through earthing conductors and earth electrodes, commonly installed in earth pits. Together they form the protective earthing system.</p>
+<p>The system has no function in normal operation. Its purpose appears when insulation fails. If a live conductor comes into contact with a metal frame, the frame would, without earthing, rise to the voltage of that conductor, and a person touching it would receive a shock. With the frame bonded and earthed, fault current flows through the protective conductors instead, which limits the voltage of the frame and, on the AC side, makes the current large enough to operate a protective device that disconnects the circuit. The earthing system also provides the path through which SPDs discharge surge current (lesson 2.3).</p>
 <div class="vs">
- <div class="ac"><h4><span class="unit"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg></span>Power path</h4><p>Positive and negative on the DC side, phases and neutral on the AC side.</p><p>Carries the plant's output <b>all the time</b>.</p></div>
- <div class="vs-mid"><span>VS</span></div>
- <div class="ok"><h4><span class="unit">⏚</span>Protective path</h4><p>Bonding joins frames and metal enclosures together. Earthing connects them to the ground.</p><p>Carries real current <b>only in a fault or surge</b>, so a touched metal part does not become deadly.</p></div>
+ <div class="ac"><h4><span class="unit"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg></span>Power path</h4><p>Positive and negative conductors on the DC side; phase and neutral conductors on the AC side.</p><p>Carries the plant’s output <b>continuously</b>.</p></div>
+ <div class="vs-mid"><span>and</span></div>
+ <div class="ok"><h4><span class="unit">⏚</span>Protective path</h4><p>Bonding conductors join frames and enclosures; earthing conductors connect them to earth.</p><p>Carries significant current <b>only in a fault or surge</b>, so that a touched metal part does not become dangerous.</p></div>
 </div>
-<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">A myth to correct politely</span><p>“Unused solar power goes into the earth.” It does not. In normal running, power is used by the loads, exported where allowed, or simply not produced. Earthing is not a drain for surplus energy.</p></div></div>
-<div class="note warn"><svg class="ic"><use href="#i-shield"/></svg><div><span class="note-tag">Safety</span><p>Earth, neutral and the DC positive and negative conductors each have their own job. They are never interchangeable, whatever colour a cable happens to be.</p></div></div>
+<p>The difference is sometimes compared to the corridors and emergency exits of a building: the corridors are in use all day, while the exits stand empty until there is a fire. The analogy conveys that the earthing system is idle in normal operation. It should not suggest that the earthing is optional or can be inspected only after a fault; it must be continuous and effective at all times, because a fault gives no warning.</p>
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common misconception</span><p>It is sometimes said that unused solar power goes into the earth. It does not. In normal operation the plant’s output is consumed by the loads, exported where permitted, or not produced. The earthing system is not a drain for surplus energy.</p></div></div>
+<div class="note warn"><svg class="ic"><use href="#i-shield"/></svg><div><span class="note-tag">Safety</span><p>The earth conductor, the neutral and the DC positive and negative conductors each have a distinct function. They are never interchangeable, whatever the colour of the cable.</p></div></div>
 </section>
 
-<section class="blk s2">
-<h2><span class="n">5</span>Why this matters when you compare quotes</h2>
-<p>A quote that lists “panels and inverter” has described about half a plant. The supporting equipment is real money and real work, and it must be in the written scope.</p>
-<div class="panelbox"><h4><svg class="ic k-ok"><use href="#i-clip"/></svg>A complete scope also names</h4><ul class="yesno">
- <li class="y"><svg class="ic"><use href="#i-check"/></svg><span>The mounting structure and how it is fixed to this roof</span></li>
+<section class="blk">
+<h2><span class="n">5</span>Supporting equipment in the scope of supply</h2>
+<p>A quotation that lists only modules and an inverter describes about half of a plant. The supporting equipment represents substantial cost and work, and a complete scope also names the items below. Product selection and quantities follow the project design, not general assumptions.</p>
+<div class="panelbox"><h4><svg class="ic k-ok"><use href="#i-clip"/></svg>Items a complete scope also names</h4><ul class="yesno">
+ <li class="y"><svg class="ic"><use href="#i-check"/></svg><span>The mounting structure and the method of fixing it to the particular roof</span></li>
  <li class="y"><svg class="ic"><use href="#i-check"/></svg><span>DC and AC cables, with their routes, trays and conduits</span></li>
  <li class="y"><svg class="ic"><use href="#i-check"/></svg><span>Earthing, bonding and surge protection</span></li>
  <li class="y"><svg class="ic"><use href="#i-check"/></svg><span>The civil and site work needed to install all of it</span></li></ul></div>
-<div class="note tip"><svg class="ic"><use href="#i-wrench"/></svg><div><span class="note-tag">Know your limit</span><p>Existing drawings and an authorised survey tell us about the site. Structural certification, roof access and electrical inspection need qualified people. Understanding this diagram does not make anyone qualified to do that work.</p></div></div>
+<div class="note tip"><svg class="ic"><use href="#i-wrench"/></svg><div><span class="note-tag">Note</span><p>Existing drawings and an authorised survey establish the conditions on a site. Structural certification, roof access and electrical inspection require qualified people; understanding the diagrams in this lesson does not qualify anyone to carry out that work.</p></div></div>
 </section>
 
 <div class="quiz" data-quiz>
- <div class="q"><p class="q-text">During normal operation, what does the earthing system do with surplus solar power?</p>
-  <button class="opt">It sends the surplus into the ground</button>
-  <button class="opt" data-correct>Nothing. Earthing is there for faults and surges, not for surplus power</button>
-  <button class="opt">It stores the surplus for the evening</button>
-  <p class="q-why">Surplus power is used, exported where allowed, or not produced. The protective earth is part of the fault and surge protection, not a destination for energy.</p></div>
- <div class="q"><p class="q-text">On a site visit you see that the planned number of panels fits on the roof. What have you established?</p>
-  <button class="opt" data-correct>Only that there is space. Strength, wind and fixing still need assessment</button>
-  <button class="opt">The roof is structurally suitable</button>
-  <button class="opt">The plant is feasible and can be quoted as final</button>
-  <p class="q-why">Space is one input. The structure has to pass weight and wind forces into the roof safely, and that needs a proper assessment.</p></div>
+ <div class="q"><p class="q-text">In normal operation, what does the earthing system do with surplus solar power?</p>
+  <button class="opt">It conducts the surplus into the ground</button>
+  <button class="opt" data-correct>Nothing; it carries significant current only in a fault or surge</button>
+  <button class="opt">It stores the surplus for use in the evening</button>
+  <p class="q-why">Surplus power is consumed, exported where permitted, or not produced. The earthing system is part of the protection against faults and surges, not a destination for energy, and it stores nothing.</p></div>
+ <div class="q"><p class="q-text">On a site visit it is found that the planned number of modules fits on the roof. What has been established?</p>
+  <button class="opt">That the roof is structurally suitable</button>
+  <button class="opt">That the plant is feasible and can be quoted as final</button>
+  <button class="opt" data-correct>Only that there is space; strength, wind loads and fixing still need assessment</button>
+  <p class="q-why">Space is one input. The structure must transfer the dead load and the wind load, including uplift, to the roof safely, and whether the roof can carry them requires a structural assessment.</p></div>
  <div class="q"><p class="q-text">The data cable to the inverter is damaged. What is the most likely effect?</p>
-  <button class="opt">The plant stops producing power</button>
-  <button class="opt">The net meter stops counting</button>
-  <button class="opt" data-correct>Monitoring stops updating, but the plant keeps producing</button>
-  <p class="q-why">Data cables carry information only. Power flows on separate cables, so generation continues while the dashboard goes stale.</p></div>
+  <button class="opt" data-correct>The monitoring display stops updating, but the plant continues to produce</button>
+  <button class="opt">The plant stops producing</button>
+  <button class="opt">The net meter stops recording</button>
+  <p class="q-why">A data cable carries information only. Power flows on separate cables, so generation continues, and the net meter measures independently of the monitoring link.</p></div>
+ <div class="q"><p class="q-text">Why are the module frames and the mounting structure bonded and connected to earth?</p>
+  <button class="opt">To carry the plant’s output to the distribution board</button>
+  <button class="opt" data-correct>So that if insulation fails, fault current flows through the protective conductors instead of making the metal dangerous to touch</button>
+  <button class="opt">To improve the energy yield of the modules</button>
+  <p class="q-why">Without earthing, a frame touched by a faulty live conductor would rise to that conductor’s voltage. Bonding and earthing limit the frame’s voltage and provide a path for fault current. They carry none of the normal output and do not affect yield.</p></div>
 </div>
 
-<div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Remember</h3><ul>
- <li>Structure, cables and earthing are part of the plant and part of the EPC scope.</li>
- <li>“The panels fit” does not mean “the roof is suitable”.</li>
- <li>Earthing is a safety path. It never carries normal solar power.</li>
- <li>Data cables carry information. Losing them does not stop generation.</li>
+<div class="recap"><h3>Summary</h3><ul>
+ <li>The mounting structure transfers the dead load and the wind load, including uplift, to the roof; its design depends on the roof, the wind, the corrosion environment and the module requirements.</li>
+ <li>DC cables run from the modules to the inverter and AC cables from the inverter onward; data cables carry information only, and their failure does not stop generation.</li>
+ <li>A power cable is sized so that it carries its maximum current without overheating and keeps the voltage drop acceptably small.</li>
+ <li>Bonding joins exposed metal parts to the same potential and earthing connects them to earth, so that fault current has a safe path and protective devices can operate.</li>
+ <li>The earthing system carries significant current only in a fault or surge and is never a route for surplus energy.</li>
 </ul></div>
 
-<details class="sources"><summary>Sources and further reading</summary><p>The lesson works offline. These optional links need an internet connection.</p><ul>
+<details class="sources"><summary>References and further reading</summary><p>The lesson works offline. These links require an internet connection.</p><ul>
  <li><a href="https://www.energy.gov/cmei/systems/solar-photovoltaic-system-design-basics" target="_blank" rel="noopener noreferrer">US Department of Energy · PV system design basics</a></li>
  <li><a href="https://www.electrical-installation.org/enwiki/SPD_for_photovoltaic_applications" target="_blank" rel="noopener noreferrer">Schneider Electric · PV surge protection and bonding</a></li>
  <li><a href="https://www.electrical-installation.org/enwiki/Sizing_of_electrical_installation_with_solar_production" target="_blank" rel="noopener noreferrer">Schneider Electric · Distribution with solar production</a></li>
