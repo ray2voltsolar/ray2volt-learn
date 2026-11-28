@@ -1,6 +1,9 @@
 /* ============ SECTION 2 labs ============ */
 (()=>{
 const {lab,vals,out,raf,fmt,inr,clamp,svgEl,$,$$,plot}=R2V;
+const narrow=matchMedia('(max-width:700px)');
+/* chart size: a smaller drawing on phones keeps the axis text readable */
+const P=(h,every)=>narrow.matches?{w:400,h:Math.round(h*.95),xEvery:every*2}:{w:720,h,xEvery:every};
 const chip=(cls,t)=>'<span class="f '+cls+'">'+t+'</span>';
 
 /* "You are here" strip: <div class="s2-here" data-lab="s2-here" data-on="inverter"></div> */
@@ -85,7 +88,7 @@ lab('s2-mppt',root=>{
  const best=()=>{let b=0;for(let v=0;v<=360;v+=5)if(watts(v)>watts(b))b=v;return b;};
  let pl,dot,drop;
  function replot(){
-  pl=plot(svg,{w:720,h:290,xLabels:xs.map(v=>v+' V'),xEvery:4,yUnit:'W',yMax:3200,dec:0,series:[{name:'Power',data:xs.map(watts),color:'sun',type:'area'}]});
+  pl=plot(svg,{...P(290,4),xLabels:xs.map(v=>v+' V'),yUnit:'W',yMax:3200,dec:0,series:[{name:'Power',data:xs.map(watts),color:'sun',type:'area'}]});
   drop=svgEl('path',{class:'plot-ref st-ink'},svg);dot=svgEl('circle',{r:8,class:'s2-dot'},svg);mark();
  }
  function mark(){
@@ -111,7 +114,7 @@ lab('s2-clip',root=>{
  const avail=hs.map(h=>h<6||h>18?0:118*Math.pow(Math.sin(Math.PI*(h-6)/12),1.2));
  function draw(){
   const cap=vals(root).cap,del=avail.map(v=>Math.min(v,cap)),e=del.reduce((a,b)=>a+b,0)*.5,all=avail.reduce((a,b)=>a+b,0)*.5,lost=all-e;
-  plot(svg,{w:720,h:290,xLabels:hs.map(h=>Math.floor(h)+(h%1?':30':':00')),xEvery:4,yUnit:'kW',yMax:150,yTicks:5,dec:0,
+  plot(svg,{...P(290,4),xLabels:hs.map(h=>Math.floor(h)+(h%1?':30':':00')),yUnit:'kW',yMax:150,yTicks:5,dec:0,
    series:[{name:'Panels could give',data:avail,color:'sun',type:'line',dash:true},{name:'Inverter delivers',data:del,color:'ac',type:'area'}],refs:[{v:cap,label:'Inverter limit '+cap+' kW',color:'ac'}]});
   out(root,'capT',cap+' kW');out(root,'del',fmt(e));out(root,'clip',fmt(lost));
   out(root,'clipNote',lost<1?'No clipping: the inverter is never the limit':fmt(lost/all*100,1)+'% of what the panels could give');
@@ -148,7 +151,7 @@ const DAY_LOAD=[10,10,10,10,10,10,20,40,80,100,100,100,100,100,100,80,60,30,20,1
 const at=(arr,t)=>{const i=Math.min(23,Math.floor(t)),f=t-i;return arr[i]+(arr[i+1]-arr[i])*f;};
 lab('s2-meter',root=>{
  const svg=$('[data-plot]',root),slider=$('[data-in=t]',root),btn=$('[data-tog=play]',root),hs=[...Array(25).keys()];
- const pl=plot(svg,{w:720,h:280,xLabels:hs.map(h=>String(h).padStart(2,'0')+':00'),xEvery:3,yUnit:'kW',yMax:160,dec:0,
+ const pl=plot(svg,{...P(280,3),xLabels:hs.map(h=>String(h).padStart(2,'0')+':00'),yUnit:'kW',yMax:160,dec:0,
   series:[{name:'Solar output',data:DAY_SOLAR,color:'ac',type:'area'},{name:'Factory load',data:DAY_LOAD,color:'load',type:'line'}]});
  const cur=svgEl('path',{class:'s2-cursor'},svg),knob=svgEl('circle',{r:6,class:'s2-dot'},svg);
  /* cumulative import/export at quarter-hour steps */
@@ -180,7 +183,7 @@ lab('s2-day',root=>{
  function draw(){
   const {heat,dust}=vals(root),sky=root.dataset.sky||'clear',shade=root.dataset.shade==='true';
   const today=CLEAR.map((v,i)=>{let f={clear:1,haze:.82,clouds:CL[i],overcast:.25}[sky];f*=1-heat*.012;f*=1-dust*.012;if(shade&&HS[i]<10)f*=HS[i]<8.5?.35:.35+(HS[i]-8.5)/1.5*.65;return v*f;});
-  plot(svg,{w:720,h:290,xLabels:HL,xEvery:4,yUnit:'kW',yMax:160,dec:0,series:[{name:'A perfect day',data:CLEAR,color:'muted',type:'line',dash:true},{name:'Today',data:today,color:'ac',type:'area'}]});
+  plot(svg,{...P(290,4),xLabels:HL,yUnit:'kW',yMax:160,dec:0,series:[{name:'A perfect day',data:CLEAR,color:'muted',type:'line',dash:true},{name:'Today',data:today,color:'ac',type:'area'}]});
   const e=sumE(today),e0=sumE(CLEAR),pct=Math.round(e/e0*100);
   out(root,'heatT',words(heat,['Cool','Warm','Hot','Very hot']));out(root,'dustT',words(dust,['Just cleaned','Light dust','Dusty','Very dusty']));
   out(root,'peak',fmt(Math.max(...today)));out(root,'kwh',fmt(e));out(root,'pct',pct);
@@ -196,7 +199,7 @@ lab('s2-terms',root=>{
  function draw(){
   const t=root.dataset.term||'loss';
   const del=CLEAR.map((v,i)=>{const h=HS[i];return t==='loss'?v*.9:t==='clip'?Math.min(v,115):t==='curtail'?(h>=12&&h<=13.5?Math.min(v,70):v):(h>=10.5&&h<=12.5?0:v);});
-  plot(svg,{w:720,h:270,xLabels:HL,xEvery:4,yUnit:'kW',yMax:160,dec:0,series:[{name:'Sun could give',data:CLEAR,color:'sun',type:'line',dash:true},{name:'Delivered',data:del,color:'ac',type:'area'}]});
+  plot(svg,{...P(270,4),xLabels:HL,yUnit:'kW',yMax:160,dec:0,series:[{name:'Sun could give',data:CLEAR,color:'sun',type:'line',dash:true},{name:'Delivered',data:del,color:'ac',type:'area'}]});
  }
  root.addEventListener('seg',draw);draw();
 });

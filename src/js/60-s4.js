@@ -28,12 +28,15 @@ window.Section4Model=Object.freeze({calculate,profiles,solarWeights,constants});
 
 /* one day as a chart: load split into "solar used on site" + "grid import", with the solar curve on top */
 function drawDay(svg,rows,yMax){
- return plot(svg,{xLabels:hours,xEvery:3,xTitle:'Hour',yUnit:'kWh',stacked:true,yMax,h:280,series:[
+ const sm=small(svg);
+ return plot(svg,{xLabels:hours,xEvery:sm?6:3,xTitle:'Hour',yUnit:'kWh',stacked:true,yMax,w:sm?380:720,h:sm?290:280,series:[
   {name:'Solar used on site',data:rows.map(r=>r.onsite),color:'ac',type:'bar'},
   {name:'Bought from grid',data:rows.map(r=>r.imports),color:'grid',type:'bar'},
   {name:'Solar generation',data:rows.map(r=>r.solar),color:'sun',type:'line'}]});
 }
-const niceMax=v=>{const e=Math.pow(10,Math.floor(Math.log10(Math.max(v,1e-9)))),m=v/e;return (m<=1?1:m<=2?2:m<=4?4:m<=5?5:m<=8?8:10)*e;};
+/* on a phone, draw charts on a smaller canvas so the axis text stays readable */
+const small=svg=>{const w=svg.parentNode?svg.parentNode.clientWidth:0;return w>0&&w<520;};
+const niceMax=v=>{const e=Math.pow(10,Math.floor(Math.log10(Math.max(v,1e-9)))),m=v/e;return [1,1.2,1.6,2,2.4,3.2,4,6,8,10].find(c=>m<=c+1e-9)*e;};
 function tween(from,to,ms,cb){
  if(R2V.reduce.matches||ms<=0){cb(to);return;}
  const t0=performance.now();(function step(now){const k=clamp((now-t0)/ms,0,1),e=1-Math.pow(1-k,3);cb(from+(to-from)*e);if(k<1)requestAnimationFrame(step);})(t0);
@@ -143,7 +146,7 @@ lab('s4-odo',root=>{
 /* 4.2 the meter remembers the highest demand of the month */
 lab('s4-demand',root=>{
  const data=[60,60,58,58,60,70,110,160,200,225,235,240,228,236,230,215,190,150,110,90,75,68,62,60],svg=$('svg[data-plot]',root);
- const g=plot(svg,{xLabels:hours,xEvery:3,xTitle:'Hour',yUnit:'kVA',yMax:320,yTicks:4,h:300,dec:0,series:[{name:'Demand',data,color:'load',type:'area'}],
+ const sm=small(svg),g=plot(svg,{xLabels:hours,xEvery:sm?6:3,xTitle:'Hour',yUnit:'kVA',yMax:320,yTicks:4,w:sm?380:720,h:300,dec:0,series:[{name:'Demand',data,color:'load',type:'area'}],
   refs:[{v:300,label:'Contract demand 300 kVA',color:'grid'},{v:270,label:'Billing demand 270 kVA',color:'load'}]});
  const hw=svgEl('path',{class:'s4-hw'},svg),tag=svgEl('text',{class:'d-tick s4-hwtag','text-anchor':'start'},svg),dot=svgEl('circle',{r:6,class:'s4-dot'},svg);
  const at=h=>{const i=Math.floor(h),f=h-i;return data[i]+(data[Math.min(23,i+1)]-data[i])*f;};
@@ -201,7 +204,7 @@ lab('s4-year',root=>{
  chips.innerHTML=M.map((m,i)=>'<button type="button" class="tog" data-m="'+i+'" aria-pressed="false">'+m+'</button>').join('');
  function draw(){
   const per=view==='day',data=per?K.map((k,i)=>k/D[i]):K;
-  const g=plot(svg,{xLabels:M,xTitle:'Month',yUnit:'kWh',h:300,dec:per?1:0,yMax:per?1200:40000,yTicks:4,pad:{t:30},series:[{name:per?'per calendar day':'in the billing period',data,color:'load',type:'bar'}],
+  const sm=small(svg),g=plot(svg,{xLabels:M,xTitle:'Month',yUnit:'kWh',w:sm?380:720,h:300,dec:per?1:0,yMax:per?1200:40000,yTicks:4,pad:{t:30},series:[{name:per?'per calendar day':'in the billing period',data,color:'load',type:'bar'}],
    refs:[{v:per?avgDay:sum(K)/12,label:'',color:'muted'}]});
   out(root,'avg',per?'Dashed line: yearly average, '+fmt(avgDay,1)+' kWh per day':'Dashed line: average month, '+fmt(sum(K)/12,0)+' kWh');
   mark=svgEl('path',{class:'s4-pick'},svg);const x=g.x(sel),y=g.y(data[sel]);mark.setAttribute('d','M'+(x-7)+' '+(y-14)+'h14l-7 9z');

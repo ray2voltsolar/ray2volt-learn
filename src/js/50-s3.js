@@ -141,16 +141,17 @@ lab('s3-approve',root=>{
   {t:'6. Activity released',d:'The project team confirms which activity can now start, and files the evidence that proves it.',st:'Permission in place',cls:'go',on:'Yes, for the activity this permission covers.',act:'Tell the teams exactly what is released and what is not.'}
  ];
  const nodes=$$('.s3-nodeg',root),links=$$('.s3-link',root),tok=$('.s3-token',root),badge=$('[data-out=st]',root);let cur=0,timer=null;
- function go(i){cur=clamp(i,0,S.length-1);const s=S[cur];
+ function go(i,user=true){cur=clamp(i,0,S.length-1);const s=S[cur];
   nodes.forEach((n,k)=>{n.classList.toggle('is-done',k<cur);n.classList.toggle('is-now',k===cur);});links.forEach((l,k)=>l.classList.toggle('is-done',k<cur));
   tok.style.transform='translate('+N[cur][0]+'px,'+(N[cur][1]-34)+'px)';
-  out(root,'t',s.t);out(root,'d',s.d);badge.textContent=s.st;badge.className='s3-badge '+s.cls;out(root,'on',s.on);out(root,'act',s.act);}
+  out(root,'t',s.t);out(root,'d',s.d);badge.textContent=s.st;badge.className='s3-badge '+s.cls;out(root,'on',s.on);out(root,'act',s.act);
+  const sc=$('.scroll-x',root);if(user&&sc.scrollWidth>sc.clientWidth+4)sc.scrollTo({left:N[cur][0]/760*sc.scrollWidth-sc.clientWidth/2,behavior:reduce.matches?'auto':'smooth'});}
  function stop(){clearInterval(timer);timer=null;const p=$('[data-play]',root);p.setAttribute('aria-pressed','false');p.lastChild.textContent='Play';}
  $('[data-play]',root).addEventListener('click',()=>{if(timer)return stop();go(0);const p=$('[data-play]',root);p.setAttribute('aria-pressed','true');p.lastChild.textContent='Stop';
   timer=setInterval(()=>{if(!root.isConnected){clearInterval(timer);return;}if(cur>=S.length-1)return stop();go(cur+1);},2400);});
  $('[data-prev]',root).addEventListener('click',()=>{stop();go(cur-1);});$('[data-next]',root).addEventListener('click',()=>{stop();go(cur+1);});
  nodes.forEach((n,k)=>{n.addEventListener('click',()=>{stop();go(k);});n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();stop();go(k);}});});
- go(0);
+ go(0,false);
 });
 
 /* 3.5 delivery: ordered, dispatched, received and checked are four different facts */
@@ -163,17 +164,18 @@ lab('s3-delivery',root=>{
   checked:{x:410,o:400,d:400,r:400,ok:'398',h:2,story:'<b>Checked.</b> 398 modules have no visible damage noted. Two are damaged and held for review. Those two stay out of the installation stock until the responsible team decides what happens to them.'}
  };
  const truck=$('[data-truck]',root);
- function paint(v){const s=S[v]||S.ordered;truck.style.transform='translateX('+s.x+'px)';out(root,'o',s.o);out(root,'d',s.d);out(root,'r',s.r);out(root,'ok',s.ok);out(root,'h',s.h);$('[data-out=story]',root).innerHTML=s.story;}
+ function paint(v){const s=S[v]||S.ordered;truck.style.transform='translateX('+s.x+'px)';const sc=$('.scroll-x',root);if(sc&&sc.scrollWidth>sc.clientWidth+4)sc.scrollTo({left:(170+s.x)/760*sc.scrollWidth-sc.clientWidth/2,behavior:reduce.matches?'auto':'smooth'});out(root,'o',s.o);out(root,'d',s.d);out(root,'r',s.r);out(root,'ok',s.ok);out(root,'h',s.h);$('[data-out=story]',root).innerHTML=s.story;}
  root.addEventListener('seg',e=>paint(e.detail.value));paint(root.dataset.step);
 });
 
 /* 3.6 installation: build scrubber, task board, shutdown picker */
 lab('s3-install',root=>{
- const input=$('input[type=range]',root),bits=$$('[data-at]',root),ph=$$('.s3-phase>div',root),lim=[0,15,60,88,101];let playing=false;
+ const input=$('input[type=range]',root),bits=$$('[data-at]',root),ph=$$('.s3-phase>div',root),lim=[0,15,60,88,101];let playing=false,lastSide=0;
  const names=['Prepare the work area','Supports and modules','Electrical equipment','Complete and inspect'];
  function paint(){const p=Number(input.value);bits.forEach(b=>b.classList.toggle('is-in',p>=Number(b.dataset.at)));
-  let k=0;ph.forEach((el,i)=>{const on=p>=lim[i]&&p<lim[i+1];el.classList.toggle('is-on',on);el.classList.toggle('is-done',p>=lim[i+1]);if(on)k=i;});
+  let k=0;ph.forEach((el,i)=>{const on=p<100&&p>=lim[i]&&p<lim[i+1];el.classList.toggle('is-on',on);el.classList.toggle('is-done',p>=100||p>=lim[i+1]);if(on)k=i;});
   out(root,'phase',p>=100?'Installation complete':names[k]);out(root,'pct',p+'%');
+  const sc=$('.scroll-x',root),side=p>=60?1:0;if(sc&&side!==lastSide&&sc.scrollWidth>sc.clientWidth+4){sc.scrollTo({left:side?sc.scrollWidth:0,behavior:reduce.matches?'auto':'smooth'});}lastSide=side;
   out(root,'note',p>=100?'Finished and inspected. Still not running: commissioning comes next.':['Agree access and work zones. Bring material in without blocking the business.','The mounting system goes up first, then the modules are fixed to it.','Inverter, protection and cables go in. The final connection may need a planned shutdown.','Connections finished, everything labelled, installation checks done.'][k]);}
  input.addEventListener('input',()=>{playing=false;sync();paint();});
  const btn=$('[data-build]',root),sync=()=>{btn.setAttribute('aria-pressed',String(playing));btn.lastChild.textContent=playing?'Pause':'Build it';};
