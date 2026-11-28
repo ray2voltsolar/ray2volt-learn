@@ -1,0 +1,126 @@
+<div data-lab="s3-strip" data-stage="8"></div>
+
+<p class="lede">A solar plant has no fuel and almost no moving parts, so people assume it looks after itself. Then two dusty summers pass, nobody opens the dashboard, and the plant quietly earns a little less every month. The stage after handover is the longest one: it lasts as long as the plant does.</p>
+
+<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p>Maintenance is <b>a loop, not a visit</b>: observe, care, resolve. And a warranty is not a service contract.</p></div>
+
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>After this lesson you can</b><p>Describe what cleaning, inspection and monitoring each do, separate warranty cover from maintenance service, and turn “something looks wrong” into a service request that gets action.</p></div></div>
+
+<section class="blk">
+<h2><span class="n">1</span>Observe, care, resolve</h2>
+<p>O&amp;M stands for <b>operations and maintenance</b>. Think of how a well-run vehicle is looked after: you watch the dashboard, you service it on schedule, and you get faults fixed properly. Then you start again.</p>
+<figure class="fig" data-lab="s3-cycle">
+ <header class="fig-head"><div><p class="eyebrow">Animation</p><h3>The support cycle</h3><p class="sub">Tap a step to pause on it.</p></div></header>
+ <div class="fig-stage">
+  <svg viewBox="0 0 520 290" role="img" aria-label="A repeating cycle of three steps: observe, care and resolve." style="max-width:520px;margin:0 auto">
+   <circle cx="260" cy="150" r="96" class="s3-cyc-arc"/>
+   <circle cx="260" cy="150" r="96" pathLength="540" class="s3-cyc-run anim" transform="rotate(-90 260 150)"/>
+   <g class="s3-cycn" tabindex="0" role="button" aria-label="Observe"><circle cx="260" cy="54" r="34"/><use href="#i-eye" x="244" y="38" width="32" height="32" class="s3-ico"/><text x="306" y="50" class="d-label">Observe</text><text x="306" y="67" class="d-sub">watch the data</text></g>
+   <g class="s3-cycn" tabindex="0" role="button" aria-label="Care"><circle cx="343" cy="198" r="34"/><use href="#i-drop" x="327" y="182" width="32" height="32" class="s3-ico"/><text x="388" y="196" class="d-label">Care</text><text x="388" y="213" class="d-sub">clean and inspect</text></g>
+   <g class="s3-cycn" tabindex="0" role="button" aria-label="Resolve"><circle cx="177" cy="198" r="34"/><use href="#i-wrench" x="161" y="182" width="32" height="32" class="s3-ico"/><text x="132" y="196" text-anchor="end" class="d-label">Resolve</text><text x="132" y="213" text-anchor="end" class="d-sub">fix and confirm</text></g>
+  </svg>
+ </div>
+ <div class="s3-detail"><h4 data-out="ct"></h4><p data-out="cd" style="margin:0"></p></div>
+ <figcaption>Who does each step is defined by the actual agreement. Agree it and write it down: who arranges each activity, and who keeps the record.</figcaption>
+</figure>
+</section>
+
+<section class="blk">
+<h2><span class="n">2</span>Three kinds of routine care</h2>
+<div class="tiles t3">
+ <div class="tile ac"><span class="tile-ic"><svg class="ic"><use href="#i-drop"/></svg></span><h4>Cleaning</h4><p>Removes the dust and deposits that stop light reaching the modules.</p></div>
+ <div class="tile sun"><span class="tile-ic"><svg class="ic"><use href="#i-search"/></svg></span><h4>Inspection</h4><p>A trained team looks for changes in condition and defects that no screen will show.</p></div>
+ <div class="tile grid"><span class="tile-ic"><svg class="ic"><use href="#i-chart"/></svg></span><h4>Monitoring</h4><p>Spots trends, alarms and missing data. It points to a problem. It does not replace going to look.</p></div>
+</div>
+
+<figure class="fig" data-lab="s3-dust">
+ <header class="fig-head"><div><p class="eyebrow">Try it</p><h3>What dirt does to a module</h3></div></header>
+ <div class="fig-stage">
+  <svg viewBox="0 0 760 230" role="img" aria-label="Sunlight falling on a solar module. As dirt builds up on the glass, less light reaches the cells.">
+   <rect class="sc-sky" width="760" height="230" rx="18"/>
+   <g class="anim sc-sunspin"><use href="#eq-sun" x="26" y="16" width="100" height="100"/></g>
+   <g class="sc-rays" data-ray><path d="M128 84 270 96M124 100 270 136M116 116 270 176"/></g>
+   <path d="M330 190v22M610 190v22M300 212h340" class="nofill st-ink rnd" stroke-width="4"/>
+   <rect x="280" y="46" width="380" height="146" rx="8" class="eq-pv"/>
+   <path d="M343.300 46v146M406.700 46v146M470 46v146M533.300 46v146M596.700 46v146M280 94.700h380M280 143.300h380" class="eq-pvline"/>
+   <g>
+    <rect x="280" y="46" width="380" height="146" rx="8" class="s3-dirt" opacity="0"/>
+    <circle cx="352" cy="92" r="26" class="s3-dirt" opacity="0"/><circle cx="470" cy="150" r="34" class="s3-dirt" opacity="0"/><circle cx="592" cy="88" r="22" class="s3-dirt" opacity="0"/><circle cx="560" cy="160" r="18" class="s3-dirt" opacity="0"/><ellipse cx="410" cy="176" rx="40" ry="12" class="s3-dirt" opacity="0"/>
+   </g>
+  </svg>
+ </div>
+ <div class="s3-meterbox"><span><span>Light reaching the cells</span><span data-out="dl">Clean</span></span><div class="s3-meter"><i style="width:100%"></i></div></div>
+ <div class="fig-controls">
+  <label class="slider"><span class="slider-top"><span>Dirt on the glass</span><output data-out="dl">Clean</output></span><input type="range" min="0" max="100" step="1" value="0" data-in="dust" aria-label="Amount of dirt on the module"><span class="slider-ends"><span>Just cleaned</span><span>Left for a long time</span></span></label>
+ </div>
+ <figcaption><span data-out="dn"></span><span class="fine">An illustration with no numbers on purpose. Real losses depend on the site. This course sets no universal cleaning interval: the plan follows local dust, other contamination, water availability, safe access and the manufacturer’s guidance.</span></figcaption>
+</figure>
+<div class="note warn"><svg class="ic"><use href="#i-shield"/></svg><div><span class="note-tag">Leave the hands-on work to trained people</span><p>Roof work, electrical checks and repairs belong to the trained service team. A customer should never open an electrical cabinet, attempt a repair, or walk onto an unsafe roof to investigate a number on a dashboard.</p></div></div>
+</section>
+
+<section class="blk">
+<h2><span class="n">3</span>A warranty is not a maintenance contract</h2>
+<p>Customers often say, “It has a 25-year warranty, so everything is covered.” It is not that simple. There are four different promises, and each answers a different question.</p>
+<div class="tiles t2">
+ <div class="tile sun"><span class="tile-ic"><svg class="ic"><use href="#i-shield"/></svg></span><h4>Equipment product warranty</h4><p>Which defects are covered, for how long, by whom and under what conditions?</p></div>
+ <div class="tile ac"><span class="tile-ic"><svg class="ic"><use href="#i-panel"/></svg></span><h4>Module performance warranty</h4><p>What module output is promised over time, and how is a claim made? This is not a guarantee of yearly plant energy or bill savings.</p></div>
+ <div class="tile grid"><span class="tile-ic"><svg class="ic"><use href="#i-wrench"/></svg></span><h4>Installation / workmanship cover</h4><p>Which installation-related obligations does the actual agreement include?</p></div>
+ <div class="tile load"><span class="tile-ic"><svg class="ic"><use href="#i-calendar"/></svg></span><h4>Maintenance / service agreement</h4><p>Which cleaning, inspections, visits, monitoring, parts and labour are included or excluded, and how fast is the response?</p></div>
+</div>
+<div class="vs">
+ <div class="sun"><h4><span class="unit">W</span>Warranty</h4><p>Answers: <b>what if it turns out to be defective?</b></p><p>It depends on the product and project terms. It does not automatically include every visit, any cleaning, replacement costs or lost production.</p></div>
+ <div class="vs-mid"><span>vs</span></div>
+ <div class="load"><h4><span class="unit">S</span>Service agreement</h4><p>Answers: <b>who looks after it, and how often?</b></p><p>A maintenance checklist describes activities. Only the service agreement says which of them are actually included.</p></div>
+</div>
+</section>
+
+<section class="blk">
+<h2><span class="n">4</span>Something looks wrong. What now?</h2>
+<p>The right response depends on what you are looking at. Pick a situation.</p>
+<figure class="fig" data-lab="s3-triage">
+ <header class="fig-head"><div><p class="eyebrow">Your call</p><h3>Three situations, three responses</h3></div></header>
+ <div class="s3-slotrow">
+  <button type="button" class="s3-pick" aria-pressed="false"><b>Zero on the dashboard</b><small>200 kWp plant shows 0 kW. Last updated: yesterday.</small></button>
+  <button type="button" class="s3-pick" aria-pressed="false"><b>Something keeps recurring</b><small>Repeated alarms, lasting low output, visible damage or water getting in.</small></button>
+  <button type="button" class="s3-pick" aria-pressed="false"><b>Smoke or sparks</b><small>Smoke, fire or an immediate electrical danger.</small></button>
+ </div>
+ <div class="s3-verdict"><svg class="ic"><use href="#i-question"/></svg><p>Choose a situation to see the right response.</p></div>
+</figure>
+<div class="eg"><div class="eg-tag">200 kWp teaching case</div><h4>A zero with an old timestamp</h4>
+<p>The customer reports zero output on the dashboard, last updated yesterday. The old timestamp makes the reading incomplete evidence. Stale data alone does not show that the plant stopped generating. The service team needs the displayed status, what was observed, the communications status and the operating information to investigate.</p></div>
+<h3>Make a service request someone can act on</h3>
+<ol class="steps">
+ <li><h4>Say where and who</h4><p>The site and the contact person.</p></li>
+ <li><h4>Say when and what</h4><p>When the concern began, the readings with their units, and the time of the last update.</p></li>
+ <li><h4>Attach what you safely can</h4><p>Screenshots or observations. Nothing that needs a cabinet opened or a roof climbed.</p></li>
+ <li><h4>Use the agreed route and close the loop</h4><p>Record when the next update is due, and confirm when the problem is resolved.</p></li>
+</ol>
+</section>
+
+<div class="quiz" data-quiz>
+ <div class="q"><p class="q-text">A customer says, “The equipment has a warranty, so regular cleaning is included.” Is that right?</p>
+  <button class="opt">Yes. Warranties cover everything needed to keep the plant running.</button>
+  <button class="opt" data-correct>Not automatically. Cleaning scope, responsibility and frequency come from the service agreement and need their own confirmation.</button>
+  <button class="opt">Yes, but only for the first year.</button>
+  <p class="q-why">A warranty deals with defects under stated conditions. Cleaning and visits are maintenance, defined by the service agreement.</p></div>
+ <div class="q"><p class="q-text">The dashboard shows 0 kW with yesterday’s timestamp. What is the best first conclusion?</p>
+  <button class="opt">The plant has stopped generating.</button>
+  <button class="opt">The inverter has failed and must be replaced.</button>
+  <button class="opt" data-correct>The data is stale, so it is incomplete evidence. Report it with the status, timestamp and a screenshot so the service team can investigate.</button>
+  <p class="q-why">Old data may point to a communications problem instead of a generation problem. Stale data alone does not establish that the plant stopped.</p></div>
+ <div class="q"><p class="q-text">Someone on site sees smoke near the inverter. What should they do?</p>
+  <button class="opt">Open the cabinet to find the source.</button>
+  <button class="opt">Log a routine service ticket and wait for the next visit.</button>
+  <button class="opt" data-correct>Keep people away and use the site’s emergency response route immediately.</button>
+  <p class="q-why">Smoke, fire or immediate electrical danger is an emergency. Nobody waits for a routine review, and nobody attempts a repair.</p></div>
+</div>
+
+<div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Remember</h3><ul>
+ <li>O&amp;M is a loop: observe, care, resolve.</li>
+ <li>Cleaning, inspection and monitoring do three different jobs. Monitoring does not replace inspection.</li>
+ <li>Cleaning plans are site-specific. There is no universal interval.</li>
+ <li>Warranty and maintenance service have different scopes. Check both documents.</li>
+ <li>A good service request names the site, the time, the readings and the last update, and gets confirmed when resolved.</li>
+</ul></div>
+
+<details class="sources"><summary>Sources and further reading</summary><p>The lesson works offline. These optional links need an internet connection.</p><ul><li><a href="https://www.energy.gov/cmei/femp/life-cycle-photovoltaic-systems-operate-and-maintain-existing-photovoltaic-system" target="_blank" rel="noopener noreferrer">US Department of Energy · Operating and maintaining PV systems</a></li><li><a href="https://docs.nlr.gov/docs/fy19osti/73822.pdf" target="_blank" rel="noopener noreferrer">NREL / Sandia / SunSpec · O&amp;M best practices: records, cleaning and warranties (2018)</a></li></ul></details>
