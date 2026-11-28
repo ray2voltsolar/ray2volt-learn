@@ -1,21 +1,52 @@
-<p class="lede">Every electrical label carries two numbers: volts and amps. They sound similar and they are not the same thing. Once you can picture the difference, every nameplate and datasheet starts to make sense.</p>
+<p class="lede">Voltage and current are the two basic quantities used to describe an electric circuit. They are related, but they measure different things, and most equipment labels state both. This lesson defines each quantity, explains how they depend on one another, and shows how to read them on a nameplate.</p>
 
-<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p><b>Voltage is the push. Current is the flow.</b> You can have push with no flow, but never flow with no push.</p></div>
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>Learning objectives</b><ul>
+ <li>Define voltage and current and state their units.</li>
+ <li>Explain why voltage can be present in a circuit in which no current flows.</li>
+ <li>Use the relationship between voltage, current and resistance in a simple calculation.</li>
+ <li>Distinguish a rated value on a nameplate from a measured operating value.</li>
+</ul></div></div>
 
-<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>After this lesson you can</b><p>Tell voltage (V) from current (A), explain why a wire can be “live” with nothing flowing, and read both numbers off an equipment label.</p></div></div>
+<div class="bigidea"><span class="bigidea-tag">Key concept</span><p><b>Voltage</b> is the electric potential difference between two points and is measured in volts (V). <b>Current</b> is the rate at which electric charge flows through a conductor and is measured in amperes (A). Voltage is the cause; current is the effect it produces in a closed circuit.</p></div>
 
 <section class="blk">
-<h2><span class="n">1</span>Picture a water tank</h2>
-<p>Electricity is invisible, so borrow something you can see. A water tank on a roof pushes water down a pipe. The <b>height of the water</b> is the push. The <b>water moving through the pipe</b> is the flow. A tap decides how much gets through.</p>
+<h2><span class="n">1</span>Voltage</h2>
+<p><b>Voltage</b> is the difference in electric potential between two points. It is a measure of the energy available to move each unit of charge from one point to the other, and it is the quantity that drives current through a circuit. The unit of voltage is the <b>volt</b>, symbol <b>V</b>.</p>
+<p>Because it is a difference, a voltage is always stated between two points: between the two terminals of a battery, between a phase conductor and neutral, or between the positive and negative leads of a solar module. A source such as a battery, a generator or a solar module maintains a voltage across its terminals whether or not anything is connected to it.</p>
+<p>A voltage value on its own says nothing about how much electricity is being used. A 12 V figure identifies the potential difference of a supply. It does not indicate the current that is flowing or the energy that has been consumed.</p>
+</section>
 
+<section class="blk">
+<h2><span class="n">2</span>Current</h2>
+<p><b>Current</b> is the rate of flow of electric charge past a point in a conductor. The unit of current is the <b>ampere</b>, symbol <b>A</b>, usually shortened to amp. One ampere corresponds to one coulomb of charge passing a point each second. Current describes how much charge is moving, not how fast an individual electron travels.</p>
+<p>Current flows only when two conditions are met: a voltage is present, and there is a complete conducting path, or <i>closed circuit</i>, from one terminal of the source through the load and back to the other terminal. If the path is broken at any point, for example by an open switch, the current is zero.</p>
+<div class="vs">
+ <div class="sun"><h4><span class="unit">V</span>Voltage</h4><p>Potential difference <b>between two points</b>.</p><p>Present whenever a source is energised, with or without a load.</p><p>Measured with a voltmeter connected across the two points.</p></div>
+ <div class="vs-mid"><span>and</span></div>
+ <div class="grid"><h4><span class="unit">A</span>Current</h4><p>Rate of flow of charge <b>through a conductor</b>.</p><p>Present only in a closed circuit with a load connected.</p><p>Measured with an ammeter in the path, or with a clamp meter around the conductor.</p></div>
+</div>
+</section>
+
+<section class="blk">
+<h2><span class="n">3</span>The relationship between voltage and current</h2>
+<p>The current that flows in a circuit is determined by two things: the voltage applied and the opposition that the connected equipment presents to the flow of charge. This opposition is called <b>resistance</b>, symbol <i>R</i>, and is measured in <b>ohms</b> (Ω). For a simple resistive load such as a heating element, the three quantities are related by Ohm’s law.</p>
+<div class="formula"><div class="formula-main"><span class="f">Current (A)</span>=<span class="f">Voltage (V)</span>÷<span class="f">Resistance (Ω)</span></div><small>I = V ÷ R. For a given voltage, a lower resistance allows a larger current.</small></div>
+<div class="eg"><div class="eg-tag">Worked example</div><h4>Current drawn by a heating element</h4><p>A heating element with a resistance of 23 Ω is connected to a 230 V supply.</p><p class="calc">I = V ÷ R = 230 V ÷ 23 Ω = <b>10 A</b></p><p>If the switch is opened, the path is broken and the current falls to zero. The supply voltage of 230 V is still present at the switch terminals.</p></div>
+<p>The second part of the example is important in practice. An open switch stops the current, but it does not remove the voltage. A conductor that carries no current can still be at a dangerous potential, which is why “not drawing current” must never be taken to mean “safe to touch”.</p>
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common misconception</span><p>A high voltage does not by itself mean that a large amount of electricity is being used. Consumption depends on the current drawn and on the time for which it flows, as well as on the voltage. Power and energy, which combine these quantities, are the subjects of lessons 1.3 and 1.4.</p></div></div>
+</section>
+
+<section class="blk">
+<h2><span class="n">4</span>A hydraulic analogy</h2>
+<p>Voltage and current cannot be seen directly, so an analogy with water is often used. In a raised tank connected to a pipe, the height of the water corresponds to voltage: the greater the height, the greater the pressure available to drive water through the pipe. The quantity of water passing through the pipe each second corresponds to current. A tap in the pipe plays the part of a switch or a load: closing it reduces the flow, and shutting it completely stops the flow even though the tank remains full.</p>
 <figure class="fig" data-lab="s1-vi">
- <header class="fig-head"><div><p class="eyebrow">Try it</p><h3>Push and flow</h3><p class="sub">Raise the tank level, then open and close the tap.</p></div></header>
+ <header class="fig-head"><div><p class="eyebrow">Interactive model</p><h3>Hydraulic analogy for voltage and current</h3><p class="sub">Adjust the water level and the tap opening and observe the flow.</p></div></header>
  <div class="fig-stage"><svg viewBox="0 0 720 300" role="img" aria-label="A water tank feeding a pipe with a tap and a water wheel. Water level stands for voltage, moving water stands for current.">
   <!-- tank -->
   <rect x="40" y="30" width="130" height="212" rx="10" class="s1-tank"/>
   <rect x="44" y="120" width="122" height="118" rx="7" class="s1-water" data-el="water"/>
   <path d="M44 120h122" class="s1-surface" data-el="surface"/>
-  <text x="105" y="20" text-anchor="middle" class="d-label">Voltage = the push</text>
+  <text x="105" y="20" text-anchor="middle" class="d-label">Water level: voltage</text>
   <g data-el="vtag"><rect x="62" y="150" width="86" height="34" rx="17" class="fill-surface"/><text x="105" y="173" text-anchor="middle" class="d-val" style="font-size:18px" data-out="vT">12 V</text></g>
   <!-- pipe -->
   <path d="M170 224H640" class="s1-pipe"/><path d="M170 224H640" class="s1-pipe-in"/>
@@ -24,11 +55,11 @@
   <rect x="318" y="150" width="44" height="14" rx="5" class="fill-ink" data-el="handle"/>
   <rect x="334" y="160" width="12" height="52" class="fill-ink" data-el="stem"/>
   <rect x="330" y="208" width="20" height="32" rx="3" class="s1-gate" data-el="gate"/>
-  <text x="340" y="108" text-anchor="middle" class="d-label">Tap</text><text x="340" y="268" text-anchor="middle" class="d-sub">like a switch or a load</text>
+  <text x="340" y="108" text-anchor="middle" class="d-label">Tap</text><text x="340" y="268" text-anchor="middle" class="d-sub">switch or load</text>
   <!-- wheel -->
   <g data-el="wheel" class="s1-wheel"><circle cx="600" cy="196" r="46" class="nofill st-ink" stroke-width="5"/><circle cx="600" cy="196" r="7" class="fill-ink"/><path d="M600 150v92M554 196h92M567.500 163.500l65 65M632.500 163.500l-65 65" class="st-ink nofill" stroke-width="4" stroke-linecap="round"/></g>
-  <text x="600" y="132" text-anchor="middle" class="d-label">The load does work</text>
-  <text x="470" y="198" text-anchor="middle" class="d-label">Current = the flow</text>
+  <text x="600" y="132" text-anchor="middle" class="d-label">Load</text>
+  <text x="470" y="198" text-anchor="middle" class="d-label">Flow: current</text>
   <text x="470" y="268" text-anchor="middle" class="d-val tx-grid" style="font-size:18px" data-out="aT">1.2 A</text>
  </svg></div>
  <div class="fig-controls">
@@ -36,81 +67,77 @@
   <label class="slider grid"><span class="slider-top"><span>Tap opening</span><output data-out="o">60%</output></span><input type="range" min="0" max="100" step="5" value="60" data-in="o"><span class="slider-ends"><span>closed</span><span>fully open</span></span></label>
  </div>
  <div class="fig-read">
-  <div class="sun"><span>Voltage</span><strong><span data-out="vN">12</span><small>V</small></strong><em>How hard it pushes</em></div>
-  <div class="grid"><span>Current</span><strong><span data-out="aN">1.2</span><small>A</small></strong><em>How much flows</em></div>
+  <div class="sun"><span>Voltage</span><strong><span data-out="vN">12</span><small>V</small></strong><em>Potential difference</em></div>
+  <div class="grid"><span>Current</span><strong><span data-out="aN">1.2</span><small>A</small></strong><em>Rate of flow of charge</em></div>
  </div>
- <figcaption><span data-out="msg"><b>Push and flow together.</b> More push or a wider tap means more flow.</span><span class="fine">A picture to build intuition, with made-up numbers. Real circuits are not plumbing.</span></figcaption>
+ <figcaption><span data-out="msg">The water level represents voltage and the moving water represents current.</span><span class="fine">Illustrative values. The analogy conveys the distinction between the two quantities and is not a model of a real circuit.</span></figcaption>
 </figure>
-
-<div class="note tip"><svg class="ic"><use href="#i-bulb"/></svg><div><span class="note-tag">Try this</span><p>Close the tap completely. The tank is still full, so the <b>push is still there</b>, but nothing flows. That is a live wire with the switch off: voltage present, zero current.</p></div></div>
+<p>The model reproduces the two results of section 3. With the tap closed, the water level, and therefore the pressure, is unchanged but nothing flows: this is voltage without current. With the tank empty, opening the tap produces no flow: without voltage there can be no current. The analogy should not be pressed further than this. Electrical energy is not transported by the bulk movement of charge in the way water is carried through a pipe, and the behaviour of real circuits, especially AC circuits, is not explained by plumbing.</p>
 </section>
 
 <section class="blk">
-<h2><span class="n">2</span>The two side by side</h2>
-<div class="vs">
- <div class="sun"><h4><span class="unit">V</span>Voltage</h4><p>The electrical <b>push</b> between two points. Measured in <b>volts</b>.</p><p>It is always <i>between</i> two points, like the height difference between the tank and the tap.</p><p><b>Ask:</b> “What voltage is this made for?”</p></div>
- <div class="vs-mid"><span>vs</span></div>
- <div class="grid"><h4><span class="unit">A</span>Current</h4><p>How much electric charge <b>flows</b> each second. Measured in <b>amperes</b>, or amps.</p><p>It only exists when there is a complete path and something is switched on.</p><p><b>Ask:</b> “How much is it drawing right now?”</p></div>
-</div>
-<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common mix-up</span><p>“High voltage” does not mean “using a lot of electricity”. Voltage alone tells you nothing about how much is flowing or how big the bill will be. For that you need current as well, and time. Those come in the next two lessons.</p></div></div>
-</section>
-
-<section class="blk">
-<h2><span class="n">3</span>Voltages you will meet</h2>
-<p>You do not need to memorise these, but it helps to know roughly where things sit. Notice how high the solar side goes.</p>
+<h2><span class="n">5</span>Typical voltage levels</h2>
+<p>Different parts of an electrical system operate at very different voltages. Figure 2 places some common sources on one scale. Two features are relevant to solar work. First, the building supply appears as two values, about 230 V and about 415 V; these are two ways of measuring the same three-phase supply and are explained in lesson 1.7. Second, the DC side of a solar plant operates at a higher voltage than the building it feeds.</p>
 <figure class="fig">
- <header class="fig-head"><div><p class="eyebrow">Infographic</p><h3>The voltage ladder</h3></div></header>
+ <header class="fig-head"><div><p class="eyebrow">Comparison</p><h3>Typical voltage levels</h3></div></header>
  <div class="fig-stage"><div class="s1-ladder">
   <div class="s1-rung" style="--w:6%"><span class="s1-rung-bar"></span><b>5 V</b><span>Phone charger output</span></div>
-  <div class="s1-rung" style="--w:10%"><span class="s1-rung-bar"></span><b>12 V</b><span>Bike or car battery</span></div>
-  <div class="s1-rung" style="--w:18%"><span class="s1-rung-bar"></span><b>40–50 V</b><span>One solar panel in sunlight</span></div>
-  <div class="s1-rung grid" style="--w:34%"><span class="s1-rung-bar"></span><b>230 V</b><span>Home socket</span></div>
-  <div class="s1-rung grid" style="--w:48%"><span class="s1-rung-bar"></span><b>415 V</b><span>Factory three-phase supply</span></div>
-  <div class="s1-rung" style="--w:72%"><span class="s1-rung-bar"></span><b>600–1,000 V</b><span>A string of solar panels joined in a row</span></div>
-  <div class="s1-rung grid" style="--w:100%"><span class="s1-rung-bar"></span><b>11,000 V</b><span>High-tension line feeding a large factory</span></div>
+  <div class="s1-rung" style="--w:10%"><span class="s1-rung-bar"></span><b>12 V</b><span>Motorcycle or car battery</span></div>
+  <div class="s1-rung" style="--w:18%"><span class="s1-rung-bar"></span><b>40–50 V</b><span>One solar module in sunlight</span></div>
+  <div class="s1-rung grid" style="--w:34%"><span class="s1-rung-bar"></span><b>230 V</b><span>Single-phase socket outlet</span></div>
+  <div class="s1-rung grid" style="--w:48%"><span class="s1-rung-bar"></span><b>415 V</b><span>Three-phase supply, phase to phase</span></div>
+  <div class="s1-rung" style="--w:72%"><span class="s1-rung-bar"></span><b>600–1,000 V</b><span>A string of solar modules connected in series</span></div>
+  <div class="s1-rung grid" style="--w:100%"><span class="s1-rung-bar"></span><b>11,000 V</b><span>High-tension supply to a large consumer</span></div>
  </div></div>
  <div class="legend"><span><i class="sun"></i>DC: chargers, batteries, solar panels</span><span><i class="grid"></i>AC: the supply from the grid</span></div>
- <figcaption><b>Why this matters:</b> one panel is harmless-looking, but panels are wired in a row and their voltages add up. A rooftop array carries more voltage than the building’s own supply.<span class="fine">Typical round values. Bars are not to scale.</span></figcaption>
+ <figcaption>Typical voltages of everyday sources, a building supply and a solar installation. A string of modules operates at a higher voltage than the low-voltage supply of the building it serves.<span class="fine">Round typical values. Bar lengths are not to scale.</span></figcaption>
 </figure>
-<div class="note warn"><svg class="ic"><use href="#i-shield"/></svg><div><span class="note-tag">Safety</span><p>Solar panels produce voltage whenever light falls on them. You cannot switch off the sun. Never touch connectors or cables on a site, and leave all live testing to qualified people.</p></div></div>
+<p>The reason is the way modules are connected. A single module produces roughly 40 to 50 V in sunlight. Modules are connected end to end, in <i>series</i>, to form a string, and the voltages of modules in series add. A string of twenty modules therefore operates at several hundred volts, and strings in commercial plants commonly reach 600 V or more. Lesson 2.2 covers series and parallel connection in detail.</p>
+<div class="note warn"><svg class="ic"><use href="#i-shield"/></svg><div><span class="note-tag">Safety</span><p>A solar module produces voltage whenever light falls on it, and it cannot be switched off at source. The DC conductors of an array must be treated as live throughout daylight hours. Connectors and cables on site must not be handled, and all testing of live circuits is the work of qualified personnel.</p></div></div>
 </section>
 
 <section class="blk">
-<h2><span class="n">4</span>Reading a label</h2>
-<p>Every piece of equipment has a nameplate. Here is a simple one.</p>
+<h2><span class="n">6</span>Rated values and measured values</h2>
+<p>Every item of electrical equipment carries a nameplate that states the conditions it is designed for. These figures are <b>ratings</b>: limits or design values set by the manufacturer. A <b>measured</b> value, by contrast, is what an instrument records in the circuit at a particular moment. The two must not be confused.</p>
 <div class="cols2">
  <div class="s1-plate"><span class="s1-plate-brand">POWER ADAPTER</span><div class="s1-plate-row"><span>OUTPUT</span><b><mark>12 V</mark> DC</b></div><div class="s1-plate-row"><span>MAX CURRENT</span><b><mark>2 A</mark></b></div><span class="s1-plate-foot">Model R2V-12 · Made for teaching</span></div>
- <div class="panelbox"><h4>What it tells you</h4><ul class="yesno">
-  <li class="y"><svg class="ic"><use href="#i-check"/></svg><span><b>12 V</b> is the voltage it is built to supply.</span></li>
-  <li class="y"><svg class="ic"><use href="#i-check"/></svg><span><b>2 A</b> is the <i>most</i> current it can safely give.</span></li>
-  <li class="n"><svg class="ic"><use href="#i-x"/></svg><span>It does not say the device is drawing 2 A right now. A rating is a limit. A measurement is what is actually happening.</span></li></ul></div>
+ <div class="panelbox"><h4>Interpretation</h4><ul class="yesno">
+  <li class="y"><svg class="ic"><use href="#i-check"/></svg><span><b>12 V DC</b> is the rated output voltage.</span></li>
+  <li class="y"><svg class="ic"><use href="#i-check"/></svg><span><b>2 A</b> is the maximum current the adapter is designed to supply.</span></li>
+  <li class="n"><svg class="ic"><use href="#i-x"/></svg><span>The label does not state the current being drawn at any moment. That depends on the connected load and must be measured.</span></li></ul></div>
 </div>
-<p style="margin-top:16px">On a solar project, engineers use voltage and current ratings to make sure panels, cables, protection devices and the inverter are compatible. Your job is to recognise the two numbers and never treat a rating as a live reading.</p>
+<p>On a solar project, engineers compare the voltage and current ratings of modules, cables, protective devices and the inverter to confirm that each item will operate within its limits when connected to the others. For example, the maximum input current stated on an inverter datasheet is the highest current its input is designed to accept. The current it actually receives varies through the day with the sunlight and is normally lower.</p>
 </section>
 
 <div class="quiz" data-quiz>
- <div class="q"><p class="q-text">A machine is plugged in but switched off. Which statement is true?</p>
-  <button class="opt" data-correct>Voltage is present at the socket, but no current flows through the machine</button>
-  <button class="opt">No voltage and no current</button>
-  <button class="opt">Current flows but there is no voltage</button>
-  <p class="q-why">This is the closed tap. The push is waiting at the socket, but with the switch open there is no path, so nothing flows.</p></div>
- <div class="q"><p class="q-text">An inverter datasheet says “Max input current: 26 A”. What does that number mean?</p>
-  <button class="opt">The inverter always draws 26 A</button>
-  <button class="opt">The inverter produces 26 units of energy</button>
-  <button class="opt" data-correct>26 A is the highest current the input is designed to accept</button>
-  <p class="q-why">It is a rating, which means a design limit. The actual current changes all day with the sunlight.</p></div>
- <div class="q"><p class="q-text">Why does a row of solar panels need more care than a single panel?</p>
-  <button class="opt">A row of panels makes AC</button>
-  <button class="opt" data-correct>Joined in a row, their voltages add up to hundreds of volts</button>
-  <button class="opt">Only single panels produce current</button>
-  <p class="q-why">40 to 50 V per panel becomes several hundred volts across a string, often 600 V or more, and it is there whenever the sun is up.</p></div>
+ <div class="q"><p class="q-text">A machine is connected to the supply but its switch is open. Which statement is correct?</p>
+  <button class="opt" data-correct>Voltage is present up to the switch, but no current flows through the machine</button>
+  <button class="opt">There is neither voltage nor current anywhere in the circuit</button>
+  <button class="opt">Current flows, but there is no voltage</button>
+  <p class="q-why">An open switch breaks the circuit, so the current is zero. The source still maintains its voltage across the open contacts.</p></div>
+ <div class="q"><p class="q-text">A 46 Ω resistive load is connected to a 230 V supply. What current flows?</p>
+  <button class="opt">0.2 A</button>
+  <button class="opt" data-correct>5 A</button>
+  <button class="opt">10,580 A</button>
+  <p class="q-why">I = V ÷ R = 230 ÷ 46 = 5 A. Dividing the resistance by the voltage gives 0.2, and multiplying the two gives 10,580; both are incorrect uses of the relationship.</p></div>
+ <div class="q"><p class="q-text">An inverter datasheet states “Maximum input current: 26 A”. What does this figure represent?</p>
+  <button class="opt">The current the inverter draws at all times</button>
+  <button class="opt">The energy the inverter produces</button>
+  <button class="opt" data-correct>The highest current the input is designed to accept</button>
+  <p class="q-why">It is a rating, that is, a design limit. The operating current depends on the array and the sunlight and changes continuously.</p></div>
+ <div class="q"><p class="q-text">Why does a string of solar modules require more caution than a single module?</p>
+  <button class="opt">A string produces AC, whereas a single module produces DC</button>
+  <button class="opt" data-correct>The voltages of modules connected in series add, giving several hundred volts</button>
+  <button class="opt">Current flows only in single modules</button>
+  <p class="q-why">Each module contributes 40 to 50 V. In series these add to several hundred volts, often 600 V or more, and the voltage is present whenever there is light.</p></div>
 </div>
 
-<div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Remember</h3><ul>
- <li>Voltage (V) is the push between two points. Current (A) is the flow.</li>
- <li>Voltage can be present with zero current: a live wire with the switch off.</li>
- <li>A rating on a label is a limit, not a reading of what is happening now.</li>
- <li>Solar strings carry high DC voltage whenever there is light.</li>
+<div class="recap"><h3>Summary</h3><ul>
+ <li>Voltage is the potential difference between two points, measured in volts (V). Current is the rate of flow of charge, measured in amperes (A).</li>
+ <li>Current flows only in a closed circuit. Voltage can be present when the current is zero.</li>
+ <li>For a resistive load, current equals voltage divided by resistance (I = V ÷ R).</li>
+ <li>Voltages of modules in series add, so the DC side of a solar plant operates at several hundred volts whenever there is light.</li>
+ <li>A rating is a design limit stated by the manufacturer. It is not a measurement of present operating conditions.</li>
 </ul></div>
 
-<details class="sources"><summary>Sources and further reading</summary><p>The lesson works offline. These optional links need an internet connection.</p><ul><li><a href="https://www.nist.gov/pml/owm/si-units-electric-current" target="_blank" rel="noopener noreferrer">NIST · Electric current and voltage units</a></li><li><a href="https://www.nist.gov/si-redefinition/ampere-introduction" target="_blank" rel="noopener noreferrer">NIST · What an ampere measures</a></li></ul></details>
+<details class="sources"><summary>References and further reading</summary><p>The lesson works offline. These links require an internet connection.</p><ul><li><a href="https://www.nist.gov/pml/owm/si-units-electric-current" target="_blank" rel="noopener noreferrer">NIST · Electric current and voltage units</a></li><li><a href="https://www.nist.gov/si-redefinition/ampere-introduction" target="_blank" rel="noopener noreferrer">NIST · What an ampere measures</a></li></ul></details>

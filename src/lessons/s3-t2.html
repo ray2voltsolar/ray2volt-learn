@@ -30,12 +30,12 @@
   <rect x="110" y="60" width="490" height="240" rx="6" class="s3-roof"/>
   <g data-slots></g>
   <!-- skylights -->
-  <g class="fill-grid-soft st-grid" stroke-width="1.800"><rect x="242" y="118" width="34" height="38" rx="3"/><rect x="432" y="118" width="34" height="38" rx="3"/><rect x="242" y="202" width="34" height="38" rx="3"/><rect x="432" y="202" width="34" height="38" rx="3"/></g>
-  <path d="M242 118l34 38M432 118l34 38M242 202l34 38M432 202l34 38" class="nofill st-grid" stroke-width="1.200"/>
+  <g class="fill-soft st-muted" stroke-width="1.800"><rect x="242" y="118" width="34" height="38" rx="3"/><rect x="432" y="118" width="34" height="38" rx="3"/><rect x="242" y="202" width="34" height="38" rx="3"/><rect x="432" y="202" width="34" height="38" rx="3"/></g>
+  <path d="M242 118l34 38M432 118l34 38M242 202l34 38M432 202l34 38" class="nofill st-muted" stroke-width="1.200"/>
   <!-- AC units -->
   <g><rect x="508" y="244" width="34" height="38" rx="4" class="eq-box" stroke-width="2"/><circle cx="525" cy="263" r="10" class="eq-screen"/><rect x="546" y="244" width="34" height="38" rx="4" class="eq-box" stroke-width="2"/><circle cx="563" cy="263" r="10" class="eq-screen"/></g>
   <!-- leak -->
-  <path d="M362 170l8 6-5 7 9 5-4 8" class="nofill st-load rnd" stroke-width="3"/><path d="M386 172c5 7 8 10 8 14a8 8 0 0 1-16 0c0-4 3-7 8-14z" class="fill-load"/>
+  <path d="M362 170l8 6-5 7 9 5-4 8" class="nofill st-ink rnd" stroke-width="3"/><path d="M386 172c5 7 8 10 8 14a8 8 0 0 1-16 0c0-4 3-7 8-14z" class="fill-ink"/>
   <!-- shadows -->
   <path data-shadow="tank" class="s3-shadow" stroke-width="42" d="M145 95L145 95"/>
   <path data-shadow="tree" class="s3-shadow" stroke-width="70" d="M652 206L652 206"/>
@@ -45,7 +45,7 @@
   <!-- ladder, gate, delivery path -->
   <path d="M88 236v60M102 236v60M88 248h14M88 260h14M88 272h14M88 284h14" class="nofill st-ink rnd" stroke-width="2.500"/>
   <path d="M230 364V330Q230 318 218 318H112" class="nofill st-muted rnd" stroke-width="2.500" stroke-dasharray="6 6"/>
-  <path d="M196 364h68" class="nofill st-sun rnd" stroke-width="6"/><text x="272" y="358" class="d-tick">GATE</text>
+  <path d="M196 364h68" class="nofill st-ink rnd" stroke-width="6"/><text x="272" y="358" class="d-tick">GATE</text>
   <!-- meter room -->
   <rect x="628" y="296" width="84" height="56" rx="6" class="eq-box"/><use href="#eq-meter" x="650" y="302" width="42" height="42"/>
   <path d="M628 318H612V300" class="nofill st-grid rnd" stroke-width="2.500" stroke-dasharray="5 5"/>
@@ -64,7 +64,7 @@
  <div class="fig-controls">
   <label class="slider"><span class="slider-top"><span>Time of your visit</span><output data-out="time">3:30 pm</output></span><input type="range" min="7" max="17" step="0.5" value="15.5" data-in="hour" aria-label="Time of day"><span class="slider-ends"><span>7 am</span><span>5 pm</span></span></label>
  </div>
- <div class="legend"><span><i class="ac"></i>Clear slot</span><span><i style="background:var(--bad)"></i>In shade right now</span><span><i style="background:var(--line-2)"></i>Taken by roof items</span></div>
+ <div class="legend"><span><i style="background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--ink-2)"></i>Clear slot</span><span><i style="background:var(--bad)"></i>In shade right now</span><span><i style="background:var(--line-2)"></i>Taken by roof items</span></div>
  <div class="s3-hotpanel">
   <span class="tile-ic" data-hic><svg class="ic"><use href="#i-home"/></svg></span>
   <div><h4 data-out="ht"></h4><p><b>Record:</b> <span data-out="hrec"></span></p><p class="cant"><svg class="ic" style="width:17px;height:17px;vertical-align:-3px;margin-right:4px"><use href="#i-alert"/></svg><span data-out="hcant"></span></p><p><b>Who confirms:</b> <span data-out="hwho"></span></p></div>
@@ -72,8 +72,8 @@
  <div class="fig-read">
   <div><span>Panel slots on the bare roof</span><strong>60</strong><em>Gross roof area</em></div>
   <div><span>Lost to tank, skylights, AC units</span><strong>7</strong><em>Before any shade</em></div>
-  <div class="load"><span>In shade right now</span><strong data-out="shade">0</strong><em data-out="shadeNote"></em></div>
-  <div class="ac"><span>Clear right now</span><strong data-out="clear">53</strong><em>Changes with the hour</em></div>
+  <div><span>In shade right now</span><strong data-out="shade">0</strong><em data-out="shadeNote"></em></div>
+  <div><span>Clear right now</span><strong data-out="clear">53</strong><em>Changes with the hour</em></div>
  </div>
  <figcaption><b>One visit shows you one moment.</b> Come at noon and this roof looks almost shade-free. Come at 8 am or 4 pm and a different part is dark. That is why you note the time, and why the design team does the real shade study.<span class="fine">A simplified teaching picture. Slot counts and shadow shapes are illustrative, not a layout or a shade analysis.</span></figcaption>
 </figure>

@@ -49,3 +49,43 @@ mark{background:linear-gradient(transparent 62%,var(--surface-3) 62%)}
 .recap{background:var(--surface-2);border-color:var(--line)}.recap h3 .ic{color:var(--ink)}
 .recap li:before{width:7px;height:13px;border-radius:0;background:none;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin:2px 0 0 8px}
 .chain-node.is-on{border-color:var(--ink);box-shadow:0 0 0 4px var(--surface-3)}
+
+/* ============ TEXTBOOK REGISTER ============
+   Sober typography, numbered sections (1.2.3) and numbered figures. */
+.lesson-head h1{font-size:clamp(28px,3.4vw,38px);letter-spacing:-.025em;line-height:1.12;font-weight:700}
+.lede{font-size:18.5px;line-height:1.6;color:var(--ink-2);max-width:70ch}
+.lesson-body{counter-reset:fig}.lesson-body .fig{counter-increment:fig}
+.lesson-body .fig>figcaption:before{content:"Figure " counter(fig) ". ";font-weight:700;color:var(--ink)}
+.blk>h2{font-size:clamp(21px,2.3vw,25px);letter-spacing:-.02em;gap:10px;align-items:baseline}
+.blk>h2 .n{flex:none;width:auto;height:auto;border-radius:0;background:none;color:var(--muted);display:inline;font:inherit;font-weight:500;font-variant-numeric:tabular-nums}
+.blk>h2 .n:before{content:var(--ln,"")}
+.blk h3{font-size:18.5px}
+.blk p,.blk li{max-width:72ch}
+/* key concept: a ruled statement, not a poster */
+.bigidea,[data-theme=dark] .bigidea{background:transparent;color:var(--ink);border:1.5px solid var(--ink);border-radius:14px;padding:18px 22px}
+.bigidea-tag{color:var(--muted);opacity:1;margin-bottom:6px}.bigidea-tag .ic{display:none}
+.bigidea p,.bigidea p b{color:var(--ink)}
+.bigidea p{font:500 18px/1.55 var(--body);letter-spacing:0;max-width:none;text-wrap:pretty}.bigidea p b{font-weight:700}
+/* learning objectives and summary as plain lists */
+.goal ul{margin:4px 0 0;padding-left:20px}.goal li{margin-bottom:3px;line-height:1.5}
+.recap{background:transparent;border:1.5px solid var(--line-2);border-radius:14px;padding:20px 22px}
+.recap h3{font-size:19px}.recap li{font-weight:400}
+.recap li:before{width:6px;height:6px;border:0;border-radius:50%;background:var(--ink);transform:none;margin:10px 0 0 6px}
+.recap li{grid-template-columns:18px 1fr;gap:10px}
+/* formal definitions and term lists */
+.def{padding:14px 18px;border-left:3px solid var(--ink);background:var(--surface-2);border-radius:0 10px 10px 0}
+.def-term{display:block;font:700 12.5px/1.4 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.def p{margin:0;line-height:1.55}
+.blk>.def{margin-bottom:20px}
+dl.defs{display:grid;grid-template-columns:minmax(120px,max-content) 1fr;gap:0;margin:0 0 20px;border-top:1.5px solid var(--line-2)}
+dl.defs dt{font-weight:700;padding:10px 18px 10px 0;border-bottom:1px solid var(--line)}
+dl.defs dd{margin:0;padding:10px 0;border-bottom:1px solid var(--line);line-height:1.5;color:var(--ink-2)}
+.note-tag{letter-spacing:.08em}
+.say-q{font:inherit;font-weight:400;letter-spacing:0}
+.tile-big{font-size:26px}
+.eg{border-left-width:3px;border-radius:0 12px 12px 0}
+@media(max-width:700px){dl.defs{grid-template-columns:1fr}dl.defs dt{border-bottom:0;padding-bottom:0}dl.defs dd{padding-top:2px}}
+
+.hero h1{font-size:clamp(32px,4vw,48px);letter-spacing:-.03em;line-height:1.08}.hero-lead{font-size:18.5px;max-width:560px}
+.sec-head h2{font-size:clamp(23px,2.6vw,29px)}.glossary h1{font-size:clamp(28px,3.4vw,38px)}
+.hero-facts{gap:26px}.hero-facts b{font-size:20px}

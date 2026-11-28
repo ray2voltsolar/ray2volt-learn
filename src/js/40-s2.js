@@ -4,6 +4,8 @@ const {lab,vals,out,raf,fmt,inr,clamp,svgEl,$,$$,plot}=R2V;
 /* chart size: R2V.plot picks a narrower drawing on phones and thins the x labels by itself */
 const P=(h,every)=>({h,xEvery:every});
 const chip=(cls,t)=>'<span class="f '+cls+'">'+t+'</span>';
+/* the read-out cell's colour key follows what crosses the net meter: grid import (indigo), solar export (teal) or nothing */
+const keyCell=(root,key)=>{const c=$('[data-out=grid]',root).closest('.fig-read>div');c.classList.toggle('grid',key==='grid');c.classList.toggle('ac',key==='ac');};
 
 /* "You are here" strip: <div class="s2-here" data-lab="s2-here" data-on="inverter"></div> */
 const CHAIN=[['modules','eq-panel','Modules','dc'],['dcdb','eq-dcdb','DCDB','dc'],['inverter','eq-inverter','Inverter','ac'],['acdb','eq-acdb','ACDB','ac'],['board','eq-board','Main board','two'],['meter','eq-meter','Net meter','two'],['grid','eq-tower','Grid','']];
@@ -34,7 +36,7 @@ lab('s2-plant',root=>{
  function paint(m){const s=S[m]||S.cloudy;
   out(root,'solar',s.solar);out(root,'load',s.load);out(root,'grid',s.grid);out(root,'gridLabel',s.gl);out(root,'status',s.status);
   out(root,'solarNote',s.sn);out(root,'loadNote',s.ln);out(root,'gridNote',s.gn);out(root,'solarT',s.solar+' kW solar AC');out(root,'loadT',s.lt);if(s.gt)out(root,'gridT',s.gt);
-  $('[data-out=story]',root).innerHTML=s.story;$('[data-out=balance]',root).innerHTML=s.bal;}
+  $('[data-out=story]',root).innerHTML=s.story;$('[data-out=balance]',root).innerHTML=s.bal;keyCell(root,m==='sunny'?'ac':m==='outage'?'':'grid');}
  root.addEventListener('seg',e=>paint(e.detail.value));paint(root.dataset.mode);
 });
 
@@ -137,7 +139,7 @@ lab('s2-board',root=>{
   const gp=$('[data-out=gridP]',root);gp.setAttribute('class','d-val '+(net>0?'tx-grid':net<0?'tx-ac':'tx-muted'));
   out(root,'solarT',solar+' kW');out(root,'loadT',load+' kW');out(root,'solar',solar);out(root,'load',load);out(root,'grid',imp+exp);
   out(root,'solarP',solar+' kW →');out(root,'loadP',load+' kW load');out(root,'gridP',net>0?'← '+imp+' kW import':net<0?exp+' kW export →':'0 kW · balanced');
-  out(root,'gridLabel','Net meter sees: '+(net>0?'import':net<0?'export':'nothing'));
+  out(root,'gridLabel','Net meter sees: '+(net>0?'import':net<0?'export':'nothing'));keyCell(root,net>0?'grid':net<0?'ac':'');
   out(root,'gridNote',net>0?'The grid makes up the shortfall':net<0?'The surplus leaves the site':'Solar exactly matches the load');
   $('[data-out=story]',root).innerHTML=solar===0?'<b>No solar: the grid carries everything.</b> All '+load+' kW comes in through the net meter, as it did before the plant existed.'
    :net>0?'<b>Both sources feed the loads together.</b> All '+solar+' kW of solar is used inside the building. The net meter sees only the '+imp+' kW the grid adds.'

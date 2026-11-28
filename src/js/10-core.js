@@ -54,9 +54,9 @@ const R2V=(()=>{
  function paintProgress(){
   const n=live.filter(t=>done.has(t.id)).length,total=live.length;
   byId('topProgressText').textContent=n+' / '+total;byId('topProgress').setAttribute('aria-label','Your progress: '+n+' of '+total+' lessons complete');byId('topRing').setAttribute('stroke-dasharray',(total?n/total*100:0)+' 100');
-  byId('homeProgressText').textContent=n?n+' of '+total+' lessons complete':total+' lessons · learn in order or jump around';
+  byId('homeProgressText').textContent=n?n+' of '+total+' lessons complete':total+' lessons';
   const next=live.find(t=>!done.has(t.id))||live[0];
-  if(next){byId('heroCta').href='#'+next.id;byId('heroCtaText').textContent=n?(n===total?'Review the course':'Continue: '+next.title):'Start learning';}
+  if(next){byId('heroCta').href='#'+next.id;byId('heroCtaText').textContent=n?(n===total?'Review the course':'Continue: '+next.title):'Begin the course';}
   $$('.pcard').forEach(c=>{const si=Number(c.dataset.si),d=sectionDone(si),tot=sections[si].topics.length;
    $('.bar i',c).style.width=(d/tot*100)+'%';$('.pcard-count',c).textContent=d+' / '+tot;
    const nx=sections[si].topics.findIndex((_,ti)=>!done.has('s'+(si+1)+'-t'+(ti+1)));
@@ -121,12 +121,12 @@ const R2V=(()=>{
   const s=sections[item.si],t=s.topics[item.ti],template=byId('lesson-'+id),n=item.si+1;
   byId('sectionSelect').value=String(item.si);byId('crumbSection').textContent='Section '+n+' · '+s.title;
   byId('topicIndex').textContent='Lesson '+n+'.'+(item.ti+1);byId('topicTime').innerHTML=template?icon('i-clock')+(t[2]||5)+' min':'Outline only';
-  byId('topicTitle').textContent=t[0];byId('outlineDescription').textContent=t[1];
+  byId('topicTitle').textContent=t[0];byId('lessonContent').style.setProperty('--ln','"'+n+'.'+(item.ti+1)+'."');byId('outlineDescription').textContent=t[1];
   const body=byId('lessonContent');body.hidden=!template;byId('outlineLesson').hidden=!!template;body.replaceChildren();
   byId('topicList').innerHTML=s.topics.map((topic,i)=>{const tid='s'+n+'-t'+(i+1);return '<a class="topic-link" data-id="'+tid+'" href="#'+tid+'"'+(i===item.ti?' aria-current="page"':'')+'><span class="tdot"><span>'+(i+1)+'</span>'+icon('i-check')+'</span><span>'+esc(topic[0])+(hasLesson(tid)?'':'<small>Outline only</small>')+'</span></a>';}).join('');
   const index=flat.indexOf(item),prev=flat[index-1],next=flat[index+1];
   byId('previousTopic').href=prev?'#'+prev.id:'#overview';byId('previousTopic').innerHTML='<span class="foot-dir">'+icon('i-back')+(prev?'Previous':'Back to')+'</span><span class="foot-title">'+(prev?esc(prev.title):'All sections')+'</span>';
-  byId('nextTopic').href=next?'#'+next.id:'#overview';byId('nextTopic').innerHTML='<span class="foot-dir">'+(next?(template?'Complete and continue':'Next'):'Finish')+icon('i-arrow')+'</span><span class="foot-title">'+(next?esc(next.title):'Back to all sections')+'</span>';
+  byId('nextTopic').href=next?'#'+next.id:'#overview';byId('nextTopic').innerHTML='<span class="foot-dir">'+(next?(template?'Mark complete and continue':'Next'):'Finish')+icon('i-arrow')+'</span><span class="foot-title">'+(next?esc(next.title):'Back to all sections')+'</span>';
   document.title=t[0]+' · Ray2Volt Learn';
   if(template){body.append(template.content.cloneNode(true));initLesson(body);}
   paintProgress();window.scrollTo(0,0);
@@ -184,7 +184,7 @@ const R2V=(()=>{
 
  /* ---------- quiz ---------- */
  function buildQuiz(quiz){
-  const qs=$$('.q',quiz),title=quiz.dataset.title||'Quick check';
+  const qs=$$('.q',quiz),title=quiz.dataset.title||'Review questions';
   const head=document.createElement('div');head.className='quiz-head';
   head.innerHTML='<h3>'+icon('i-question')+esc(title)+'</h3><div class="quiz-score"><span class="quiz-dots">'+qs.map(()=>'<i></i>').join('')+'</span></div>';
   quiz.prepend(head);
@@ -208,14 +208,14 @@ const R2V=(()=>{
   const q=op.closest('.q'),quiz=q.closest('.quiz'),right=op.hasAttribute('data-correct');
   $$('.opt',q).forEach(o=>{o.disabled=true;if(o.hasAttribute('data-correct')){o.classList.add('right');$('.opt-k',o).innerHTML=icon('i-check');}});
   if(!right){op.classList.add('wrong');$('.opt-k',op).innerHTML=icon('i-x');q.classList.add('missed');}
-  q.classList.add('done');const why=$('.q-why',q);if(why)why.innerHTML='<b>'+(right?'Correct. ':'Not quite. ')+'</b>'+why.dataset.html;
+  q.classList.add('done');const why=$('.q-why',q);if(why)why.innerHTML='<b>'+(right?'Correct. ':'Incorrect. ')+'</b>'+why.dataset.html;
   const qs=$$('.q',quiz),dots=$$('.quiz-dots i',quiz);dots[qs.indexOf(q)].className=right?'r':'w';
   const nx=$('.q-next',q);if(nx)nx.hidden=false;
   if(why){why.tabIndex=-1;why.focus({preventScroll:true});}else if(nx)nx.focus({preventScroll:true});
   if(qs.every(x=>x.classList.contains('done'))){
    const score=qs.filter(x=>!x.classList.contains('missed')).length,all=score===qs.length;
-   $('.quiz-end strong',quiz).textContent=score+' out of '+qs.length+(all?' · perfect':'');
-   $('.quiz-end p',quiz).textContent=all?'You have got this one. On to the next lesson.':score>=qs.length*.6?'Good. Re-read the explanations for the ones you missed, then move on.':'Worth another pass through the lesson before you move on.';
+   $('.quiz-end strong',quiz).textContent=score+' of '+qs.length+' correct';
+   $('.quiz-end p',quiz).textContent=all?'All answers correct.':score>=qs.length*.6?'Review the explanations for the questions answered incorrectly before continuing.':'Re-read the lesson and attempt the questions again before continuing.';
    quiz.classList.add('finished');if(current)markDone(current.id);
   }
  }

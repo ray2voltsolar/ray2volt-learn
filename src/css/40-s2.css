@@ -5,12 +5,18 @@
 .s2-here .chain{padding:4px 2px 8px;scrollbar-width:thin}
 .s2-here .chain-node{flex:1 0 78px;min-width:78px;padding:8px 4px 7px;border-radius:13px;gap:2px;opacity:.6;transform:none!important;transition:none}
 .s2-here .chain-node svg{width:32px;height:32px}.s2-here .chain-node b{font-size:12.5px}
-.s2-here .chain-node.is-on{opacity:1;border-color:var(--sun);box-shadow:0 0 0 4px var(--sun-soft);background:var(--surface)}
+.s2-here .chain-node.is-on{opacity:1;border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink),0 0 0 4px var(--surface-3);background:var(--surface)}
+/* the strip is navigation, not a diagram: equipment icons and the links between them are drawn in grey */
+.s2-here .chain-node svg{filter:grayscale(1)}
+.s2-here .chain-link,.s2-here .chain-link.ac,.s2-here .chain-link.grid,.s2-here .chain-link.two{--c:var(--line-2);background:repeating-linear-gradient(90deg,var(--c) 0 6px,transparent 6px 14px);background-size:14px 6px}
 .s2-here .chain-link{flex:0 0 18px;height:5px}
 .js .s2-here .chain-node.rv{transform:none}
 /* power balance chips */
 .s2-balance{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:10px;font:700 16px/1.4 var(--head);font-variant-numeric:tabular-nums}
 .s2-balance .f{padding:3px 11px;font-size:15.5px}
+/* the chips are neutral; a small dot ties each one to its coloured flow in the diagram */
+.s2-balance .f.ac:before,.s2-balance .f.grid:before,.s2-balance .f.load:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:.08em;background:var(--ac)}
+.s2-balance .f.grid:before{background:var(--grid)}.s2-balance .f.load:before{background:var(--load)}
 /* small motion helpers */
 .s2-pop{animation:pop .5s var(--ease) both;animation-delay:calc(var(--i,0)*.22s + .2s);transform-box:fill-box;transform-origin:center}
 .s2-shadow path{fill:#05080F;fill-opacity:.62;stroke:var(--muted);stroke-width:1.500;stroke-dasharray:5 4}
@@ -21,19 +27,19 @@
 @keyframes s2flash{0%,55%,100%{opacity:1}60%,70%{opacity:.15}}
 .s2-dot{fill:var(--ink);stroke:var(--surface);stroke-width:3}
 .legend i.s2-dotkey{width:12px;height:12px;border-radius:50%;background:var(--ink)}
-.s2-bus{fill:#C97B2B;stroke:var(--ink);stroke-width:2}
+.s2-bus{fill:var(--line-2);stroke:var(--ink);stroke-width:2}
 /* net meter face */
 .s2-cursor{stroke:var(--ink);stroke-width:1.500;stroke-dasharray:4 4;fill:none;pointer-events:none}
 .s2-meterface{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:1px;background:var(--line);border-top:1.5px solid var(--line);margin-top:16px}
 .s2-meterface>div{background:var(--surface);padding:14px 20px;min-width:0}
 .s2-now{display:flex;align-items:center;gap:14px}
 .s2-now-arrow{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font:700 28px/1 var(--head);background:var(--surface-2);color:var(--muted);transition:background .3s,color .3s}
-.s2-now[data-dir=in] .s2-now-arrow{background:var(--grid-soft);color:var(--grid-ink)}.s2-now[data-dir=out] .s2-now-arrow{background:var(--ac-soft);color:var(--ac-ink)}
+.s2-now[data-dir=in] .s2-now-arrow{background:var(--ink);color:var(--bg)}.s2-now[data-dir=out] .s2-now-arrow{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 2.5px var(--ink)}
 .s2-now b{display:block;font:700 19px/1.25 var(--head);letter-spacing:-.02em}.s2-now span{font-size:13.500px;color:var(--muted);line-height:1.35}
 .s2-reg{display:flex;flex-direction:column;gap:2px}
 .s2-reg span{font:700 11.500px/1.4 var(--body);letter-spacing:.08em;color:var(--muted)}
 .s2-reg strong{font:700 24px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.02em;font-variant-numeric:tabular-nums;padding:4px 10px;border-radius:9px;background:var(--surface-2);align-self:flex-start;border:1.5px solid var(--line-2)}
-.s2-reg em{font-style:normal;font-size:13.500px;font-weight:700}.s2-reg.grid em{color:var(--grid-ink)}.s2-reg.ac em{color:var(--ac-ink)}
+.s2-reg em{font-style:normal;font-size:13.500px;font-weight:700;color:var(--ink)}
 .s2-meterface+figcaption{margin-top:0}
 /* simple horizontal comparison bars */
 .s2-bars{display:grid;gap:10px;padding:6px 0}
@@ -59,9 +65,9 @@
 /* mock monitoring app */
 .s2-app{border-radius:26px;border:6px solid var(--ink);background:var(--surface);padding:16px 18px 18px;max-width:300px;justify-self:center;width:100%;box-shadow:var(--shadow-m)}
 .s2-app-top{display:flex;justify-content:space-between;align-items:center;font:700 13px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.s2-app-dot{width:10px;height:10px;border-radius:50%;background:var(--bad)}
+.s2-app-dot{width:10px;height:10px;border-radius:50%;background:transparent;box-shadow:inset 0 0 0 2px var(--ink)}
 .s2-app-big{font:720 56px/1.1 var(--head);letter-spacing:-.04em;margin:10px 0 8px}.s2-app-big small{font:600 18px/1 var(--body);color:var(--muted);letter-spacing:0}
 .s2-app-row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14.500px}.s2-app-row span{color:var(--muted)}
-.s2-app-row.warn b{color:var(--bad-ink);background:var(--bad-soft);padding:1px 8px;border-radius:7px;animation:pulse 2.400s ease-in-out infinite}
+.s2-app-row.warn b{color:var(--ink);background:var(--surface-2);box-shadow:inset 0 0 0 1.5px var(--ink);padding:1px 8px;border-radius:7px;animation:pulse 2.400s ease-in-out infinite}
 /* the kit spaces stacked blocks; the "you are here" strip is the one Section 2 block it does not know */
 .lesson-body>.s2-here,.blk>.s2-here{margin-bottom:20px}

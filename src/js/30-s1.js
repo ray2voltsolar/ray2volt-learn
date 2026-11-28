@@ -30,9 +30,9 @@ lab('s1-vi',root=>{
   const h=4+v/24*190,y=238-h;water.setAttribute('y',y);water.setAttribute('height',h);surf.setAttribute('d','M44 '+y+'h122');
   moving.forEach(e=>e.style.transform='translateY('+(-o/100*28)+'px)');
   out(root,'v',v+' V');out(root,'o',o+'%');out(root,'vT',v+' V');const ad=amps>0&&amps<1?2:1;out(root,'aT',fmt(amps,ad)+' A');out(root,'vN',v);out(root,'aN',fmt(amps,ad));
-  $('[data-out=msg]',root).innerHTML=v===0?'<b>No push, no flow.</b> An empty tank cannot move any water, however wide the tap is. Zero volts means zero amps.'
-   :o===0?'<b>Push with no flow.</b> The tank is full but the tap is shut. This is voltage without current: a live wire with the switch off.'
-   :'<b>Push and flow together.</b> More push or a wider tap means more flow. Voltage alone does not fix the current. What is connected matters too.';
+  $('[data-out=msg]',root).innerHTML=v===0?'<b>No voltage, no current.</b> With the tank empty there is no pressure to drive a flow, whatever the tap opening.'
+   :o===0?'<b>Voltage without current.</b> The tank is full, so the pressure is present, but the closed tap breaks the path and nothing flows. This corresponds to a live conductor with the switch open.'
+   :'<b>Voltage and current together.</b> A higher level or a wider opening increases the flow. The current depends on both the voltage and what is connected.';
   place();}
  root.addEventListener('input',upd);upd();
  raf(root,(t,dt)=>{if(!dt||!amps)return;dots.forEach(d=>{d.x=(d.x+amps*55*dt)%span;});ang=(ang+amps*70*dt)%360;wheel.setAttribute('transform','rotate('+ang+' 600 196)');place();});

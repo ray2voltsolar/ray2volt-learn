@@ -22,12 +22,12 @@
   <use href="#eq-inverter" x="318" y="60" width="130" height="130"/>
   <text x="470" y="34" class="d-label">AC out</text>
   <text x="470" y="52" class="d-sub" data-when="gridon:yes">50 waves a second, in step with the grid</text>
-  <text x="470" y="52" class="d-sub tx-bad" style="font-weight:700" data-when="gridon:no">grid lost: the inverter detects it and stops</text>
+  <text x="470" y="52" class="d-sub" style="font-weight:700" data-when="gridon:no">grid lost: the inverter detects it and stops</text>
   <path class="d-axis" d="M470 125h290"/>
   <path data-gridwave class="nofill st-grid" stroke-width="2" stroke-dasharray="5 5" data-when="gridon:yes"/>
   <path data-wave class="nofill st-ac rnd" stroke-width="4"/>
   <g data-when="gridon:yes"><path d="M486 218h22" class="nofill st-ac rnd" stroke-width="4"/><text x="516" y="222" class="d-sub">inverter output</text><path d="M632 218h22" class="nofill st-grid" stroke-width="2" stroke-dasharray="5 5"/><text x="662" y="222" class="d-sub">grid's own wave</text></g>
-  <g data-when="gridon:no"><rect x="330" y="198" width="106" height="26" rx="13" class="fill-bad-soft"/><text x="383" y="216" text-anchor="middle" class="d-sub tx-bad" style="font-weight:700">AC output off</text></g>
+  <g data-when="gridon:no"><rect x="330" y="198" width="106" height="26" rx="13" class="fill-ink"/><text x="383" y="216" text-anchor="middle" class="d-sub tx-inv" style="font-weight:700">AC output off</text></g>
  </svg></div></div>
  <figcaption><span data-when="gridon:yes"><b>The inverter copies the grid's rhythm.</b> It reads the grid's wave and pushes its own output exactly in step with it. That is what “grid-following” means.</span><span data-when="gridon:no"><b>Take away the grid and the inverter goes quiet.</b> It detects that the grid has gone and stops supplying AC within moments. The DC side is still live.</span><span class="fine">Waves are slowed down enormously so you can see them. Shapes are illustrative.</span></figcaption>
 </figure>
@@ -53,9 +53,9 @@
  <div class="fig-stage"><svg data-plot role="img" aria-label="Power from a group of modules at each operating voltage. The curve rises to a peak and then falls steeply."></svg></div>
  <div class="legend"><span><i class="bg-s-sun"></i>Power available at each voltage</span><span><i class="s2-dotkey"></i>Where the inverter is working now</span></div>
  <div class="fig-read">
-  <div class="sun"><span>Voltage</span><strong><span data-out="v">200</span><small>V</small></strong></div>
+  <div><span>Voltage</span><strong><span data-out="v">200</span><small>V</small></strong></div>
   <div><span>Current</span><strong><span data-out="a">10.40</span><small>A</small></strong></div>
-  <div class="ok"><span>Power (V × A)</span><strong><span data-out="p">2,080</span><small>W</small></strong><em data-out="pct">69% of the best available</em></div>
+  <div class="sun"><span>Power (V × A)</span><strong><span data-out="p">2,080</span><small>W</small></strong><em data-out="pct">69% of the best available</em></div>
  </div>
  <figcaption><span data-out="story">Too low a voltage wastes what the panels could give. Too high and the current collapses. The peak is in between.</span><span class="fine">An illustrative curve for one small group of modules, not a product specification.</span></figcaption>
 </figure>

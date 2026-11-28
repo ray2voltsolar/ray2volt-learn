@@ -21,7 +21,7 @@
   <rect x="60" y="146" width="300" height="104" rx="4" class="sc-bld"/><path d="M52 146h316" class="sc-roofline"/>
   <g class="sc-win"><rect x="82" y="170" width="34" height="24" rx="3"/><rect x="126" y="170" width="34" height="24" rx="3"/><rect x="170" y="170" width="34" height="24" rx="3"/><rect x="214" y="170" width="34" height="24" rx="3"/><rect x="290" y="190" width="40" height="60" rx="3"/></g>
   <!-- prepare -->
-  <g class="s3-b" data-at="4"><rect x="596" y="196" width="140" height="54" rx="8" class="nofill st-sun" stroke-width="2.500" stroke-dasharray="7 5"/><text x="666" y="188" text-anchor="middle" class="d-sub" style="font-weight:700">Work zone and storage</text></g>
+  <g class="s3-b" data-at="4"><rect x="596" y="196" width="140" height="54" rx="8" class="nofill st-muted" stroke-width="2.500" stroke-dasharray="7 5"/><text x="666" y="188" text-anchor="middle" class="d-sub" style="font-weight:700">Work zone and storage</text></g>
   <g class="s3-b" data-at="9"><rect x="608" y="222" width="34" height="26" rx="3" class="eq-box" stroke-width="2"/><rect x="646" y="222" width="34" height="26" rx="3" class="eq-box" stroke-width="2"/><rect x="627" y="198" width="34" height="24" rx="3" class="eq-box" stroke-width="2"/><rect x="690" y="214" width="34" height="34" rx="3" class="eq-box" stroke-width="2"/></g>
   <g class="s3-b" data-at="12"><path d="M34 250l14-104M52 250l14-104M38 226h16M41 204h16M44 182h16M47 160h16" class="nofill st-ink rnd" stroke-width="2.500"/></g>
   <!-- structure -->
@@ -41,10 +41,10 @@
   <g class="s3-b" data-at="62"><use href="#eq-inverter" x="382" y="170" width="62" height="62"/><text x="413" y="162" text-anchor="middle" class="d-label">Inverter</text></g>
   <g class="s3-b" data-at="68"><use href="#eq-board" x="490" y="170" width="62" height="62"/><text x="521" y="162" text-anchor="middle" class="d-label">Main board</text></g>
   <!-- complete + inspect -->
-  <g class="s3-b" data-at="90"><rect x="398" y="236" width="30" height="10" rx="3" class="fill-sun"/><rect x="536" y="236" width="30" height="10" rx="3" class="fill-sun"/><rect x="300" y="128" width="24" height="8" rx="3" class="fill-sun"/></g>
-  <g class="s3-b" data-at="95"><circle cx="186" cy="92" r="13" class="fill-ok"/><use href="#i-check" x="177" y="83" width="18" height="18" class="s3-ico inv" stroke-width="3.200"/></g>
-  <g class="s3-b" data-at="97"><circle cx="448" cy="172" r="13" class="fill-ok"/><use href="#i-check" x="439" y="163" width="18" height="18" class="s3-ico inv" stroke-width="3.200"/></g>
-  <g class="s3-b" data-at="99"><circle cx="566" cy="200" r="13" class="fill-ok"/><use href="#i-check" x="557" y="191" width="18" height="18" class="s3-ico inv" stroke-width="3.200"/></g>
+  <g class="s3-b" data-at="90"><rect x="398" y="236" width="30" height="10" rx="3" class="eq-screen"/><rect x="536" y="236" width="30" height="10" rx="3" class="eq-screen"/><rect x="300" y="128" width="24" height="8" rx="3" class="eq-screen"/></g>
+  <g class="s3-b" data-at="95"><circle cx="186" cy="92" r="13" class="fill-ink"/><use href="#i-check" x="177" y="83" width="18" height="18" class="s3-ico inv" stroke-width="3.200"/></g>
+  <g class="s3-b" data-at="97"><circle cx="448" cy="172" r="13" class="fill-ink"/><use href="#i-check" x="439" y="163" width="18" height="18" class="s3-ico inv" stroke-width="3.200"/></g>
+  <g class="s3-b" data-at="99"><circle cx="566" cy="200" r="13" class="fill-ink"/><use href="#i-check" x="557" y="191" width="18" height="18" class="s3-ico inv" stroke-width="3.200"/></g>
  </svg></div></div>
  <div class="s3-phase">
   <div><b>1 · Prepare</b>Access, work zones, materials</div>
@@ -84,8 +84,8 @@
  </div>
  <div class="s3-tasks"></div>
  <div class="fig-read">
-  <div class="ok"><span>Tasks that can proceed</span><strong data-out="go">6</strong></div>
-  <div class="load"><span>Tasks held or waiting</span><strong data-out="stop">0</strong></div>
+  <div><span>Tasks that can proceed</span><strong data-out="go">6</strong></div>
+  <div><span>Tasks held or waiting</span><strong data-out="stop">0</strong></div>
  </div>
  <figcaption><span data-out="msg"></span><span class="fine">A simplified teaching sequence. Real dependencies come from the site execution plan.</span></figcaption>
 </figure>

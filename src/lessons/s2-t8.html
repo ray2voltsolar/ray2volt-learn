@@ -47,7 +47,7 @@
    <rect x="192" y="238" width="384" height="10" rx="3" class="s2-tray"/>
    <path class="wire" d="M200 206v37h366v49" style="stroke-width:4"/><path class="wire" d="M410 206v37" style="stroke-width:4"/>
    <path class="flow dc" d="M200 206v37h366v49"/><path class="flow dc" d="M410 206v37"/>
-   <text x="470" y="232" class="d-sub tx-sun" style="font-weight:700" data-when="layer:dc">cable tray</text>
+   <text x="470" y="232" class="d-sub" style="font-weight:700" data-when="layer:dc">cable tray</text>
   </g>
   <!-- inverter + acdb -->
   <use href="#eq-inverter" x="530" y="288" width="72" height="72"/><text x="566" y="398" text-anchor="middle" class="d-label">Inverter</text>
@@ -55,7 +55,7 @@
   <!-- AC -->
   <g class="s2-l s2-l-ac">
    <path class="wire" d="M602 324h58M728 324h78" style="stroke-width:4"/><path class="flow ac" d="M602 324h58M728 324h78"/>
-   <text x="768" y="308" text-anchor="middle" class="d-sub tx-ac" style="font-weight:700">to main board</text>
+   <text x="768" y="308" text-anchor="middle" class="d-sub" style="font-weight:700">to main board</text>
   </g>
   <!-- earth -->
   <g class="s2-l s2-l-earth">
@@ -105,9 +105,9 @@
 <h2><span class="n">4</span>Earthing: the emergency exit</h2>
 <p>A building has corridors that people use all day, and emergency exits that stay empty until there is a fire. The power cables are the corridors. Earthing is the emergency exit.</p>
 <div class="vs">
- <div class="ac"><h4><span class="unit">⚡</span>Power path</h4><p>Positive and negative on the DC side, phases and neutral on the AC side.</p><p>Carries the plant's output <b>all the time</b>.</p></div>
+ <div class="ac"><h4><span class="unit"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg></span>Power path</h4><p>Positive and negative on the DC side, phases and neutral on the AC side.</p><p>Carries the plant's output <b>all the time</b>.</p></div>
  <div class="vs-mid"><span>VS</span></div>
- <div class="ok" style="--cs:var(--ok-soft);--ci:var(--ok-ink)"><h4><span class="unit">⏚</span>Protective path</h4><p>Bonding joins frames and metal enclosures together. Earthing connects them to the ground.</p><p>Carries real current <b>only in a fault or surge</b>, so a touched metal part does not become deadly.</p></div>
+ <div class="ok"><h4><span class="unit">⏚</span>Protective path</h4><p>Bonding joins frames and metal enclosures together. Earthing connects them to the ground.</p><p>Carries real current <b>only in a fault or surge</b>, so a touched metal part does not become deadly.</p></div>
 </div>
 <div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">A myth to correct politely</span><p>“Unused solar power goes into the earth.” It does not. In normal running, power is used by the loads, exported where allowed, or simply not produced. Earthing is not a drain for surplus energy.</p></div></div>
 <div class="note warn"><svg class="ic"><use href="#i-shield"/></svg><div><span class="note-tag">Safety</span><p>Earth, neutral and the DC positive and negative conductors each have their own job. They are never interchangeable, whatever colour a cable happens to be.</p></div></div>

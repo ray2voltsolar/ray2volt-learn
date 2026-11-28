@@ -10,8 +10,8 @@
 <h2><span class="n">1</span>From an approved list to usable stock</h2>
 <p>Procurement is three hand-offs. At every one, the item description and the quantity must stay traceable back to the list.</p>
 <div class="chain">
- <div class="chain-node"><svg class="ic" style="stroke-width:1.700"><use href="#i-clip"/></svg><b>Confirm the reference</b><span>The authorised list, at its current revision</span></div><i class="chain-link grid"></i>
- <div class="chain-node"><svg class="ic" style="stroke-width:1.700"><use href="#i-calendar"/></svg><b>Order and plan delivery</b><span>Agree what is supplied and how the site will receive it</span></div><i class="chain-link grid"></i>
+ <div class="chain-node"><svg class="ic" style="stroke-width:1.700"><use href="#i-clip"/></svg><b>Confirm the reference</b><span>The authorised list, at its current revision</span></div><i class="chain-link s3-k"></i>
+ <div class="chain-node"><svg class="ic" style="stroke-width:1.700"><use href="#i-calendar"/></svg><b>Order and plan delivery</b><span>Agree what is supplied and how the site will receive it</span></div><i class="chain-link s3-k"></i>
  <div class="chain-node"><svg class="ic" style="stroke-width:1.700"><use href="#i-search"/></svg><b>Receive and reconcile</b><span>Record quantity, identity, condition and any mismatch</span></div>
 </div>
 <p>Delivery dates depend on real supply and on the site being ready. This is a process, not a promise of lead time.</p>
@@ -39,17 +39,17 @@
     <text x="156" y="86" text-anchor="middle" class="d-val">400</text>
     <circle cx="140" cy="104" r="9" class="fill-ink"/><circle cx="206" cy="104" r="9" class="fill-ink"/><circle cx="140" cy="104" r="3.500" class="fill-surface"/><circle cx="206" cy="104" r="3.500" class="fill-surface"/>
    </g>
-   <g data-when="step:checked"><circle cx="634" cy="30" r="14" class="fill-ok-soft st-ok" stroke-width="2"/><use href="#i-search" x="624" y="20" width="20" height="20" class="s3-ico ok" stroke-width="2.400"/></g>
+   <g data-when="step:checked"><circle cx="634" cy="30" r="14" class="fill-surface st-ink" stroke-width="2"/><use href="#i-search" x="624" y="20" width="20" height="20" class="s3-ico ok" stroke-width="2.400"/></g>
   </svg></div>
   <div class="s3-tally" aria-hidden="true" style="margin-top:14px"></div>
  </div>
- <div class="legend"><span><i style="background:var(--sun)"></i>On the way</span><span><i style="background:var(--s-muted)"></i>On site, unchecked</span><span><i class="ok"></i>No damage noted</span><span><i style="background:var(--bad)"></i>Held for review</span></div>
+ <div class="legend"><span><i style="height:10px;background:var(--surface-3);border:1.5px dashed var(--muted)"></i>On the way</span><span><i style="background:var(--s-muted)"></i>On site, unchecked</span><span><i style="background:var(--ink)"></i>No damage noted</span><span><i style="background:var(--bad)"></i>Held for review</span></div>
  <div class="fig-read">
   <div><span>Ordered</span><strong data-out="o">400</strong></div>
   <div><span>Dispatched</span><strong data-out="d">0</strong></div>
   <div><span>Received on site</span><strong data-out="r">0</strong></div>
-  <div class="ok"><span>No damage noted</span><strong data-out="ok">0</strong></div>
-  <div class="load"><span>Held for review</span><strong data-out="h">0</strong></div>
+  <div><span>No damage noted</span><strong data-out="ok">0</strong></div>
+  <div><span>Held for review</span><strong data-out="h">0</strong></div>
  </div>
  <figcaption><span data-out="story"></span><span class="fine">“No damage noted” still passes through the normal acceptance checks. An intact box does not prove what is inside.</span></figcaption>
 </figure>

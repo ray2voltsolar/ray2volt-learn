@@ -53,7 +53,7 @@
  </div>
  <div class="fig-stage"><div class="scroll-x"><svg viewBox="0 0 740 130" role="img" aria-label="Rows of modules. Each row is a string. The rows join on the right and go to the inverter." data-svg></svg></div></div>
  <div class="fig-read">
-  <div class="sun"><span>Voltage</span><strong><span data-out="v">80</span><small>V</small></strong><em data-out="vNote">2 modules × 40 V</em></div>
+  <div><span>Voltage</span><strong><span data-out="v">80</span><small>V</small></strong><em data-out="vNote">2 modules × 40 V</em></div>
   <div><span>Current</span><strong><span data-out="a">10</span><small>A</small></strong><em data-out="aNote">1 string × 10 A</em></div>
   <div class="ok"><span>Power (V × A)</span><strong><span data-out="p">800</span><small>W</small></strong><em data-out="pNote">2 modules × 400 W each</em></div>
  </div>
@@ -98,9 +98,9 @@
   <g data-when="shade:one" class="s2-shadow"><path d="M246 30h100l-14 84h-72z"/><text x="296" y="26" text-anchor="middle" class="d-sub" style="font-weight:700">shadow of a water tank</text></g>
   <use href="#eq-inverter" x="616" y="72" width="112" height="112"/>
   <text x="672" y="62" text-anchor="middle" class="d-sub">Input 1 · Input 2</text>
-  <g data-when="shade:none"><rect x="372" y="106" width="150" height="26" rx="13" class="fill-ok-soft"/><text x="447" y="124" text-anchor="middle" class="d-sub tx-ok" style="font-weight:700">A: full output</text></g>
-  <g data-when="shade:one"><rect x="372" y="106" width="150" height="26" rx="13" class="fill-bad-soft"/><text x="447" y="124" text-anchor="middle" class="d-sub tx-bad" style="font-weight:700">A: whole string reduced</text></g>
-  <rect x="372" y="218" width="150" height="26" rx="13" class="fill-ok-soft"/><text x="447" y="236" text-anchor="middle" class="d-sub tx-ok" style="font-weight:700">B: full output</text>
+  <g data-when="shade:none"><rect x="372" y="106" width="150" height="26" rx="13" class="d-card"/><text x="447" y="124" text-anchor="middle" class="d-sub" style="font-weight:700">A: full output</text></g>
+  <g data-when="shade:one"><rect x="372" y="106" width="150" height="26" rx="13" class="fill-ink"/><text x="447" y="124" text-anchor="middle" class="d-sub tx-inv" style="font-weight:700">A: whole string reduced</text></g>
+  <rect x="372" y="218" width="150" height="26" rx="13" class="d-card"/><text x="447" y="236" text-anchor="middle" class="d-sub" style="font-weight:700">B: full output</text>
  </svg></div></div>
  <figcaption><span data-when="shade:none"><b>Even light, even output.</b> Both strings work at their best point.</span><span data-when="shade:one"><b>One shaded module holds back its whole string.</b> String A can drop by more than one module's share. String B is on a separate inverter input, so it carries on at full output.</span><span class="fine">Illustrative. How much is lost depends on the layout and the equipment. One shaded module does not mean the whole plant stops.</span></figcaption>
 </figure>

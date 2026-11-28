@@ -10,8 +10,8 @@
 <h2><span class="n">1</span>One list, three jobs</h2>
 <p>Think of ordering food for a wedding. “Sweets, one lot” will get you something. “500 laddus, 40 g each, from this shop, delivered Friday” will get you what you wanted. The equipment list does the same job for a solar plant, and three teams rely on it.</p>
 <div class="chain">
- <div class="chain-node"><svg class="ic" style="stroke-width:1.700"><use href="#i-ruler"/></svg><b>Engineering defines</b><span>What is needed and why it suits this site</span></div><i class="chain-link grid"></i>
- <div class="chain-node"><svg class="ic" style="stroke-width:1.700"><use href="#i-clip"/></svg><b>Procurement orders</b><span>What the supplier must provide</span></div><i class="chain-link grid"></i>
+ <div class="chain-node"><svg class="ic" style="stroke-width:1.700"><use href="#i-ruler"/></svg><b>Engineering defines</b><span>What is needed and why it suits this site</span></div><i class="chain-link s3-k"></i>
+ <div class="chain-node"><svg class="ic" style="stroke-width:1.700"><use href="#i-clip"/></svg><b>Procurement orders</b><span>What the supplier must provide</span></div><i class="chain-link s3-k"></i>
  <div class="chain-node"><svg class="ic" style="stroke-width:1.700"><use href="#i-truck"/></svg><b>Receiving compares</b><span>Whether what arrived matches the order</span></div>
 </div>
 <p>You will hear it called a <span class="term" tabindex="0" data-tip="Bill of materials: the items needed to build the plant.">BOM</span>, a <span class="term" tabindex="0" data-tip="Bill of quantities: items with their quantities, often used for pricing.">BOQ</span> or an equipment schedule. The name varies from company to company. Look at what the document contains and what it is used for.</p>
@@ -39,7 +39,7 @@
     <g class="s3-part" data-part="dcdb"><rect x="28" y="148" width="64" height="64" rx="12" class="s3-glow"/><use href="#eq-dcdb" x="32" y="152" width="56" height="56"/></g>
     <g class="s3-part" data-part="inverter"><rect x="136" y="144" width="72" height="72" rx="12" class="s3-glow"/><use href="#eq-inverter" x="140" y="148" width="64" height="64"/></g>
     <g class="s3-part" data-part="acdb"><rect x="252" y="148" width="64" height="64" rx="12" class="s3-glow"/><use href="#eq-acdb" x="256" y="152" width="56" height="56"/></g>
-    <g class="s3-part" data-part="earth"><circle cx="172" cy="232" r="15" class="s3-glow"/><path d="M172 214v10M160 224h24M164 230h16M168 236h8" class="nofill st-ok rnd" stroke-width="2.800"/><path d="M60 208v16h100M284 208v16h-100" class="nofill st-ok rnd" stroke-width="2" stroke-dasharray="4 4"/></g>
+    <g class="s3-part" data-part="earth"><circle cx="172" cy="232" r="15" class="s3-glow"/><path d="M172 214v10M160 224h24M164 230h16M168 236h8" class="nofill st-ink rnd" stroke-width="2.800"/><path d="M60 208v16h100M284 208v16h-100" class="nofill st-muted rnd" stroke-width="2" stroke-dasharray="4 4"/></g>
     <g class="s3-part" data-part="monitor"><rect x="284" y="20" width="62" height="60" rx="10" class="s3-glow"/><rect x="290" y="26" width="50" height="36" rx="6" class="eq-box" stroke-width="2"/><path d="M297 50c4-12 8-12 12-2s8 10 12-2 8-8 12 0" class="nofill st-ac rnd" stroke-width="2.200"/><path d="M305 72h20M315 62v10" class="nofill st-ink rnd" stroke-width="2.200"/></g>
    </svg>
    <h4 data-out="bn"></h4>
@@ -55,11 +55,11 @@
 <h2><span class="n">3</span>How to read one line</h2>
 <p>Every line has five things to check. Read them together. Any one of them on its own can mislead you.</p>
 <div class="s3-anat">
- <div style="--ci:var(--sun-ink)"><em>Description</em><b>PV module</b><span>What the item actually is: module, inverter, mounting member, cable.</span></div>
- <div style="--ci:var(--ac-ink)"><em>Specification / model</em><b>500 Wp · named model</b><span>The agreed type and rating. A look-alike is not automatically equivalent.</span></div>
- <div style="--ci:var(--grid-ink)"><em>Unit</em><b>pcs</b><span>Pieces, sets or metres.</span></div>
- <div style="--ci:var(--load-ink)"><em>Quantity</em><b>400</b><span>An explicit number.</span></div>
- <div style="--ci:var(--ok-ink)"><em>Revision and status</em><b>Rev B · authorised</b><span>Which version is current, and whether purchasing may use it.</span></div>
+ <div><em>Description</em><b>PV module</b><span>What the item actually is: module, inverter, mounting member, cable.</span></div>
+ <div><em>Specification / model</em><b>500 Wp · named model</b><span>The agreed type and rating. A look-alike is not automatically equivalent.</span></div>
+ <div><em>Unit</em><b>pcs</b><span>Pieces, sets or metres.</span></div>
+ <div><em>Quantity</em><b>400</b><span>An explicit number.</span></div>
+ <div><em>Revision and status</em><b>Rev B · authorised</b><span>Which version is current, and whether purchasing may use it.</span></div>
 </div>
 <p>Then look for <b>scope notes</b>: which accessories are included, what is excluded, and which items are still waiting for technical confirmation.</p>
 <div class="eg"><div class="eg-tag">Worked example · 200 kWp case</div><h4>What the module line adds up to</h4>
@@ -78,8 +78,8 @@
  <div class="fig-read">
   <div><span>Modules to buy and mount</span><strong data-out="n">400</strong><em>pieces</em></div>
   <div><span>Rating of each</span><strong><span data-out="wp">500</span><small>Wp</small></strong><em>per module</em></div>
-  <div class="sun"><span>Total on paper</span><strong>200<small>kWp</small></strong><em>identical either way</em></div>
-  <div class="load"><span>Change from the approved list</span><strong data-out="extra">0</strong><em>modules</em></div>
+  <div><span>Total on paper</span><strong>200<small>kWp</small></strong><em>identical either way</em></div>
+  <div><span>Change from the approved list</span><strong data-out="extra">0</strong><em>modules</em></div>
  </div>
  <figcaption><span data-out="note"></span></figcaption>
 </figure>
