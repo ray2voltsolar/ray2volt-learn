@@ -2,13 +2,13 @@
 :root{
  color-scheme:light;
  --bg:#FAF8F3;--surface:#FFFFFF;--surface-2:#F3F0E8;--surface-3:#EBE7DC;
- --ink:#15203A;--ink-2:#39445E;--muted:#667089;--line:#E6E1D5;--line-2:#CFC9BA;
+ --ink:#15203A;--ink-2:#39445E;--muted:#5F6983;--line:#E6E1D5;--line-2:#CFC9BA;
  /* semantic energy colours: used the same way in every diagram */
- --sun:#F59E0B;--sun-ink:#B45309;--sun-soft:#FEF2D0;      /* sunlight + DC */
+ --sun:#F59E0B;--sun-ink:#A84D08;--sun-soft:#FEF2D0;      /* sunlight + DC */
  --ac:#0D9488;--ac-ink:#0F766E;--ac-soft:#D5F2EE;         /* solar AC */
  --grid:#6366F1;--grid-ink:#4F46E5;--grid-soft:#E5E6FE;   /* the grid */
  --load:#E0457B;--load-ink:#BE2C61;--load-soft:#FCE3EC;   /* what the business uses */
- --ok:#16A34A;--ok-ink:#15803D;--ok-soft:#DCF5E3;
+ --ok:#16A34A;--ok-ink:#166534;--ok-soft:#DCF5E3;
  --bad:#DC2626;--bad-ink:#B91C1C;--bad-soft:#FDE3E3;
  --brand:#F59E0B;--brand-2:#F97316;
  /* chart series colours (validated for colour-blind separation) */
@@ -39,7 +39,7 @@
 *,*:before,*:after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-h1,h2,h3,h4{font-family:var(--head);font-optical-sizing:auto;margin:0;line-height:1.2;letter-spacing:-.02em;font-weight:680;text-wrap:balance}
+h1,h2,h3,h4{font-family:var(--head);font-optical-sizing:auto;margin:0;line-height:1.2;letter-spacing:-.02em;font-weight:680;text-wrap:balance;overflow-wrap:break-word}
 p{margin:0 0 16px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin-bottom:6px}
 a{color:inherit;text-underline-offset:3px}
 b,strong{font-weight:700}
@@ -161,7 +161,7 @@ svg text{font-family:var(--body);fill:var(--ink)}
 .side-select select:hover{border-color:var(--ink)}
 .side-progress{display:flex;align-items:center;gap:12px;margin:0 2px 14px;font-size:13px;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
 .topic-list{display:flex;flex-direction:column;gap:2px}
-.topic-link{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;padding:9px 12px;border-radius:12px;text-decoration:none;font-size:15.5px;line-height:1.35;color:var(--ink-2);transition:background .15s}
+.topic-link{display:grid;grid-template-columns:26px minmax(0,1fr);overflow-wrap:anywhere;gap:10px;align-items:start;padding:9px 12px;border-radius:12px;text-decoration:none;font-size:15.5px;line-height:1.35;color:var(--ink-2);transition:background .15s}
 .topic-link:hover{background:var(--surface-2)}
 .topic-link[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:700}
 .topic-link small{display:block;font-size:12.5px;color:var(--muted)}
@@ -222,7 +222,9 @@ svg text{font-family:var(--body);fill:var(--ink)}
 }
 @media(max-width:420px){.soon{grid-template-columns:1fr}.top-progress span{display:none}.top-progress{padding:5px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}}
-@media print{.top,.side,.lesson-foot,.site-foot,.fig-tools,.toast,.skip{display:none!important}.reader{display:block}body{background:#fff}}
+@media print{.top,.side,.lesson-foot,.site-foot,.fig-tools,.toast,.skip{display:none!important}.reader{display:block}body{background:#fff}
+ :root[data-theme]{color-scheme:light;--bg:#fff;--surface:#fff;--surface-2:#F3F0E8;--surface-3:#EBE7DC;--ink:#15203A;--ink-2:#39445E;--muted:#5F6983;--line:#E6E1D5;--line-2:#CFC9BA;--sun-ink:#A84D08;--ac-ink:#0F766E;--grid-ink:#4F46E5;--load-ink:#BE2C61;--ok-ink:#166534;--bad-ink:#B91C1C}
+ .bigidea,.blk>h2 .n,.btn.primary{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 /* ============ GLOSSARY ============ */
 .top-link{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:700;font-size:14.5px;color:var(--ink-2)}.top-link:hover{background:var(--surface-2);color:var(--ink)}.top-link .ic{width:18px;height:18px}
 .glossary{padding-top:40px;padding-bottom:80px;max-width:1100px}
@@ -237,3 +239,9 @@ a.gitem:hover{transform:translateY(-2px);border-color:var(--sun);box-shadow:var(
 .gitem b{font:680 18px/1.25 var(--head);letter-spacing:-.015em}.gitem p{margin:0;font-size:15.5px;line-height:1.5;color:var(--ink-2)}
 .gitem span{margin-top:auto;padding-top:6px;font-size:13px;font-weight:700;color:var(--sun-ink);display:flex;align-items:center;gap:6px}.gitem span .ic{width:15px;height:15px}
 @media(max-width:700px){.top-link span{display:none}.top-link{padding:8px}.glist{grid-template-columns:1fr}}
+/* ============ AUDIT FIXES ============ */
+.topic-link:focus-visible{outline-offset:-3px}
+.topic-link[aria-current=page] small{color:inherit;opacity:.8}
+:root:not([data-theme=dark]) .hl{background-image:linear-gradient(100deg,#D97706,#EA580C)}
+[data-theme=dark] .foot-next .foot-dir,[data-theme=dark] .topic-link[aria-current=page]:not(.is-done) .tdot{color:#92400E;border-color:#92400E}
+[data-theme=dark] .opt.right .opt-k,[data-theme=dark] .opt.wrong .opt-k,[data-theme=dark] .topic-link.is-done .tdot{color:var(--bg)}

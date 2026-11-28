@@ -65,8 +65,8 @@
   </g>
   <!-- data -->
   <g class="s2-l s2-l-data">
-   <path d="M596 292C610 220 640 170 690 136" class="nofill st-grid rnd s2-dataline" stroke-width="3"/>
-   <rect x="662" y="52" width="132" height="84" rx="14" class="d-card"/><path d="M682 116l18-22 16 12 20-28 20 18" class="nofill st-grid rnd" stroke-width="3"/><text x="728" y="76" text-anchor="middle" class="d-sub" style="font-weight:700">Monitoring app</text>
+   <path d="M596 292C610 220 640 170 690 136" class="nofill st-muted rnd s2-dataline" stroke-width="3"/>
+   <rect x="662" y="52" width="132" height="84" rx="14" class="d-card"/><path d="M682 116l18-22 16 12 20-28 20 18" class="nofill st-ac rnd" stroke-width="3"/><text x="728" y="76" text-anchor="middle" class="d-sub" style="font-weight:700">Monitoring app</text>
   </g>
  </svg></div></div>
  <figcaption>
@@ -74,7 +74,7 @@
   <span data-when="layer:structure"><b>Structure: it carries the weight and fights the wind.</b> Rails, legs, clamps and bases work as one system and pass every force down into the roof. The right design depends on the roof type, wind at the site, corrosion and the module maker's requirements.</span>
   <span data-when="layer:dc"><b>DC cables: from the modules to the inverter.</b> They live outdoors in sun and rain for decades, so they must suit both the electrical and the weather conditions. Trays and conduits keep them supported and out of harm's way.</span>
   <span data-when="layer:ac"><b>AC cables: from the inverter onward.</b> They carry the inverter's output to the ACDB and then to the connection point in the building.</span>
-  <span data-when="layer:earth"><b>Earthing: the safety path.</b> Frames, structures and metal enclosures are bonded together and connected to earth. In normal running this path carries no power. It is there for faults and surges.</span>
+  <span data-when="layer:earth"><b>Earthing: the safety path.</b> Frames, structures and metal enclosures are bonded together and connected to earth. In normal running this path carries none of the plant's output. It is there for faults and surges.</span>
   <span data-when="layer:data"><b>Data: information, not power.</b> A communication link sends readings and status to the monitoring system. If it drops, the screen goes stale. The plant itself keeps producing.</span>
   <span class="fine">A teaching sketch, not a structural or wiring design.</span></figcaption>
 </figure>
@@ -97,7 +97,7 @@
  <div class="tile sun"><span class="tile-ic"><svg class="ic"><use href="#i-dc"/></svg></span><h4>DC cables and connectors</h4><p>Link the module groups to the inverter through the DC equipment. Rated for DC and for life outdoors.</p></div>
  <div class="tile ac"><span class="tile-ic"><svg class="ic"><use href="#i-wave"/></svg></span><h4>AC cables and feeders</h4><p>Carry the inverter's output to the ACDB and the site connection, and serve the load and grid circuits.</p></div>
  <div class="tile"><span class="tile-ic"><svg class="ic"><use href="#i-cable"/></svg></span><h4>Cable management</h4><p>Trays, conduits and ties. They support and route the cables and protect them from sun, sharp edges and feet.</p></div>
- <div class="tile grid"><span class="tile-ic"><svg class="ic"><use href="#i-chart"/></svg></span><h4>Data cables</h4><p>Carry measurements and status to the monitoring system. A data cable is never a power cable.</p></div>
+ <div class="tile"><span class="tile-ic"><svg class="ic"><use href="#i-chart"/></svg></span><h4>Data cables</h4><p>Carry measurements and status to the monitoring system. A data cable is never a power cable.</p></div>
 </div>
 </section>
 
@@ -107,7 +107,7 @@
 <div class="vs">
  <div class="ac"><h4><span class="unit">⚡</span>Power path</h4><p>Positive and negative on the DC side, phases and neutral on the AC side.</p><p>Carries the plant's output <b>all the time</b>.</p></div>
  <div class="vs-mid"><span>VS</span></div>
- <div class="ok" style="--cs:var(--ok-soft);--ci:var(--ok-ink)"><h4><span class="unit">⏚</span>Protective path</h4><p>Bonding joins frames and metal enclosures together. Earthing connects them to the ground.</p><p>Carries current <b>only in a fault or surge</b>, so a touched metal part does not become deadly.</p></div>
+ <div class="ok" style="--cs:var(--ok-soft);--ci:var(--ok-ink)"><h4><span class="unit">⏚</span>Protective path</h4><p>Bonding joins frames and metal enclosures together. Earthing connects them to the ground.</p><p>Carries real current <b>only in a fault or surge</b>, so a touched metal part does not become deadly.</p></div>
 </div>
 <div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">A myth to correct politely</span><p>“Unused solar power goes into the earth.” It does not. In normal running, power is used by the loads, exported where allowed, or simply not produced. Earthing is not a drain for surplus energy.</p></div></div>
 <div class="note warn"><svg class="ic"><use href="#i-shield"/></svg><div><span class="note-tag">Safety</span><p>Earth, neutral and the DC positive and negative conductors each have their own job. They are never interchangeable, whatever colour a cable happens to be.</p></div></div>
@@ -127,12 +127,12 @@
 <div class="quiz" data-quiz>
  <div class="q"><p class="q-text">During normal operation, what does the earthing system do with surplus solar power?</p>
   <button class="opt">It sends the surplus into the ground</button>
-  <button class="opt" data-correct>Nothing. Earthing carries current only during faults and surges</button>
+  <button class="opt" data-correct>Nothing. Earthing is there for faults and surges, not for surplus power</button>
   <button class="opt">It stores the surplus for the evening</button>
   <p class="q-why">Surplus power is used, exported where allowed, or not produced. The protective earth is part of the fault and surge protection, not a destination for energy.</p></div>
  <div class="q"><p class="q-text">On a site visit you see that the planned number of panels fits on the roof. What have you established?</p>
-  <button class="opt">The roof is structurally suitable</button>
   <button class="opt" data-correct>Only that there is space. Strength, wind and fixing still need assessment</button>
+  <button class="opt">The roof is structurally suitable</button>
   <button class="opt">The plant is feasible and can be quoted as final</button>
   <p class="q-why">Space is one input. The structure has to pass weight and wind forces into the roof safely, and that needs a proper assessment.</p></div>
  <div class="q"><p class="q-text">The data cable to the inverter is damaged. What is the most likely effect?</p>

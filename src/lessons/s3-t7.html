@@ -1,6 +1,6 @@
 <div data-lab="s3-strip" data-stage="6"></div>
 
-<p class="lede">The panels are up, the cables are in and the crew has packed its tools. The customer thinks it is finished. In fact the plant has not yet produced one permitted unit. Commissioning is the step that turns “built” into “allowed to run”.</p>
+<p class="lede">The panels are up, the cables are in and the crew has packed its tools. The customer thinks it is finished. But nobody has yet shown that the plant is checked and allowed to run. Commissioning is the step that turns “built” into “allowed to run”.</p>
 
 <div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p>A plant is ready when the <b>records say so</b>. Panels on the roof do not prove it, and neither does a number on an app.</p></div>
 
@@ -8,7 +8,7 @@
 
 <section class="blk">
 <h2><span class="n">1</span>Three milestones, three proofs</h2>
-<p>A new vehicle leaves the factory fully assembled. It still has to pass inspection and be registered, and only then are the keys handed to you. Three moments, usually on three different days.</p>
+<p>Think of a new lift in an office building. First it is installed. Then it is tested and cleared for use. Only after that is it handed over to the building’s staff, with its records and keys. Three moments, often on three different days.</p>
 <div class="chain">
  <div class="chain-node"><svg class="ic" style="stroke-width:1.700"><use href="#i-wrench"/></svg><b>Installed</b><span>Physical work has reached its milestone</span></div><i class="chain-link grid"></i>
  <div class="chain-node is-on"><svg class="ic" style="stroke-width:1.700"><use href="#i-gauge"/></svg><b>Checked and permitted</b><span>Tests and permission support operation</span></div><i class="chain-link grid"></i>
@@ -37,7 +37,7 @@
   <g transform="translate(244 104) skewX(-24)"><rect width="44" height="30" rx="2" class="eq-pv"/><path d="M14.700 0v30M29.300 0v30M0 15h44" class="eq-pvline"/></g>
   <path class="wire" d="M292 134h79v61h11"/><path class="wire" d="M444 195h66M572 195h76"/><path class="wire" d="M477 195v77H220v-32"/>
   <path class="flow dc" d="M292 134h79v61h11"/><path class="flow ac" d="M444 195h66M572 195h76"/><path class="flow load" d="M477 195v77H220v-32"/>
-  <use href="#eq-inverter" x="382" y="164" width="62" height="62"/><text x="413" y="156" text-anchor="middle" class="d-label">Inverter</text>
+  <use href="#eq-inverter" x="382" y="164" width="62" height="62"/><circle cx="413" cy="204.3" r="3.2" class="s3-ledoff"/><text x="413" y="156" text-anchor="middle" class="d-label">Inverter</text>
   <use href="#eq-meter" x="510" y="164" width="62" height="62"/><text x="541" y="156" text-anchor="middle" class="d-label">Net meter</text>
   <use href="#eq-tower" x="646" y="136" width="72" height="94"/><text x="682" y="128" text-anchor="middle" class="d-label">Grid</text>
  </svg></div></div>
@@ -48,7 +48,7 @@
   <button type="button" class="s3-check" aria-pressed="false"><span class="box"><svg class="ic"><use href="#i-check"/></svg></span><span><b>Monitoring and first readings recorded</b><small>Live data from the correct site, with units, date, time and operating conditions. Everyone agrees what the dashboard actually measures.</small></span></button>
   <button type="button" class="s3-check" aria-pressed="false"><span class="box"><svg class="ic"><use href="#i-check"/></svg></span><span><b>Outstanding issues assessed</b><small>Open items have owners and follow-ups. The technical team has confirmed that nothing blocking operation remains.</small></span></button>
  </div>
- <figcaption><b>Try ticking only the first box.</b> You get the exact situation of our 200 kWp case: installation complete, tests done, and still no permission to run.<span class="fine">You are tracking evidence here, not performing tests. Commissioning tests are carried out only by the qualified technical team.</span></figcaption>
+ <figcaption><b>Try ticking everything except the permission.</b> The plant still stays off. That is our 200 kWp case: the permission for operation is pending, so the plant waits however complete the rest is.<span class="fine">You are tracking evidence here, not performing tests. Commissioning tests are carried out only by the qualified technical team.</span></figcaption>
 </figure>
 
 <div class="eg"><div class="eg-tag">200 kWp teaching case</div><h4>Finished, and waiting</h4>
@@ -83,13 +83,13 @@
 <div class="quiz" data-quiz>
  <div class="q"><p class="q-text">Installation is complete but the permission for operation is still pending. Can the plant start?</p>
   <button class="opt">Yes. Installation is the last step.</button>
-  <button class="opt" data-correct>No. Operation stays on hold until the permission and technical readiness are confirmed.</button>
   <button class="opt">Yes, if it is only for a demonstration to the customer.</button>
+  <button class="opt" data-correct>No. Operation stays on hold until the permission and technical readiness are confirmed.</button>
   <p class="q-why">Finishing the installation does not release operation. The permission is its own dependency with its own evidence.</p></div>
  <div class="q"><p class="q-text">The monitoring screen is green, but the technical team lists an unresolved issue as blocking operation. Which one wins?</p>
+  <button class="opt" data-correct>The technical team’s documented assessment. The issue must be resolved first.</button>
   <button class="opt">The green screen. The plant is clearly working.</button>
   <button class="opt">Whichever the customer prefers.</button>
-  <button class="opt" data-correct>The technical team’s documented assessment. The issue must be resolved first.</button>
   <p class="q-why">A dashboard colour cannot replace the required technical evidence. Follow the qualified team’s assessment and the project’s operating permissions.</p></div>
  <div class="q"><p class="q-text">During a trial, a 200 kWp plant shows 50 kW at 10:20 on a hazy morning. What can you conclude?</p>
   <button class="opt">The plant has failed. It should show 200 kW.</button>

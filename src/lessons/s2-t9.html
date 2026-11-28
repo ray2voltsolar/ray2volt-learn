@@ -18,14 +18,14 @@
  </div></div>
  <div class="fig-controls">
   <label class="slider"><span class="slider-top"><span>Module temperature</span><output data-out="heatT">Cool</output></span><input type="range" min="0" max="10" step="1" value="0" data-in="heat"><span class="slider-ends"><span>cool</span><span>very hot</span></span></label>
-  <label class="slider grid"><span class="slider-top"><span>Dust on the glass</span><output data-out="dustT">Just cleaned</output></span><input type="range" min="0" max="10" step="1" value="0" data-in="dust"><span class="slider-ends"><span>clean</span><span>very dusty</span></span></label>
+  <label class="slider"><span class="slider-top"><span>Dust on the glass</span><output data-out="dustT">Just cleaned</output></span><input type="range" min="0" max="10" step="1" value="0" data-in="dust"><span class="slider-ends"><span>clean</span><span>very dusty</span></span></label>
  </div>
  <div class="fig-controls" style="display:flex;flex-wrap:wrap;gap:8px;padding-top:6px"><button class="tog" type="button" data-tog="shade" aria-pressed="false"><svg class="ic"><use href="#i-home"/></svg>Morning shade from a parapet wall</button></div>
  <div class="fig-stage"><svg data-plot role="img" aria-label="Plant output through the day. A dashed reference line shows a perfect day. The filled area shows output under the chosen conditions."></svg></div>
  <div class="legend"><span><i class="bg-s-muted"></i>A perfect day</span><span><i class="bg-s-ac"></i>Today</span></div>
  <div class="fig-read">
   <div class="ac"><span>Highest output today</span><strong><span data-out="peak">150</span><small>kW</small></strong></div>
-  <div class="sun"><span>Energy today</span><strong><span data-out="kwh">0</span><small>kWh</small></strong><em>the area under the curve</em></div>
+  <div class="ac"><span>Energy today</span><strong><span data-out="kwh">0</span><small>kWh</small></strong><em>the area under the curve</em></div>
   <div><span>Compared with a perfect day</span><strong><span data-out="pct">100</span><small>%</small></strong><em data-out="pctNote">Nothing is holding it back</em></div>
  </div>
  <figcaption><span data-out="story"><b>A perfect day.</b> Output rises with the sun, peaks around midday and falls away in the afternoon.</span><span class="fine">Illustrative shapes and sizes for a 200 kWp plant. Not a forecast or a guaranteed yield.</span></figcaption>
@@ -44,10 +44,10 @@
 </div>
 <h3>After the light arrives</h3>
 <div class="tiles t4">
- <div class="tile load"><span class="tile-ic"><svg class="ic"><use href="#i-temp"/></svg></span><h4>Module heat</h4><p>Hotter cells give less power in the same light.</p></div>
- <div class="tile load"><span class="tile-ic"><svg class="ic"><use href="#i-drop"/></svg></span><h4>Dirt</h4><p>Dust, soot and bird droppings block light until cleaned off.</p></div>
- <div class="tile load"><span class="tile-ic"><svg class="ic"><use href="#i-cable"/></svg></span><h4>Electrical losses</h4><p>Cables, connections, mismatched modules and DC-to-AC conversion.</p></div>
- <div class="tile load"><span class="tile-ic"><svg class="ic"><use href="#i-sliders"/></svg></span><h4>Limits and outages</h4><p>Inverter limits, export limits, breakdowns and grid failures.</p></div>
+ <div class="tile"><span class="tile-ic"><svg class="ic"><use href="#i-temp"/></svg></span><h4>Module heat</h4><p>Hotter cells give less power in the same light.</p></div>
+ <div class="tile"><span class="tile-ic"><svg class="ic"><use href="#i-drop"/></svg></span><h4>Dirt</h4><p>Dust, soot and bird droppings block light until cleaned off.</p></div>
+ <div class="tile"><span class="tile-ic"><svg class="ic"><use href="#i-cable"/></svg></span><h4>Electrical losses</h4><p>Cables, connections, mismatched modules and DC-to-AC conversion.</p></div>
+ <div class="tile"><span class="tile-ic"><svg class="ic"><use href="#i-sliders"/></svg></span><h4>Limits and outages</h4><p>Inverter limits, export limits, breakdowns and grid failures.</p></div>
 </div>
 </section>
 
@@ -79,7 +79,7 @@
  <header class="fig-head"><div><p class="eyebrow">Lab</p><h3>Two losses in a row</h3></div></header>
  <div class="fig-controls">
   <label class="slider"><span class="slider-top"><span>First loss</span><output data-out="aT">5%</output></span><input type="range" min="0" max="20" step="1" value="5" data-in="a"></label>
-  <label class="slider grid"><span class="slider-top"><span>Second loss</span><output data-out="bT">2%</output></span><input type="range" min="0" max="20" step="1" value="2" data-in="b"></label>
+  <label class="slider"><span class="slider-top"><span>Second loss</span><output data-out="bT">2%</output></span><input type="range" min="0" max="20" step="1" value="2" data-in="b"></label>
  </div>
  <div class="fig-stage"><div class="s2-bars">
   <div class="s2-barrow"><span>Start</span><div class="s2-track"><i class="sun" style="width:100%">100 kWh</i></div></div>
@@ -106,8 +106,8 @@
 <div class="quiz" data-quiz>
  <div class="q"><p class="q-text">It is a very hot, clear afternoon in May. Why might the plant produce less than its nameplate rating?</p>
   <button class="opt">It cannot. Hot sun always gives the most power</button>
-  <button class="opt" data-correct>Hot cells give less power in the same light, and there are always some losses and limits</button>
   <button class="opt">Solar panels stop working above room temperature</button>
+  <button class="opt" data-correct>Hot cells give less power in the same light, and there are always some losses and limits</button>
   <p class="q-why">Output depends on light at the modules, cell temperature, losses and operating limits. Higher cell temperature generally lowers the power of crystalline-silicon modules.</p></div>
  <div class="q"><p class="q-text">The day's curve rises normally, then runs perfectly flat for two hours around noon, then falls normally. What is the most likely explanation?</p>
   <button class="opt">Dust on the panels</button>
@@ -115,8 +115,8 @@
   <button class="opt">A power cut</button>
   <p class="q-why">Dust lowers the whole curve. A power cut leaves a hole down to zero. A flat top means output is being held at a ceiling.</p></div>
  <div class="q"><p class="q-text">100 kWh passes through a stage that loses 5%, then a stage that loses 2%. How much is left?</p>
-  <button class="opt">93.0 kWh</button>
   <button class="opt" data-correct>93.1 kWh</button>
+  <button class="opt">93.0 kWh</button>
   <button class="opt">90.0 kWh</button>
   <p class="q-why">100 × 0.95 = 95. Then 95 × 0.98 = 93.1. The second loss applies to what is left, so the answer is slightly better than subtracting 7%.</p></div>
 </div>

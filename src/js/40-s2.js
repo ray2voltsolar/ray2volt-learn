@@ -42,13 +42,14 @@ lab('s2-plant',root=>{
 lab('s2-strings',root=>{
  const svg=$('[data-svg]',root),MV=40,MA=10;
  function draw(){
-  const {n,s}=vals(root),W=740,H=300,mw=62,mh=40,gap=22,x0=36,rowH=66,y0=H/2-(s*rowH)/2+rowH/2,busX=x0+6*(mw+gap)+6;
-  svg.replaceChildren();
+  /* the drawing grows with the number of strings, so one string does not float in empty space */
+  const {n,s}=vals(root),W=740,rowH=66,H=Math.max(130,s*rowH+50),mw=62,mh=40,gap=22,x0=36,y0=H/2-(s*rowH)/2+rowH/2,busX=x0+6*(mw+gap)+6;
+  svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.replaceChildren();
   for(let r=0;r<s;r++){const y=y0+r*rowH,end=x0+n*(mw+gap)-gap;
    svgEl('path',{class:'wire',d:'M'+(x0-16)+' '+y+'H'+busX,style:'stroke-width:4'},svg);svgEl('path',{class:'flow dc',d:'M'+(x0-16)+' '+y+'H'+busX},svg);
    for(let i=0;i<n;i++){const x=x0+i*(mw+gap),g=svgEl('g',{transform:'translate('+x+' '+(y-mh/2)+')'},svg);
     svgEl('rect',{width:mw,height:mh,rx:4,class:'eq-pv'},g);svgEl('path',{d:'M'+mw/3+' 0v'+mh+'M'+mw*2/3+' 0v'+mh+'M0 '+mh/2+'h'+mw,class:'eq-pvline'},g);
-    svgEl('text',{x:x+mw/2,y:y+mh/2+15,'text-anchor':'middle',class:'d-tick'},svg).textContent=(i?'':'')+(i+1)*MV+' V';}
+    svgEl('text',{x:x+mw/2,y:y+mh/2+15,'text-anchor':'middle',class:'d-tick'},svg).textContent=(i+1)*MV+' V';}
    svgEl('text',{x:busX-10,y:y-9,'text-anchor':'end',class:'d-tick',style:'font-weight:700'},svg).textContent=MA+' A';}
   if(s>1)svgEl('path',{class:'wire',d:'M'+busX+' '+y0+'V'+(y0+(s-1)*rowH),style:'stroke-width:6'},svg);
   const my=y0+(s-1)*rowH/2;
@@ -100,8 +101,10 @@ lab('s2-mppt',root=>{
  }
  const setV=v=>{slider.value=v;slider.dispatchEvent(new Event('input',{bubbles:true}));};
  root.addEventListener('input',e=>{if(e.isTrusted&&root.dataset.auto==='true')btn.click();mark();});
- root.addEventListener('seg',replot);
- root.addEventListener('tog',()=>{if(R2V.reduce.matches&&root.dataset.auto==='true')setV(best());});
+ /* with reduced motion the tracker jumps straight to the peak instead of climbing */
+ const jump=()=>{if(R2V.reduce.matches&&root.dataset.auto==='true')setV(best());};
+ root.addEventListener('seg',()=>{replot();jump();});
+ root.addEventListener('tog',jump);
  let acc=0,dir=1;
  replot();
  raf(root,(t,dt)=>{if(root.dataset.auto!=='true'||!dt)return;acc+=dt;if(acc<.07)return;acc=0;

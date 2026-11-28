@@ -81,7 +81,7 @@ lab('s1-kwp',root=>{
  const roof=$('[data-el=roof]',root),cells=[];for(let i=0;i<500;i++){const c=document.createElement('i');roof.append(c);cells.push(c);}
  function upd(){const n=vals(root).n,wp=Number(root.dataset.wp||600),total=n*wp;
   cells.forEach((c,i)=>c.classList.toggle('on',i<n));
-  out(root,'n',n);out(root,'kwp',fmt(total/1000,1));out(root,'eq',n+' × '+wp+' Wp');out(root,'wp','= '+total.toLocaleString('en-US')+' Wp ÷ 1,000');}
+  out(root,'n',n);out(root,'kwp',fmt(total/1000,1));out(root,'eq',n+' × '+wp+' Wp');out(root,'wp','= '+fmt(total)+' Wp ÷ 1,000');}
  root.addEventListener('input',upd);root.addEventListener('seg',upd);upd();
 });
 

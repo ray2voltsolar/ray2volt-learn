@@ -2,7 +2,7 @@
 
 <div class="s2-here" data-lab="s2-here" data-on="inverter,meter" data-label="Where the measuring happens"></div>
 
-<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p>Nothing measures “what the business used” directly. You get it by combining three readings: <b>generation</b>, <b>export</b> and <b>import</b>.</p></div>
+<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p>In a typical plant, no single meter measures “what the business used”. You get it by combining three readings: <b>generation</b>, <b>export</b> and <b>import</b>.</p></div>
 
 <div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>After this lesson you can</b><p>Say what the inverter app, a generation meter and the net meter each measure, and calculate on-site solar use and total consumption from one day's readings.</p></div></div>
 
@@ -52,11 +52,11 @@
 <div class="formula"><div class="formula-main"><span class="f load">Total consumption</span>=<span class="f ac">Solar used on site</span>+<span class="f grid">Import</span></div></div>
 
 <figure class="fig" data-lab="s2-energy">
- <header class="fig-head"><div><p class="eyebrow">Lab</p><h3>One day's readings</h3><p class="sub">Change the three readings. Everything else is calculated.</p></div></header>
+ <header class="fig-head"><div><p class="eyebrow">Lab</p><h3>One day's readings</h3><p class="sub">Set the solar generation and how much each net meter register went up today. Everything else is calculated.</p></div></header>
  <div class="fig-controls">
   <label class="slider ac"><span class="slider-top"><span>Solar generation</span><output data-out="genT">600 kWh</output></span><input type="range" min="0" max="1000" step="10" value="600" data-in="gen"></label>
-  <label class="slider ac"><span class="slider-top"><span>Export register increase</span><output data-out="expT">150 kWh</output></span><input type="range" min="0" max="1000" step="10" value="150" data-in="exp"></label>
-  <label class="slider grid"><span class="slider-top"><span>Import register increase</span><output data-out="impT">250 kWh</output></span><input type="range" min="0" max="600" step="10" value="250" data-in="imp"></label>
+  <label class="slider ac"><span class="slider-top"><span>Export at meter</span><output data-out="expT">150 kWh</output></span><input type="range" min="0" max="1000" step="10" value="150" data-in="exp"></label>
+  <label class="slider grid"><span class="slider-top"><span>Import at meter</span><output data-out="impT">250 kWh</output></span><input type="range" min="0" max="600" step="10" value="250" data-in="imp"></label>
  </div>
  <div class="fig-stage"><div class="s2-bars">
   <div class="s2-barrow"><span>Energy came from</span><div class="s2-track"><i class="ac" data-bar="gen">Solar 600</i><i class="grid" data-bar="imp">Grid 250</i></div></div>
@@ -66,7 +66,7 @@
  <div class="fig-read">
   <div class="ac"><span>Solar used on site</span><strong><span data-out="self">450</span><small>kWh</small></strong><em data-out="selfNote">600 − 150</em></div>
   <div class="load"><span>Total consumption</span><strong><span data-out="use">700</span><small>kWh</small></strong><em data-out="useNote">450 + 250</em></div>
-  <div><span>Solar used on site</span><strong><span data-out="share">75</span><small>%</small></strong><em>of what the plant generated</em></div>
+  <div><span>Share used on site</span><strong><span data-out="share">75</span><small>%</small></strong><em>of what the plant generated</em></div>
  </div>
  <figcaption><span data-out="story"><b>Check both sides:</b> 600 + 250 = 850 came in. 700 + 150 = 850 went out. It balances.</span><span class="fine">Same day, same boundaries, no battery or other generator, losses ignored. This is an energy balance in kWh. It is not a savings calculation.</span></figcaption>
 </figure>
@@ -76,10 +76,10 @@
 <h2><span class="n">3</span>Before you compare two screens</h2>
 <p>Most “the numbers do not match” complaints disappear once you check four things.</p>
 <div class="tiles t4">
- <div class="tile sun"><span class="tile-big">1</span><h4>The unit</h4><p><b>kW</b> is power now. <b>kWh</b> is energy over time. Never compare one with the other.</p></div>
- <div class="tile ac"><span class="tile-big">2</span><h4>The period</h4><p>Today, this month and lifetime are different totals. Match the start and end.</p></div>
- <div class="tile grid"><span class="tile-big">3</span><h4>The timestamp</h4><p>When was the screen last updated? Old data looks exactly like bad news.</p></div>
- <div class="tile load"><span class="tile-big">4</span><h4>The boundary</h4><p>Different measuring points, meter multipliers and losses give different numbers.</p></div>
+ <div class="tile"><span class="tile-big">1</span><h4>The unit</h4><p><b>kW</b> is power now. <b>kWh</b> is energy over time. Never compare one with the other.</p></div>
+ <div class="tile"><span class="tile-big">2</span><h4>The period</h4><p>Today, this month and lifetime are different totals. Match the start and end.</p></div>
+ <div class="tile"><span class="tile-big">3</span><h4>The timestamp</h4><p>When was the screen last updated? Old data looks exactly like bad news.</p></div>
+ <div class="tile"><span class="tile-big">4</span><h4>The boundary</h4><p>Different measuring points, meter multipliers and losses give different numbers.</p></div>
 </div>
 
 <div class="cols2">

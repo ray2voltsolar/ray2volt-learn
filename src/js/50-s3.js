@@ -40,7 +40,7 @@ lab('s3-strip',root=>{
  root.classList.add('s3-strip');
  root.innerHTML='<span class="s3-strip-cap">The EPC journey · stage '+n+' of '+ST.length+'</span><nav class="s3-strip-row" aria-label="EPC journey stages">'+
   ST.map((s,i)=>{const k=i+1,cls=k<n?' is-past':k===n?' is-now':'';
-   return (i?'<i class="s3-ln'+(k<=n?' is-past':'')+'"></i>':'')+'<a class="s3-st'+cls+'" href="#s3-t'+s.les+'" title="Stage '+k+': '+esc(s.t)+'"'+(k===n?' aria-current="step"':'')+'>'+(k===n?icon(s.ic)+'<span class="l">'+k+' · '+esc(s.t)+'</span><span class="s">'+k+' · '+esc(s.sh)+'</span>':'<span>'+k+'</span>')+'</a>';}).join('')+'</nav>';
+   return (i?'<i class="s3-ln'+(k<=n?' is-past':'')+'"></i>':'')+'<a class="s3-st'+cls+'" href="#s3-t'+s.les+'" title="Stage '+k+': '+esc(s.t)+'" aria-label="Stage '+k+': '+esc(s.t)+(k===n?' (this lesson)':' (lesson 3.'+s.les+')')+'"'+(k===n?' aria-current="step"':'')+'>'+(k===n?icon(s.ic)+'<span class="l">'+k+' · '+esc(s.t)+'</span><span class="s">'+k+' · '+esc(s.sh)+'</span>':'<span>'+k+'</span>')+'</a>';}).join('')+'</nav>';
 });
 
 /* 3.1 journey map */
@@ -51,7 +51,7 @@ lab('s3-journey',root=>{
  function go(i,user=true){cur=i;const s=ST[i];press(btns,btns[i]);btns.forEach((b,k)=>b.classList.toggle('is-lit',k<i));showStage(root,i+1);
   out(root,'t',(i+1)+'. '+s.t);out(root,'sum',s.sum);out(root,'who',s.who);out(root,'inp',s.inp);out(root,'out',s.out);out(root,'hold',s.hold);out(root,'kase',s.kase);
   const a=$('[data-link]',root);a.href='#s3-t'+s.les;a.firstChild.textContent='Open lesson 3.'+s.les+' ';
-  out(root,'count','Stage '+(i+1)+' of '+ST.length);
+  out(root,'count','Stage '+(i+1)+' of '+ST.length);$('.fig-stage svg',root).classList.toggle('s3-off',i===4);
   detail.classList.remove('s3-pop');void detail.offsetWidth;detail.classList.add('s3-pop');
   const sc=$('.scroll-x',root);if(user&&sc&&sc.scrollWidth>sc.clientWidth+4)sc.scrollTo({left:sc.scrollWidth,behavior:reduce.matches?'auto':'smooth'});}
  function stop(){clearInterval(timer);timer=null;const p=$('[data-play]',root);p.setAttribute('aria-pressed','false');p.lastChild.textContent='Play the journey';}
@@ -89,11 +89,11 @@ lab('s3-site',root=>{
   {t:'Roof condition',ic:'i-home',rec:'Roof type, rough age if known, reported leaks, visible damage, rust and any planned repairs. Ask for roof or structural drawings if they exist.',cant:'A look from the ground or a clean photo does not certify that the roof is strong enough.',who:'A roof specialist and the engineering team.'},
   {t:'Shading',ic:'i-sun',rec:'Trees, neighbouring buildings, water tanks, parapets, towers. Write down where you stood and what time it was.',cant:'One photo is one moment. It cannot tell you about shade across the day or the year. Drag the time slider and watch.',who:'The solar design team.'},
   {t:'Available space',ic:'i-ruler',rec:'Approximate usable area, and what already lives on the roof: skylights, AC units, vents, walkways. Ask about planned expansion.',cant:'Gross roof area is not usable solar area. Look at the dashed slots: those are lost before any shade is counted.',who:'The solar design team.'},
-  {t:'Access and logistics',ic:'i-truck',rec:'Who authorises entry, the site contact, entry restrictions, where a truck can approach, where material can be unloaded and stored, and working hours.',cant:'How people and material safely reach the roof. Specialist teams plan roof access and lifting.',who:'The installation team with the customer’s site contact.'},
-  {t:'Electrical supply',ic:'i-plug',rec:'A recent electricity bill and service details: connection type, sanctioned load or contract demand, phase and voltage, and any existing generator or solar plant.',cant:'Anything that needs a board opened or a live measurement. Those are technical tasks for qualified people.',who:'The technical team, with customer and utility records where needed.'}
+  {t:'Access and logistics',ic:'i-truck',rec:'Who authorises entry, the site contact, entry restrictions, where a truck can approach, where material can be unloaded and stored, and working hours.',cant:'Do not plan roof access or lifting yourself. Specialist teams decide how people and material reach the roof safely.',who:'The installation team with the customer’s site contact.'},
+  {t:'Electrical supply',ic:'i-plug',rec:'A recent electricity bill and service details: connection type, sanctioned load or contract demand, phase and voltage, and any existing generator or solar plant.',cant:'Do not open a board or take a live measurement. Those are technical tasks for qualified people.',who:'The technical team, with customer and utility records where needed.'}
  ];
  const tabs=$$('[data-h]',$('.s3-tabs',root)),hots=$$('.s3-hot',root);
- function pick(i,user=true){const d=H[i];press(tabs,tabs[i]);hots.forEach((g,k)=>g.classList.toggle('is-on',k===i));
+ function pick(i,user=true){const d=H[i];press(tabs,tabs[i]);hots.forEach((g,k)=>{g.classList.toggle('is-on',k===i);g.setAttribute('aria-pressed',String(k===i));});
   out(root,'ht',(i+1)+'. '+d.t);out(root,'hrec',d.rec);out(root,'hcant',d.cant);out(root,'hwho',d.who);$('[data-hic] use',root).setAttribute('href','#'+d.ic);
   const p=$('.s3-hotpanel',root);p.classList.remove('s3-pop');void p.offsetWidth;p.classList.add('s3-pop');
   const sc=$('.scroll-x',root);if(user&&sc.scrollWidth>sc.clientWidth+4)sc.scrollTo({left:[412,180,294,176,726][i]/760*sc.scrollWidth-sc.clientWidth/2,behavior:reduce.matches?'auto':'smooth'});}
@@ -118,14 +118,17 @@ lab('s3-bom',root=>{
  list.insertAdjacentHTML('beforeend',B.map((b,i)=>'<button type="button" class="s3-bom-row" aria-pressed="false" data-i="'+i+'"><span class="no">'+(i+1)+'</span><span><b>'+esc(b.n)+'</b><small>'+esc(b.d)+'</small></span><span>'+b.u+'</span><span class="q">'+(b.q==='design'?'per design':b.q)+'</span></button>').join(''));
  const rows=$$('.s3-bom-row',list),parts=$$('.s3-part',root);
  function pick(i){const b=B[i];press(rows,rows[i]);parts.forEach(p=>p.classList.toggle('is-on',p.dataset.part===b.k));out(root,'bn',b.n);out(root,'btell',b.tell);out(root,'bopen',b.open);}
- list.addEventListener('click',e=>{const r=e.target.closest('.s3-bom-row');if(r)pick(Number(r.dataset.i));});
+ /* on a phone the part and its notes sit below the whole list, so bring them into view after a tap */
+ const side=$('.s3-bom-side',root),stacked=matchMedia('(max-width:700px)');
+ list.addEventListener('click',e=>{const r=e.target.closest('.s3-bom-row');if(!r)return;pick(Number(r.dataset.i));
+  if(stacked.matches){const b=side.getBoundingClientRect();if(b.top>innerHeight-80||b.bottom<80)scrollBy({top:b.top-76,behavior:reduce.matches?'auto':'smooth'});}});
  pick(0);
 });
 lab('s3-swap',root=>{
  const box=$('.s3-dots',root);
  function paint(v){const n=v==='b'?500:400;box.innerHTML=Array.from({length:n},(_,i)=>'<i'+(i>=400?' class="extra"':'')+' style="animation-delay:'+(i>=400?(i-400)*4:0)+'ms"></i>').join('');
   out(root,'n',fmt(n));out(root,'wp',v==='b'?'400':'500');out(root,'extra',v==='b'?'+100':'0');
-  out(root,'note',v==='b'?'Same 200 kWp on paper. But 100 more modules need more roof, more structure, more connections and a different string layout. Engineering has to review all of that before anyone says yes.':'This is the approved line: 400 pieces at 500 Wp each.');}
+  out(root,'note',v==='b'?'Same 200 kWp on paper. But 100 more modules, of a different product, can change the roof space, the structure, the connections, the string layout, the warranty and the cost. Engineering has to review all of that before anyone says yes.':'This is the approved line: 400 pieces at 500 Wp each.');}
  root.addEventListener('seg',e=>paint(e.detail.value));paint(root.dataset.opt||'a');
 });
 
@@ -133,16 +136,16 @@ lab('s3-swap',root=>{
 lab('s3-approve',root=>{
  const N=[[210,70],[310,150],[410,230],[500,150],[590,230],[680,150]];
  const S=[
-  {t:'1. Inputs collected',d:'The customer shares what the project team asks for: bill and account details, who is authorised to sign, and proof of the right to use the roof.',st:'Inputs collected',cls:'wait',on:'No. Nothing has even been requested yet.',act:'Check the inputs are complete and current.'},
+  {t:'1. Inputs collected',d:'The customer shares what the project team asks for: bill and account details, who is authorised to sign, and proof of the right to use the roof.',st:'Inputs collected',cls:'wait',on:'No. No request has gone to the approving party yet.',act:'Check the inputs are complete and current.'},
   {t:'2. Request prepared',d:'The project team works out which approvals apply to this site and connection, and prepares the request from the inputs.',st:'Inputs collected',cls:'wait',on:'No. A complete file is still only a file.',act:'Confirm which activity each approval controls.'},
   {t:'3. Submitted, in review',d:'The request is now with the approving party. Nothing has been decided. This is the status people most often mistake for “done”.',st:'Submitted · in review',cls:'wait',on:'No. A submitted application is not permission to energise.',act:'Record the date and who is following up.'},
-  {t:'4. Query answered',d:'The reviewer may ask for a correction or a missing document. Progress waits until someone answers, so a slow reply here delays everything after it.',st:'In review · query open',cls:'hold',on:'No. The review is paused on our side.',act:'Answer quickly and keep a copy of what was sent.'},
+  {t:'4. Query raised and answered',d:'The reviewer may ask for a correction or a missing document. Progress waits until someone answers, so a slow reply here delays everything after it.',st:'In review · query open',cls:'hold',on:'No. The review waits until we reply.',act:'Answer quickly and keep a copy of what was sent.'},
   {t:'5. Decision and conditions',d:'A decision arrives. Read what it actually permits, which part of the project it covers, and what conditions come with it.',st:'Decision received',cls:'info',on:'Only if this decision covers operation and its conditions are met.',act:'Read the scope and the conditions line by line.'},
   {t:'6. Activity released',d:'The project team confirms which activity can now start, and files the evidence that proves it.',st:'Permission in place',cls:'go',on:'Yes, for the activity this permission covers.',act:'Tell the teams exactly what is released and what is not.'}
  ];
  const nodes=$$('.s3-nodeg',root),links=$$('.s3-link',root),tok=$('.s3-token',root),badge=$('[data-out=st]',root);let cur=0,timer=null;
  function go(i,user=true){cur=clamp(i,0,S.length-1);const s=S[cur];
-  nodes.forEach((n,k)=>{n.classList.toggle('is-done',k<cur);n.classList.toggle('is-now',k===cur);});links.forEach((l,k)=>l.classList.toggle('is-done',k<cur));
+  nodes.forEach((n,k)=>{n.classList.toggle('is-done',k<cur);n.classList.toggle('is-now',k===cur);n.setAttribute('aria-pressed',String(k===cur));});links.forEach((l,k)=>l.classList.toggle('is-done',k<cur));
   tok.style.transform='translate('+N[cur][0]+'px,'+(N[cur][1]-34)+'px)';
   out(root,'t',s.t);out(root,'d',s.d);badge.textContent=s.st;badge.className='s3-badge '+s.cls;out(root,'on',s.on);out(root,'act',s.act);
   const sc=$('.scroll-x',root);if(user&&sc.scrollWidth>sc.clientWidth+4)sc.scrollTo({left:N[cur][0]/760*sc.scrollWidth-sc.clientWidth/2,behavior:reduce.matches?'auto':'smooth'});}
@@ -215,11 +218,11 @@ pickLab('s3-shutdown',[
 
 /* 3.7 commissioning: four ticks before the plant may run */
 lab('s3-commission',root=>{
- const checks=$$('.s3-check',root),status=$('.s3-status',root),scene=$('svg',root);
- function paint(){const on=checks.map(c=>c.getAttribute('aria-pressed')==='true'),n=on.filter(Boolean).length,all=n===checks.length;
+ const checks=$$('.s3-check',root),status=$('.s3-status',root),scene=$('.fig-stage svg',root);
+ function paint(){const on=checks.map(c=>c.getAttribute('aria-pressed')==='true'),n=on.filter(Boolean).length,all=n===checks.length,left=checks.length-n,open=left+(left===1?' item':' items')+' still open.';
   scene.classList.toggle('s3-off',!all);status.className='s3-status '+(all?'go':n?'wait':'');
   out(root,'s',all?'Commissioned: operating as permitted':on[0]&&!on[1]?'Installation complete. Operation awaiting permission.':'Installed. Not yet operating.');
-  out(root,'sn',all?'Every piece of evidence is on record. Now the plant may run, and the flow lines switch on.':n===0?'Panels on the roof prove nothing yet. Tick the evidence as it comes in.':on[1]&&!on[0]?'A permission on paper does not replace the technical checks. '+(4-n)+' item(s) still open.':on[0]&&!on[1]?'The tests passed, but the permission is still pending. This is exactly the 200 kWp case.':(4-n)+' item(s) still open. The plant stays off until all four are in.');
+  out(root,'sn',all?'Every piece of evidence is on record. Now the plant may run, and the flow lines switch on.':n===0?'Panels on the roof prove nothing yet. Tick the evidence as it comes in.':n===3&&!on[1]?'Everything else is in place, but the permission is still pending. This is the 200 kWp case: the plant waits.':on[1]&&!on[0]?'A permission on paper does not replace the technical checks. '+open:open+' The plant stays off until all four are in.');
   out(root,'n',n+' of 4');}
  checks.forEach(c=>c.addEventListener('click',()=>{c.setAttribute('aria-pressed',String(c.getAttribute('aria-pressed')!=='true'));paint();}));
  paint();
@@ -256,14 +259,14 @@ lab('s3-cycle',root=>{
   {t:'Resolve',d:'Raise a service request through the agreed route, track what was done, and confirm the problem is actually gone before closing it.'}
  ];
  const nodes=$$('.s3-cycn',root);let cur=0,auto=true,clock=0;
- function go(i){cur=i;nodes.forEach((n,k)=>n.classList.toggle('is-on',k===i));out(root,'ct',C[i].t);out(root,'cd',C[i].d);}
+ function go(i){cur=i;nodes.forEach((n,k)=>{n.classList.toggle('is-on',k===i);n.setAttribute('aria-pressed',String(k===i));});out(root,'ct',C[i].t);out(root,'cd',C[i].d);}
  nodes.forEach((n,k)=>{n.addEventListener('click',()=>{auto=false;go(k);});n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();auto=false;go(k);}});});
  go(0);raf(root,(t,dt)=>{if(!auto)return;clock+=dt;if(clock>3.2){clock=0;go((cur+1)%3);}});
 });
 lab('s3-dust',root=>{
  function paint(){const d=vals(root).dust;$$('.s3-dirt',root).forEach(e=>e.setAttribute('opacity',(d/100*.8).toFixed(2)));
   $('.s3-meter i',root).style.width=(100-d*.3)+'%';$$('[data-ray]',root).forEach(e=>e.setAttribute('opacity',(1-d/100*.75).toFixed(2)));
-  out(root,'dl',d<15?'Clean':d<45?'Light dust':d<75?'Dusty':'Heavy dirt');
+  out(root,'dl',d<15?'Clean':d<45?'Light dust':d<75?'Dusty':'Heavy dirt');out(root,'ll',d<15?'Nearly all of it':d<45?'A little less':d<75?'Noticeably less':'Much less');
   out(root,'dn',d<15?'Light reaches the cells freely.':d<75?'Some light is blocked before it reaches the cells. Output drifts down so slowly that nobody notices day to day.':'A lot of light never reaches the cells. Bird droppings and thick dust can also shade single cells unevenly.');}
  root.addEventListener('input',paint);paint();
 });

@@ -165,11 +165,11 @@ mark{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--sun) 45%
 
 /* --- quiz --- */
 .quiz{border-radius:22px;background:var(--surface);border:1.5px solid var(--line);box-shadow:var(--shadow-s);overflow:hidden;margin-top:52px}
-.quiz-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;background:var(--surface-2);border-bottom:1.5px solid var(--line)}
+.quiz-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;background:var(--surface-2);border-bottom:1.5px solid var(--line)}
 .quiz-head h3{font-size:20px;display:flex;align-items:center;gap:10px}.quiz-head h3 .ic{color:var(--sun-ink);width:24px;height:24px}
 .quiz-score{font:700 14.5px/1 var(--body);color:var(--muted);font-variant-numeric:tabular-nums;display:flex;gap:5px;align-items:center}
 .quiz-dots{display:flex;gap:5px}.quiz-dots i{width:10px;height:10px;border-radius:50%;background:var(--line-2);transition:background .3s,transform .3s}.quiz-dots i.r{background:var(--ok);transform:scale(1.15)}.quiz-dots i.w{background:var(--bad)}
-.quiz .q{padding:22px;border-bottom:1.5px solid var(--line)}.quiz .q:last-of-type{border-bottom:0}
+.quiz .q{padding:22px;border-bottom:1.5px solid var(--line)}.quiz .q:has(+ .quiz-end){border-bottom:0}
 .q-n{font:700 12.5px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;display:block}
 .q-text{font:650 19px/1.4 var(--head);letter-spacing:-.015em;margin-bottom:14px;max-width:60ch}
 .q-ctx{font-size:16px;color:var(--ink-2);margin:-6px 0 14px;padding:10px 14px;border-radius:12px;background:var(--surface-2);line-height:1.5}
@@ -198,6 +198,7 @@ mark{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--sun) 45%
 .reveal{border-radius:16px;border:1.5px solid var(--line);background:var(--surface);margin-bottom:12px;overflow:hidden}
 .reveal summary{list-style:none;cursor:pointer;padding:16px 52px 16px 18px;font:650 17.5px/1.4 var(--head);letter-spacing:-.01em;position:relative}
 .reveal summary::-webkit-details-marker{display:none}
+.reveal summary:focus-visible{outline-offset:-3px;border-radius:14px}
 .reveal summary:after{content:"Show answer";position:absolute;right:16px;top:50%;transform:translateY(-50%);font:700 12.5px/1 var(--body);color:var(--sun-ink);background:var(--sun-soft);padding:6px 10px;border-radius:99px}
 .reveal[open] summary:after{content:"Hide"}
 .reveal summary{padding-right:120px}

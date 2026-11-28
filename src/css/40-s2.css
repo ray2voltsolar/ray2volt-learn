@@ -45,7 +45,7 @@
 @media(max-width:700px){.s2-meterface{grid-template-columns:1fr 1fr}.s2-now{grid-column:1/-1}.s2-reg strong{font-size:19px}.s2-barrow{grid-template-columns:1fr;gap:4px}}
 /* 2.8 supporting equipment layers */
 .s2-slab{fill:var(--surface-3);stroke:var(--ink);stroke-width:2.600}
-.s2-steel{stroke:#7C8799}.s2-steelfill rect{fill:#7C8799}
+.s2-steel{stroke:#7C8799}.s2-support .eq-pv{stroke:var(--pv-line)}.s2-steelfill rect{fill:#7C8799}
 .s2-tray{fill:none;stroke:var(--muted);stroke-width:1.500;stroke-dasharray:4 3}
 .s2-pe{stroke:var(--ok)}
 .flow.s2-wind{stroke:var(--muted);stroke-width:3}

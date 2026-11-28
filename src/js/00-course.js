@@ -92,7 +92,7 @@ const sections=[
 /* Glossary: [term, plain-words meaning, lesson that explains it] */
 const glossary=[
 ['EPC','Engineering, Procurement and Construction. One company designs the plant, supplies the equipment, builds it and hands over a working system.','s1-t1'],
-['DISCOM','The electricity distribution company that supplies the business, owns the meter and sends the bill.','s1-t1'],
+['DISCOM','The electricity distribution company that supplies the business, reads its meter and sends the bill.','s1-t1'],
 ['C&I','Commercial and industrial customers: hotels, showrooms, cold storages, mills and factories.','s1-t1'],
 ['On-grid','A solar plant connected to the DISCOM grid. The grid fills any gap and takes any extra. It stops in a power cut.','s1-t1'],
 ['Solar PV','Photovoltaic. Panels that turn light directly into electricity.','s1-t1'],

@@ -28,14 +28,13 @@ window.Section4Model=Object.freeze({calculate,profiles,solarWeights,constants});
 
 /* one day as a chart: load split into "solar used on site" + "grid import", with the solar curve on top */
 function drawDay(svg,rows,yMax){
- const sm=small(svg);
- return plot(svg,{xLabels:hours,xEvery:sm?6:3,xTitle:'Hour',yUnit:'kWh',stacked:true,yMax,w:sm?380:720,h:sm?290:280,series:[
+ return plot(svg,{xLabels:hours,xEvery:3,xTitle:'Hour',yUnit:'kWh',stacked:true,yMax,h:280,series:[
   {name:'Solar used on site',data:rows.map(r=>r.onsite),color:'ac',type:'bar'},
   {name:'Bought from grid',data:rows.map(r=>r.imports),color:'grid',type:'bar'},
   {name:'Solar generation',data:rows.map(r=>r.solar),color:'sun',type:'line'}]});
 }
-/* on a phone, draw charts on a smaller canvas so the axis text stays readable */
-const small=svg=>{const w=svg.parentNode?svg.parentNode.clientWidth:0;return w>0&&w<520;};
+/* round for display so the shown parts always add up to the shown whole: a = b + (a - b) */
+const r1=v=>Math.round(v*10)/10;
 const niceMax=v=>{const e=Math.pow(10,Math.floor(Math.log10(Math.max(v,1e-9)))),m=v/e;return [1,1.2,1.6,2,2.4,3.2,4,6,8,10].find(c=>m<=c+1e-9)*e;};
 function tween(from,to,ms,cb){
  if(R2V.reduce.matches||ms<=0){cb(to);return;}
@@ -146,7 +145,7 @@ lab('s4-odo',root=>{
 /* 4.2 the meter remembers the highest demand of the month */
 lab('s4-demand',root=>{
  const data=[60,60,58,58,60,70,110,160,200,225,235,240,228,236,230,215,190,150,110,90,75,68,62,60],svg=$('svg[data-plot]',root);
- const sm=small(svg),g=plot(svg,{xLabels:hours,xEvery:sm?6:3,xTitle:'Hour',yUnit:'kVA',yMax:320,yTicks:4,w:sm?380:720,h:300,dec:0,series:[{name:'Demand',data,color:'load',type:'area'}],
+ const g=plot(svg,{xLabels:hours,xEvery:3,xTitle:'Hour',yUnit:'kVA',yMax:320,yTicks:4,dec:0,series:[{name:'Demand',data,color:'load',type:'area'}],
   refs:[{v:300,label:'Contract demand 300 kVA',color:'grid'},{v:270,label:'Billing demand 270 kVA',color:'load'}]});
  const hw=svgEl('path',{class:'s4-hw'},svg),tag=svgEl('text',{class:'d-tick s4-hwtag','text-anchor':'start'},svg),dot=svgEl('circle',{r:6,class:'s4-dot'},svg);
  const at=h=>{const i=Math.floor(h),f=h-i;return data[i]+(data[Math.min(23,i+1)]-data[i])*f;};
@@ -204,7 +203,7 @@ lab('s4-year',root=>{
  chips.innerHTML=M.map((m,i)=>'<button type="button" class="tog" data-m="'+i+'" aria-pressed="false">'+m+'</button>').join('');
  function draw(){
   const per=view==='day',data=per?K.map((k,i)=>k/D[i]):K;
-  const sm=small(svg),g=plot(svg,{xLabels:M,xTitle:'Month',yUnit:'kWh',w:sm?380:720,h:300,dec:per?1:0,yMax:per?1200:40000,yTicks:4,pad:{t:30},series:[{name:per?'per calendar day':'in the billing period',data,color:'load',type:'bar'}],
+  const g=plot(svg,{xLabels:M,xTitle:'Month',yUnit:'kWh',dec:per?1:0,yMax:per?1200:40000,yTicks:4,pad:{t:30},series:[{name:per?'per calendar day':'in the billing period',data,color:'load',type:'bar'}],
    refs:[{v:per?avgDay:sum(K)/12,label:'',color:'muted'}]});
   out(root,'avg',per?'Dashed line: yearly average, '+fmt(avgDay,1)+' kWh per day':'Dashed line: average month, '+fmt(sum(K)/12,0)+' kWh');
   mark=svgEl('path',{class:'s4-pick'},svg);const x=g.x(sel),y=g.y(data[sel]);mark.setAttribute('d','M'+(x-7)+' '+(y-14)+'h14l-7 9z');
@@ -224,8 +223,8 @@ lab('s4-shape',root=>{
  function draw(){
   const r=calculate({capacity:200,monthlyKwh:30000,pattern:root.dataset.pattern||'day',openDays:26,yieldPerDay:4}),closed=root.dataset.dayview==='closed',rows=closed?r.closedDay:r.operatingDay;
   drawDay(svg,rows,120);
-  const on=sum(rows.map(x=>x.onsite)),sol=sum(rows.map(x=>x.solar)),ld=sum(rows.map(x=>x.load));
-  out(root,'load',fmt(ld,0));out(root,'onsite',fmt(on,0));out(root,'surplus',fmt(sol-on,0));out(root,'import',fmt(ld-on,0));
+  const on=sum(rows.map(x=>x.onsite)),sol=sum(rows.map(x=>x.solar)),ld=sum(rows.map(x=>x.load)),[L0,O0,S0]=[ld,on,sol].map(Math.round);
+  out(root,'load',fmt(L0));out(root,'onsite',fmt(O0));out(root,'surplus',fmt(S0-O0));out(root,'import',fmt(L0-O0));
   out(root,'share',fmt(on/sol*100,0));out(root,'mshare',fmt(r.onsite/r.generation*100,0));out(root,'monsite',fmt(r.onsite,0));
   $('[data-bar=share]',root).style.width=(on/sol*100)+'%';
  }

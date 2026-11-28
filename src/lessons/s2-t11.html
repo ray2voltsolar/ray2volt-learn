@@ -2,7 +2,7 @@
 
 <div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p>If you can <b>follow the power</b> and say <b>what each box is for</b>, you can answer almost any question a customer asks about the plant.</p></div>
 
-<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>In this check</b><p>Twelve quick questions across the section, one case study with real numbers, and three answers to practise saying out loud.</p></div></div>
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>In this check</b><p>Twelve quick questions across the section, one case study to work through, and four answers to practise saying out loud.</p></div></div>
 
 <section class="blk s2">
 <h2><span class="n">1</span>Your one-page plant reference</h2>
@@ -32,8 +32,8 @@
   <button class="opt">Modules → DCDB → inverter → ACDB → board → loads</button>
   <p class="q-why">Grid power enters through the net meter to the board. It does not need to pass through the solar inverter, which is on a different branch.</p></div>
  <div class="q"><p class="q-text">Two matching strings each work at 120 V and 10 A. They are connected in parallel. What is the result?</p>
-  <button class="opt">240 V and 10 A</button>
   <button class="opt" data-correct>120 V and 20 A</button>
+  <button class="opt">240 V and 10 A</button>
   <button class="opt">240 V and 20 A</button>
   <p class="q-why">Parallel adds current and keeps voltage the same. Series would add the voltages instead. Real string design needs further engineering checks.</p></div>
  <div class="q"><p class="q-text">Which box converts DC to AC, and what do the boxes on either side of it do?</p>
@@ -57,8 +57,8 @@
   <button class="opt">Only the net meter</button>
   <p class="q-why">The breaker interrupts one AC path. The DC side stays live in daylight and the building's board still has grid supply. Isolation and proving dead are technical tasks.</p></div>
  <div class="q"><p class="q-text">Solar supplies 45 kW and the business is using 110 kW. What does the net meter register?</p>
-  <button class="opt">110 kW import</button>
   <button class="opt" data-correct>65 kW import</button>
+  <button class="opt">110 kW import</button>
   <button class="opt">45 kW export</button>
   <p class="q-why">110 − 45 = 65 kW comes from the grid. The 45 kW of solar is used locally and never crosses the meter.</p></div>
  <div class="q"><p class="q-text">The plant was sized to match the factory's load exactly. The grid fails at noon on a clear day. What happens?</p>
@@ -78,8 +78,8 @@
   <p class="q-why">The meter measures. Permission to export, any limits and the way export is credited all come from the approved arrangement.</p></div>
  <div class="q"><p class="q-text">For one day: generation 800 kWh, export 300 kWh, import 200 kWh. What did the business consume?</p>
   <button class="opt">1,000 kWh</button>
-  <button class="opt" data-correct>700 kWh</button>
   <button class="opt">500 kWh</button>
+  <button class="opt" data-correct>700 kWh</button>
   <p class="q-why">Solar used on site = 800 − 300 = 500 kWh. Consumption = 500 + 200 = 700 kWh. Check: 800 + 200 = 700 + 300.</p></div>
 </div>
 
@@ -117,6 +117,7 @@
 <details class="reveal"><summary>Trace solar power from the roof all the way to a machine.</summary><div class="reveal-body"><p>Modules → DCDB → inverter → ACDB → distribution board → load. The power used on site never passes through the net meter.</p></div></details>
 <details class="reveal"><summary>Explain MPPT in one sentence.</summary><div class="reveal-body"><p>The inverter keeps adjusting the working point of the connected modules to get the most power available under the present conditions, within the equipment's limits.</p></div></details>
 <details class="reveal"><summary>Why can a plant give less than its nameplate on a hot, sunny day?</summary><div class="reveal-body"><p>Output depends on the light reaching the modules, the cell temperature, losses and operating limits. Hotter cells give less power in the same light, so heat works against the plant even when the sun is strong.</p></div></details>
+<details class="reveal"><summary>The app shows 0 kW at noon and “last updated: yesterday”. What do you check first?</summary><div class="reveal-body"><p>The timestamp. Old data only proves the app has stopped receiving. Check the communication link and the inverter's own display, or ask the technical team, before saying the plant has stopped.</p></div></details>
 </section>
 
 <div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Remember</h3><ul>
