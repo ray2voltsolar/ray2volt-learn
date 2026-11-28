@@ -174,6 +174,7 @@ const R2V=(()=>{
    if(tg.dataset.on)tg.lastChild.textContent=on?tg.dataset.on:tg.dataset.off;
    tg.dispatchEvent(new CustomEvent('tog',{bubbles:true,detail:{name:tg.dataset.tog,value:on}}));return;}
   const op=e.target.closest('.opt');if(op&&!op.disabled)answer(op);
+  const qn=e.target.closest('.q-next');if(qn)nextQuestion(qn);
   const rs=e.target.closest('[data-quiz-reset]');if(rs)resetQuiz(rs.closest('.quiz'));
   if(e.target.closest('.topic-link')&&narrow.matches)setSide(false);
  });
@@ -191,6 +192,14 @@ const R2V=(()=>{
    const why=$('.q-why',q);if(why){why.dataset.html=why.innerHTML;}
   });
   const end=document.createElement('div');end.className='quiz-end';end.innerHTML='<strong></strong><p></p><button class="btn sm" type="button" data-quiz-reset>Try again</button>';quiz.append(end);
+  /* long quizzes show one question at a time */
+  if(qs.length>5){quiz.classList.add('stepper');qs[0].classList.add('active');
+   qs.forEach((q,qi)=>{const b=document.createElement('button');b.type='button';b.className='btn primary sm q-next';b.hidden=true;b.innerHTML=(qi===qs.length-1?'See my score':'Next question')+icon('i-arrow');q.append(b);});}
+ }
+ function nextQuestion(btn){
+  const q=btn.closest('.q'),quiz=q.closest('.quiz'),qs=$$('.q',quiz),i=qs.indexOf(q);q.classList.remove('active');
+  if(qs[i+1]){qs[i+1].classList.add('active');const f=$('.opt',qs[i+1]);if(f)f.focus({preventScroll:true});quiz.scrollIntoView({block:'nearest'});}
+  else{quiz.classList.add('review');$('.quiz-end',quiz).scrollIntoView({block:'center',behavior:reduce.matches?'auto':'smooth'});}
  }
  function answer(op){
   const q=op.closest('.q'),quiz=q.closest('.quiz'),right=op.hasAttribute('data-correct');
@@ -198,6 +207,7 @@ const R2V=(()=>{
   if(!right){op.classList.add('wrong');$('.opt-k',op).innerHTML=icon('i-x');q.classList.add('missed');}
   q.classList.add('done');const why=$('.q-why',q);if(why)why.innerHTML='<b>'+(right?'Correct. ':'Not quite. ')+'</b>'+why.dataset.html;
   const qs=$$('.q',quiz),dots=$$('.quiz-dots i',quiz);dots[qs.indexOf(q)].className=right?'r':'w';
+  const nx=$('.q-next',q);if(nx)nx.hidden=false;
   if(qs.every(x=>x.classList.contains('done'))){
    const score=qs.filter(x=>!x.classList.contains('missed')).length,all=score===qs.length;
    $('.quiz-end strong',quiz).textContent=score+' out of '+qs.length+(all?' · perfect':'');
@@ -206,8 +216,8 @@ const R2V=(()=>{
   }
  }
  function resetQuiz(quiz){
-  quiz.classList.remove('finished');$$('.quiz-dots i',quiz).forEach(d=>d.className='');
-  $$('.q',quiz).forEach(q=>{q.classList.remove('done','missed');$$('.opt',q).forEach((o,i)=>{o.disabled=false;o.classList.remove('right','wrong');$('.opt-k',o).textContent='ABCDEF'[i];});});
+  quiz.classList.remove('finished','review');$$('.quiz-dots i',quiz).forEach(d=>d.className='');
+  $$('.q',quiz).forEach((q,qi)=>{q.classList.remove('done','missed');q.classList.toggle('active',qi===0&&quiz.classList.contains('stepper'));const nx=$('.q-next',q);if(nx)nx.hidden=true;$$('.opt',q).forEach((o,i)=>{o.disabled=false;o.classList.remove('right','wrong');$('.opt-k',o).textContent='ABCDEF'[i];});});
   quiz.scrollIntoView({block:'start',behavior:reduce.matches?'auto':'smooth'});
  }
 

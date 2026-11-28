@@ -187,6 +187,11 @@ mark{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--sun) 45%
 .quiz.finished .quiz-end{display:block;animation:rise .4s var(--ease)}
 .quiz-end strong{display:block;font:720 26px/1.2 var(--head);letter-spacing:-.03em;margin-bottom:4px}
 .quiz-end p{margin:0 0 14px;color:var(--ink-2)}
+.quiz.stepper:not(.review) .q:not(.active){display:none}
+.quiz.stepper:not(.review) .q.active{animation:rise .35s var(--ease);border-bottom:0}
+.quiz.stepper:not(.review) .quiz-end{display:none}
+.q-next{margin-top:16px}.quiz.review .q-next{display:none}
+@media print{.quiz.stepper .q{display:block!important}.q-next{display:none}}
 /* open "think first" questions */
 .reveal{border-radius:16px;border:1.5px solid var(--line);background:var(--surface);margin-bottom:12px;overflow:hidden}
 .reveal summary{list-style:none;cursor:pointer;padding:16px 52px 16px 18px;font:650 17.5px/1.4 var(--head);letter-spacing:-.01em;position:relative}
