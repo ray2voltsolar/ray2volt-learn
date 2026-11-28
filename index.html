@@ -610,7 +610,7 @@ a.gitem:hover{border-color:var(--ink)}.gitem span{color:var(--ink)}
 mark{background:linear-gradient(transparent 62%,var(--surface-3) 62%)}
 .goal .ic{color:var(--ink)}
 .bigidea,[data-theme=dark] .bigidea{background:var(--ink);color:var(--bg);border:0}
-.bigidea:before{display:none}.bigidea-tag{color:inherit;opacity:.7}.bigidea p b{color:inherit;font-weight:720;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.bigidea:before{display:none}.bigidea-tag{color:inherit;opacity:.7}.bigidea p{font-weight:450;color:color-mix(in srgb,var(--bg) 82%,var(--ink))}.bigidea p b{color:var(--bg);font-weight:760}
 .fig-head .eyebrow{color:var(--muted)}
 /* read-outs: numbers in ink, with a small colour key that ties each one to the diagram above it */
 .fig-read .sun strong,.fig-read .ac strong,.fig-read .grid strong,.fig-read .load strong,.fig-read .ok strong{color:var(--ink)}
@@ -627,7 +627,7 @@ mark{background:linear-gradient(transparent 62%,var(--surface-3) 62%)}
 .f.sun,.f.ac,.f.grid,.f.load,.f.ok{background:var(--surface-2);color:var(--ink)}
 .eg{border-left-color:var(--ink)}.eg-tag{color:var(--muted)}.calc b{color:var(--ink)}
 .yesno .y .ic{background:var(--ink);color:var(--bg)}.yesno .n .ic{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
-.yesno li>.ic[style]{background:var(--surface-2)!important;color:var(--ink)!important}
+.yesno .ask .ic{background:var(--surface-2);color:var(--ink)}
 /* quiz: right and wrong are told apart by shape and icon, not colour */
 .quiz-head h3 .ic{color:var(--ink)}
 .quiz-dots i.r{background:var(--ink)}.quiz-dots i.w{background:transparent;box-shadow:inset 0 0 0 2px var(--muted)}
@@ -1583,10 +1583,10 @@ svg .s3-pop{transform-box:fill-box;transform-origin:center}
   <li class="y"><svg class="ic"><use href="#i-check"/></svg><span>Installation, testing and commissioning</span></li>
   <li class="y"><svg class="ic"><use href="#i-check"/></svg><span>Handover documents and basic training</span></li></ul></div>
  <div class="panelbox"><h4><svg class="ic k-sun"><use href="#i-search"/></svg>Check the written scope</h4><ul class="yesno">
-  <li class="q"><svg class="ic" style="background:var(--sun-soft);color:var(--sun-ink)"><use href="#i-question"/></svg><span>Roof repairs or strengthening</span></li>
-  <li class="q"><svg class="ic" style="background:var(--sun-soft);color:var(--sun-ink)"><use href="#i-question"/></svg><span>Approval and application fees</span></li>
-  <li class="q"><svg class="ic" style="background:var(--sun-soft);color:var(--sun-ink)"><use href="#i-question"/></svg><span>Net meter and metering work</span></li>
-  <li class="q"><svg class="ic" style="background:var(--sun-soft);color:var(--sun-ink)"><use href="#i-question"/></svg><span>Maintenance after the first year</span></li></ul></div>
+  <li class="ask"><svg class="ic"><use href="#i-question"/></svg><span>Roof repairs or strengthening</span></li>
+  <li class="ask"><svg class="ic"><use href="#i-question"/></svg><span>Approval and application fees</span></li>
+  <li class="ask"><svg class="ic"><use href="#i-question"/></svg><span>Net meter and metering work</span></li>
+  <li class="ask"><svg class="ic"><use href="#i-question"/></svg><span>Maintenance after the first year</span></li></ul></div>
 </div>
 </section>
 
