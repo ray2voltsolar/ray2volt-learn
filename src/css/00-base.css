@@ -73,9 +73,7 @@ svg text{font-family:var(--body);fill:var(--ink)}
 .top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
 .top-in{max-width:1380px;margin:0 auto;padding:0 28px;height:64px;display:flex;align-items:center;gap:14px}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;margin-right:auto}
-.brand-mark{width:36px;height:36px;flex:none}
-.bm-bg{fill:var(--ink)}.bm-sun{fill:var(--brand)}.bm-bolt{fill:var(--ink)}.bm-rays{stroke:var(--brand);stroke-width:2.4;stroke-linecap:round;transform-origin:20px 20px;animation:spin 24s linear infinite}
-.brand-name{font:650 20px/1 var(--head);letter-spacing:-.03em}.brand-name b{color:var(--sun-ink);font-weight:650}
+.brand-name{font:700 22px/1 var(--head);letter-spacing:-.035em}.brand-name b{color:var(--sun-ink);font-weight:650}
 .top-right{display:flex;align-items:center;gap:10px}
 .top-progress{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:14.5px;padding:5px 14px 5px 6px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-variant-numeric:tabular-nums}
 .top-progress:hover{border-color:var(--ink)}
@@ -215,7 +213,7 @@ svg text{font-family:var(--body);fill:var(--ink)}
 @media(max-width:700px){
  body{font-size:16.5px}
  .wrap,.reader,.top-in{padding-left:16px;padding-right:16px}
- .top-in{height:58px;gap:10px}.brand-name{font-size:18px}.brand-mark{width:32px;height:32px}
+ .top-in{height:58px;gap:10px}.brand-name{font-size:19px}
  .path{grid-template-columns:1fr}.pcard{padding:22px}.pcard h3{font-size:22px}
  .hero-facts{gap:22px;margin-top:30px}.hero-lead{font-size:18px}
  .home-sec{padding-top:44px}
