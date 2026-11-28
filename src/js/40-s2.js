@@ -231,7 +231,7 @@ lab('s2-energy',root=>{
   w('gen',gen,'Solar');w('imp',imp,'Grid');w('use',use,'Business');w('exp',exp,'Export');w('self',self,'Solar');w('imp2',imp,'Grid');w('pad',exp);
   out(root,'genT',fmt(gen)+' kWh');out(root,'expT',fmt(exp)+' kWh');out(root,'impT',fmt(imp)+' kWh');
   out(root,'self',fmt(self));out(root,'use',fmt(use));out(root,'share',gen?Math.round(self/gen*100):0);out(root,'selfNote',fmt(gen)+' − '+fmt(exp));out(root,'useNote',fmt(self)+' + '+fmt(imp));
-  $('[data-out=story]',root).innerHTML='<b>Check both sides:</b> '+fmt(gen)+' + '+fmt(imp)+' = '+fmt(gen+imp)+' came in. '+fmt(use)+' + '+fmt(exp)+' = '+fmt(use+exp)+' went out. It balances.';
+  $('[data-out=story]',root).innerHTML='<b>Energy balance:</b> generation + import = '+fmt(gen)+' + '+fmt(imp)+' = '+fmt(gen+imp)+' kWh; consumption + export = '+fmt(use)+' + '+fmt(exp)+' = '+fmt(use+exp)+' kWh.';
  }
  root.addEventListener('input',draw);draw();
 });

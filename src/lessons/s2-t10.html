@@ -1,19 +1,31 @@
-<p class="lede">A running plant produces numbers all day: on the inverter screen, in an app, on two or three meters. They rarely match each other, and that is normal. The skill is knowing which number answers which question.</p>
+<p class="lede">An operating plant produces readings on the inverter display, in a monitoring application and on one or more meters. The readings rarely agree, because each instrument measures a different branch of the installation. This lesson defines the quantities that are measured, identifies where each is measured, and derives the two identities that relate generation, self-consumption, import, export and consumption.</p>
 
-<div class="s2-here" data-lab="s2-here" data-on="inverter,meter" data-label="Where the measuring happens"></div>
+<div class="s2-here" data-lab="s2-here" data-on="inverter,meter" data-label="Measuring points"></div>
 
-<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p>In a typical plant, no single meter measures “what the business used”. You get it by combining three readings: <b>generation</b>, <b>export</b> and <b>import</b>.</p></div>
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>Learning objectives</b><ul>
+ <li>Define generation, import, export, self-consumption and consumption.</li>
+ <li>Identify which instrument measures each quantity and what each cannot measure.</li>
+ <li>Calculate self-consumption and consumption from one day’s readings using the energy balance.</li>
+ <li>Check the unit, period, timestamp and measurement boundary before comparing two readings.</li>
+</ul></div></div>
 
-<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>After this lesson you can</b><p>Say what the inverter app, a generation meter and the net meter each measure, and calculate on-site solar use and total consumption from one day's readings.</p></div></div>
+<div class="bigidea"><span class="bigidea-tag">Key concept</span><p>In a typical plant no instrument measures consumption directly. It is obtained from the readings of generation, export and import through two identities: <b>generation = self-consumption + export</b> and <b>consumption = self-consumption + import</b>.</p></div>
 
-<section class="blk s2">
-<h2><span class="n">1</span>Three sets of eyes on one plant</h2>
-<p>Each measuring device watches one branch. Choose one to see what it can see and what stays hidden from it.</p>
-
+<section class="blk">
+<h2><span class="n">1</span>Quantities and measurement points</h2>
+<p>Five energy quantities, each in kWh over a stated period, describe the operation of a site with solar.</p>
+<dl class="defs">
+ <dt>Generation</dt><dd>The AC energy delivered by the solar plant at its output.</dd>
+ <dt>Import</dt><dd>The energy taken from the grid, recorded by the import register of the net meter (lesson 2.7).</dd>
+ <dt>Export</dt><dd>The energy sent to the grid, recorded by the export register of the net meter.</dd>
+ <dt>Self-consumption</dt><dd>The part of the generation consumed on site, which passes from the distribution board to the loads without crossing the net meter.</dd>
+ <dt>Consumption</dt><dd>The total energy used by the loads, from both sources.</dd>
+</dl>
+<p>Each instrument is located on one branch of the installation and measures only what passes along that branch. The inverter measures its own output. A <b>generation meter</b>, where one is fitted, measures the solar AC energy on the solar branch, before the solar output joins the site’s other supply; its exact location relative to the AC switching follows the approved metering arrangement, and it is separate in purpose from the net meter. The net meter measures the grid branch. In a typical plant no instrument is installed on the load branch. Figure 1 shows the three branches with one day’s energy; each button highlights what one instrument can observe.</p>
 <figure class="fig s2-see">
- <header class="fig-head"><div><p class="eyebrow">Interactive</p><h3>Who can see what?</h3><p class="sub">One day's energy at a factory.</p></div></header>
+ <header class="fig-head"><div><p class="eyebrow">Interactive diagram</p><h3>Measurement points in a plant</h3><p class="sub">One day’s energy at a factory.</p></div></header>
  <div class="fig-controls" style="display:block;padding-bottom:0"><div class="seg" data-seg="see">
-  <button type="button" data-v="all" aria-pressed="true">Whole picture</button>
+  <button type="button" data-v="all" aria-pressed="true">All branches</button>
   <button type="button" data-v="app">Inverter app</button>
   <button type="button" data-v="gen">Generation meter</button>
   <button type="button" data-v="net">Net meter</button>
@@ -27,7 +39,7 @@
    <rect x="428" y="62" width="104" height="26" rx="13" class="fill-grid-soft"/><text x="480" y="80" text-anchor="middle" class="d-val tx-grid" style="font-size:13.500px">← 250 in</text>
    <rect x="428" y="92" width="104" height="26" rx="13" class="fill-ac-soft"/><text x="480" y="110" text-anchor="middle" class="d-val tx-ac" style="font-size:13.500px">150 out →</text></g>
   <g class="s2-m s2-m-calc"><path class="wire" d="M390 172v74"/><path class="flow load" d="M390 172v74"/>
-   <rect x="290" y="246" width="200" height="60" rx="12" class="d-card"/><text x="390" y="270" text-anchor="middle" class="d-sub">Used by the business</text><text x="390" y="293" text-anchor="middle" class="d-val">700 kWh · worked out</text></g>
+   <rect x="290" y="246" width="200" height="60" rx="12" class="d-card"/><text x="390" y="270" text-anchor="middle" class="d-sub">Consumption</text><text x="390" y="293" text-anchor="middle" class="d-val">700 kWh · calculated</text></g>
   <g class="s2-m s2-m-app"><use href="#eq-inverter" x="24" y="104" width="68" height="68"/><text x="58" y="192" text-anchor="middle" class="d-label">Inverter</text><text x="58" y="208" text-anchor="middle" class="d-sub">and its app</text></g>
   <g class="s2-m s2-m-gen"><use href="#eq-meter" x="180" y="104" width="68" height="68"/><text x="214" y="192" text-anchor="middle" class="d-label">Generation meter</text><text x="214" y="208" text-anchor="middle" class="d-sub">where fitted</text></g>
   <g><use href="#eq-board" x="356" y="104" width="68" height="68"/><text x="390" y="92" text-anchor="middle" class="d-sub" style="font-weight:700">board</text></g>
@@ -35,102 +47,116 @@
   <g class="s2-m s2-m-net"><use href="#eq-tower" x="690" y="76" width="72" height="96"/><text x="726" y="192" text-anchor="middle" class="d-label">Grid</text></g>
  </svg></div></div>
  <figcaption>
-  <span data-when="see:all"><b>Three branches meet at the board.</b> The solar branch brought 600 kWh. The grid branch took 150 kWh out and brought 250 kWh in. No instrument sits on the load branch.</span>
-  <span data-when="see:app"><b>The inverter app sees the solar branch.</b> Depending on the model it shows AC power, energy generated, operating state, faults and the time of the last update. On its own it cannot see the building's consumption or what crossed the grid boundary.</span>
-  <span data-when="see:gen"><b>A generation meter sees the solar branch too.</b> It records the solar AC energy passing its point, before it mixes with anything else. It cannot tell you total consumption or the bill.</span>
-  <span data-when="see:net"><b>The net meter sees only the grid branch.</b> It records import and export. Solar that was used inside the building never reached it, so it knows nothing about that.</span>
-  <span data-when="see:calc"><b>Consumption is worked out, not read.</b> Solar used on site = 600 − 150 = 450 kWh. Add the 250 kWh imported and the business used 700 kWh.</span>
-  <span class="fine">Example for one day with no battery or other generator. Small losses between the measuring points are ignored. Where a generation meter sits follows the approved metering arrangement.</span></figcaption>
+  <span data-when="see:all"><b>Three branches meet at the board.</b> The solar branch delivered 600 kWh. Through the grid branch 150 kWh left the site and 250 kWh entered it. No instrument is installed on the load branch.</span>
+  <span data-when="see:app"><b>Inverter monitoring: the solar branch.</b> Depending on the model, the inverter reports AC power, energy generated, operating state, faults and the time of the last update. By itself it cannot measure the building’s consumption or the exchange with the grid.</span>
+  <span data-when="see:gen"><b>Generation meter: the solar branch.</b> It records the solar AC energy passing its measuring point, before the solar output joins the site’s other supply. It cannot establish total consumption or the bill.</span>
+  <span data-when="see:net"><b>Net meter: the grid branch.</b> It records import and export. Solar energy consumed in the building never passes through it, so the net meter contains no information about it.</span>
+  <span data-when="see:calc"><b>Consumption is calculated, not measured.</b> Self-consumption = 600 − 150 = 450 kWh. Adding the 250 kWh imported gives a consumption of 700 kWh.</span>
+  <span class="fine">Example for one day with no battery or other generator. Small losses between the measuring points are neglected. The location of a generation meter follows the approved metering arrangement.</span></figcaption>
 </figure>
-
-<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common mix-up</span><p>Some apps do show consumption and import/export on one screen. That only works when <b>extra meters or sensors</b> are installed and connected. Seeing a field in one product's app does not mean every plant measures it.</p></div></div>
+<p>The diagram shows that the three measurements are complementary. The inverter and the generation meter observe the 600 kWh on the solar branch, and the net meter the 250 kWh imported and 150 kWh exported on the grid branch. The 700 kWh consumed is observed by none of them and must be calculated.</p>
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common misconception</span><p>Some monitoring applications display consumption and import or export alongside generation. They can do so only when additional meters or current sensors are installed at the grid connection and linked to the system. The appearance of such a field in one product does not mean that every plant measures it.</p></div></div>
 </section>
 
-<section class="blk s2">
-<h2><span class="n">2</span>Two sums that solve most questions</h2>
-<div class="formula"><div class="formula-main"><span class="f ac">Solar used on site</span>=<span class="f ac">Generation</span>−<span class="f ac">Export</span></div></div>
-<div class="formula"><div class="formula-main"><span class="f load">Total consumption</span>=<span class="f ac">Solar used on site</span>+<span class="f grid">Import</span></div></div>
-
+<section class="blk">
+<h2><span class="n">2</span>The daily energy balance</h2>
+<p>The power balance at the distribution board, solar + import = load + export (lesson 2.6), holds at every instant. Adding it up over a day turns each power into an energy, so that generation + import = consumption + export for the day. Two further facts complete the picture. Export occurs only when the solar output exceeds the load, so all exported energy is solar energy, and the generation divides into self-consumption and export. The loads, in turn, are supplied by self-consumed solar energy and by import. These give the two identities.</p>
+<div class="formula"><div class="formula-main"><span class="f ac">Generation</span>=<span class="f ac">Self-consumption</span>+<span class="f ac">Export</span></div><small>Therefore self-consumption = generation − export.</small></div>
+<div class="formula"><div class="formula-main"><span class="f load">Consumption</span>=<span class="f ac">Self-consumption</span>+<span class="f grid">Import</span></div><small>Valid for the same period and boundaries, with no battery or other generator and losses neglected.</small></div>
+<div class="eg"><div class="eg-tag">Worked example</div><h4>One day at a factory</h4>
+ <p>Generation is 600 kWh. During the same day the export register advanced by 150 kWh and the import register by 250 kWh.</p>
+ <p class="calc">Self-consumption = 600 − 150 = <b>450 kWh</b></p>
+ <p class="calc">Consumption = 450 + 250 = <b>700 kWh</b></p>
+ <p class="calc">Check: 600 + 250 = 850 kWh = 700 + 150<small>generation + import = consumption + export</small></p>
+ <p>Of the 600 kWh generated, 450 kWh, or 75%, was consumed on site.</p></div>
+<p>Figure 2 performs the same calculation for any set of readings. The sliders set the generation and the increases in the two registers; the bars show where the energy came from and where it went.</p>
 <figure class="fig" data-lab="s2-energy">
- <header class="fig-head"><div><p class="eyebrow">Lab</p><h3>One day's readings</h3><p class="sub">Set the solar generation and how much each net meter register went up today. Everything else is calculated.</p></div></header>
+ <header class="fig-head"><div><p class="eyebrow">Interactive model</p><h3>Daily energy balance</h3><p class="sub">Set the day’s generation and the increase in each net meter register; the other quantities are calculated.</p></div></header>
  <div class="fig-controls">
   <label class="slider ac"><span class="slider-top"><span>Solar generation</span><output data-out="genT">600 kWh</output></span><input type="range" min="0" max="1000" step="10" value="600" data-in="gen"></label>
-  <label class="slider ac"><span class="slider-top"><span>Export at meter</span><output data-out="expT">150 kWh</output></span><input type="range" min="0" max="1000" step="10" value="150" data-in="exp"></label>
-  <label class="slider grid"><span class="slider-top"><span>Import at meter</span><output data-out="impT">250 kWh</output></span><input type="range" min="0" max="600" step="10" value="250" data-in="imp"></label>
+  <label class="slider ac"><span class="slider-top"><span>Export (net meter)</span><output data-out="expT">150 kWh</output></span><input type="range" min="0" max="1000" step="10" value="150" data-in="exp"></label>
+  <label class="slider grid"><span class="slider-top"><span>Import (net meter)</span><output data-out="impT">250 kWh</output></span><input type="range" min="0" max="600" step="10" value="250" data-in="imp"></label>
  </div>
  <div class="fig-stage"><div class="s2-bars">
-  <div class="s2-barrow"><span>Energy came from</span><div class="s2-track"><i class="ac" data-bar="gen">Solar 600</i><i class="grid" data-bar="imp">Grid 250</i></div></div>
-  <div class="s2-barrow"><span>Energy went to</span><div class="s2-track"><i class="load" data-bar="use">Business 700</i><i class="ac" data-bar="exp">Export 150</i></div></div>
-  <div class="s2-barrow"><span>The business ran on</span><div class="s2-track"><i class="ac" data-bar="self">Solar 450</i><i class="grid" data-bar="imp2">Grid 250</i><i class="s2-pad" data-bar="pad"></i></div></div>
+  <div class="s2-barrow"><span>Energy supplied by</span><div class="s2-track"><i class="ac" data-bar="gen">Solar 600</i><i class="grid" data-bar="imp">Grid 250</i></div></div>
+  <div class="s2-barrow"><span>Energy delivered to</span><div class="s2-track"><i class="load" data-bar="use">Business 700</i><i class="ac" data-bar="exp">Export 150</i></div></div>
+  <div class="s2-barrow"><span>Consumption met by</span><div class="s2-track"><i class="ac" data-bar="self">Solar 450</i><i class="grid" data-bar="imp2">Grid 250</i><i class="s2-pad" data-bar="pad"></i></div></div>
  </div></div>
  <div class="fig-read">
-  <div class="ac"><span>Solar used on site</span><strong><span data-out="self">450</span><small>kWh</small></strong><em data-out="selfNote">600 − 150</em></div>
+  <div class="ac"><span>Self-consumption</span><strong><span data-out="self">450</span><small>kWh</small></strong><em data-out="selfNote">600 − 150</em></div>
   <div class="load"><span>Total consumption</span><strong><span data-out="use">700</span><small>kWh</small></strong><em data-out="useNote">450 + 250</em></div>
-  <div><span>Share used on site</span><strong><span data-out="share">75</span><small>%</small></strong><em>of what the plant generated</em></div>
+  <div><span>Share consumed on site</span><strong><span data-out="share">75</span><small>%</small></strong><em>of generation</em></div>
  </div>
- <figcaption><span data-out="story"><b>Check both sides:</b> 600 + 250 = 850 came in. 700 + 150 = 850 went out. It balances.</span><span class="fine">Same day, same boundaries, no battery or other generator, losses ignored. This is an energy balance in kWh. It is not a savings calculation.</span></figcaption>
+ <figcaption><span data-out="story"><b>Energy balance:</b> generation + import = 600 + 250 = 850 kWh; consumption + export = 700 + 150 = 850 kWh.</span><span class="fine">Same day and same boundaries, no battery or other generator, losses neglected. This is an energy balance in kWh, not a savings calculation.</span></figcaption>
 </figure>
+<p>The model shows that the first two bars, energy supplied and energy delivered, are always equal in length. For a fixed generation, an increase in export reduces the self-consumption by the same amount; if the consumption is unchanged, the import must rise by that amount. The export cannot exceed the generation, and the model prevents it. This is an energy balance for one day; it differs from the instantaneous kW balance of lesson 2.6, and it is not a calculation of savings.</p>
 </section>
 
-<section class="blk s2">
-<h2><span class="n">3</span>Before you compare two screens</h2>
-<p>Most “the numbers do not match” complaints disappear once you check four things.</p>
-<div class="tiles t4">
- <div class="tile"><span class="tile-big">1</span><h4>The unit</h4><p><b>kW</b> is power now. <b>kWh</b> is energy over time. Never compare one with the other.</p></div>
- <div class="tile"><span class="tile-big">2</span><h4>The period</h4><p>Today, this month and lifetime are different totals. Match the start and end.</p></div>
- <div class="tile"><span class="tile-big">3</span><h4>The timestamp</h4><p>When was the screen last updated? Old data looks exactly like bad news.</p></div>
- <div class="tile"><span class="tile-big">4</span><h4>The boundary</h4><p>Different measuring points, meter multipliers and losses give different numbers.</p></div>
-</div>
-
+<section class="blk">
+<h2><span class="n">3</span>Comparing readings</h2>
+<p>Most apparent disagreements between two readings disappear once four conditions are checked.</p>
+<dl class="defs">
+ <dt>Unit</dt><dd>kW is power at a moment, or an average over a short interval; kWh is energy over a period. A kW reading cannot be compared with a kWh reading.</dd>
+ <dt>Period</dt><dd>Today, this month and lifetime totals are different quantities. The start and end times of the two readings must match.</dd>
+ <dt>Timestamp</dt><dd>A display shows the data it last received. An out-of-date display can indicate a loss of communication; it does not prove that the plant has stopped.</dd>
+ <dt>Boundary</dt><dd>Different measuring points, meter multipliers and the losses between points produce different figures for what appears to be the same quantity.</dd>
+</dl>
+<p>The screen below is an example. It shows an output of 0 kW, but its last update was the previous evening.</p>
 <div class="cols2">
- <div class="s2-app" aria-label="Example of a monitoring app screen showing old data">
+ <div class="s2-app" aria-label="Example of a monitoring app screen showing out-of-date data">
   <div class="s2-app-top"><span>Plant overview</span><span class="s2-app-dot"></span></div>
   <div class="s2-app-big">0<small> kW</small></div>
   <div class="s2-app-row"><span>Today</span><b>312 kWh</b></div>
   <div class="s2-app-row warn"><span>Last updated</span><b>Yesterday, 5:42 pm</b></div>
  </div>
- <div class="note warn" style="align-self:center"><svg class="ic"><use href="#i-clock"/></svg><div><span class="note-tag">Read this screen carefully</span><p>“0 kW” looks alarming. But the data is from <b>yesterday evening</b>. The communication link has dropped. That tells you the <b>app</b> has stopped receiving. It does not prove the <b>plant</b> has stopped producing.</p></div></div>
+ <div class="note warn" style="align-self:center"><svg class="ic"><use href="#i-clock"/></svg><div><span class="note-tag">Interpreting the example</span><p>The reading of 0 kW was recorded at 5:42 pm the previous day, after sunset, and no data has arrived since. The communication link has failed. The screen shows that the application has stopped receiving data; it does not show that the plant has stopped producing.</p></div></div>
 </div>
-<div class="note tip"><svg class="ic"><use href="#i-clip"/></svg><div><span class="note-tag">When you escalate</span><p>Send the technical team evidence, not a feeling: site name, date and time, the status shown, the units, the last-updated time and whether the grid was available. A red icon in an app is a reason to look, never a diagnosis.</p></div></div>
+<div class="note say"><svg class="ic"><use href="#i-clip"/></svg><div><span class="note-tag">In practice</span><p>When a reading is referred to the technical team, it should be accompanied by evidence: the site name, the date and time, the status displayed, the units, the time of the last update and whether the grid was available. A coloured warning in an application is a reason to investigate, not a diagnosis of an electrical fault.</p></div></div>
 </section>
 
-<section class="blk s2">
-<h2><span class="n">4</span>Quick reference</h2>
+<section class="blk">
+<h2><span class="n">4</span>Summary of measurement sources</h2>
 <div class="tblwrap"><table class="tbl">
- <thead><tr><th scope="col">Source</th><th scope="col">What it typically shows</th><th scope="col">What it cannot prove alone</th></tr></thead>
+ <thead><tr><th scope="col">Source</th><th scope="col">Information typically provided</th><th scope="col">What it cannot establish alone</th></tr></thead>
  <tbody>
-  <tr><th scope="row">Inverter display or app</th><td>AC output, energy generated, operating state, faults, time of last update</td><td>Whole-site consumption or grid exchange</td></tr>
+  <tr><th scope="row">Inverter display or monitoring application</th><td>AC output, energy generated, operating state, faults and the time of the last update, depending on the equipment</td><td>Whole-site consumption or exchange with the grid, without additional measurements</td></tr>
   <tr><th scope="row">Generation meter, where fitted</th><td>Solar AC energy passing its measuring point</td><td>Total consumption or the electricity bill</td></tr>
-  <tr><th scope="row">Bidirectional net meter</th><td>Energy imported from and exported to the grid</td><td>Solar energy used on site</td></tr>
+  <tr><th scope="row">Bidirectional net meter</th><td>Energy imported from and exported to the grid</td><td>Solar energy consumed on site</td></tr>
  </tbody></table></div>
 </section>
 
 <div class="quiz" data-quiz>
- <div class="q"><p class="q-text">For one day: generation 500 kWh, export 100 kWh, import 300 kWh. What are the on-site solar use and the total consumption?</p>
-  <button class="opt">400 kWh on site, 800 kWh consumed</button>
-  <button class="opt" data-correct>400 kWh on site, 700 kWh consumed</button>
-  <button class="opt">600 kWh on site, 900 kWh consumed</button>
-  <p class="q-why">On site = 500 − 100 = 400 kWh. Consumption = 400 + 300 = 700 kWh. Check: 500 + 300 = 700 + 100.</p></div>
- <div class="q"><p class="q-text">A customer sends a screenshot: the app shows 0 kW at 11 am on a sunny day. The “last updated” line says yesterday. What do you do first?</p>
-  <button class="opt">Tell the customer the inverter has failed</button>
-  <button class="opt">Ask them to switch the plant off and on</button>
-  <button class="opt" data-correct>Treat it as stale data: check the timestamp and communication before assuming the plant has stopped</button>
-  <p class="q-why">Old data proves only that the app is not receiving. Confirm the plant's real status through the inverter display or the technical team before drawing conclusions.</p></div>
- <div class="q"><p class="q-text">Which single device, on its own, tells you how much electricity the business consumed today?</p>
+ <div class="q"><p class="q-text">For one day, generation is 500 kWh, export 100 kWh and import 300 kWh. Calculate the self-consumption and the consumption.</p>
+  <button class="opt">400 kWh self-consumed, 800 kWh consumed</button>
+  <button class="opt" data-correct>400 kWh self-consumed, 700 kWh consumed</button>
+  <button class="opt">600 kWh self-consumed, 900 kWh consumed</button>
+  <p class="q-why">Self-consumption = 500 − 100 = 400 kWh; consumption = 400 + 300 = 700 kWh. Check: 500 + 300 = 700 + 100. The first option adds the import to the generation instead of to the self-consumption; the third adds the export instead of subtracting it.</p></div>
+ <div class="q"><p class="q-text">A screenshot shows 0 kW at 11 am on a sunny day, and the last update was the previous day. What should be done first?</p>
+  <button class="opt">Report that the inverter has failed</button>
+  <button class="opt">Ask the customer to switch the plant off and on again</button>
+  <button class="opt" data-correct>Treat the data as out of date and check the communication link before assuming the plant has stopped</button>
+  <p class="q-why">Out-of-date data shows only that the application is not receiving. The plant’s actual state should be confirmed from the inverter display or by the technical team. Switching equipment off and on is not an appropriate first step and is not a task for sales staff.</p></div>
+ <div class="q"><p class="q-text">Which instrument, on its own, measures how much energy the business consumed today?</p>
+  <button class="opt" data-correct>None in a typical plant; generation, export and import must be combined</button>
   <button class="opt">The net meter</button>
   <button class="opt">The inverter</button>
-  <button class="opt" data-correct>None of them alone. You need generation, export and import together</button>
-  <p class="q-why">The net meter misses solar used on site, and the inverter sees only the solar branch. Consumption comes from combining the readings, unless extra consumption metering is installed.</p></div>
+  <p class="q-why">The net meter does not see the self-consumed solar energy, and the inverter sees only the solar branch. Consumption is calculated from the three readings unless additional consumption metering is installed.</p></div>
+ <div class="q"><p class="q-text">For one day, generation is 700 kWh, consumption 900 kWh and import 350 kWh. How much was exported?</p>
+  <button class="opt">350 kWh</button>
+  <button class="opt">200 kWh</button>
+  <button class="opt" data-correct>150 kWh</button>
+  <p class="q-why">Self-consumption = consumption − import = 900 − 350 = 550 kWh; export = generation − self-consumption = 700 − 550 = 150 kWh. Check: 700 + 350 = 900 + 150. 200 kWh is consumption minus generation, which ignores the import, and 350 kWh assumes export equals import.</p></div>
 </div>
 
-<div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Remember</h3><ul>
- <li>Generation, consumption, import and export are four different quantities.</li>
- <li>Solar used on site = generation − export. Consumption = that + import.</li>
- <li>Compare the same unit, period and measuring boundary.</li>
- <li>Check the timestamp. Monitoring helps you investigate. It does not diagnose.</li>
+<div class="recap"><h3>Summary</h3><ul>
+ <li>Generation, import, export, self-consumption and consumption are distinct quantities, each in kWh over a stated period.</li>
+ <li>The inverter and any generation meter measure the solar branch, the net meter measures the grid branch, and no instrument is normally installed on the load branch.</li>
+ <li>Over a period, generation = self-consumption + export and consumption = self-consumption + import, so generation + import = consumption + export.</li>
+ <li>Two readings can be compared only when they have the same unit, period and measurement boundary and the data is current.</li>
+ <li>Monitoring supports investigation but does not replace verification; out-of-date data does not prove that the plant has stopped.</li>
 </ul></div>
 
-<details class="sources"><summary>Sources and further reading</summary><p>The lesson works offline. These optional links need an internet connection.</p><ul>
+<details class="sources"><summary>References and further reading</summary><p>The lesson works offline. These links require an internet connection.</p><ul>
  <li><a href="https://www.solaredge.com/us/support/system-owner/track-energy-production-and-consumption" target="_blank" rel="noopener noreferrer">SolarEdge · Production, consumption and grid exchange</a></li>
  <li><a href="https://knowledge-center.solaredge.com/sites/kc/files/solaredge-meter-installation-guide.pdf" target="_blank" rel="noopener noreferrer">SolarEdge · Meter roles and measurement locations</a></li>
 </ul></details>
