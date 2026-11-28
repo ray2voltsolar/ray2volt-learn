@@ -1,0 +1,101 @@
+<p class="lede">A house gets its electricity through one live wire. A factory gets three. That is the whole difference between single-phase and three-phase supply, and it decides which inverter a site can use.</p>
+
+<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p>Three-phase is <b>three AC waves, each one a third of a cycle behind the last</b>. Together they deliver smooth, steady power that big machines need.</p></div>
+
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>After this lesson you can</b><p>Describe single-phase and three-phase supply, explain why one site can show both 230 V and 415 V, and note the right supply details from a customer’s documents.</p></div></div>
+
+<section class="blk">
+<h2><span class="n">1</span>One wave or three</h2>
+<p>In the last lesson, AC was one wave swinging up and down. A single wave has a weakness: twice in every cycle it passes through zero, and for that instant it delivers no power. Add two more waves, spaced evenly, and there is always one near its peak.</p>
+<figure class="fig" data-lab="s1-phase">
+ <header class="fig-head"><div><p class="eyebrow">Animation</p><h3>Why three is smoother than one</h3></div><div class="fig-tools"><div class="seg" data-seg="ph"><button type="button" data-v="1">Single-phase</button><button type="button" data-v="3" aria-pressed="true">Three-phase</button></div></div></header>
+ <div class="fig-stage"><svg viewBox="0 0 720 300" role="img" aria-label="Animated AC waves. In single-phase mode one wave is shown and the delivered power pulses. In three-phase mode three evenly spaced waves are shown and the delivered power is steady.">
+  <path d="M50 150H470M50 40V260" class="d-axis"/>
+  <text x="44" y="54" text-anchor="end" class="d-tick">+</text><text x="44" y="154" text-anchor="end" class="d-tick">0</text><text x="44" y="252" text-anchor="end" class="d-tick">−</text>
+  <path class="s1-ph r" data-el="w0"/><path class="s1-ph y" data-el="w1"/><path class="s1-ph b" data-el="w2"/>
+  <g class="d-label"><text x="478" y="80" class="s1-pht r" data-el="l0">R</text><text x="478" y="80" class="s1-pht y" data-el="l1">Y</text><text x="478" y="80" class="s1-pht b" data-el="l2">B</text></g>
+  <text x="260" y="286" text-anchor="middle" class="d-sub">time →</text>
+  <!-- power meter -->
+  <text x="610" y="34" text-anchor="middle" class="d-label">Power delivered</text>
+  <rect x="580" y="48" width="60" height="180" rx="12" class="fill-soft"/>
+  <rect x="580" y="48" width="60" height="180" rx="12" class="fill-load" data-el="bar"/>
+  <g data-el="rotor" class="s1-rotor"><circle cx="610" cy="262" r="20" class="nofill st-ink" stroke-width="3"/><path d="M610 242v40M590 262h40" class="st-ink nofill" stroke-width="3" stroke-linecap="round"/></g>
+  <text x="660" y="266" class="d-sub">motor</text>
+ </svg></div>
+ <figcaption><span data-when="ph:1"><b>Single-phase: power arrives in pulses.</b> The bar keeps dropping to zero as the wave crosses the middle. Fine for lights and fans, rough for a large motor.</span><span data-when="ph:3"><b>Three-phase: power arrives steadily.</b> As one wave falls, the next is rising, so the total never dips. Motors turn smoothly and wires carry more for their size.</span><span class="fine">The three phases are labelled R, Y and B on Indian sites, after the red, yellow and blue wire colours.</span></figcaption>
+</figure>
+</section>
+
+<section class="blk">
+<h2><span class="n">2</span>Who gets which</h2>
+<div class="vs">
+ <div class="sun"><h4><span class="unit">1φ</span>Single-phase</h4><p><b>2 wires:</b> one phase and a neutral.</p><p><b>Typical for:</b> homes, small shops, small offices.</p><p><b>Runs:</b> lights, fans, computers, small ACs.</p></div>
+ <div class="vs-mid"><span>vs</span></div>
+ <div class="grid"><h4><span class="unit">3φ</span>Three-phase</h4><p><b>4 wires:</b> three phases (R, Y, B) and a neutral.</p><p><b>Typical for:</b> factories, mills, cold storages, hotels, large buildings.</p><p><b>Runs:</b> big motors directly, plus ordinary single-phase equipment spread across the three phases.</p></div>
+</div>
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common mix-up</span><p>Three-phase does not mean “uses three times the electricity”. It describes how the supply is delivered, not how much is used. A small bakery and a large mill can both be three-phase. And not every machine on a three-phase site is a three-phase machine.</p></div></div>
+</section>
+
+<section class="blk">
+<h2><span class="n">3</span>Why one site has two voltages</h2>
+<p>Ask an electrician the voltage at a factory and you may hear “230” or “415”. Both are correct. It depends on which two wires the meter touches. Pick two wires and see.</p>
+<figure class="fig" data-lab="s1-volt2">
+ <header class="fig-head"><div><p class="eyebrow">Try it</p><h3>Measure between two wires</h3></div></header>
+ <div class="fig-stage"><svg viewBox="0 0 720 250" role="img" aria-label="Four supply wires labelled R, Y, B and N with a voltmeter connected between two of them">
+  <g class="s1-w4">
+   <path d="M90 40H470" class="s1-wire r"/><path d="M90 90H470" class="s1-wire y"/><path d="M90 140H470" class="s1-wire b"/><path d="M90 190H470" class="s1-wire n"/>
+   <text x="60" y="46" text-anchor="middle" class="d-label" style="font-size:18px">R</text><text x="60" y="96" text-anchor="middle" class="d-label" style="font-size:18px">Y</text><text x="60" y="146" text-anchor="middle" class="d-label" style="font-size:18px">B</text><text x="60" y="196" text-anchor="middle" class="d-label" style="font-size:18px">N</text>
+   <text x="90" y="222" class="d-sub">R, Y, B are the three phases. N is the neutral.</text>
+  </g>
+  <path class="s1-probe" data-el="pa"/><path class="s1-probe" data-el="pb"/>
+  <circle r="7" class="fill-ink" data-el="ca"/><circle r="7" class="fill-ink" data-el="cb"/>
+  <rect x="540" y="60" width="150" height="110" rx="16" class="eq-box"/><rect x="556" y="76" width="118" height="52" rx="8" class="eq-screen"/>
+  <text x="615" y="112" text-anchor="middle" class="d-val" style="font-size:28px" data-out="volt">230 V</text><text x="615" y="154" text-anchor="middle" class="d-sub" style="font-weight:700">VOLTMETER</text>
+ </svg></div>
+ <div class="fig-controls">
+  <div class="field"><span>First probe</span><div class="seg" data-seg="a"><button type="button" data-v="R" aria-pressed="true">R</button><button type="button" data-v="Y">Y</button><button type="button" data-v="B">B</button><button type="button" data-v="N">N</button></div></div>
+  <div class="field"><span>Second probe</span><div class="seg" data-seg="b"><button type="button" data-v="R">R</button><button type="button" data-v="Y">Y</button><button type="button" data-v="B">B</button><button type="button" data-v="N" aria-pressed="true">N</button></div></div>
+ </div>
+ <figcaption><span data-out="msg"><b>Phase to neutral: about 230 V.</b> This is what a normal socket gives.</span><span class="fine">Nominal values for a low-voltage supply. Real readings vary a little, and large HT customers receive a much higher voltage. This is a picture, not a wiring instruction.</span></figcaption>
+</figure>
+<p>So “What is the voltage?” is an unfinished question. Always note <b>the value, the unit and where it applies</b>: phase-to-neutral or phase-to-phase.</p>
+</section>
+
+<section class="blk">
+<h2><span class="n">4</span>What to note from the customer’s papers</h2>
+<p>The inverter must match the supply it connects to. A three-phase site needs a three-phase connection design. In this course’s size range, 20 to 950 kWp, that is almost always the case. Your part is to collect the facts so engineering can confirm.</p>
+<div class="tblwrap"><table class="tbl"><thead><tr><th>Look for</th><th>Where</th><th>Why engineering needs it</th></tr></thead><tbody>
+ <tr><th>Supply type</th><td>Bill or service documents</td><td>Confirms single-phase or three-phase on record.</td></tr>
+ <tr><th>Supply voltage and category</th><td>Bill header</td><td>Shows the voltage level the plant will connect at.</td></tr>
+ <tr><th>Phase rating of big equipment</th><td>Nameplates</td><td>Helps check compatibility and how load is spread.</td></tr>
+ <tr><th>Connection point</th><td>Site visit</td><td>Fixes which board the solar output will feed into.</td></tr>
+</tbody></table></div>
+<div class="note tip"><svg class="ic"><use href="#i-bulb"/></svg><div><span class="note-tag">Field tip</span><p>Do not guess the supply from the plant size the customer asks for. Read it off the bill, photograph it and pass it on. Let engineering decide the connection design.</p></div></div>
+</section>
+
+<div class="quiz" data-quiz>
+ <div class="q"><p class="q-text">What is the main advantage of a three-phase supply for a factory?</p>
+  <button class="opt">It makes electricity cheaper per unit</button>
+  <button class="opt" data-correct>Power arrives steadily, which suits large motors and heavy loads</button>
+  <button class="opt">It works during power cuts</button>
+  <p class="q-why">Three evenly spaced waves mean the total power never dips to zero. The price per unit and backup are separate matters.</p></div>
+ <div class="q"><p class="q-text">On the same three-phase site, one person measures 230 V and another measures 415 V. Why?</p>
+  <button class="opt">One of the meters is broken</button>
+  <button class="opt">The voltage changed during the day</button>
+  <button class="opt" data-correct>The first measured phase to neutral, the second measured phase to phase</button>
+  <p class="q-why">Same supply, two ways of measuring. Phase-to-neutral is about 230 V. Phase-to-phase is about 415 V.</p></div>
+ <div class="q"><p class="q-text">A customer’s bill says “three-phase”. What does that tell you about their monthly units?</p>
+  <button class="opt">They use three times as much as a single-phase customer</button>
+  <button class="opt">They use at least 3,000 units</button>
+  <button class="opt" data-correct>Nothing. It describes the supply arrangement, not the consumption</button>
+  <p class="q-why">Units depend on what runs and for how long. Read them from the bill.</p></div>
+</div>
+
+<div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Remember</h3><ul>
+ <li>Single-phase is one AC wave. Three-phase is three, spaced a third of a cycle apart.</li>
+ <li>Three-phase gives steady power. It does not mean three times the consumption.</li>
+ <li>About 230 V phase-to-neutral and about 415 V phase-to-phase are the same supply.</li>
+ <li>Note the supply type and voltage from the bill. Engineering confirms the design.</li>
+</ul></div>
+
+<details class="sources"><summary>Sources and further reading</summary><p>The lesson works offline. These optional links need an internet connection.</p><ul><li><a href="https://www.fluke.com.cn/%E5%AD%A6%E4%B9%A0/%E6%8A%80%E6%9C%AF%E5%8D%9A%E5%AE%A2/%E7%94%B5%E8%83%BD%E8%B4%A8%E9%87%8F/how-to-use-phasor-diagram" target="_blank" rel="noopener noreferrer">Fluke · Three-phase relationships</a></li></ul></details>

@@ -1,0 +1,93 @@
+<p class="lede">A factory’s transformer is rated in kVA. Its machines are rated in kW. Its bill may charge for both. The two are linked by a number between 0 and 1 called the power factor, and mixing them up is one of the easiest ways to lose credibility with a plant engineer.</p>
+
+<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p><b>kW is the work actually done. kVA is what the wires have to carry</b> to get it done. Power factor is the share of kVA that becomes real work.</p></div>
+
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>After this lesson you can</b><p>Use PF = kW ÷ kVA, convert between kW and kVA, and explain why power factor is not efficiency.</p></div></div>
+
+<section class="blk">
+<h2><span class="n">1</span>A glass of lassi</h2>
+<p>Order a lassi and the glass arrives with foam on top. You drink the lassi. The foam does nothing for your thirst, but the glass must still be big enough to hold it.</p>
+<div class="tiles t3">
+ <div class="tile load"><span class="tile-ic"><svg class="ic"><use href="#i-drop"/></svg></span><h4>The lassi = kW</h4><p><b>Real power.</b> The part that turns into motion, heat and light. This is the useful work.</p><span class="unit">kilowatts</span></div>
+ <div class="tile sun"><span class="tile-ic"><svg class="ic"><use href="#i-cloud"/></svg></span><h4>The foam = kVAr</h4><p><b>Reactive power.</b> Motors need it to build their magnetic fields. It sloshes back and forth and does no work.</p><span class="unit">kilovolt-amperes reactive</span></div>
+ <div class="tile grid"><span class="tile-ic"><svg class="ic"><use href="#i-layers"/></svg></span><h4>The glass = kVA</h4><p><b>Apparent power.</b> The total the cables and transformer must be sized for.</p><span class="unit">kilovolt-amperes</span></div>
+</div>
+<div class="formula" style="margin-top:16px"><div class="formula-main"><span class="f">Power factor</span>=<span class="f load">kW</span>÷<span class="f grid">kVA</span></div><small>So kVA = kW ÷ PF, and kW = kVA × PF. Power factor has no unit. Write it as a decimal: 0.80, not 80.</small></div>
+</section>
+
+<section class="blk">
+<h2><span class="n">2</span>Same work, more current</h2>
+<p>Keep the useful work fixed and lower the power factor. Watch what the supply has to carry.</p>
+<figure class="fig" data-lab="s1-pf">
+ <header class="fig-head"><div><p class="eyebrow">Try it</p><h3>The power triangle</h3><p class="sub">The flat side is the real work. The long side is what the supply carries.</p></div></header>
+ <div class="fig-stage"><svg viewBox="0 0 720 300" role="img" aria-label="A right-angled triangle. The base is real power in kW, the upright is reactive power in kVAr and the sloping side is apparent power in kVA. Beside it, two cables compare the current at power factor 1 and at the chosen power factor.">
+  <path class="s1-tri" data-el="tri"/>
+  <path class="st-load nofill" stroke-width="6" stroke-linecap="round" data-el="base"/>
+  <path class="st-sun nofill" stroke-width="6" stroke-linecap="round" data-el="up"/>
+  <path class="st-grid nofill" stroke-width="6" stroke-linecap="round" data-el="hyp"/>
+  <text class="d-val tx-load" text-anchor="middle" data-el="tb"></text>
+  <text class="d-val tx-sun" data-el="tu"></text>
+  <text class="d-val tx-grid" text-anchor="end" data-el="th"></text>
+  <!-- cables -->
+  <text x="560" y="34" text-anchor="middle" class="d-label">Current in the supply cable</text>
+  <text x="440" y="76" class="d-sub">If power factor were 1.00</text>
+  <path d="M440 100H690" class="st-line nofill" stroke-linecap="round" data-el="c1bg" stroke-width="14"/><path d="M440 100H690" class="flow load" data-el="c1"/>
+  <text x="440" y="160" class="d-sub" data-out="c2label">At power factor 0.80</text>
+  <path d="M440 190H690" class="st-line nofill" stroke-linecap="round" data-el="c2bg"/><path d="M440 190H690" class="flow grid" data-el="c2"/>
+  <text x="440" y="244" class="d-val" style="font-size:18px" data-out="extra">25% more current</text><text x="440" y="264" class="d-sub">for exactly the same useful work</text>
+ </svg></div>
+ <div class="fig-controls">
+  <label class="slider load"><span class="slider-top"><span>Real power (the work)</span><output data-out="kwS">80 kW</output></span><input type="range" min="10" max="200" step="10" value="80" data-in="kw"><span class="slider-ends"><span>10 kW</span><span>200 kW</span></span></label>
+  <label class="slider grid"><span class="slider-top"><span>Power factor</span><output data-out="pfS">0.80</output></span><input type="range" min="0.5" max="1" step="0.01" value="0.8" data-in="pf"><span class="slider-ends"><span>0.50 poor</span><span>1.00 ideal</span></span></label>
+ </div>
+ <div class="fig-read">
+  <div class="load"><span>Real power</span><strong><span data-out="kw">80</span><small>kW</small></strong><em>Does the work</em></div>
+  <div class="grid"><span>Apparent power</span><strong><span data-out="kva">100</span><small>kVA</small></strong><em data-out="eq">80 ÷ 0.80</em></div>
+  <div class="sun"><span>Reactive power</span><strong><span data-out="kvar">60</span><small>kVAr</small></strong><em>Does no work</em></div>
+ </div>
+ <figcaption><span data-out="msg"><b>80 kW at power factor 0.80 needs 100 kVA.</b> Raise the power factor to 0.95 and the same 80 kW needs only about 84 kVA.</span></figcaption>
+</figure>
+<div class="note tip"><svg class="ic"><use href="#i-bulb"/></svg><div><span class="note-tag">Why DISCOMs care</span><p>The grid’s cables and transformers must carry the full kVA, not just the kW. A low power factor uses up grid capacity without doing more work. This is why many business tariffs bill on kVA or kVAh, or add a penalty for a poor power factor.</p></div></div>
+</section>
+
+<section class="blk">
+<h2><span class="n">3</span>Three mistakes that sound right</h2>
+<div class="tiles t3">
+ <div class="tile bad"><span class="tile-ic"><svg class="ic"><use href="#i-x"/></svg></span><h4>“PF 0.80 means 80% efficient”</h4><p>No. Efficiency compares useful output with the energy going in. Power factor compares kW with kVA. A motor at PF 0.80 is not wasting 20% of its energy as heat.</p></div>
+ <div class="tile bad"><span class="tile-ic"><svg class="ic"><use href="#i-x"/></svg></span><h4>“100 kVA − 80 kW = 20 kW lost”</h4><p>No. They are different quantities and do not subtract. Look at the triangle: 80 and 60 make 100. The “gap” is not wasted power.</p></div>
+ <div class="tile bad"><span class="tile-ic"><svg class="ic"><use href="#i-x"/></svg></span><h4>“Solar will fix my power factor”</h4><p>No. Solar and power-factor correction are separate jobs. Never promise that a plant will remove a power-factor charge.</p></div>
+</div>
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Worth knowing</span><p>Solar can even make the power factor at the grid meter look <b>worse</b>. The plant supplies kW, so the factory draws fewer kW from the grid, but it still draws the same kVAr for its motors. Less lassi, same foam. Engineering checks this against the tariff during design.</p></div></div>
+</section>
+
+<section class="blk">
+<h2><span class="n">4</span>Do one by hand</h2>
+<div class="eg"><div class="eg-tag">Worked example</div><h4>A mill draws 72 kW at a power factor of 0.90</h4><p>What apparent power must the supply carry?</p><p class="calc">kVA = kW ÷ PF = 72 ÷ 0.90 = <b>80 kVA</b><small>Use readings taken at the same moment. Do not mix a kW figure from one time with a PF from another.</small></p><p>The difference between 80 and 72 is not “8 kW of waste”. It only tells you the supply is carrying more than the work alone would need.</p></div>
+</section>
+
+<div class="quiz" data-quiz>
+ <div class="q"><p class="q-text">A load draws 90 kW at a power factor of 0.90. What is the apparent power?</p>
+  <button class="opt">81 kVA</button>
+  <button class="opt" data-correct>100 kVA</button>
+  <button class="opt">90 kVA</button>
+  <p class="q-why">kVA = kW ÷ PF = 90 ÷ 0.90 = 100 kVA. Multiplying instead of dividing gives 81, which is the usual slip.</p></div>
+ <div class="q"><p class="q-text">A transformer is rated 250 kVA. The site runs at power factor 0.80. Roughly how much real power can it supply at full load?</p>
+  <button class="opt" data-correct>200 kW</button>
+  <button class="opt">250 kW</button>
+  <button class="opt">312 kW</button>
+  <p class="q-why">kW = kVA × PF = 250 × 0.80 = 200 kW. The other 20% of its capacity is taken up carrying reactive power.</p></div>
+ <div class="q"><p class="q-text">A customer says, “My power factor is 0.85, so my motors waste 15% of the power.” What is the right response?</p>
+  <button class="opt">“Yes, and solar will recover that 15%.”</button>
+  <button class="opt">“Yes, that is what power factor means.”</button>
+  <button class="opt" data-correct>“Power factor is not efficiency. It tells us how much of the supply’s capacity does real work.”</button>
+  <p class="q-why">Efficiency and power factor are different ideas. A low power factor loads the supply. It does not mean energy is being burned off.</p></div>
+</div>
+
+<div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Remember</h3><ul>
+ <li>kW is real work. kVA is what the supply must carry. PF = kW ÷ kVA.</li>
+ <li>Lower power factor means more current for the same work.</li>
+ <li>Power factor is not efficiency, and kVA − kW is not a loss.</li>
+ <li>Solar does not correct power factor. Never promise that it will.</li>
+</ul></div>
+
+<details class="sources"><summary>Sources and further reading</summary><p>The lesson works offline. These optional links need an internet connection.</p><ul><li><a href="https://www.energy.gov/sites/default/files/2014/04/f15/amo_motors_guidebook_web.pdf" target="_blank" rel="noopener noreferrer">US Department of Energy · Motor systems and power factor, chapter 9</a></li></ul></details>

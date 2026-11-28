@@ -1,0 +1,66 @@
+/* ============ SECTION 1 ============ */
+/* 1.2 water analogy */
+.s1-tank{fill:var(--surface-2);stroke:var(--ink);stroke-width:3}
+.s1-water{fill:#5BB6F0;transition:y .3s,height .3s}.s1-surface{stroke:#2F8FD0;stroke-width:3;fill:none;transition:d .3s}
+.s1-pipe{fill:none;stroke:var(--ink);stroke-width:28}.s1-pipe-in{fill:none;stroke:var(--surface-2);stroke-width:22}
+.s1-drop{fill:#3FA3E6}.s1-gate{fill:var(--ink)}
+[data-el=gate],[data-el=stem],[data-el=handle]{transition:transform .25s var(--ease)}
+/* 1.2 voltage ladder */
+.s1-ladder{display:grid;gap:12px;padding:6px 0}
+.s1-rung{display:grid;grid-template-columns:118px minmax(0,1fr);gap:3px 14px;align-items:center}
+.s1-rung b{grid-area:1/1;text-align:right;font:700 16.5px/1.2 var(--head);font-variant-numeric:tabular-nums}
+.s1-rung>span:last-child{grid-area:2/2;font-size:14px;color:var(--muted);line-height:1.3}
+.s1-rung-bar{grid-area:1/2;height:14px;border-radius:7px;width:var(--w);min-width:14px;background:var(--sun);transform-origin:left center}
+.s1-rung.ac .s1-rung-bar{background:var(--ac)}.s1-rung.grid .s1-rung-bar{background:var(--grid)}
+.js .fig .s1-rung-bar{transform:scaleX(0);transition:transform 1s var(--ease)}.js .fig.in .s1-rung-bar{transform:scaleX(1)}
+.s1-rung:nth-child(2) .s1-rung-bar{transition-delay:.08s}.s1-rung:nth-child(3) .s1-rung-bar{transition-delay:.16s}.s1-rung:nth-child(4) .s1-rung-bar{transition-delay:.24s}.s1-rung:nth-child(5) .s1-rung-bar{transition-delay:.32s}.s1-rung:nth-child(6) .s1-rung-bar{transition-delay:.4s}.s1-rung:nth-child(7) .s1-rung-bar{transition-delay:.48s}
+/* nameplate */
+.s1-plate{position:relative;padding:26px 24px;border-radius:14px;border:2.5px solid var(--ink);background:linear-gradient(160deg,var(--surface-2),var(--surface-3));display:flex;flex-direction:column;gap:10px;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),var(--shadow-s)}
+.s1-plate:before,.s1-plate:after{content:"";position:absolute;top:10px;width:9px;height:9px;border-radius:50%;background:var(--muted);box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)}.s1-plate:before{left:10px}.s1-plate:after{right:10px}
+.s1-plate-brand{font:700 12px/1 var(--body);letter-spacing:.2em;color:var(--muted)}
+.s1-plate-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1.5px dashed var(--line-2);padding-bottom:8px}
+.s1-plate-row span{font:700 12px/1 var(--body);letter-spacing:.12em;color:var(--muted)}.s1-plate-row b{font:700 26px/1.1 var(--head);letter-spacing:-.02em}
+.s1-plate-foot{font-size:12px;color:var(--muted)}
+/* 1.3 power ladder */
+.s1-pl{display:flex;align-items:flex-end;gap:6px}
+.s1-pl-step{flex:1;min-width:0;padding:16px;border-radius:16px;background:var(--sun-soft);display:flex;flex-direction:column;gap:2px;min-height:150px;justify-content:flex-end}
+.s1-pl-step.mid{min-height:200px;background:color-mix(in srgb,var(--sun) 28%,var(--surface))}.s1-pl-step.big{min-height:250px;background:color-mix(in srgb,var(--sun) 48%,var(--surface))}
+.s1-pl-unit{font:720 38px/1 var(--head);letter-spacing:-.04em;color:var(--sun-ink)}[data-theme=dark] .s1-pl-step.big .s1-pl-unit{color:#fff}
+.s1-pl-step b{font:650 15px/1.2 var(--head);margin-bottom:6px}
+.s1-pl-step ul{list-style:none;padding:0;margin:0;font-size:14px;line-height:1.35;display:grid;gap:3px}.s1-pl-step li{margin:0}
+.s1-pl-x{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding-bottom:40px;font:700 12.5px/1 var(--body);color:var(--muted);white-space:nowrap}.s1-pl-x .ic{color:var(--sun-ink);animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(5px)}}
+/* 1.3 gauge + devices */
+.s1-pw{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:22px;align-items:center}
+.s1-g-bg{fill:none;stroke:var(--surface-3);stroke-width:22;stroke-linecap:round}.s1-g-fg{fill:none;stroke:var(--load);stroke-width:22;stroke-linecap:round;transition:stroke-dasharray .6s var(--ease)}
+.s1-needle{transform-origin:160px 172px;transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.s1-devs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.s1-dev{position:relative;display:grid;grid-template-columns:auto 1fr;gap:1px 10px;align-items:center;text-align:left;padding:11px 12px;border-radius:14px;border:1.5px solid var(--line-2);background:var(--surface);transition:all .2s var(--ease)}
+.s1-dev .ic{grid-row:1/3;width:34px;height:34px;padding:7px;border-radius:10px;background:var(--surface-2);color:var(--muted);transition:all .2s}
+.s1-dev b{font:700 15px/1.2 var(--head)}.s1-dev span{font-size:12.5px;color:var(--muted);line-height:1.2}
+.s1-dev:hover{border-color:var(--ink)}
+.s1-dev[aria-pressed=true]{background:var(--load-soft);border-color:var(--load)}.s1-dev[aria-pressed=true] .ic{background:var(--load);color:#fff}
+.s1-dev:after{content:"OFF";position:absolute;right:10px;top:9px;font:700 10px/1 var(--body);letter-spacing:.08em;color:var(--muted)}.s1-dev[aria-pressed=true]:after{content:"ON";color:var(--load-ink)}
+@media(max-width:700px){.s1-pw{grid-template-columns:1fr}.s1-pw svg{max-width:300px;margin:0 auto}.s1-pl{flex-direction:column;align-items:stretch}.s1-pl-step,.s1-pl-step.mid,.s1-pl-step.big{min-height:0}.s1-pl-x{flex-direction:row;justify-content:center;padding:2px 0}.s1-pl-x .ic{transform:rotate(90deg);animation:none}.s1-rung{grid-template-columns:92px minmax(0,1fr)}.s1-rung b{font-size:14.5px}.s1-devs{grid-template-columns:1fr 1fr}.s1-dev span{display:none}.s1-dev:after{position:static;grid-column:2}}
+/* 1.4 energy blocks */
+.s1-blk{stroke-width:2.500;transition:all .35s var(--ease)}.s1-blk.a{fill:var(--sun-soft);stroke:var(--sun)}.s1-blk.b{fill:var(--ac-soft);stroke:var(--ac)}
+.s1-ghost{fill:none;stroke:var(--bad);stroke-width:2;stroke-dasharray:6 5}
+.s1-cell{stroke:var(--ink);stroke-opacity:.14;stroke-width:1;fill:none}
+/* 1.5 array builder */
+.s1-roof{display:grid;grid-template-columns:repeat(50,minmax(0,1fr));gap:2px;padding:14px;border-radius:14px;background:var(--surface-2)}
+.s1-roof i{aspect-ratio:3/4;border-radius:2px;background:var(--surface-3);transition:background .25s,transform .25s}
+.s1-roof i.on{background:var(--pv);box-shadow:inset 0 0 0 1px var(--pv-line)}
+.s1-mark{fill:var(--surface);stroke:var(--s-sun);stroke-width:3.500}
+@media(max-width:700px){.s1-roof{grid-template-columns:repeat(25,minmax(0,1fr));padding:10px}}
+/* 1.6 AC/DC */
+.s1-tube{fill:none;stroke:var(--surface);stroke-width:24;stroke-linecap:round}
+.s1-q.dc circle{fill:var(--sun)}.s1-q.ac circle{fill:var(--ac)}
+/* 1.7 phases: R/Y/B are the real wire colours used on Indian sites */
+.s1-ph{fill:none;stroke-width:3.500;stroke-linecap:round}.s1-ph.r,.s1-wire.r{stroke:#E5484D}.s1-ph.y,.s1-wire.y{stroke:#D9A300}.s1-ph.b,.s1-wire.b{stroke:#3B82F6}
+.s1-pht.r{fill:#E5484D}.s1-pht.y{fill:#D9A300}.s1-pht.b{fill:#3B82F6}
+.s1-wire{fill:none;stroke-width:9;stroke-linecap:round}.s1-wire.n{stroke:var(--muted)}
+.s1-probe{fill:none;stroke:var(--ink);stroke-width:3;transition:d .35s var(--ease)}
+[data-el=ca],[data-el=cb]{transition:cy .35s var(--ease)}
+/* 1.8 power triangle */
+.s1-tri{fill:var(--surface-2)}
+.field .seg{align-self:flex-start}

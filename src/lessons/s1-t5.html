@@ -1,0 +1,97 @@
+<p class="lede">Every solar plant is sold by one number: its kWp. “A 100 kWp plant” sounds like a promise of 100 kW all day. It is not. It is a label for the size of the array, and knowing exactly what it means will save you from the most common misunderstanding in solar sales.</p>
+
+<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p>kWp is the <b>size on the label</b>, like engine size on a car. It tells you how big the plant is, <b>not how much it will produce today</b>.</p></div>
+
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>After this lesson you can</b><p>Calculate an array’s kWp from its modules, and keep three numbers apart: rated capacity (kWp), output right now (kW) and energy for the day (kWh).</p></div></div>
+
+<section class="blk">
+<h2><span class="n">1</span>What the “p” stands for</h2>
+<p><b>Wp</b> means <b>watt-peak</b>. It is the DC power a solar module gives under one fixed set of laboratory conditions, called <span class="term" tabindex="0" data-tip="Standard Test Conditions: the same lab recipe used by every manufacturer, so module ratings can be compared.">STC</span>. Every manufacturer tests the same way, so a 600 Wp module from one brand can be compared fairly with a 600 Wp module from another.</p>
+<div class="tiles t3">
+ <div class="tile sun"><span class="tile-ic"><svg class="ic"><use href="#i-sun"/></svg></span><h4>Strong, direct light</h4><p>1,000 watts of light on every square metre. Like a clear noon sun hitting the panel square on.</p></div>
+ <div class="tile grid"><span class="tile-ic"><svg class="ic"><use href="#i-temp"/></svg></span><h4>A cool cell</h4><p>Cell temperature of 25 °C. On a real roof in summer, cells run far hotter, and hot cells give less.</p></div>
+ <div class="tile ac"><span class="tile-ic"><svg class="ic"><use href="#i-eye"/></svg></span><h4>A standard sky</h4><p>A defined colour mix of sunlight, so every lab uses the same “sun”.</p></div>
+</div>
+<p style="margin-top:16px">A real roof almost never matches all three at once. So a 600 Wp module usually produces <b>less than 600 W</b>, and its output keeps changing with the sun, the heat, dust and shade.</p>
+</section>
+
+<section class="blk">
+<h2><span class="n">2</span>Add up the modules</h2>
+<p>The capacity of a plant is simply the module rating multiplied by the number of modules.</p>
+<figure class="fig" data-lab="s1-kwp">
+ <header class="fig-head"><div><p class="eyebrow">Try it</p><h3>Build an array</h3></div>
+  <div class="fig-tools"><div class="seg" data-seg="wp"><button type="button" data-v="400">400 Wp</button><button type="button" data-v="500">500 Wp</button><button type="button" data-v="600" aria-pressed="true">600 Wp</button><button type="button" data-v="650">650 Wp</button></div></div></header>
+ <div class="fig-stage"><div class="s1-roof" data-el="roof" aria-hidden="true"></div></div>
+ <div class="fig-controls">
+  <label class="slider"><span class="slider-top"><span>Number of modules</span><output data-out="n">50</output></span><input type="range" min="10" max="500" step="10" value="50" data-in="n"><span class="slider-ends"><span>10</span><span>500</span></span></label>
+ </div>
+ <div class="fig-read">
+  <div class="sun"><span>Array capacity</span><strong><span data-out="kwp">30</span><small>kWp</small></strong><em>DC rating of all modules</em></div>
+  <div><span>The sum</span><strong style="font-size:21px;line-height:1.5" data-out="eq">50 × 600 Wp</strong><em data-out="wp">= 30,000 Wp ÷ 1,000</em></div>
+ </div>
+ <figcaption><b>Modules × rating ÷ 1,000 = kWp.</b> This is arithmetic, not design advice. How many modules a roof can really take is an engineering question.</figcaption>
+</figure>
+</section>
+
+<section class="blk">
+<h2><span class="n">3</span>One plant, three numbers</h2>
+<p>Take a 30 kWp plant and follow it through one clear day. Drag the time slider. The rating never moves. The output climbs and falls. The energy counts up.</p>
+<figure class="fig" data-lab="s1-day">
+ <header class="fig-head"><div><p class="eyebrow">Try it</p><h3>A day in the life of a 30 kWp plant</h3></div></header>
+ <div class="fig-stage"><svg role="img" aria-label="Output of a 30 kWp plant through one clear day. It rises from zero at 6 am to about 18 kW at midday and falls back to zero by 6 pm." data-el="chart"></svg></div>
+ <div class="legend"><span><i class="bg-s-sun"></i>Output through the day</span><span><i class="bg-s-muted"></i>Rating on the label</span></div>
+ <div class="fig-controls">
+  <label class="slider"><span class="slider-top"><span>Time of day</span><output data-out="t">12:00</output></span><input type="range" min="5" max="19" step="1" value="12" data-in="t"><span class="slider-ends"><span>5 am</span><span>7 pm</span></span></label>
+ </div>
+ <div class="fig-read">
+  <div><span>Rated capacity</span><strong>30<small>kWp</small></strong><em>Fixed. It is a label.</em></div>
+  <div class="sun"><span>Output right now</span><strong><span data-out="kw">18</span><small>kW</small></strong><em data-out="kwNote">The best moment of the day</em></div>
+  <div class="ac"><span>Energy so far today</span><strong><span data-out="kwh">66</span><small>kWh</small></strong><em>Ends the day at 120 kWh</em></div>
+ </div>
+ <figcaption><b>Even at its best moment, this plant gives about 18 kW, not 30.</b> Over the whole day it makes 120 kWh. Another site, another month or a cloudy day would give different figures.<span class="fine">Illustrative clear-day figures, not a forecast.</span><details class="datatable" style="padding:8px 0 0"><summary>Show the numbers</summary><div class="tblwrap"><table class="tbl" data-el="table"></table></div></details></figcaption>
+</figure>
+<div class="tblwrap"><table class="tbl"><thead><tr><th>Number</th><th>Example</th><th>What it answers</th></tr></thead><tbody>
+ <tr><th>Capacity</th><td><b>30 kWp</b> DC</td><td>How big is the array? Sum of the module labels.</td></tr>
+ <tr><th>Power</th><td><b>18 kW</b> AC</td><td>How much is it producing at this moment?</td></tr>
+ <tr><th>Energy</th><td><b>120 kWh</b></td><td>How much did it produce over the day? This is what cuts the bill.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="blk">
+<h2><span class="n">4</span>“A 200 kW system” is an unfinished sentence</h2>
+<p>A plant has more than one size, and people quote whichever suits them. Always ask which one is meant.</p>
+<div class="tiles t3">
+ <div class="tile sun"><span class="tile-ic"><svg class="ic"><use href="#i-panel"/></svg></span><h4>Module capacity</h4><p>The DC rating of the panels, in <b>kWp</b>. The usual “size” of a plant.</p><span class="unit">e.g. 30 kWp DC</span></div>
+ <div class="tile ac"><span class="tile-ic"><svg class="ic"><use href="#i-inverter"/></svg></span><h4>Inverter capacity</h4><p>The most AC power the inverter can deliver, in <b>kW</b>. Often a little smaller than the kWp.</p><span class="unit">e.g. 25 kW AC</span></div>
+ <div class="tile grid"><span class="tile-ic"><svg class="ic"><use href="#i-stamp"/></svg></span><h4>Approved limit</h4><p>What the DISCOM allows this connection to install or export.</p><span class="unit">from the approval</span></div>
+</div>
+<div class="note tip"><svg class="ic"><use href="#i-bulb"/></svg><div><span class="note-tag">Why the inverter can be smaller</span><p>The chart above shows why. The panels rarely reach their label, so an inverter slightly smaller than the array is seldom the limit. Whether a given pairing is right depends on the detailed design, so leave the choice to engineering.</p></div></div>
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common mix-up</span><p>“30 kWp × 12 hours of daylight = 360 units a day.” <b>No.</b> The plant is nowhere near 30 kW for most of those hours. A real generation estimate uses site data, losses and stated assumptions. You will do a first-pass version in Section 4.</p></div></div>
+</section>
+
+<div class="quiz" data-quiz>
+ <div class="q"><p class="q-text">A design uses 200 modules of 550 Wp each. What is the array capacity?</p>
+  <button class="opt">110,000 kWp</button>
+  <button class="opt" data-correct>110 kWp</button>
+  <button class="opt">11 kWp</button>
+  <p class="q-why">200 × 550 = 110,000 Wp. Divide by 1,000: 110 kWp.</p></div>
+ <div class="q"><p class="q-text">On a clear afternoon a 100 kWp plant is producing 68 kW. What is the most likely explanation?</p>
+  <button class="opt">The plant is faulty</button>
+  <button class="opt">The inverter must be too small</button>
+  <button class="opt" data-correct>This is normal. Real conditions rarely match the lab conditions behind the kWp label</button>
+  <p class="q-why">kWp is measured with strong direct light on a cool cell. A hot roof, a slanting sun and small losses all bring the real output below the label.</p></div>
+ <div class="q"><p class="q-text">A customer asks, “How many units will a 50 kWp plant give me?” Which answer is most honest?</p>
+  <button class="opt">“50 units every hour of daylight.”</button>
+  <button class="opt">“50 units a day.”</button>
+  <button class="opt" data-correct>“kWp is the size. The units depend on your site and the season, so we estimate them separately.”</button>
+  <p class="q-why">Capacity (kWp) and energy (kWh) are different things. Energy needs an estimate based on the site, not a multiplication by daylight hours.</p></div>
+</div>
+
+<div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Remember</h3><ul>
+ <li>kWp = number of modules × module Wp ÷ 1,000. It is a DC label from a lab test.</li>
+ <li>Real output (kW) is usually below the kWp and changes all day.</li>
+ <li>Energy (kWh) is what reduces the bill, and it must be estimated for the site.</li>
+ <li>Ask “kWp DC, kW AC or approved limit?” whenever someone quotes a plant size.</li>
+</ul></div>
+
+<details class="sources"><summary>Sources and further reading</summary><p>The lesson works offline. These optional links need an internet connection.</p><ul><li><a href="https://www.energy.gov.au/solar/get-know-solar-technology/solar-panels" target="_blank" rel="noopener noreferrer">Australian Government · Solar panel capacity</a></li></ul></details>

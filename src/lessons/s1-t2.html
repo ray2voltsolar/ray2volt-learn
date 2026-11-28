@@ -1,0 +1,116 @@
+<p class="lede">Every electrical label carries two numbers: volts and amps. They sound similar and they are not the same thing. Once you can picture the difference, every nameplate and datasheet starts to make sense.</p>
+
+<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p><b>Voltage is the push. Current is the flow.</b> You can have push with no flow, but never flow with no push.</p></div>
+
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>After this lesson you can</b><p>Tell voltage (V) from current (A), explain why a wire can be “live” with nothing flowing, and read both numbers off an equipment label.</p></div></div>
+
+<section class="blk">
+<h2><span class="n">1</span>Picture a water tank</h2>
+<p>Electricity is invisible, so borrow something you can see. A water tank on a roof pushes water down a pipe. The <b>height of the water</b> is the push. The <b>water moving through the pipe</b> is the flow. A tap decides how much gets through.</p>
+
+<figure class="fig" data-lab="s1-vi">
+ <header class="fig-head"><div><p class="eyebrow">Try it</p><h3>Push and flow</h3><p class="sub">Raise the tank level, then open and close the tap.</p></div></header>
+ <div class="fig-stage"><svg viewBox="0 0 720 300" role="img" aria-label="A water tank feeding a pipe with a tap and a water wheel. Water level stands for voltage, moving water stands for current.">
+  <!-- tank -->
+  <rect x="40" y="30" width="130" height="212" rx="10" class="s1-tank"/>
+  <rect x="44" y="120" width="122" height="118" rx="7" class="s1-water" data-el="water"/>
+  <path d="M44 120h122" class="s1-surface" data-el="surface"/>
+  <text x="105" y="20" text-anchor="middle" class="d-label">Voltage = the push</text>
+  <g data-el="vtag"><rect x="62" y="150" width="86" height="34" rx="17" class="fill-surface"/><text x="105" y="173" text-anchor="middle" class="d-val" style="font-size:18px" data-out="vT">12 V</text></g>
+  <!-- pipe -->
+  <path d="M170 224H640" class="s1-pipe"/><path d="M170 224H640" class="s1-pipe-in"/>
+  <g data-el="dots"></g>
+  <!-- tap -->
+  <rect x="318" y="150" width="44" height="14" rx="5" class="fill-ink" data-el="handle"/>
+  <rect x="334" y="160" width="12" height="52" class="fill-ink" data-el="stem"/>
+  <rect x="330" y="208" width="20" height="32" rx="3" class="s1-gate" data-el="gate"/>
+  <text x="340" y="108" text-anchor="middle" class="d-label">Tap</text><text x="340" y="268" text-anchor="middle" class="d-sub">like a switch or a load</text>
+  <!-- wheel -->
+  <g data-el="wheel" class="s1-wheel"><circle cx="600" cy="196" r="46" class="nofill st-ink" stroke-width="5"/><circle cx="600" cy="196" r="7" class="fill-ink"/><path d="M600 150v92M554 196h92M567.500 163.500l65 65M632.500 163.500l-65 65" class="st-ink nofill" stroke-width="4" stroke-linecap="round"/></g>
+  <text x="600" y="132" text-anchor="middle" class="d-label">The load does work</text>
+  <text x="470" y="198" text-anchor="middle" class="d-label">Current = the flow</text>
+  <text x="470" y="268" text-anchor="middle" class="d-val tx-grid" style="font-size:18px" data-out="aT">1.2 A</text>
+ </svg></div>
+ <div class="fig-controls">
+  <label class="slider"><span class="slider-top"><span>Tank level (voltage)</span><output data-out="v">12 V</output></span><input type="range" min="0" max="24" step="1" value="12" data-in="v"><span class="slider-ends"><span>empty</span><span>full</span></span></label>
+  <label class="slider grid"><span class="slider-top"><span>Tap opening</span><output data-out="o">60%</output></span><input type="range" min="0" max="100" step="5" value="60" data-in="o"><span class="slider-ends"><span>closed</span><span>fully open</span></span></label>
+ </div>
+ <div class="fig-read">
+  <div class="sun"><span>Voltage</span><strong><span data-out="vN">12</span><small>V</small></strong><em>How hard it pushes</em></div>
+  <div class="grid"><span>Current</span><strong><span data-out="aN">1.2</span><small>A</small></strong><em>How much flows</em></div>
+ </div>
+ <figcaption><span data-out="msg"><b>Push and flow together.</b> More push or a wider tap means more flow.</span><span class="fine">A picture to build intuition, with made-up numbers. Real circuits are not plumbing.</span></figcaption>
+</figure>
+
+<div class="note tip"><svg class="ic"><use href="#i-bulb"/></svg><div><span class="note-tag">Try this</span><p>Close the tap completely. The tank is still full, so the <b>push is still there</b>, but nothing flows. That is a live wire with the switch off: voltage present, zero current.</p></div></div>
+</section>
+
+<section class="blk">
+<h2><span class="n">2</span>The two side by side</h2>
+<div class="vs">
+ <div class="sun"><h4><span class="unit">V</span>Voltage</h4><p>The electrical <b>push</b> between two points. Measured in <b>volts</b>.</p><p>It is always <i>between</i> two points, like the height difference between the tank and the tap.</p><p><b>Ask:</b> “What voltage is this made for?”</p></div>
+ <div class="vs-mid"><span>vs</span></div>
+ <div class="grid"><h4><span class="unit">A</span>Current</h4><p>How much electric charge <b>flows</b> each second. Measured in <b>amperes</b>, or amps.</p><p>It only exists when there is a complete path and something is switched on.</p><p><b>Ask:</b> “How much is it drawing right now?”</p></div>
+</div>
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common mix-up</span><p>“High voltage” does not mean “using a lot of electricity”. Voltage alone tells you nothing about how much is flowing or how big the bill will be. For that you need current as well, and time. Those come in the next two lessons.</p></div></div>
+</section>
+
+<section class="blk">
+<h2><span class="n">3</span>Voltages you will meet</h2>
+<p>You do not need to memorise these, but it helps to know roughly where things sit. Notice how high the solar side goes.</p>
+<figure class="fig">
+ <header class="fig-head"><div><p class="eyebrow">Infographic</p><h3>The voltage ladder</h3></div></header>
+ <div class="fig-stage"><div class="s1-ladder">
+  <div class="s1-rung" style="--w:6%"><span class="s1-rung-bar"></span><b>5 V</b><span>Phone charger</span></div>
+  <div class="s1-rung" style="--w:10%"><span class="s1-rung-bar"></span><b>12 V</b><span>Bike or car battery</span></div>
+  <div class="s1-rung" style="--w:18%"><span class="s1-rung-bar"></span><b>about 40 V</b><span>One solar panel in sunlight</span></div>
+  <div class="s1-rung ac" style="--w:34%"><span class="s1-rung-bar"></span><b>230 V</b><span>Home socket</span></div>
+  <div class="s1-rung ac" style="--w:48%"><span class="s1-rung-bar"></span><b>415 V</b><span>Factory three-phase supply</span></div>
+  <div class="s1-rung" style="--w:72%"><span class="s1-rung-bar"></span><b>600–1,000 V</b><span>A string of solar panels joined in a row</span></div>
+  <div class="s1-rung grid" style="--w:100%"><span class="s1-rung-bar"></span><b>11,000 V</b><span>High-tension line feeding a large factory</span></div>
+ </div></div>
+ <div class="legend"><span><i class="sun"></i>DC</span><span><i class="ac"></i>AC inside a building</span><span><i class="grid"></i>AC on the grid</span></div>
+ <figcaption><b>Why this matters:</b> one panel is harmless-looking, but panels are wired in a row and their voltages add up. A rooftop array carries more voltage than the building’s own supply.<span class="fine">Typical round values. Bars are not to scale.</span></figcaption>
+</figure>
+<div class="note warn"><svg class="ic"><use href="#i-shield"/></svg><div><span class="note-tag">Safety</span><p>Solar panels produce voltage whenever light falls on them. You cannot switch off the sun. Never touch connectors or cables on a site, and leave all live testing to qualified people.</p></div></div>
+</section>
+
+<section class="blk">
+<h2><span class="n">4</span>Reading a label</h2>
+<p>Every piece of equipment has a nameplate. Here is a simple one.</p>
+<div class="cols2">
+ <div class="s1-plate"><span class="s1-plate-brand">POWER ADAPTER</span><div class="s1-plate-row"><span>OUTPUT</span><b><mark>12 V</mark> DC</b></div><div class="s1-plate-row"><span>MAX CURRENT</span><b><mark>2 A</mark></b></div><span class="s1-plate-foot">Model R2V-12 · Made for teaching</span></div>
+ <div class="panelbox"><h4>What it tells you</h4><ul class="yesno">
+  <li class="y"><svg class="ic"><use href="#i-check"/></svg><span><b>12 V</b> is the voltage it is built to supply.</span></li>
+  <li class="y"><svg class="ic"><use href="#i-check"/></svg><span><b>2 A</b> is the <i>most</i> current it can safely give.</span></li>
+  <li class="n"><svg class="ic"><use href="#i-x"/></svg><span>It does not say the device is drawing 2 A right now. A rating is a limit. A measurement is what is actually happening.</span></li></ul></div>
+</div>
+<p style="margin-top:16px">On a solar project, engineers use voltage and current ratings to make sure panels, cables, protection devices and the inverter are compatible. Your job is to recognise the two numbers and never treat a rating as a live reading.</p>
+</section>
+
+<div class="quiz" data-quiz>
+ <div class="q"><p class="q-text">A machine is plugged in but switched off. Which statement is true?</p>
+  <button class="opt">No voltage and no current</button>
+  <button class="opt" data-correct>Voltage is present at the socket, but no current flows through the machine</button>
+  <button class="opt">Current flows but there is no voltage</button>
+  <p class="q-why">This is the closed tap. The push is waiting at the socket, but with the switch open there is no path, so nothing flows.</p></div>
+ <div class="q"><p class="q-text">An inverter datasheet says “Max input current: 26 A”. What does that number mean?</p>
+  <button class="opt">The inverter always draws 26 A</button>
+  <button class="opt">The inverter produces 26 units of energy</button>
+  <button class="opt" data-correct>26 A is the highest current the input is designed to accept</button>
+  <p class="q-why">It is a rating, which means a design limit. The actual current changes all day with the sunlight.</p></div>
+ <div class="q"><p class="q-text">Why does a row of solar panels need more care than a single panel?</p>
+  <button class="opt" data-correct>Joined in a row, their voltages add up to hundreds of volts</button>
+  <button class="opt">A row of panels makes AC</button>
+  <button class="opt">Only single panels produce current</button>
+  <p class="q-why">About 40 V per panel becomes 600 V or more across a string, and it is there whenever the sun is up.</p></div>
+</div>
+
+<div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Remember</h3><ul>
+ <li>Voltage (V) is the push between two points. Current (A) is the flow.</li>
+ <li>Voltage can be present with zero current: a live wire with the switch off.</li>
+ <li>A rating on a label is a limit, not a reading of what is happening now.</li>
+ <li>Solar strings carry high DC voltage whenever there is light.</li>
+</ul></div>
+
+<details class="sources"><summary>Sources and further reading</summary><p>The lesson works offline. These optional links need an internet connection.</p><ul><li><a href="https://www.nist.gov/pml/owm/si-units-electric-current" target="_blank" rel="noopener noreferrer">NIST · Electric current and voltage units</a></li><li><a href="https://www.nist.gov/si-redefinition/ampere-introduction" target="_blank" rel="noopener noreferrer">NIST · What an ampere measures</a></li></ul></details>

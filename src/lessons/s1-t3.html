@@ -1,0 +1,95 @@
+<p class="lede">“How big is your load?” is the first technical question in any solar conversation. The answer is a power figure, in kilowatts. Power tells you how fast electricity is being used or made at this moment.</p>
+
+<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p>Power is a <b>speedometer reading</b>. It says how fast energy is moving <b>right now</b>, not how much has been used.</p></div>
+
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>After this lesson you can</b><p>Convert between W, kW and MW, add up the power of running equipment, and tell rated power from actual power.</p></div></div>
+
+<section class="blk">
+<h2><span class="n">1</span>Push × flow = power</h2>
+<p>In the last lesson, voltage was the push and current was the flow. Multiply them and you get <b>power</b>: how much work the electricity can do each second. The unit is the <b>watt (W)</b>.</p>
+<div class="formula"><div class="formula-main"><span class="f load">Power (W)</span>=<span class="f sun">Voltage (V)</span>×<span class="f grid">Current (A)</span></div><small>A 230 V heater drawing 10 A takes 230 × 10 = 2,300 W. For AC equipment like motors there is one more factor, which you will meet in lesson 1.8.</small></div>
+<p>Watts are small, so for buildings and solar plants we count in thousands.</p>
+<figure class="fig">
+ <header class="fig-head"><div><p class="eyebrow">Infographic</p><h3>The power ladder</h3><p class="sub">Each step up is 1,000 times bigger.</p></div></header>
+ <div class="fig-stage"><div class="s1-pl">
+  <div class="s1-pl-step"><span class="s1-pl-unit">W</span><b>watt</b><ul><li>LED bulb · 10 W</li><li>Ceiling fan · 75 W</li><li>Laptop · 60 W</li></ul></div>
+  <div class="s1-pl-x"><span>× 1,000</span><svg class="ic"><use href="#i-arrow"/></svg></div>
+  <div class="s1-pl-step mid"><span class="s1-pl-unit">kW</span><b>kilowatt</b><ul><li>1.5-ton AC · about 1.5 kW</li><li>10 HP motor · about 7.5 kW</li><li>Small factory · 100 kW</li></ul></div>
+  <div class="s1-pl-x"><span>× 1,000</span><svg class="ic"><use href="#i-arrow"/></svg></div>
+  <div class="s1-pl-step big"><span class="s1-pl-unit">MW</span><b>megawatt</b><ul><li>Large factory · 1 MW</li><li>750 kW = 0.75 MW</li><li>Our projects stay below 1 MW</li></ul></div>
+ </div></div>
+ <figcaption><b>To convert:</b> W ÷ 1,000 = kW. kW × 1,000 = W. So 2,500 W is 2.5 kW, and 30,000 W is 30 kW.<span class="fine">Motors in India are often sold by horsepower. 1 HP is about 0.746 kW. Appliance figures are typical round values.</span></figcaption>
+</figure>
+</section>
+
+<section class="blk">
+<h2><span class="n">2</span>Switch things on and watch the needle</h2>
+<p>A workshop has several machines. Power is whatever is running <b>at this moment</b>, added together. Tap the equipment to switch it on and off.</p>
+<figure class="fig" data-lab="s1-power">
+ <header class="fig-head"><div><p class="eyebrow">Try it</p><h3>A workshop’s power, live</h3></div><div class="fig-tools"><button type="button" class="btn sm" data-act="all">All on</button><button type="button" class="btn sm" data-act="none">All off</button></div></header>
+ <div class="fig-stage"><div class="s1-pw">
+  <svg viewBox="0 0 320 210" role="img" aria-label="A gauge showing the total power of the equipment that is switched on">
+   <path d="M40 172A120 120 0 0 1 280 172" class="s1-g-bg"/>
+   <path d="M40 172A120 120 0 0 1 280 172" class="s1-g-fg" pathLength="100" stroke-dasharray="0 100" data-el="arc"/>
+   <g class="d-tick"><text x="32" y="194" text-anchor="middle">0</text><text x="160" y="36" text-anchor="middle">15</text><text x="288" y="194" text-anchor="middle">30 kW</text></g>
+   <g data-el="needle" class="s1-needle"><path d="M160 172L160 70" class="st-ink nofill" stroke-width="5" stroke-linecap="round"/></g>
+   <circle cx="160" cy="172" r="11" class="fill-ink"/>
+   <text x="160" y="140" text-anchor="middle" class="d-val" style="font-size:34px" data-out="kwT">3.4</text><text x="160" y="205" text-anchor="middle" class="d-sub" style="font-size:13px">kW right now</text>
+  </svg>
+  <div class="s1-devs" role="group" aria-label="Workshop equipment">
+   <button type="button" class="s1-dev" data-kw="0.4" aria-pressed="true"><svg class="ic"><use href="#i-bulb"/></svg><b>Lights</b><span>20 × 20 W = 0.4 kW</span></button>
+   <button type="button" class="s1-dev" data-kw="0.6" aria-pressed="false"><svg class="ic"><use href="#i-wave"/></svg><b>Fans</b><span>8 × 75 W = 0.6 kW</span></button>
+   <button type="button" class="s1-dev" data-kw="3" aria-pressed="true"><svg class="ic"><use href="#i-temp"/></svg><b>Office AC</b><span>3 kW</span></button>
+   <button type="button" class="s1-dev" data-kw="5" aria-pressed="false"><svg class="ic"><use href="#i-bolt"/></svg><b>Welding set</b><span>5 kW</span></button>
+   <button type="button" class="s1-dev" data-kw="7.5" aria-pressed="false"><svg class="ic"><use href="#i-gauge"/></svg><b>Air compressor</b><span>7.5 kW</span></button>
+   <button type="button" class="s1-dev" data-kw="11" aria-pressed="false"><svg class="ic"><use href="#i-wrench"/></svg><b>CNC machine</b><span>11 kW</span></button>
+  </div>
+ </div></div>
+ <div class="fig-read">
+  <div class="load"><span>Running now</span><strong><span data-out="kw">3.4</span><small>kW</small></strong><em data-out="w">= 3,400 W</em></div>
+  <div><span>Everything installed</span><strong>27.5<small>kW</small></strong><em>The “connected load”</em></div>
+  <div><span>Share in use</span><strong><span data-out="pct">12</span><small>%</small></strong><em data-out="pctNote">Most equipment is off</em></div>
+ </div>
+ <figcaption><span data-out="msg"><b>Lights and the office AC are on: 0.4 + 3 = 3.4 kW.</b> The needle shows the rate of use at this instant.</span></figcaption>
+</figure>
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common mix-up</span><p>The total of everything installed (27.5 kW here) is almost never what a business actually draws. Machines cycle, run part-loaded or sit idle. Never size anything by assuming every nameplate runs at full power together.</p></div></div>
+</section>
+
+<section class="blk">
+<h2><span class="n">3</span>Rated power and actual power</h2>
+<div class="vs">
+ <div class="sun"><h4><svg class="ic"><use href="#i-doc"/></svg>Rated power</h4><p>What the nameplate says. A stated capability under stated conditions.</p><p><b>Example:</b> “Compressor, 7.5 kW.”</p></div>
+ <div class="vs-mid"><span>vs</span></div>
+ <div class="load"><h4><svg class="ic"><use href="#i-gauge"/></svg>Actual power</h4><p>What it is really using or producing at this moment. It goes up and down.</p><p><b>Example:</b> The compressor idles at 2 kW, then loads up to 7 kW.</p></div>
+</div>
+<p style="margin-top:16px">The same is true for a solar plant. Its rating is fixed, but its actual output climbs in the morning, peaks around noon and falls to zero at night.</p>
+<div class="note tip"><svg class="ic"><use href="#i-bulb"/></svg><div><span class="note-tag">Watch out on motor nameplates</span><p>A motor’s kW or HP rating usually describes the <b>mechanical power at its shaft</b>, not the electricity going in. The electrical input is a little higher because no motor is perfect. If you need a consumption figure from a motor label, ask the technical team.</p></div></div>
+<p>Also keep any label that travels with the number. “50 kW DC”, “50 kW AC” and “50 kWp” are three different statements. If you drop the label, the number stops being useful.</p>
+</section>
+
+<div class="quiz" data-quiz>
+ <div class="q"><p class="q-text">A machine is rated 4,500 W. What is that in kilowatts?</p>
+  <button class="opt">45 kW</button>
+  <button class="opt" data-correct>4.5 kW</button>
+  <button class="opt">0.45 kW</button>
+  <p class="q-why">Divide watts by 1,000: 4,500 ÷ 1,000 = 4.5 kW.</p></div>
+ <div class="q"><p class="q-text">A shop has 20 lights of 20 W each and one 3 kW AC, all switched on. What power is it drawing?</p>
+  <button class="opt">23 kW</button>
+  <button class="opt">403 kW</button>
+  <button class="opt" data-correct>3.4 kW</button>
+  <p class="q-why">Lights: 20 × 20 W = 400 W = 0.4 kW. Add the AC: 0.4 + 3 = 3.4 kW. Convert to the same unit before adding.</p></div>
+ <div class="q"><p class="q-text">A factory’s nameplates add up to 200 kW. The owner says, “So I use 200 kW.” What is the best reply?</p>
+  <button class="opt">“Correct, so you need a 200 kW solar plant.”</button>
+  <button class="opt" data-correct>“That is what is installed. What actually runs together is usually less, so let us look at your bill and working hours.”</button>
+  <button class="opt">“Then your monthly bill must be 200 units.”</button>
+  <p class="q-why">Installed capacity is a ceiling, not a measurement. Actual power depends on which machines run together and how hard they work.</p></div>
+</div>
+
+<div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Remember</h3><ul>
+ <li>Power is a rate, measured in W, kW or MW. 1 kW = 1,000 W.</li>
+ <li>It describes this moment, like a speedometer.</li>
+ <li>Rated power is on the nameplate. Actual power is what is really happening.</li>
+ <li>Keep the label with the number: DC, AC or peak.</li>
+</ul></div>
+
+<details class="sources"><summary>Sources and further reading</summary><p>The lesson works offline. These optional links need an internet connection.</p><ul><li><a href="https://www.eia.gov/energyexplained/electricity/measuring-electricity.php" target="_blank" rel="noopener noreferrer">EIA · Measuring electricity</a></li></ul></details>

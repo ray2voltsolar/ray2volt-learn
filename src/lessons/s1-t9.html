@@ -1,0 +1,87 @@
+<p class="lede">A business bill carries several “size” numbers: connected load, contract demand, maximum demand, billing demand. They look alike and customers use them loosely. Each one answers a different question, and none of them is the size of the solar plant.</p>
+
+<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p>Keep four things apart: what is <b>installed</b>, what is <b>agreed</b>, what was actually <b>drawn</b>, and what gets <b>billed</b>.</p></div>
+
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>After this lesson you can</b><p>Tell connected load, contract demand, recorded maximum demand and billing demand apart, and explain why solar does not automatically lower a demand charge.</p></div></div>
+
+<section class="blk">
+<h2><span class="n">1</span>Four numbers, four questions</h2>
+<p>Think of a restaurant. It has 80 chairs. It has a licence for 100 guests. Its busiest moment last month had 86 people inside. Three different numbers, all about “size”.</p>
+<div class="tiles t2">
+ <div class="tile load"><span class="tile-ic"><svg class="ic"><use href="#i-plug"/></svg></span><h4>Connected load</h4><p><b>What is installed?</b> The ratings of all connected equipment added up. Like counting the chairs. It does not mean everything runs together.</p><span class="unit">installed</span></div>
+ <div class="tile grid"><span class="tile-ic"><svg class="ic"><use href="#i-stamp"/></svg></span><h4>Sanctioned load / contract demand</h4><p><b>What is agreed?</b> The load the DISCOM has approved, and the maximum demand the customer has contracted for. Like the licence.</p><span class="unit">agreed with the DISCOM</span></div>
+ <div class="tile sun"><span class="tile-ic"><svg class="ic"><use href="#i-gauge"/></svg></span><h4>Recorded maximum demand</h4><p><b>What was actually drawn?</b> The highest demand the meter recorded in the billing month. Like the busiest moment. Often shortened to RMD or MD.</p><span class="unit">measured by the meter</span></div>
+ <div class="tile ac"><span class="tile-ic"><svg class="ic"><use href="#i-rupee"/></svg></span><h4>Billing demand</h4><p><b>What is charged?</b> The figure the tariff uses for the demand charge. It can differ from the recorded value because tariffs can set a minimum.</p><span class="unit">used on the bill</span></div>
+</div>
+<div class="note tip"><svg class="ic"><use href="#i-bulb"/></svg><div><span class="note-tag">Field tip</span><p>Names and units vary from one DISCOM and tariff to another. Copy each term and its unit, kW or kVA, exactly as the bill prints it.</p></div></div>
+</section>
+
+<section class="blk">
+<h2><span class="n">2</span>Maximum demand is a peak, not a total</h2>
+<p>The meter splits the month into short blocks, such as 15 or 30 minutes, and works out the average demand in each one. The <b>highest block of the whole month</b> becomes the recorded maximum demand. One bad half hour sets the figure for the entire bill.</p>
+<p>Below is one day at a factory with a contract demand of 100 kVA. Try the three ways of starting the machines, then add solar.</p>
+<figure class="fig" data-lab="s1-demand">
+ <header class="fig-head"><div><p class="eyebrow">Try it</p><h3>Where does the peak come from?</h3></div>
+  <div class="fig-tools"><div class="seg" data-seg="day"><button type="button" data-v="normal" aria-pressed="true">Normal day</button><button type="button" data-v="rush">Everything starts at 9</button><button type="button" data-v="stagger">Staggered start</button></div>
+  <button type="button" class="tog" data-tog="solar" aria-pressed="false"><svg class="ic"><use href="#i-sun"/></svg>Add solar</button></div></header>
+ <div class="fig-stage"><svg role="img" aria-label="Demand drawn from the grid for each hour of one day, compared with a contract demand of 100 kVA" data-el="chart"></svg></div>
+ <div class="legend"><span><i class="bg-s-load"></i>Demand drawn from the grid</span><span data-el="legBefore" style="display:none"><i class="bg-s-muted"></i>Before solar</span><span><i class="bg-s-grid"></i>Contract demand</span></div>
+ <div class="fig-read">
+  <div class="load"><span>Recorded maximum demand</span><strong><span data-out="md">86</span><small>kVA</small></strong><em data-out="when">Peak hour: 5 pm</em></div>
+  <div class="grid"><span>Contract demand</span><strong>100<small>kVA</small></strong><em>Agreed with the DISCOM</em></div>
+  <div><span>Result</span><strong style="font-size:22px;line-height:1.45" data-out="status">Within the limit</strong><em data-out="room">14 kVA to spare</em></div>
+ </div>
+ <figcaption><span data-out="msg"><b>The peak is 86 kVA at 5 pm.</b> That single hour sets the recorded maximum demand for the day.</span><span class="fine">Hourly teaching figures, simplified. Real meters use shorter blocks and the tariff decides the rules.</span><details class="datatable" style="padding:8px 0 0"><summary>Show the numbers</summary><div class="tblwrap"><table class="tbl" data-el="table"></table></div></details></figcaption>
+</figure>
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common mix-up</span><p>“Solar will bring down my demand charge.” <b>Not necessarily.</b> Press <i>Add solar</i> on the normal day. Midday demand drops a lot, but the 5–6 pm peak hardly moves because the sun is low by then. Demand savings depend on <b>when</b> the peak happens and on the tariff’s rules. Never promise them without checking.</p></div></div>
+</section>
+
+<section class="blk">
+<h2><span class="n">3</span>Read a service summary</h2>
+<p>Here are four figures from an imaginary customer. Notice the units.</p>
+<div class="tblwrap"><table class="tbl"><thead><tr><th>Field</th><th class="r">Value</th><th>What it tells you</th></tr></thead><tbody>
+ <tr><th>Connected load</th><td class="r"><b>80 kW</b></td><td>Total of the equipment ratings. Not what runs continuously.</td></tr>
+ <tr><th>Contract demand</th><td class="r"><b>100 kVA</b></td><td>The demand agreed with the DISCOM.</td></tr>
+ <tr><th>Recorded maximum demand</th><td class="r"><b>86 kVA</b></td><td>The highest recorded block this month.</td></tr>
+ <tr><th>Energy this month</th><td class="r"><b>14,500 kWh</b></td><td>The units used. The odometer reading for the month.</td></tr>
+</tbody></table></div>
+<div class="cols2" style="margin-top:16px">
+ <div class="panelbox"><h4><svg class="ic k-ok"><use href="#i-check"/></svg>You can say</h4><ul class="yesno">
+  <li class="y"><svg class="ic"><use href="#i-check"/></svg><span>The site stayed inside its contract demand.</span></li>
+  <li class="y"><svg class="ic"><use href="#i-check"/></svg><span>It used 14,500 units in the month.</span></li>
+  <li class="y"><svg class="ic"><use href="#i-check"/></svg><span>What each label means.</span></li></ul></div>
+ <div class="panelbox"><h4><svg class="ic k-bad"><use href="#i-x"/></svg>You cannot say yet</h4><ul class="yesno">
+  <li class="n"><svg class="ic"><use href="#i-x"/></svg><span>The right solar plant size.</span></li>
+  <li class="n"><svg class="ic"><use href="#i-x"/></svg><span>How much is used in daylight hours.</span></li>
+  <li class="n"><svg class="ic"><use href="#i-x"/></svg><span>The bill saving.</span></li></ul></div>
+</div>
+<p style="margin-top:16px">For those you need working hours, the tariff, a year of bills and a look at the site. That is the work of Section 4.</p>
+<div class="note say"><svg class="ic"><use href="#i-chat"/></svg><div><span class="note-tag">When a customer says “I have 100 kVA, so give me 100 kW of solar”</span><p class="say-q">“Your 100 kVA is what you have agreed with the DISCOM. The right plant size comes from how many units you use in the daytime, your roof and what the connection allows. Let us start with your last twelve bills.”</p></div></div>
+</section>
+
+<div class="quiz" data-quiz>
+ <div class="q"><p class="q-text">Which of these is part of the supply agreement with the DISCOM?</p>
+  <button class="opt">Recorded maximum demand</button>
+  <button class="opt" data-correct>Contract demand</button>
+  <button class="opt">Monthly kWh</button>
+  <p class="q-why">Contract demand is agreed in advance. Recorded maximum demand and monthly kWh are both measured by the meter afterwards.</p></div>
+ <div class="q"><p class="q-text">A factory’s recorded maximum demand is 86 kVA. What does that mean?</p>
+  <button class="opt">It used 86 units in the month</button>
+  <button class="opt">Its machines add up to 86 kVA</button>
+  <button class="opt" data-correct>In its busiest metering block of the month, its average demand was 86 kVA</button>
+  <p class="q-why">Maximum demand is the highest block the meter recorded. It is a peak rate, not an energy total and not the installed equipment.</p></div>
+ <div class="q"><p class="q-text">A factory’s demand peaks at 6:30 pm. It installs solar. What happens to its recorded maximum demand?</p>
+  <button class="opt">It falls by the size of the solar plant</button>
+  <button class="opt" data-correct>It probably barely changes, because there is little solar output at 6:30 pm</button>
+  <button class="opt">It becomes zero</button>
+  <p class="q-why">Solar only reduces grid demand while it is producing. An evening peak is untouched, so the demand charge may stay the same.</p></div>
+</div>
+
+<div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Remember</h3><ul>
+ <li>Installed, agreed, recorded and billed are four different numbers.</li>
+ <li>Maximum demand is the highest short block of the month. It is not energy.</li>
+ <li>Contract demand in kVA is not a solar plant size in kWp.</li>
+ <li>Solar cuts units. It cuts a demand charge only if the peak falls in solar hours and the tariff allows it.</li>
+</ul></div>
+
+<details class="sources"><summary>Sources and further reading</summary><p>The lesson works offline. These optional links need an internet connection.</p><ul><li><a href="https://www.vidyutombudsman.ap.gov.in/sites/default/files/sites/all/themes/zeropoint/content/orders/%28CPDCL%29%20order%20in%20Rep.No_.20%20of%202021-22_0.pdf" target="_blank" rel="noopener noreferrer">AP Electricity Ombudsman · Contract demand definition, clause 2.2.11</a></li><li><a href="https://aperc.gov.in/page/Tariff_Orders" target="_blank" rel="noopener noreferrer">APERC · Current tariff orders</a></li></ul></details>

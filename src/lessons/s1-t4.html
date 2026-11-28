@@ -1,0 +1,111 @@
+<p class="lede">Customers do not pay for kilowatts. They pay for <b>units</b>. A unit is a kilowatt-hour: power multiplied by the time it ran. This one idea is the link between a machine, a meter and a bill.</p>
+
+<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p>kW is the speed. <b>kWh is the distance travelled.</b> One kWh is one “unit” on the electricity bill.</p></div>
+
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>After this lesson you can</b><p>Work out energy from power and time, convert Wh to kWh, and explain why two customers with the same units can have very different loads.</p></div></div>
+
+<section class="blk">
+<h2><span class="n">1</span>Speedometer and odometer</h2>
+<p>A car has two dials. One shows how fast you are going now. The other shows how far you have gone in total. Electricity works the same way.</p>
+<div class="vs">
+ <div class="load"><h4><span class="unit">kW</span>Power</h4><p>The <b>speedometer</b>. How fast energy is being used at this instant.</p><p>Goes up and down all day.</p></div>
+ <div class="vs-mid"><span>×h</span></div>
+ <div class="sun"><h4><span class="unit">kWh</span>Energy</h4><p>The <b>odometer</b>. How much has been used in total over a period.</p><p>Only ever counts up. This is what the meter records and the bill charges.</p></div>
+</div>
+<div class="formula" style="margin-top:16px"><div class="formula-main"><span class="f sun">Energy (kWh)</span>=<span class="f load">Power (kW)</span>×<span class="f grid">Time (hours)</span></div><small>1 kWh = 1,000 Wh = 1 unit. A 1 kW heater running for 1 hour uses exactly 1 unit.</small></div>
+</section>
+
+<section class="blk">
+<h2><span class="n">2</span>Energy is an area</h2>
+<p>Draw power going up and time going across. The energy is the <b>area of the block</b>. Every small square below is 1 kWh, so you can count them.</p>
+<figure class="fig" data-lab="s1-energy">
+ <header class="fig-head"><div><p class="eyebrow">Try it</p><h3>Power × time</h3><p class="sub">Change how hard the load runs and for how long.</p></div></header>
+ <div class="fig-stage"><svg viewBox="0 0 720 330" role="img" aria-label="A block whose height is power and whose width is time. Its area is the energy used." data-el="chart"></svg></div>
+ <div class="fig-controls">
+  <label class="slider load"><span class="slider-top"><span>Power</span><output data-out="p">3 kW</output></span><input type="range" min="1" max="10" step="1" value="3" data-in="p"><span class="slider-ends"><span>1 kW</span><span>10 kW</span></span></label>
+  <label class="slider grid"><span class="slider-top"><span>Running time</span><output data-out="h">4 hours</output></span><input type="range" min="1" max="10" step="1" value="4" data-in="h"><span class="slider-ends"><span>1 hour</span><span>10 hours</span></span></label>
+ </div>
+ <div class="fig-read">
+  <div class="sun"><span>Energy used</span><strong><span data-out="e">12</span><small>kWh</small></strong><em data-out="eq">3 kW × 4 hours</em></div>
+  <div><span>On the bill</span><strong><span data-out="u">12</span><small>units</small></strong><em>1 unit = 1 kWh</em></div>
+  <div><span>Cost at ₹8 a unit</span><strong data-out="rs">₹96</strong><em>Example rate only</em></div>
+ </div>
+ <figcaption><span data-out="msg"><b>3 kW for 4 hours is 12 kWh.</b> Count the squares: 3 high, 4 wide.</span><span class="fine">₹8 per unit is a round teaching rate, not a tariff.</span></figcaption>
+</figure>
+<div class="eg"><div class="eg-tag">Worked example</div><h4>A small one, in watts</h4><p>A 20 W light runs for 5 hours.</p><p class="calc">20 W × 5 h = 100 Wh = <b>0.1 kWh</b><small>Divide Wh by 1,000 to get kWh. Ten such lights for the evening use 1 unit.</small></p></div>
+</section>
+
+<section class="blk">
+<h2><span class="n">3</span>Real loads change through the day</h2>
+<p>No business runs at one steady power. So add up the energy piece by piece. A workshop draws 3 kW for four hours, then drops to 1 kW for two more.</p>
+<figure class="fig">
+ <header class="fig-head"><div><p class="eyebrow">Worked example</p><h3>Two periods, two blocks</h3></div></header>
+ <div class="fig-stage"><svg viewBox="0 0 640 270" role="img" aria-label="A load of 3 kW for 4 hours then 1 kW for 2 hours. The two blocks add to 14 kWh. Using the 3 kW peak for all 6 hours would wrongly give 18 kWh.">
+  <path d="M60 30V220H570" class="d-axis"/>
+  <g class="d-tick"><text x="50" y="224" text-anchor="end">0</text><text x="50" y="174" text-anchor="end">1</text><text x="50" y="124" text-anchor="end">2</text><text x="50" y="74" text-anchor="end">3</text><text x="50" y="34" text-anchor="end">kW</text>
+   <text x="60" y="240" text-anchor="middle">0</text><text x="140" y="240" text-anchor="middle">1</text><text x="220" y="240" text-anchor="middle">2</text><text x="300" y="240" text-anchor="middle">3</text><text x="380" y="240" text-anchor="middle">4</text><text x="460" y="240" text-anchor="middle">5</text><text x="540" y="240" text-anchor="middle">6 hours</text></g>
+  <rect x="380" y="70" width="160" height="100" rx="4" class="s1-ghost"/>
+  <text x="460" y="112" text-anchor="middle" class="d-sub tx-bad" style="font-weight:700">not used</text><text x="460" y="130" text-anchor="middle" class="d-sub">counting this gives 18</text>
+  <rect x="60" y="70" width="320" height="150" rx="4" class="s1-blk a"/>
+  <rect x="380" y="170" width="160" height="50" rx="4" class="s1-blk b"/>
+  <text x="220" y="140" text-anchor="middle" class="d-val" style="font-size:20px">3 kW × 4 h = 12 kWh</text>
+  <text x="460" y="201" text-anchor="middle" class="d-val">1 × 2 = 2 kWh</text>
+ </svg></div>
+ <figcaption><b>Total: 12 + 2 = 14 kWh.</b> If you multiplied the 3 kW peak by all six hours you would get 18 kWh, which is wrong. Never multiply the highest power by every hour.</figcaption>
+</figure>
+</section>
+
+<section class="blk">
+<h2><span class="n">4</span>Same units, different customers</h2>
+<p>Here are two businesses. Both used exactly <b>20 units</b>. One ran a big machine for a short time. The other ran a small one for longer.</p>
+<figure class="fig">
+ <div class="fig-stage"><svg viewBox="0 0 640 250" role="img" aria-label="A tall narrow block of 10 kW for 2 hours next to a low wide block of 5 kW for 4 hours. Both have the same area of 20 kWh.">
+  <path d="M50 20V210H290" class="d-axis"/><path d="M350 20V210H610" class="d-axis"/>
+  <rect x="50" y="30" width="80" height="180" rx="4" class="s1-blk a"/>
+  <rect x="350" y="120" width="160" height="90" rx="4" class="s1-blk b"/>
+  <text x="90" y="126" text-anchor="middle" class="d-val" style="font-size:18px">20 kWh</text>
+  <text x="430" y="171" text-anchor="middle" class="d-val" style="font-size:18px">20 kWh</text>
+  <path d="M140 30H220" class="st-load nofill" stroke-width="2" stroke-dasharray="4 4"/><text x="226" y="34" class="d-label tx-load">peak 10 kW</text>
+  <path d="M520 120H560" class="st-load nofill" stroke-width="2" stroke-dasharray="4 4"/><text x="566" y="124" class="d-label tx-load">5 kW</text>
+  <text x="90" y="232" text-anchor="middle" class="d-sub">10 kW × 2 hours</text><text x="430" y="232" text-anchor="middle" class="d-sub">5 kW × 4 hours</text>
+ </svg></div>
+ <figcaption><b>Equal energy, unequal demand.</b> The first business needs a supply twice as strong. Many business bills charge for the peak as well as the units, so these two can pay different amounts. Lesson 1.9 covers demand.</figcaption>
+</figure>
+<div class="note say"><svg class="ic"><use href="#i-chat"/></svg><div><span class="note-tag">Why it matters for solar</span><p>Monthly units tell you <b>how much</b> electricity a business uses. Solar also needs to know <b>when</b>. A plant makes its energy in the daytime, so a business that uses its units during the day can use far more of what the plant makes.</p></div></div>
+</section>
+
+<section class="blk">
+<h2><span class="n">5</span>Three slips to avoid</h2>
+<div class="tiles t3">
+ <div class="tile bad"><span class="tile-ic"><svg class="ic"><use href="#i-x"/></svg></span><h4>“kW per hour”</h4><p>There is no such unit for energy. kWh is kW <b>times</b> hours, not kW divided by hours.</p></div>
+ <div class="tile bad"><span class="tile-ic"><svg class="ic"><use href="#i-x"/></svg></span><h4>Peak × 24</h4><p>Multiplying the highest kW by all the hours always overstates the energy. Use the real pattern or the average.</p></div>
+ <div class="tile bad"><span class="tile-ic"><svg class="ic"><use href="#i-x"/></svg></span><h4>All “units” are kWh</h4><p>Some business bills count <b>kVAh</b> instead. It is a different quantity. Copy the unit exactly as the bill prints it.</p></div>
+</div>
+</section>
+
+<div class="quiz" data-quiz>
+ <div class="q"><p class="q-text">A 5 kW machine runs for 6 hours. How many units does it use?</p>
+  <button class="opt">11 units</button>
+  <button class="opt" data-correct>30 units</button>
+  <button class="opt">0.83 units</button>
+  <p class="q-why">Energy = power × time = 5 kW × 6 h = 30 kWh, and 1 kWh is 1 unit.</p></div>
+ <div class="q"><p class="q-text">A cold storage runs at 40 kW for 10 hours and at 10 kW for the other 14 hours. What is its energy for the day?</p>
+  <button class="opt">960 kWh</button>
+  <button class="opt">50 kWh</button>
+  <button class="opt" data-correct>540 kWh</button>
+  <p class="q-why">Add the blocks: 40 × 10 = 400, and 10 × 14 = 140. Total 540 kWh. Using 40 kW for all 24 hours would give 960, which overstates it badly.</p></div>
+ <div class="q"><p class="q-text">Two shops each used 600 units last month. What can you say for certain?</p>
+  <button class="opt">They have the same machines</button>
+  <button class="opt" data-correct>They used the same total energy, but their peak power and timing could be very different</button>
+  <button class="opt">They will pay exactly the same bill</button>
+  <p class="q-why">Units measure the total only. One shop might draw high power for a short time, the other low power all day, and bills can include demand charges too.</p></div>
+</div>
+
+<div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Remember</h3><ul>
+ <li>Energy (kWh) = power (kW) × time (hours). 1 kWh = 1,000 Wh = 1 unit.</li>
+ <li>kW is the speedometer. kWh is the odometer. The meter is an odometer.</li>
+ <li>For a changing load, add the blocks. Never use peak × hours.</li>
+ <li>Units say how much. Solar also cares about when.</li>
+</ul></div>
+
+<details class="sources"><summary>Sources and further reading</summary><p>The lesson works offline. These optional links need an internet connection.</p><ul><li><a href="https://www.eia.gov/energyexplained/electricity/measuring-electricity.php" target="_blank" rel="noopener noreferrer">EIA · Measuring electricity</a></li></ul></details>

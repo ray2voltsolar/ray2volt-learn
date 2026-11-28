@@ -1,0 +1,181 @@
+<p class="lede">A customer does not want solar panels. They want a lower electricity bill. A solar EPC company is the one team that turns an empty roof into a working power plant that delivers it.</p>
+
+<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p>EPC means we <b>design it, supply it and build it</b>. The customer gets one working plant from one accountable team.</p></div>
+
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>After this lesson you can</b><p>Explain what E, P and C stand for, and describe where the electricity goes in a rooftop plant during the day, at night and in a power cut.</p></div></div>
+
+<section class="blk">
+<h2><span class="n">1</span>First, watch a plant work</h2>
+<p>Before any definitions, look at what we are building. This is a factory with solar on its roof and <b>no battery</b>. Press the four buttons and watch where the power goes.</p>
+
+<figure class="fig" data-lab="s1-plant">
+ <header class="fig-head">
+  <div><p class="eyebrow">Interactive</p><h3>Follow the energy</h3></div>
+  <div class="fig-tools"><div class="seg" data-seg="mode">
+   <button type="button" data-v="sunny" aria-pressed="true"><svg class="ic"><use href="#i-sun"/></svg>Sunny noon</button>
+   <button type="button" data-v="cloudy"><svg class="ic"><use href="#i-cloud"/></svg>Cloudy</button>
+   <button type="button" data-v="night"><svg class="ic"><use href="#i-moon"/></svg>Night</button>
+   <button type="button" data-v="outage"><svg class="ic"><use href="#i-alert"/></svg>Power cut</button>
+  </div></div>
+ </header>
+ <div class="fig-stage"><div class="scroll-x">
+ <svg viewBox="0 0 760 430" role="img" aria-label="A factory with rooftop solar. Panels feed an inverter, then the main board. The main board feeds the building and connects through a net meter to the grid.">
+  <rect class="sc-sky" width="760" height="430" rx="18"/>
+  <!-- sky objects -->
+  <g class="sc-stars" data-when="mode:night"><circle cx="150" cy="60" r="2"/><circle cx="260" cy="34" r="1.6"/><circle cx="420" cy="70" r="2"/><circle cx="560" cy="40" r="1.6"/><circle cx="650" cy="90" r="2"/><circle cx="330" cy="110" r="1.4"/></g>
+  <g data-when="mode:night"><path d="M92 40a34 34 0 1 0 28 54 30 30 0 0 1-28-54z" class="sc-moon"/></g>
+  <g data-when="mode:sunny|cloudy|outage"><g class="anim sc-sunspin"><use href="#eq-sun" x="34" y="18" width="104" height="104"/></g></g>
+  <g data-when="mode:cloudy" class="sc-cloud"><path d="M52 104a26 26 0 0 1 50-9 21 21 0 0 1 36 14 18 18 0 0 1-4 35H48a21 21 0 0 1 4-40z"/><path d="M150 74a17 17 0 0 1 33-6 14 14 0 0 1 24 10 12 12 0 0 1-3 23h-56a14 14 0 0 1 2-27z" opacity=".85"/></g>
+  <g class="sc-rays" data-when="mode:sunny|outage"><path d="M128 104 190 168M140 86 250 164M146 70 310 160"/></g>
+  <g class="sc-rays weak" data-when="mode:cloudy"><path d="M150 132 190 168M186 118 250 164"/></g>
+  <!-- ground -->
+  <path class="sc-ground" d="M0 348h760v64a18 18 0 0 1-18 18H18a18 18 0 0 1-18-18z"/>
+  <!-- building -->
+  <rect x="44" y="204" width="282" height="144" rx="4" class="sc-bld"/>
+  <path d="M36 204h298" class="sc-roofline"/>
+  <g class="sc-win"><rect x="64" y="226" width="34" height="24" rx="3"/><rect x="108" y="226" width="34" height="24" rx="3"/><rect x="152" y="226" width="34" height="24" rx="3"/><rect x="196" y="226" width="34" height="24" rx="3"/><rect x="240" y="226" width="34" height="24" rx="3"/></g>
+  <rect x="284" y="226" width="26" height="24" rx="3" class="sc-win"/>
+  <!-- panels -->
+  <g class="sc-panels">
+   <g transform="translate(72 172) skewX(-24)"><rect width="44" height="30" rx="2" class="eq-pv"/><path d="M14.700 0v30M29.300 0v30M0 15h44" class="eq-pvline"/></g>
+   <g transform="translate(124 172) skewX(-24)"><rect width="44" height="30" rx="2" class="eq-pv"/><path d="M14.700 0v30M29.300 0v30M0 15h44" class="eq-pvline"/></g>
+   <g transform="translate(176 172) skewX(-24)"><rect width="44" height="30" rx="2" class="eq-pv"/><path d="M14.700 0v30M29.300 0v30M0 15h44" class="eq-pvline"/></g>
+   <g transform="translate(228 172) skewX(-24)"><rect width="44" height="30" rx="2" class="eq-pv"/><path d="M14.700 0v30M29.300 0v30M0 15h44" class="eq-pvline"/></g>
+   <g transform="translate(280 172) skewX(-24)"><rect width="44" height="30" rx="2" class="eq-pv"/><path d="M14.700 0v30M29.300 0v30M0 15h44" class="eq-pvline"/></g>
+  </g>
+  <text x="40" y="160" class="d-label">Solar panels</text>
+  <!-- wires -->
+  <path class="wire" d="M318 190h54v46"/>
+  <path class="wire" d="M404 270h52"/>
+  <path class="wire" d="M488 302v84H185v-62"/>
+  <path class="wire" d="M520 270h52"/>
+  <path class="wire" d="M636 270h46"/>
+  <!-- flows -->
+  <path class="flow dc" data-when="mode:sunny" d="M318 190h54v46"/><path class="flow dc slow" data-when="mode:cloudy" d="M318 190h54v46"/>
+  <path class="flow ac" data-when="mode:sunny" d="M404 270h52"/><path class="flow ac slow" data-when="mode:cloudy" d="M404 270h52"/>
+  <path class="flow load" data-when="mode:sunny|cloudy|night" d="M488 302v84H185v-62"/>
+  <path class="flow ac" data-when="mode:sunny" d="M520 270h52M636 270h46"/>
+  <path class="flow grid rev" data-when="mode:cloudy|night" d="M520 270h52M636 270h46"/>
+  <!-- load card inside building -->
+  <rect x="94" y="268" width="182" height="58" rx="12" class="d-card"/>
+  <g class="sc-gear anim" data-when="mode:sunny|cloudy|night"><circle cx="124" cy="297" r="13" class="nofill st-load" stroke-width="5" stroke-dasharray="5 4.500"/></g>
+  <circle cx="124" cy="297" r="13" class="nofill st-line" stroke-width="5" stroke-dasharray="5 4.500" data-when="mode:outage"/>
+  <text x="150" y="291" class="d-sub">Machines, lights, AC</text>
+  <text x="150" y="312" class="d-val tx-load" data-out="loadT">80 kW</text>
+  <!-- devices -->
+  <use href="#eq-inverter" x="340" y="236" width="68" height="68"/>
+  <text x="374" y="322" text-anchor="middle" class="d-label">Inverter</text><text x="374" y="338" text-anchor="middle" class="d-sub">DC → AC</text>
+  <use href="#eq-board" x="454" y="236" width="68" height="68"/>
+  <text x="488" y="226" text-anchor="middle" class="d-label">Main board</text>
+  <use href="#eq-meter" x="570" y="236" width="68" height="68"/>
+  <text x="604" y="322" text-anchor="middle" class="d-label">Net meter</text><text x="604" y="338" text-anchor="middle" class="d-sub">counts both ways</text>
+  <g class="sc-tower"><use href="#eq-tower" x="672" y="200" width="78" height="104"/></g>
+  <text x="711" y="322" text-anchor="middle" class="d-label">Grid</text><text x="711" y="338" text-anchor="middle" class="d-sub">DISCOM supply</text>
+  <g data-when="mode:outage"><circle cx="711" cy="250" r="22" class="fill-bad-soft st-bad" stroke-width="2.500"/><path d="M702 241l18 18M720 241l-18 18" class="st-bad nofill rnd" stroke-width="4"/></g>
+  <!-- value pills -->
+  <g data-when="mode:sunny|cloudy"><rect x="386" y="174" width="92" height="30" rx="15" class="fill-sun-soft"/><text x="432" y="194" text-anchor="middle" class="d-val tx-sun" data-out="solarT">120 kW</text></g>
+  <g data-when="mode:night|outage"><rect x="386" y="174" width="92" height="30" rx="15" class="fill-soft"/><text x="432" y="194" text-anchor="middle" class="d-val tx-muted">0 kW</text></g>
+  <g data-when="mode:sunny"><rect x="552" y="174" width="150" height="30" rx="15" class="fill-ac-soft"/><text x="627" y="194" text-anchor="middle" class="d-val tx-ac">40 kW to grid →</text></g>
+  <g data-when="mode:cloudy|night"><rect x="552" y="174" width="150" height="30" rx="15" class="fill-grid-soft"/><text x="627" y="194" text-anchor="middle" class="d-val tx-grid" data-out="gridT">← 30 kW from grid</text></g>
+  <g data-when="mode:outage"><rect x="552" y="174" width="150" height="30" rx="15" class="fill-bad-soft"/><text x="627" y="194" text-anchor="middle" class="d-val tx-bad">Grid is down</text></g>
+  <g data-when="mode:outage"><rect x="330" y="344" width="88" height="24" rx="12" class="fill-bad-soft"/><text x="374" y="361" text-anchor="middle" class="d-sub tx-bad" style="font-weight:700">switched off</text></g>
+ </svg></div></div>
+ <div class="legend"><span><i class="sun"></i>DC from panels</span><span><i class="ac"></i>Solar AC</span><span><i class="grid"></i>Grid power</span><span><i class="load"></i>Used by the business</span></div>
+ <div class="fig-read">
+  <div class="sun"><span>Solar is making</span><strong><span data-out="solar">120</span><small>kW</small></strong><em data-out="solarNote">Bright sun on the panels</em></div>
+  <div class="load"><span>Business is using</span><strong><span data-out="load">80</span><small>kW</small></strong><em data-out="loadNote">Solar covers all of it</em></div>
+  <div class="grid"><span data-out="gridLabel">Sent to the grid</span><strong><span data-out="grid">40</span><small>kW</small></strong><em data-out="gridNote">The extra is exported</em></div>
+ </div>
+ <figcaption><span data-out="story"><b>Solar feeds the business first.</b> The panels make more than the factory needs, so the extra 40 kW flows out through the net meter to the grid.</span><span class="fine">Round teaching numbers. Small losses in cables and equipment are ignored here.</span></figcaption>
+</figure>
+
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">The one that surprises everyone</span><p>In a power cut, an ordinary on-grid plant <b>switches off</b>, even in full sun. The inverter does this on purpose so it never pushes power into lines that workers believe are dead. Backup needs a different kind of system, which is outside this course.</p></div></div>
+</section>
+
+<section class="blk">
+<h2><span class="n">2</span>Four words you will hear every day</h2>
+<div class="tiles t2">
+ <div class="tile grid"><span class="tile-ic"><svg class="ic"><use href="#i-tower"/></svg></span><h4>DISCOM</h4><p>The <b>dis</b>tribution <b>com</b>pany that sells electricity to the business and owns the meter. The grid in our picture belongs to them.</p></div>
+ <div class="tile load"><span class="tile-ic"><svg class="ic"><use href="#i-factory"/></svg></span><h4>C&amp;I</h4><p><b>Commercial and industrial</b> customers: hotels, showrooms, cold storages, mills, factories. Bigger bills than homes, and daytime use.</p></div>
+ <div class="tile sun"><span class="tile-ic"><svg class="ic"><use href="#i-panel"/></svg></span><h4>Solar PV</h4><p><b>Photovoltaic</b>: panels that turn light straight into electricity. No moving parts, no fuel.</p></div>
+ <div class="tile ac"><span class="tile-ic"><svg class="ic"><use href="#i-swap"/></svg></span><h4>On-grid</h4><p>The plant is <b>connected to the DISCOM grid</b> and works alongside it. The grid fills any gap and takes any extra.</p></div>
+</div>
+</section>
+
+<section class="blk">
+<h2><span class="n">3</span>E, P and C: three jobs, one team</h2>
+<p>A customer could hire a designer, buy equipment from a dealer and find a contractor to fit it. When something then goes wrong, each one blames the other two. EPC puts all three jobs under one roof.</p>
+<div class="tiles t3">
+ <div class="tile sun"><span class="tile-big">E</span><h4>Engineering</h4><p>Work out what fits this site and how to build it.</p><span class="unit">Survey · layout · sizing · electrical design</span></div>
+ <div class="tile ac"><span class="tile-big">P</span><h4>Procurement</h4><p>Buy the right equipment and get it to site.</p><span class="unit">Panels · inverter · structure · cables · protection</span></div>
+ <div class="tile grid"><span class="tile-big">C</span><h4>Construction</h4><p>Install it, test it, switch it on and hand it over.</p><span class="unit">Installed plant · test records · handover</span></div>
+</div>
+<div class="note say"><svg class="ic"><use href="#i-chat"/></svg><div><span class="note-tag">Say it to a customer</span><p class="say-q">“We design the plant for your building, supply everything, install and test it, and hand you a running system. One company, one point of responsibility.”</p></div></div>
+</section>
+
+<section class="blk">
+<h2><span class="n">4</span>“Turnkey” does not mean “everything”</h2>
+<p>Proposals often say <i>turnkey</i>. The word feels like it covers everything, but only the written scope counts. Some items are almost always inside an EPC scope. Others vary from offer to offer, so check them every time.</p>
+<div class="cols2">
+ <div class="panelbox"><h4><svg class="ic k-ok"><use href="#i-check"/></svg>Normally in scope</h4><ul class="yesno">
+  <li class="y"><svg class="ic"><use href="#i-check"/></svg><span>Site survey and plant design</span></li>
+  <li class="y"><svg class="ic"><use href="#i-check"/></svg><span>Panels, inverter, structure, cables, protection</span></li>
+  <li class="y"><svg class="ic"><use href="#i-check"/></svg><span>Installation, testing and commissioning</span></li>
+  <li class="y"><svg class="ic"><use href="#i-check"/></svg><span>Handover documents and basic training</span></li></ul></div>
+ <div class="panelbox"><h4><svg class="ic k-sun"><use href="#i-search"/></svg>Check the written scope</h4><ul class="yesno">
+  <li class="q"><svg class="ic" style="background:var(--sun-soft);color:var(--sun-ink)"><use href="#i-question"/></svg><span>Roof repairs or strengthening</span></li>
+  <li class="q"><svg class="ic" style="background:var(--sun-soft);color:var(--sun-ink)"><use href="#i-question"/></svg><span>Approval and application fees</span></li>
+  <li class="q"><svg class="ic" style="background:var(--sun-soft);color:var(--sun-ink)"><use href="#i-question"/></svg><span>Net meter and metering work</span></li>
+  <li class="q"><svg class="ic" style="background:var(--sun-soft);color:var(--sun-ink)"><use href="#i-question"/></svg><span>Maintenance after the first year</span></li></ul></div>
+</div>
+</section>
+
+<section class="blk">
+<h2><span class="n">5</span>How a project comes together</h2>
+<p>A workshop owner wants to buy less electricity. Here is the short version of the journey. Section 3 walks through each stage properly.</p>
+<ol class="steps">
+ <li><h4>Start with the bill and the building</h4><p>The electricity bill, working hours and roof tell us how much power the business uses, when, and how much space there is.</p><span class="out">You bring this information in</span></li>
+ <li><h4>Engineers check what fits</h4><p>Is the roof strong and unshaded? What size makes sense? Can it connect to the DISCOM supply?</p><span class="out">E · Engineering</span></li>
+ <li><h4>The proposal puts it on paper</h4><p>Plant size, expected generation, how much of it the business will use, price and terms.</p><span class="out">Scope in writing</span></li>
+ <li><h4>Buy, build and test</h4><p>The agreed equipment is delivered and installed. Tests and approvals are completed before switch-on.</p><span class="out">P + C · Procurement and construction</span></li>
+ <li><h4>Hand over a working asset</h4><p>The owner gets documents, monitoring access and a support arrangement. They bought a power plant, not a pile of panels.</p><span class="out">Handover</span></li>
+</ol>
+</section>
+
+<section class="blk">
+<h2><span class="n">6</span>What on-grid solar can and cannot do</h2>
+<ul class="yesno">
+ <li class="y"><svg class="ic"><use href="#i-check"/></svg><span><b>Cut the units bought from the DISCOM.</b> Every unit the plant supplies to the building is a unit the business does not buy.</span></li>
+ <li class="y"><svg class="ic"><use href="#i-check"/></svg><span><b>Work together with the grid.</b> When clouds reduce solar output, the grid quietly supplies the rest. Nobody inside notices.</span></li>
+ <li class="n"><svg class="ic"><use href="#i-x"/></svg><span><b>Run the building in a power cut.</b> No grid, no solar output. You saw it in the animation.</span></li>
+ <li class="n"><svg class="ic"><use href="#i-x"/></svg><span><b>Guarantee full price for exported units.</b> Whether export is allowed, and what it earns, depends on the approved arrangement. It is often worth less than a unit bought.</span></li>
+ <li class="n"><svg class="ic"><use href="#i-x"/></svg><span><b>Give the same saving to every customer.</b> The benefit depends on how much power the business uses during sunshine hours.</span></li>
+</ul>
+</section>
+
+<div class="quiz" data-quiz>
+ <div class="q"><p class="q-text">A customer says, “I only need a price for panels.” What is the best way to describe what an EPC company offers?</p>
+  <button class="opt">The cheapest panels in the market</button>
+  <button class="opt" data-correct>A complete working plant: designed, supplied, installed and tested by one team</button>
+  <button class="opt">An installation crew for equipment the customer buys</button>
+  <p class="q-why">Panels are one line in the equipment list. EPC covers engineering, procurement and construction, and ends with a plant that runs.</p></div>
+ <div class="q"><p class="q-text">It is a bright afternoon and the DISCOM supply fails. What does an ordinary on-grid plant do?</p>
+  <button class="opt">Keeps running the whole factory</button>
+  <button class="opt">Runs only the lights</button>
+  <button class="opt" data-correct>Switches off until the grid comes back</button>
+  <p class="q-why">An on-grid inverter needs the grid to work with. It shuts down in a power cut so it cannot energise lines that people may be repairing.</p></div>
+ <div class="q"><p class="q-text">At noon the panels make 120 kW and the factory uses 80 kW. Where does the other 40 kW go?</p>
+  <button class="opt" data-correct>Out through the net meter to the grid</button>
+  <button class="opt">It is stored in the inverter for the evening</button>
+  <button class="opt">It is lost as heat in the panels</button>
+  <p class="q-why">With no battery there is nowhere to store it. Surplus power flows to the grid, and the net meter records it as export.</p></div>
+</div>
+
+<div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Remember</h3><ul>
+ <li>EPC = Engineering, Procurement, Construction: one team delivers a working plant.</li>
+ <li>Solar feeds the building first. The grid fills any gap and takes any extra.</li>
+ <li>On-grid solar stops in a power cut. It is a bill-saver, not a backup.</li>
+ <li>“Turnkey” means whatever the written scope says. Always read it.</li>
+</ul></div>
+
+<details class="sources"><summary>Sources and further reading</summary><p>The lesson works offline. These optional links need an internet connection.</p><ul><li><a href="https://www.energy.gov/cmei/systems/solar-integration-inverters-and-grid-services-basics" target="_blank" rel="noopener noreferrer">US Department of Energy · Inverters and grid services</a></li></ul></details>
