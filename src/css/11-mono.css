@@ -1,0 +1,51 @@
+/* ============ INTERFACE SKIN: BLACK AND WHITE ============
+   The interface (navigation, cards, callouts, buttons, sliders, quizzes) is black, white and grey.
+   Colour is reserved for diagrams, charts and animation, where it carries meaning:
+   amber = sunlight/DC, teal = solar AC, indigo = grid, rose = what the business uses.
+   Component colour classes (tile sun, note tip, slider load …) are still accepted in lesson markup but no longer tint the interface. */
+:focus-visible{outline-color:var(--ink)}
+.chip{background:var(--surface-2);color:var(--ink)}.chip.ghost{color:var(--muted)}.chip.done{background:var(--ink);color:var(--bg)}
+.brand-name b{color:var(--muted);font-weight:500}
+.hero{background:none}
+.hl{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:inherit;box-shadow:inset 0 -.14em 0 var(--bg),inset 0 -.24em 0 var(--ink)}
+.pcard,.pcard.c-ac,.pcard.c-grid,.pcard.c-load{--c:var(--ink);--cs:var(--surface-2);--ci:var(--ink)}
+.pcard:before{display:none}.pcard-num{color:var(--muted)}
+.topic-link.is-done .tdot{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.topic-link[aria-current=page] .tdot{border-color:var(--bg);color:var(--bg)}
+.topic-link[aria-current=page].is-done .tdot{background:var(--bg);border-color:var(--bg);color:var(--ink)}
+.foot-next .foot-dir{color:inherit;opacity:.72}
+a.gitem:hover{border-color:var(--ink)}.gitem span{color:var(--ink)}
+.lesson-body a{color:var(--ink);text-decoration-thickness:1.5px}
+.k-sun,.k-ac,.k-grid,.k-load,.k-ok,.k-bad{color:inherit}
+mark{background:linear-gradient(transparent 62%,var(--surface-3) 62%)}
+.goal .ic{color:var(--ink)}
+.bigidea,[data-theme=dark] .bigidea{background:var(--ink);color:var(--bg);border:0}
+.bigidea:before{display:none}.bigidea-tag{color:inherit;opacity:.7}.bigidea p b{color:inherit;font-weight:720;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.fig-head .eyebrow{color:var(--muted)}
+/* read-outs: numbers in ink, with a small colour key that ties each one to the diagram above it */
+.fig-read .sun strong,.fig-read .ac strong,.fig-read .grid strong,.fig-read .load strong,.fig-read .ok strong{color:var(--ink)}
+.fig-read>div.sun>span:first-child:before,.fig-read>div.ac>span:first-child:before,.fig-read>div.grid>span:first-child:before,.fig-read>div.load>span:first-child:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:var(--sun)}
+.fig-read>div.ac>span:first-child:before{background:var(--ac)}.fig-read>div.grid>span:first-child:before{background:var(--grid)}.fig-read>div.load>span:first-child:before{background:var(--load)}
+.tog[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.slider,.slider.ac,.slider.grid,.slider.load{--c:var(--ink);--cf:var(--ink)}
+.tile,.tile.sun,.tile.ac,.tile.grid,.tile.load,.tile.ok,.tile.bad{--c:var(--ink);--cs:var(--surface-2);--ci:var(--ink)}
+.tile.fill{background:var(--surface-2)}
+.vs .sun,.vs .ac,.vs .grid,.vs .load{--cs:var(--surface-2);--ci:var(--ink)}
+.steps>li:before{background:var(--surface-2);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line-2)}
+.note,.note.mix,.note.tip,.note.warn,.note.say,.note.sun{--c:var(--ink);--cs:var(--surface-2);--ci:var(--ink)}
+.note.warn{box-shadow:inset 4px 0 0 var(--ink)}
+.f.sun,.f.ac,.f.grid,.f.load,.f.ok{background:var(--surface-2);color:var(--ink)}
+.eg{border-left-color:var(--ink)}.eg-tag{color:var(--muted)}.calc b{color:var(--ink)}
+.yesno .y .ic{background:var(--ink);color:var(--bg)}.yesno .n .ic{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.yesno li>.ic[style]{background:var(--surface-2)!important;color:var(--ink)!important}
+/* quiz: right and wrong are told apart by shape and icon, not colour */
+.quiz-head h3 .ic{color:var(--ink)}
+.quiz-dots i.r{background:var(--ink)}.quiz-dots i.w{background:transparent;box-shadow:inset 0 0 0 2px var(--muted)}
+.opt.right{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:var(--surface-2)}.opt.right .opt-k,[data-theme=dark] .opt.right .opt-k{background:var(--ink);color:var(--bg)}
+.opt.wrong{border-style:dashed;border-color:var(--muted);background:transparent}.opt.wrong .opt-k,[data-theme=dark] .opt.wrong .opt-k{background:transparent;box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink)}
+.opt.wrong>span:last-child{text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--muted)}
+.q-why b:first-child,.q.missed .q-why b:first-child{color:var(--ink)}
+.reveal summary:after{color:var(--ink);background:var(--surface-2)}
+.recap{background:var(--surface-2);border-color:var(--line)}.recap h3 .ic{color:var(--ink)}
+.recap li:before{width:7px;height:13px;border-radius:0;background:none;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin:2px 0 0 8px}
+.chain-node.is-on{border-color:var(--ink);box-shadow:0 0 0 4px var(--surface-3)}

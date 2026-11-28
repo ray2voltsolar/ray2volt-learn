@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Ray2Volt Learn: a visual, interactive course on commercial and industrial rooftop solar. Electricity basics, how an on-grid plant works, the EPC process, bill reading and preliminary sizing.">
-<meta name="theme-color" content="#FAF8F3">
+<meta name="theme-color" content="#FFFFFF">
 <title>Ray2Volt Learn</title>
 <link rel="icon" href="data:,">
 <script>(function(){var t;try{t=localStorage.getItem('r2v-theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;document.documentElement.classList.add('js')})();</script>
@@ -53,8 +53,8 @@
 /* ============ TOKENS ============ */
 :root{
  color-scheme:light;
- --bg:#FAF8F3;--surface:#FFFFFF;--surface-2:#F3F0E8;--surface-3:#EBE7DC;
- --ink:#15203A;--ink-2:#39445E;--muted:#5F6983;--line:#E6E1D5;--line-2:#CFC9BA;
+ --bg:#FFFFFF;--surface:#FFFFFF;--surface-2:#F4F4F4;--surface-3:#E8E8E8;
+ --ink:#111111;--ink-2:#333333;--muted:#666666;--line:#E3E3E3;--line-2:#C4C4C4;
  /* semantic energy colours: used the same way in every diagram */
  --sun:#F59E0B;--sun-ink:#A84D08;--sun-soft:#FEF2D0;      /* sunlight + DC */
  --ac:#0D9488;--ac-ink:#0F766E;--ac-soft:#D5F2EE;         /* solar AC */
@@ -62,20 +62,20 @@
  --load:#E0457B;--load-ink:#BE2C61;--load-soft:#FCE3EC;   /* what the business uses */
  --ok:#16A34A;--ok-ink:#166534;--ok-soft:#DCF5E3;
  --bad:#DC2626;--bad-ink:#B91C1C;--bad-soft:#FDE3E3;
- --brand:#F59E0B;--brand-2:#F97316;
+ --brand:var(--ink);--brand-2:var(--ink);
  /* chart series colours (validated for colour-blind separation) */
  --s-sun:#F59E0B;--s-ac:#0D9488;--s-grid:#6366F1;--s-load:#E0457B;--s-ok:#16A34A;--s-muted:#8A93A8;
  --pv:#1E2B4D;--pv-line:#5E78B8;
- --shadow-s:0 1px 2px rgba(21,32,58,.06),0 2px 8px rgba(21,32,58,.04);
- --shadow-m:0 2px 4px rgba(21,32,58,.05),0 12px 32px rgba(21,32,58,.08);
+ --shadow-s:0 1px 2px rgba(0,0,0,.06),0 2px 8px rgba(0,0,0,.04);
+ --shadow-m:0 2px 4px rgba(0,0,0,.05),0 12px 32px rgba(0,0,0,.09);
  --r:18px;--r-s:12px;
  --head:"Google Sans Flex","Segoe UI",Arial,sans-serif;--body:"Assistant","Segoe UI",Arial,sans-serif;
  --ease:cubic-bezier(.2,.7,.2,1);
 }
 :root[data-theme=dark],[data-mode=night] .fig-stage{
  color-scheme:dark;
- --bg:#0A101F;--surface:#121A2E;--surface-2:#19233C;--surface-3:#212D4A;
- --ink:#EEF2FB;--ink-2:#C9D1E4;--muted:#95A1BC;--line:#243050;--line-2:#3A4870;
+ --bg:#0B0B0B;--surface:#141414;--surface-2:#1E1E1E;--surface-3:#2B2B2B;
+ --ink:#F3F3F3;--ink-2:#D0D0D0;--muted:#A0A0A0;--line:#2B2B2B;--line-2:#484848;
  --sun:#FBBF24;--sun-ink:#FCD34D;--sun-soft:#3B2D0A;
  --ac:#2DD4BF;--ac-ink:#5EEAD4;--ac-soft:#0B3632;
  --grid:#8B93FA;--grid-ink:#AEB4FD;--grid-soft:#21264F;
@@ -275,7 +275,7 @@ svg text{font-family:var(--body);fill:var(--ink)}
 @media(max-width:420px){.soon{grid-template-columns:1fr}.top-progress span{display:none}.top-progress{padding:5px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}}
 @media print{.top,.side,.lesson-foot,.site-foot,.fig-tools,.toast,.skip{display:none!important}.reader{display:block}body{background:#fff}
- :root[data-theme]{color-scheme:light;--bg:#fff;--surface:#fff;--surface-2:#F3F0E8;--surface-3:#EBE7DC;--ink:#15203A;--ink-2:#39445E;--muted:#5F6983;--line:#E6E1D5;--line-2:#CFC9BA;--sun-ink:#A84D08;--ac-ink:#0F766E;--grid-ink:#4F46E5;--load-ink:#BE2C61;--ok-ink:#166534;--bad-ink:#B91C1C}
+ :root[data-theme]{color-scheme:light;--bg:#fff;--surface:#fff;--surface-2:#F4F4F4;--surface-3:#E8E8E8;--ink:#111;--ink-2:#333;--muted:#666;--line:#E3E3E3;--line-2:#C4C4C4;--sun-ink:#A84D08;--ac-ink:#0F766E;--grid-ink:#4F46E5;--load-ink:#BE2C61;--ok-ink:#166534;--bad-ink:#B91C1C}
  .bigidea,.blk>h2 .n,.btn.primary{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 /* ============ GLOSSARY ============ */
 .top-link{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:700;font-size:14.5px;color:var(--ink-2)}.top-link:hover{background:var(--surface-2);color:var(--ink)}.top-link .ic{width:18px;height:18px}
@@ -294,8 +294,6 @@ a.gitem:hover{transform:translateY(-2px);border-color:var(--sun);box-shadow:var(
 /* ============ AUDIT FIXES ============ */
 .topic-link:focus-visible{outline-offset:-3px}
 .topic-link[aria-current=page] small{color:inherit;opacity:.8}
-:root:not([data-theme=dark]) .hl{background-image:linear-gradient(100deg,#D97706,#EA580C)}
-[data-theme=dark] .foot-next .foot-dir,[data-theme=dark] .topic-link[aria-current=page]:not(.is-done) .tdot{color:#92400E;border-color:#92400E}
 [data-theme=dark] .opt.right .opt-k,[data-theme=dark] .opt.wrong .opt-k,[data-theme=dark] .topic-link.is-done .tdot{color:var(--bg)}
 
 /* ============ LESSON KIT ============
@@ -590,6 +588,58 @@ details.datatable{padding:0 22px 14px;font-size:14.500px;color:var(--muted)}deta
 @media(max-width:700px){.term{position:static}.term:after{position:fixed;left:16px;right:16px;bottom:16px;top:auto;width:auto;max-width:none;transform:translateY(8px)}.term:hover:after,.term:focus:after{transform:none}}
 @media(min-width:701px) and (max-width:900px){.tiles.t4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+/* ============ INTERFACE SKIN: BLACK AND WHITE ============
+   The interface (navigation, cards, callouts, buttons, sliders, quizzes) is black, white and grey.
+   Colour is reserved for diagrams, charts and animation, where it carries meaning:
+   amber = sunlight/DC, teal = solar AC, indigo = grid, rose = what the business uses.
+   Component colour classes (tile sun, note tip, slider load …) are still accepted in lesson markup but no longer tint the interface. */
+:focus-visible{outline-color:var(--ink)}
+.chip{background:var(--surface-2);color:var(--ink)}.chip.ghost{color:var(--muted)}.chip.done{background:var(--ink);color:var(--bg)}
+.brand-name b{color:var(--muted);font-weight:500}
+.hero{background:none}
+.hl{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:inherit;box-shadow:inset 0 -.14em 0 var(--bg),inset 0 -.24em 0 var(--ink)}
+.pcard,.pcard.c-ac,.pcard.c-grid,.pcard.c-load{--c:var(--ink);--cs:var(--surface-2);--ci:var(--ink)}
+.pcard:before{display:none}.pcard-num{color:var(--muted)}
+.topic-link.is-done .tdot{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.topic-link[aria-current=page] .tdot{border-color:var(--bg);color:var(--bg)}
+.topic-link[aria-current=page].is-done .tdot{background:var(--bg);border-color:var(--bg);color:var(--ink)}
+.foot-next .foot-dir{color:inherit;opacity:.72}
+a.gitem:hover{border-color:var(--ink)}.gitem span{color:var(--ink)}
+.lesson-body a{color:var(--ink);text-decoration-thickness:1.5px}
+.k-sun,.k-ac,.k-grid,.k-load,.k-ok,.k-bad{color:inherit}
+mark{background:linear-gradient(transparent 62%,var(--surface-3) 62%)}
+.goal .ic{color:var(--ink)}
+.bigidea,[data-theme=dark] .bigidea{background:var(--ink);color:var(--bg);border:0}
+.bigidea:before{display:none}.bigidea-tag{color:inherit;opacity:.7}.bigidea p b{color:inherit;font-weight:720;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.fig-head .eyebrow{color:var(--muted)}
+/* read-outs: numbers in ink, with a small colour key that ties each one to the diagram above it */
+.fig-read .sun strong,.fig-read .ac strong,.fig-read .grid strong,.fig-read .load strong,.fig-read .ok strong{color:var(--ink)}
+.fig-read>div.sun>span:first-child:before,.fig-read>div.ac>span:first-child:before,.fig-read>div.grid>span:first-child:before,.fig-read>div.load>span:first-child:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:var(--sun)}
+.fig-read>div.ac>span:first-child:before{background:var(--ac)}.fig-read>div.grid>span:first-child:before{background:var(--grid)}.fig-read>div.load>span:first-child:before{background:var(--load)}
+.tog[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.slider,.slider.ac,.slider.grid,.slider.load{--c:var(--ink);--cf:var(--ink)}
+.tile,.tile.sun,.tile.ac,.tile.grid,.tile.load,.tile.ok,.tile.bad{--c:var(--ink);--cs:var(--surface-2);--ci:var(--ink)}
+.tile.fill{background:var(--surface-2)}
+.vs .sun,.vs .ac,.vs .grid,.vs .load{--cs:var(--surface-2);--ci:var(--ink)}
+.steps>li:before{background:var(--surface-2);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line-2)}
+.note,.note.mix,.note.tip,.note.warn,.note.say,.note.sun{--c:var(--ink);--cs:var(--surface-2);--ci:var(--ink)}
+.note.warn{box-shadow:inset 4px 0 0 var(--ink)}
+.f.sun,.f.ac,.f.grid,.f.load,.f.ok{background:var(--surface-2);color:var(--ink)}
+.eg{border-left-color:var(--ink)}.eg-tag{color:var(--muted)}.calc b{color:var(--ink)}
+.yesno .y .ic{background:var(--ink);color:var(--bg)}.yesno .n .ic{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.yesno li>.ic[style]{background:var(--surface-2)!important;color:var(--ink)!important}
+/* quiz: right and wrong are told apart by shape and icon, not colour */
+.quiz-head h3 .ic{color:var(--ink)}
+.quiz-dots i.r{background:var(--ink)}.quiz-dots i.w{background:transparent;box-shadow:inset 0 0 0 2px var(--muted)}
+.opt.right{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:var(--surface-2)}.opt.right .opt-k,[data-theme=dark] .opt.right .opt-k{background:var(--ink);color:var(--bg)}
+.opt.wrong{border-style:dashed;border-color:var(--muted);background:transparent}.opt.wrong .opt-k,[data-theme=dark] .opt.wrong .opt-k{background:transparent;box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink)}
+.opt.wrong>span:last-child{text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--muted)}
+.q-why b:first-child,.q.missed .q-why b:first-child{color:var(--ink)}
+.reveal summary:after{color:var(--ink);background:var(--surface-2)}
+.recap{background:var(--surface-2);border-color:var(--line)}.recap h3 .ic{color:var(--ink)}
+.recap li:before{width:7px;height:13px;border-radius:0;background:none;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin:2px 0 0 8px}
+.chain-node.is-on{border-color:var(--ink);box-shadow:0 0 0 4px var(--surface-3)}
+
 /* ============ SHARED SCENE PIECES (sky, building, sun, clouds): used by plant scenes in several sections.
    A scene reacts to data-mode on its .fig: sunny | cloudy | night | outage. ============ */
 .sc-sky{fill:#DDEEFF;transition:fill .6s}.sc-ground{fill:#E3EED8;transition:fill .6s}
@@ -634,12 +684,12 @@ details.datatable{padding:0 22px 14px;font-size:14.500px;color:var(--muted)}deta
 .s1-plate-foot{font-size:12px;color:var(--muted)}
 /* 1.3 power ladder */
 .s1-pl{display:flex;align-items:flex-end;gap:6px}
-.s1-pl-step{flex:1;min-width:0;padding:16px;border-radius:16px;background:var(--sun-soft);display:flex;flex-direction:column;gap:2px;min-height:150px;justify-content:flex-end}
-.s1-pl-step.mid{min-height:200px;background:color-mix(in srgb,var(--sun) 28%,var(--surface))}.s1-pl-step.big{min-height:250px;background:color-mix(in srgb,var(--sun) 48%,var(--surface))}
-.s1-pl-unit{font:720 38px/1 var(--head);letter-spacing:-.04em;color:var(--sun-ink)}[data-theme=dark] .s1-pl-step.big .s1-pl-unit{color:#fff}
+.s1-pl-step{flex:1;min-width:0;padding:16px;border-radius:16px;background:var(--surface-2);display:flex;flex-direction:column;gap:2px;min-height:150px;justify-content:flex-end}
+.s1-pl-step.mid{min-height:200px;background:var(--surface-3)}.s1-pl-step.big{min-height:250px;background:var(--line-2)}
+.s1-pl-unit{font:720 38px/1 var(--head);letter-spacing:-.04em;color:var(--ink)}
 .s1-pl-step b{font:650 15px/1.2 var(--head);margin-bottom:6px}
 .s1-pl-step ul{list-style:none;padding:0;margin:0;font-size:14px;line-height:1.35;display:grid;gap:3px}.s1-pl-step li{margin:0}
-.s1-pl-x{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding-bottom:40px;font:700 12.5px/1 var(--body);color:var(--muted);white-space:nowrap}.s1-pl-x .ic{color:var(--sun-ink);animation:nudge 1.4s ease-in-out infinite}
+.s1-pl-x{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding-bottom:40px;font:700 12.5px/1 var(--body);color:var(--muted);white-space:nowrap}.s1-pl-x .ic{color:var(--ink);animation:nudge 1.4s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateX(5px)}}
 /* 1.3 gauge + devices */
 .s1-pw{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:22px;align-items:center}
@@ -650,8 +700,8 @@ details.datatable{padding:0 22px 14px;font-size:14.500px;color:var(--muted)}deta
 .s1-dev .ic{grid-row:1/3;width:34px;height:34px;padding:7px;border-radius:10px;background:var(--surface-2);color:var(--muted);transition:all .2s}
 .s1-dev b{font:700 15px/1.2 var(--head)}.s1-dev span{font-size:12.5px;color:var(--muted);line-height:1.2}
 .s1-dev:hover{border-color:var(--ink)}
-.s1-dev[aria-pressed=true]{background:var(--load-soft);border-color:var(--load)}.s1-dev[aria-pressed=true] .ic{background:var(--load);color:#fff}
-.s1-dev:after{content:"OFF";position:absolute;right:10px;top:9px;font:700 10px/1 var(--body);letter-spacing:.08em;color:var(--muted)}.s1-dev[aria-pressed=true]:after{content:"ON";color:var(--load-ink)}
+.s1-dev[aria-pressed=true]{background:var(--surface-2);border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.s1-dev[aria-pressed=true] .ic{background:var(--ink);color:var(--bg)}
+.s1-dev:after{content:"OFF";position:absolute;right:10px;top:9px;font:700 10px/1 var(--body);letter-spacing:.08em;color:var(--muted)}.s1-dev[aria-pressed=true]:after{content:"ON";color:var(--ink)}
 @media(max-width:700px){.s1-pw{grid-template-columns:1fr}.s1-pw svg{max-width:300px;margin:0 auto}.s1-pl{flex-direction:column;align-items:stretch}.s1-pl-step,.s1-pl-step.mid,.s1-pl-step.big{min-height:0}.s1-pl-x{flex-direction:row;justify-content:center;padding:2px 0}.s1-pl-x .ic{transform:rotate(90deg);animation:none}.s1-rung{grid-template-columns:92px minmax(0,1fr)}.s1-rung b{font-size:14.5px}.s1-devs{grid-template-columns:1fr 1fr}.s1-dev span{display:none}.s1-dev:after{position:static;grid-column:2}}
 /* 1.4 energy blocks */
 .s1-blk{stroke-width:2.500;transition:all .35s var(--ease)}.s1-blk.a{fill:var(--load-soft);stroke:var(--load)}.s1-blk.b{fill:color-mix(in srgb,var(--load) 30%,var(--surface));stroke:var(--load)}
@@ -6895,7 +6945,7 @@ const R2V=(()=>{
 
  /* ---------- theme ---------- */
  function setTheme(t,save){document.documentElement.dataset.theme=t;byId('themeToggle').setAttribute('aria-pressed',String(t==='dark'));
-  const m=$('meta[name=theme-color]');if(m)m.content=t==='dark'?'#0A101F':'#FAF8F3';if(save)try{localStorage.setItem('r2v-theme',t);}catch(e){}}
+  const m=$('meta[name=theme-color]');if(m)m.content=t==='dark'?'#0B0B0B':'#FFFFFF';if(save)try{localStorage.setItem('r2v-theme',t);}catch(e){}}
  byId('themeToggle').addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark',true));
  setTheme(document.documentElement.dataset.theme||'light');
 

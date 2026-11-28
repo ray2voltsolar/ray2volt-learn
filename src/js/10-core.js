@@ -36,7 +36,7 @@ const R2V=(()=>{
 
  /* ---------- theme ---------- */
  function setTheme(t,save){document.documentElement.dataset.theme=t;byId('themeToggle').setAttribute('aria-pressed',String(t==='dark'));
-  const m=$('meta[name=theme-color]');if(m)m.content=t==='dark'?'#0A101F':'#FAF8F3';if(save)try{localStorage.setItem('r2v-theme',t);}catch(e){}}
+  const m=$('meta[name=theme-color]');if(m)m.content=t==='dark'?'#0B0B0B':'#FFFFFF';if(save)try{localStorage.setItem('r2v-theme',t);}catch(e){}}
  byId('themeToggle').addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark',true));
  setTheme(document.documentElement.dataset.theme||'light');
 

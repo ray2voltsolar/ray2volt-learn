@@ -1,8 +1,8 @@
 /* ============ TOKENS ============ */
 :root{
  color-scheme:light;
- --bg:#FAF8F3;--surface:#FFFFFF;--surface-2:#F3F0E8;--surface-3:#EBE7DC;
- --ink:#15203A;--ink-2:#39445E;--muted:#5F6983;--line:#E6E1D5;--line-2:#CFC9BA;
+ --bg:#FFFFFF;--surface:#FFFFFF;--surface-2:#F4F4F4;--surface-3:#E8E8E8;
+ --ink:#111111;--ink-2:#333333;--muted:#666666;--line:#E3E3E3;--line-2:#C4C4C4;
  /* semantic energy colours: used the same way in every diagram */
  --sun:#F59E0B;--sun-ink:#A84D08;--sun-soft:#FEF2D0;      /* sunlight + DC */
  --ac:#0D9488;--ac-ink:#0F766E;--ac-soft:#D5F2EE;         /* solar AC */
@@ -10,20 +10,20 @@
  --load:#E0457B;--load-ink:#BE2C61;--load-soft:#FCE3EC;   /* what the business uses */
  --ok:#16A34A;--ok-ink:#166534;--ok-soft:#DCF5E3;
  --bad:#DC2626;--bad-ink:#B91C1C;--bad-soft:#FDE3E3;
- --brand:#F59E0B;--brand-2:#F97316;
+ --brand:var(--ink);--brand-2:var(--ink);
  /* chart series colours (validated for colour-blind separation) */
  --s-sun:#F59E0B;--s-ac:#0D9488;--s-grid:#6366F1;--s-load:#E0457B;--s-ok:#16A34A;--s-muted:#8A93A8;
  --pv:#1E2B4D;--pv-line:#5E78B8;
- --shadow-s:0 1px 2px rgba(21,32,58,.06),0 2px 8px rgba(21,32,58,.04);
- --shadow-m:0 2px 4px rgba(21,32,58,.05),0 12px 32px rgba(21,32,58,.08);
+ --shadow-s:0 1px 2px rgba(0,0,0,.06),0 2px 8px rgba(0,0,0,.04);
+ --shadow-m:0 2px 4px rgba(0,0,0,.05),0 12px 32px rgba(0,0,0,.09);
  --r:18px;--r-s:12px;
  --head:"Google Sans Flex","Segoe UI",Arial,sans-serif;--body:"Assistant","Segoe UI",Arial,sans-serif;
  --ease:cubic-bezier(.2,.7,.2,1);
 }
 :root[data-theme=dark],[data-mode=night] .fig-stage{
  color-scheme:dark;
- --bg:#0A101F;--surface:#121A2E;--surface-2:#19233C;--surface-3:#212D4A;
- --ink:#EEF2FB;--ink-2:#C9D1E4;--muted:#95A1BC;--line:#243050;--line-2:#3A4870;
+ --bg:#0B0B0B;--surface:#141414;--surface-2:#1E1E1E;--surface-3:#2B2B2B;
+ --ink:#F3F3F3;--ink-2:#D0D0D0;--muted:#A0A0A0;--line:#2B2B2B;--line-2:#484848;
  --sun:#FBBF24;--sun-ink:#FCD34D;--sun-soft:#3B2D0A;
  --ac:#2DD4BF;--ac-ink:#5EEAD4;--ac-soft:#0B3632;
  --grid:#8B93FA;--grid-ink:#AEB4FD;--grid-soft:#21264F;
@@ -223,7 +223,7 @@ svg text{font-family:var(--body);fill:var(--ink)}
 @media(max-width:420px){.soon{grid-template-columns:1fr}.top-progress span{display:none}.top-progress{padding:5px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}}
 @media print{.top,.side,.lesson-foot,.site-foot,.fig-tools,.toast,.skip{display:none!important}.reader{display:block}body{background:#fff}
- :root[data-theme]{color-scheme:light;--bg:#fff;--surface:#fff;--surface-2:#F3F0E8;--surface-3:#EBE7DC;--ink:#15203A;--ink-2:#39445E;--muted:#5F6983;--line:#E6E1D5;--line-2:#CFC9BA;--sun-ink:#A84D08;--ac-ink:#0F766E;--grid-ink:#4F46E5;--load-ink:#BE2C61;--ok-ink:#166534;--bad-ink:#B91C1C}
+ :root[data-theme]{color-scheme:light;--bg:#fff;--surface:#fff;--surface-2:#F4F4F4;--surface-3:#E8E8E8;--ink:#111;--ink-2:#333;--muted:#666;--line:#E3E3E3;--line-2:#C4C4C4;--sun-ink:#A84D08;--ac-ink:#0F766E;--grid-ink:#4F46E5;--load-ink:#BE2C61;--ok-ink:#166534;--bad-ink:#B91C1C}
  .bigidea,.blk>h2 .n,.btn.primary{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 /* ============ GLOSSARY ============ */
 .top-link{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:700;font-size:14.5px;color:var(--ink-2)}.top-link:hover{background:var(--surface-2);color:var(--ink)}.top-link .ic{width:18px;height:18px}
@@ -242,6 +242,4 @@ a.gitem:hover{transform:translateY(-2px);border-color:var(--sun);box-shadow:var(
 /* ============ AUDIT FIXES ============ */
 .topic-link:focus-visible{outline-offset:-3px}
 .topic-link[aria-current=page] small{color:inherit;opacity:.8}
-:root:not([data-theme=dark]) .hl{background-image:linear-gradient(100deg,#D97706,#EA580C)}
-[data-theme=dark] .foot-next .foot-dir,[data-theme=dark] .topic-link[aria-current=page]:not(.is-done) .tdot{color:#92400E;border-color:#92400E}
 [data-theme=dark] .opt.right .opt-k,[data-theme=dark] .opt.wrong .opt-k,[data-theme=dark] .topic-link.is-done .tdot{color:var(--bg)}
