@@ -21,7 +21,7 @@ No dependencies beyond Python 3.
 | `css/10-kit.css` | The lesson component kit. |
 | `css/20-scene.css` | Shared scene pieces: sky, building, sun, clouds. |
 | `css/30-s1.css` … `60-s4.css` | Styles for one section's own diagrams (classes prefixed `s1-` … `s4-`). |
-| `js/00-course.js` | The course map: section and lesson titles, summaries, minutes. |
+| `js/00-course.js` | The course map (section and lesson titles, summaries, minutes) and the glossary terms. |
 | `js/10-core.js` | Navigation, progress, theme, quizzes, reveal-on-scroll and the lab engine (`R2V`). |
 | `js/20-plot.js` | `R2V.plot`, the one chart helper used for every graph. |
 | `js/30-s1.js` … `60-s4.js` | Interactive labs for one section. |
@@ -64,6 +64,12 @@ The lesson title is rendered by the shell from `00-course.js`, so do not repeat 
 ### Diagrams
 
 Inside any SVG: `.wire` is a cable, `.flow dc|ac|grid|load` is animated power moving along the same path (add `rev` to reverse, `slow`/`fast` for speed). Equipment comes from the sprite: `<use href="#eq-inverter" x y width height/>`. Text uses `.d-label`, `.d-sub`, `.d-val`, `.d-tick` so it follows the theme.
+
+The inverter's status light is inside the sprite, so a scene switches it with CSS variables on any ancestor: `--led` (colour) and `--led-anim` (`none` to stop the blink). Scenes with `data-mode="night"` or `"outage"` do this already.
+
+Diagrams 600 units or wider scroll sideways on phones instead of shrinking. Add `data-fit` to an `<svg>` to opt out.
+
+Quizzes with more than five questions show one question at a time. Options are not shuffled, so vary the position of the correct answer by hand.
 
 **Colour code, used the same way everywhere:** amber = sunlight and DC, teal = solar AC, indigo = the grid, rose = what the business uses.
 
