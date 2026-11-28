@@ -5,6 +5,8 @@
 .lesson-body a{color:var(--grid-ink);font-weight:600}
 .lede{font-size:21px;line-height:1.5;color:var(--ink-2);margin-bottom:24px;max-width:62ch}
 .blk{margin-top:52px}.blk>*:last-child{margin-bottom:0}
+/* stacked blocks inside a section keep a consistent gap (margins collapse with paragraphs) */
+.blk>:is(.tiles,.note,.eg,.formula,.vs,.tblwrap,.cols2,.panelbox,.steps,.yesno,.chain,.reveal,.goal,.bigidea){margin-bottom:20px}.blk>:is(.tiles,.note,.eg,.formula,.vs,.tblwrap,.cols2,.panelbox,.chain,.fig){margin-top:20px}.blk>h2+*{margin-top:0}
 .blk>h2{font-size:clamp(24px,2.8vw,30px);letter-spacing:-.03em;margin-bottom:14px;display:flex;align-items:center;gap:12px}
 .blk>h2 .n{flex:none;width:34px;height:34px;border-radius:11px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 16px/1 var(--head)}
 .blk h3{font-size:20px;margin:24px 0 8px;letter-spacing:-.02em}
@@ -167,7 +169,7 @@ mark{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--sun) 45%
 .quiz-head h3{font-size:20px;display:flex;align-items:center;gap:10px}.quiz-head h3 .ic{color:var(--sun-ink);width:24px;height:24px}
 .quiz-score{font:700 14.5px/1 var(--body);color:var(--muted);font-variant-numeric:tabular-nums;display:flex;gap:5px;align-items:center}
 .quiz-dots{display:flex;gap:5px}.quiz-dots i{width:10px;height:10px;border-radius:50%;background:var(--line-2);transition:background .3s,transform .3s}.quiz-dots i.r{background:var(--ok);transform:scale(1.15)}.quiz-dots i.w{background:var(--bad)}
-.q{padding:22px;border-bottom:1.5px solid var(--line)}.q:last-of-type{border-bottom:0}
+.quiz .q{padding:22px;border-bottom:1.5px solid var(--line)}.quiz .q:last-of-type{border-bottom:0}
 .q-n{font:700 12.5px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;display:block}
 .q-text{font:650 19px/1.4 var(--head);letter-spacing:-.015em;margin-bottom:14px;max-width:60ch}
 .q-ctx{font-size:16px;color:var(--ink-2);margin:-6px 0 14px;padding:10px 14px;border-radius:12px;background:var(--surface-2);line-height:1.5}
@@ -277,7 +279,8 @@ details.datatable{padding:0 22px 14px;font-size:14.500px;color:var(--muted)}deta
  .fig-head,.fig-stage,.fig-controls,.fig figcaption,.legend,.fig-story{padding-left:16px;padding-right:16px}
  .fig-stage.tint{margin-left:16px;margin-right:16px}
  .fig-read strong{font-size:25px}.fig-read>div{padding:12px 16px}
- .q{padding:18px 16px}.quiz-head{padding:16px}
+ .quiz .q{padding:18px 16px}.quiz-head{padding:16px}
+ .seg{border-radius:20px}
  .bigidea{padding:22px}.blk{margin-top:42px}
  .reveal summary{padding-right:18px}.reveal summary:after{position:static;transform:none;display:inline-block;margin-top:8px}.reveal summary{display:flex;flex-direction:column;align-items:flex-start}
 }
