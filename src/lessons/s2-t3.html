@@ -60,7 +60,7 @@
  </svg></div></div>
  <figcaption>
   <span data-when="event:normal"><b>Normal day: everything simply passes through.</b> DC from each string runs through its fuse, through the closed isolator and on to the inverter. The SPD sits on a side branch and does nothing.</span>
-  <span data-when="event:fault"><b>The fuse on string 2 has blown.</b> A fault pushed too much current through that circuit, so its fuse melted and cut it off before the cable could overheat. String 1 keeps working. Someone must find the cause before the fuse is replaced.</span>
+  <span data-when="event:fault"><b>The fuse on string 2 has blown.</b> A fault let far too much current flow in that circuit, so its fuse melted and cut it off before the cable could overheat. String 1 keeps working. Someone must find the cause before the fuse is replaced.</span>
   <span data-when="event:isolate"><b>The isolator is open and locked.</b> The inverter side is now separated from the array, so authorised staff can work on it. The array side is still live, because nobody can switch off the sun.</span>
   <span data-when="event:surge"><b>The SPD catches the spike.</b> A sudden voltage surge, for example from nearby lightning, is diverted down the side branch to earth in a fraction of a second. Normal power keeps flowing to the inverter.</span>
   <span class="fine">A teaching sketch with the front open, not a wiring drawing. Real boxes differ in the number of inputs and the parts fitted.</span></figcaption>
@@ -70,9 +70,9 @@
 <section class="blk s2">
 <h2><span class="n">2</span>Three jobs you should never mix up</h2>
 <div class="tiles t3">
- <div class="tile sun"><span class="tile-ic"><svg class="ic"><use href="#i-dc"/></svg></span><h4>String fuse</h4><p><b>The sacrificial link.</b> If too much current flows in its circuit, it melts and breaks the path.</p><span class="unit">Not an on/off switch</span></div>
- <div class="tile grid"><span class="tile-ic"><svg class="ic"><use href="#i-key"/></svg></span><h4>DC isolator</h4><p><b>The gate you shut and lock.</b> A DC-rated switch that separates the array from the inverter for safe work.</p><span class="unit">Not an automatic trip, unless that is also fitted</span></div>
- <div class="tile ac"><span class="tile-ic"><svg class="ic"><use href="#i-bolt"/></svg></span><h4>SPD</h4><p><b>The safety valve for voltage.</b> A surge protective device diverts a brief voltage spike to earth.</p><span class="unit">Not a fuse, not an energy saver, not full lightning protection</span></div>
+ <div class="tile sun"><span class="tile-ic"><svg class="ic"><use href="#i-dc"/></svg></span><h4>String fuse</h4><p><b>The sacrificial link.</b> If too much current flows in its circuit, it melts and breaks the path. Fitted where the design calls for one.</p><span class="unit">Not an on/off switch</span></div>
+ <div class="tile"><span class="tile-ic"><svg class="ic"><use href="#i-key"/></svg></span><h4>DC isolator</h4><p><b>The gate you shut and lock.</b> A DC-rated switch that separates the array from the inverter for safe work.</p><span class="unit">Not an automatic trip, unless that is also fitted</span></div>
+ <div class="tile"><span class="tile-ic"><svg class="ic"><use href="#i-bolt"/></svg></span><h4>SPD</h4><p><b>The safety valve for voltage.</b> A surge protective device diverts a brief voltage spike to earth.</p><span class="unit">Not a fuse, not an energy saver, not full lightning protection</span></div>
 </div>
 <p>The box also holds the <b>terminals, enclosure and cable entries</b>. They keep the connections tight and keep water and dust out. On a roof in the monsoon, that matters as much as the parts inside.</p>
 <div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common mix-up</span><p>“The power flows through the SPD.” It does not. Fuses and the isolator sit <b>in line</b> with the power. The SPD hangs on a <b>side branch</b> and only carries current during a surge.</p></div></div>

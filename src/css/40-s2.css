@@ -48,7 +48,7 @@
 .s2-steel{stroke:#7C8799}.s2-steelfill rect{fill:#7C8799}
 .s2-tray{fill:none;stroke:var(--muted);stroke-width:1.500;stroke-dasharray:4 3}
 .s2-pe{stroke:var(--ok)}
-.flow.s2-wind{stroke:var(--grid);stroke-width:3}
+.flow.s2-wind{stroke:var(--muted);stroke-width:3}
 .s2-dataline{stroke-dasharray:2 9;animation:flow 1.200s linear infinite}
 .s2-l{transition:opacity .35s}
 .s2-support[data-layer=structure] .s2-l:not(.s2-l-structure),.s2-support[data-layer=dc] .s2-l:not(.s2-l-dc),.s2-support[data-layer=ac] .s2-l:not(.s2-l-ac),.s2-support[data-layer=earth] .s2-l:not(.s2-l-earth),.s2-support[data-layer=data] .s2-l:not(.s2-l-data){opacity:.12}
@@ -63,7 +63,5 @@
 .s2-app-big{font:720 56px/1.1 var(--head);letter-spacing:-.04em;margin:10px 0 8px}.s2-app-big small{font:600 18px/1 var(--body);color:var(--muted);letter-spacing:0}
 .s2-app-row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14.500px}.s2-app-row span{color:var(--muted)}
 .s2-app-row.warn b{color:var(--bad-ink);background:var(--bad-soft);padding:1px 8px;border-radius:7px;animation:pulse 2.400s ease-in-out infinite}
-/* breathing room between stacked blocks inside a Section 2 block (the kit only spaces paragraphs and figures) */
-.blk.s2>:is(.tiles,.note,.eg,.formula,.vs,.tblwrap,.cols2,.panelbox,.steps,.yesno,.s2-here){margin-bottom:20px}
-.blk.s2>*:last-child{margin-bottom:0}
-.lesson-body>.s2-here{margin-bottom:22px}
+/* the kit spaces stacked blocks; the "you are here" strip is the one Section 2 block it does not know */
+.lesson-body>.s2-here,.blk>.s2-here{margin-bottom:20px}

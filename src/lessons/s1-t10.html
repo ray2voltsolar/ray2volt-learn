@@ -10,8 +10,8 @@
  <tr><th><span class="chip">kW</span></th><td>Power: the speedometer</td><td>2,500 W = 2.5 kW.</td></tr>
  <tr><th><span class="chip">kWh</span></th><td>Energy: the odometer, one “unit”</td><td>3 kW for 4 hours = 12 kWh.</td></tr>
  <tr><th><span class="chip">kWp</span></th><td>Panel capacity from a lab test</td><td>50 × 600 Wp = 30 kWp. Not daily output.</td></tr>
- <tr><th><span class="chip">AC / DC</span></th><td>Back and forth / one way</td><td>Panels are DC. The inverter makes AC.</td></tr>
- <tr><th><span class="chip">1φ / 3φ</span></th><td>One wave or three</td><td>Describes the supply, not the consumption.</td></tr>
+ <tr><th><span class="chip">AC / DC</span></th><td>Back and forth / one way</td><td>Panels are DC. The inverter converts it to AC.</td></tr>
+ <tr><th><span class="chip">1φ / 3φ</span></th><td>One wave or three</td><td>Three waves, 120° apart. Describes the supply, not the consumption.</td></tr>
  <tr><th><span class="chip">kVA</span></th><td>What the supply must carry</td><td>80 kW at PF 0.80 = 100 kVA.</td></tr>
  <tr><th><span class="chip">PF</span></th><td>kW ÷ kVA</td><td>Not efficiency.</td></tr>
  <tr><th><span class="chip">CMD / RMD</span></th><td>Demand agreed / demand recorded</td><td>Neither is monthly kWh or a solar size.</td></tr>
@@ -25,9 +25,9 @@
   <button class="opt">Electrical Panel Company. Panels are sold separately from wiring</button>
   <p class="q-why">EPC delivers a working plant. Panels are one item among the design, inverter, structure, cables, protection, installation, testing and whatever approvals and services the contract includes.</p></div>
  <div class="q"><p class="q-text">A switch is open, so no current flows through the machine. Does that prove there is no voltage anywhere in the circuit?</p>
-  <button class="opt">Yes. No current means no voltage</button>
   <button class="opt" data-correct>No. Voltage can still be present up to the switch</button>
-  <button class="opt">Yes, as long as the machine is rated in kW</button>
+  <button class="opt">Yes. No current means no voltage</button>
+  <button class="opt">Yes. An open switch makes the whole circuit dead</button>
   <p class="q-why">Remember the closed tap on a full tank. “Not drawing current” never means “safe to touch”. Electrical checks belong to qualified people.</p></div>
  <div class="q"><p class="q-text">A load draws 3,500 W for two hours. What energy does it use?</p>
   <button class="opt">1.75 kWh</button>
@@ -41,8 +41,8 @@
   <p class="q-why">Add the blocks: (2 × 3) + (5 × 1) = 6 + 5 = 11 kWh. Using the 5 kW peak for all four hours would give 20, which is wrong.</p></div>
  <div class="q"><p class="q-text">You know a load draws 2.5 kW. Is that enough to work out its energy use for a day?</p>
   <button class="opt">Yes: 2.5 × 24 = 60 kWh</button>
-  <button class="opt" data-correct>No. You also need to know how long it runs and whether the power changes</button>
   <button class="opt">Yes: 2.5 units</button>
+  <button class="opt" data-correct>No. You also need to know how long it runs and whether the power changes</button>
   <p class="q-why">Energy needs time. Without running hours and the real power during them, there is no daily figure.</p></div>
  <div class="q"><p class="q-text">A proposal lists 400 modules of 500 Wp each. What is the capacity, and does it tell you the daily generation?</p>
   <button class="opt">200 kWp, and it will produce 200 units an hour</button>
@@ -55,9 +55,9 @@
   <button class="opt">The distribution board, and only at night</button>
   <p class="q-why">The inverter converts and follows the grid. Without a grid to follow it shuts down for safety.</p></div>
  <div class="q"><p class="q-text">A bill says the connection is three-phase. What does that tell you?</p>
+  <button class="opt" data-correct>How the supply is arranged. Not the consumption, and not what each machine needs</button>
   <button class="opt">The customer uses three times the energy of a single-phase customer</button>
   <button class="opt">Every machine on site is a three-phase machine</button>
-  <button class="opt" data-correct>How the supply is arranged. Not the consumption, and not what each machine needs</button>
   <p class="q-why">Phase describes the supply. The premises may still have plenty of single-phase equipment, and units come from load and running time.</p></div>
  <div class="q"><p class="q-text">A load draws 72 kW at a power factor of 0.90. What is the kVA, and is the gap between kVA and kW wasted power?</p>
   <button class="opt">64.8 kVA, and yes</button>
@@ -70,8 +70,8 @@
   <button class="opt" data-correct>No. One is a supply agreement in kVA, the other is a panel rating in kWp</button>
   <p class="q-why">Suitability and permission come from consumption, the daily pattern, the roof, the equipment and the connection rules.</p></div>
  <div class="q"><p class="q-text">Which of these three is recorded by the meter as a peak?</p>
-  <button class="opt">Contract demand</button>
   <button class="opt" data-correct>Recorded maximum demand</button>
+  <button class="opt">Contract demand</button>
   <button class="opt">Monthly kWh</button>
   <p class="q-why">Contract demand is agreed in advance. Monthly kWh is a running total. Recorded maximum demand is the highest metering block of the month.</p></div>
  <div class="q"><p class="q-text">Which statement about a 200 kWp plant is true?</p>

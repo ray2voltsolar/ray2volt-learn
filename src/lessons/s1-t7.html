@@ -45,12 +45,12 @@
   <g class="s1-w4">
    <path d="M70 40H350" class="s1-wire r"/><path d="M70 90H350" class="s1-wire y"/><path d="M70 140H350" class="s1-wire b"/><path d="M70 190H350" class="s1-wire n"/>
    <text x="40" y="46" text-anchor="middle" class="d-label" style="font-size:18px">R</text><text x="40" y="96" text-anchor="middle" class="d-label" style="font-size:18px">Y</text><text x="40" y="146" text-anchor="middle" class="d-label" style="font-size:18px">B</text><text x="40" y="196" text-anchor="middle" class="d-label" style="font-size:18px">N</text>
-   <text x="70" y="226" class="d-sub">R, Y, B are the three phases. N is the neutral.</text>
+   <text x="70" y="228" class="d-sub" style="font-size:15px">R, Y, B are the three phases. N is the neutral.</text>
   </g>
   <path class="s1-probe" data-el="pa"/><path class="s1-probe" data-el="pb"/>
   <circle r="7" class="fill-ink" data-el="ca"/><circle r="7" class="fill-ink" data-el="cb"/>
   <rect x="420" y="60" width="150" height="110" rx="16" class="eq-box"/><rect x="436" y="76" width="118" height="52" rx="8" class="eq-screen"/>
-  <text x="495" y="112" text-anchor="middle" class="d-val" style="font-size:28px" data-out="volt">230 V</text><text x="495" y="154" text-anchor="middle" class="d-sub" style="font-weight:700">VOLTMETER</text>
+  <text x="495" y="112" text-anchor="middle" class="d-val" style="font-size:28px" data-out="volt">230 V</text><text x="495" y="155" text-anchor="middle" class="d-sub" style="font-weight:700;font-size:14px">VOLTMETER</text>
  </svg></div>
  <div class="fig-controls">
   <div class="field"><span>First probe</span><div class="seg" data-seg="a"><button type="button" data-v="R" aria-pressed="true">R</button><button type="button" data-v="Y">Y</button><button type="button" data-v="B">B</button><button type="button" data-v="N">N</button></div></div>
@@ -75,8 +75,8 @@
 
 <div class="quiz" data-quiz>
  <div class="q"><p class="q-text">What is the main advantage of a three-phase supply for a factory?</p>
-  <button class="opt">It makes electricity cheaper per unit</button>
   <button class="opt" data-correct>Power arrives steadily, which suits large motors and heavy loads</button>
+  <button class="opt">It makes electricity cheaper per unit</button>
   <button class="opt">It works during power cuts</button>
   <p class="q-why">Three evenly spaced waves mean the total power never dips to zero. The price per unit and backup are separate matters.</p></div>
  <div class="q"><p class="q-text">On the same three-phase site, one person measures 230 V and another measures 415 V. Why?</p>
@@ -85,8 +85,8 @@
   <button class="opt" data-correct>The first measured phase to neutral, the second measured phase to phase</button>
   <p class="q-why">Same supply, two ways of measuring. Phase-to-neutral is about 230 V. Phase-to-phase is about 415 V.</p></div>
  <div class="q"><p class="q-text">A customer’s bill says “three-phase”. What does that tell you about their monthly units?</p>
-  <button class="opt" data-correct>Nothing. It describes the supply arrangement, not the consumption</button>
   <button class="opt">They use three times as much as a single-phase customer</button>
+  <button class="opt" data-correct>Nothing. It describes the supply arrangement, not the consumption</button>
   <button class="opt">They use at least 3,000 units</button>
   <p class="q-why">Units depend on what runs and for how long. Read them from the bill.</p></div>
 </div>

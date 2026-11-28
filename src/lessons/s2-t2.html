@@ -49,12 +49,12 @@
  <header class="fig-head"><div><p class="eyebrow">Lab</p><h3>Build a small array</h3><p class="sub">Identical modules in identical sunlight.</p></div></header>
  <div class="fig-controls">
   <label class="slider"><span class="slider-top"><span>Modules in each string (series)</span><output data-out="nT">2</output></span><input type="range" min="1" max="6" step="1" value="2" data-in="n"><span class="slider-ends"><span>1</span><span>6</span></span></label>
-  <label class="slider grid"><span class="slider-top"><span>Strings side by side (parallel)</span><output data-out="sT">1</output></span><input type="range" min="1" max="4" step="1" value="1" data-in="s"><span class="slider-ends"><span>1</span><span>4</span></span></label>
+  <label class="slider"><span class="slider-top"><span>Strings side by side (parallel)</span><output data-out="sT">1</output></span><input type="range" min="1" max="4" step="1" value="1" data-in="s"><span class="slider-ends"><span>1</span><span>4</span></span></label>
  </div>
  <div class="fig-stage"><div class="scroll-x"><svg viewBox="0 0 740 300" role="img" aria-label="Rows of modules. Each row is a string. The rows join on the right and go to the inverter." data-svg></svg></div></div>
  <div class="fig-read">
   <div class="sun"><span>Voltage</span><strong><span data-out="v">80</span><small>V</small></strong><em data-out="vNote">2 modules × 40 V</em></div>
-  <div class="grid"><span>Current</span><strong><span data-out="a">10</span><small>A</small></strong><em data-out="aNote">1 string × 10 A</em></div>
+  <div><span>Current</span><strong><span data-out="a">10</span><small>A</small></strong><em data-out="aNote">1 string × 10 A</em></div>
   <div class="ok"><span>Power (V × A)</span><strong><span data-out="p">800</span><small>W</small></strong><em data-out="pNote">2 modules × 400 W each</em></div>
  </div>
  <figcaption><span data-out="story"><b>Series adds voltage.</b> The same 10 A passes through every module in the string, and each module adds its 40 V.</span><span class="fine">Teaching numbers only. Real strings are much longer, and their length is an engineering decision.</span></figcaption>
@@ -62,7 +62,7 @@
 
 <div class="tiles t2">
  <div class="tile sun"><span class="tile-ic"><svg class="ic"><use href="#i-layers"/></svg></span><h4>Series is like stacking torch cells</h4><p>Put two 1.5 V cells end to end in a torch and you get 3 V. The same current runs through both. Modules in a string behave the same way.</p><span class="unit">Voltage adds · current stays</span></div>
- <div class="tile grid"><span class="tile-ic"><svg class="ic"><use href="#i-swap"/></svg></span><h4>Parallel is like adding lanes</h4><p>A second lane does not make cars faster, it lets more cars through. A second string adds its current while the voltage stays the same.</p><span class="unit">Current adds · voltage stays</span></div>
+ <div class="tile"><span class="tile-ic"><svg class="ic"><use href="#i-swap"/></svg></span><h4>Parallel is like a second pipe</h4><p>Run a second pipe from the same water tank. The pressure stays the same, but twice as much water flows. A second string adds its current while the voltage stays the same.</p><span class="unit">Current adds · voltage stays</span></div>
 </div>
 
 <div class="note tip"><svg class="ic"><use href="#i-wrench"/></svg><div><span class="note-tag">Leave the design to design</span><p>How many modules go in a string is not your call on site. Engineers check the voltage on a cold morning, the current limits and the inverter's allowed input range. You only need to recognise the two relationships.</p></div></div>

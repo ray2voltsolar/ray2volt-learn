@@ -1,9 +1,8 @@
 /* ============ SECTION 2 labs ============ */
 (()=>{
 const {lab,vals,out,raf,fmt,inr,clamp,svgEl,$,$$,plot}=R2V;
-const narrow=matchMedia('(max-width:700px)');
-/* chart size: a smaller drawing on phones keeps the axis text readable */
-const P=(h,every)=>narrow.matches?{w:400,h:Math.round(h*.95),xEvery:every*2}:{w:720,h,xEvery:every};
+/* chart size: R2V.plot picks a narrower drawing on phones and thins the x labels by itself */
+const P=(h,every)=>({h,xEvery:every});
 const chip=(cls,t)=>'<span class="f '+cls+'">'+t+'</span>';
 
 /* "You are here" strip: <div class="s2-here" data-lab="s2-here" data-on="inverter"></div> */
@@ -50,7 +49,7 @@ lab('s2-strings',root=>{
    for(let i=0;i<n;i++){const x=x0+i*(mw+gap),g=svgEl('g',{transform:'translate('+x+' '+(y-mh/2)+')'},svg);
     svgEl('rect',{width:mw,height:mh,rx:4,class:'eq-pv'},g);svgEl('path',{d:'M'+mw/3+' 0v'+mh+'M'+mw*2/3+' 0v'+mh+'M0 '+mh/2+'h'+mw,class:'eq-pvline'},g);
     svgEl('text',{x:x+mw/2,y:y+mh/2+15,'text-anchor':'middle',class:'d-tick'},svg).textContent=(i?'':'')+(i+1)*MV+' V';}
-   svgEl('text',{x:busX-10,y:y-9,'text-anchor':'end',class:'d-tick tx-grid',style:'font-weight:700'},svg).textContent=MA+' A';}
+   svgEl('text',{x:busX-10,y:y-9,'text-anchor':'end',class:'d-tick',style:'font-weight:700'},svg).textContent=MA+' A';}
   if(s>1)svgEl('path',{class:'wire',d:'M'+busX+' '+y0+'V'+(y0+(s-1)*rowH),style:'stroke-width:6'},svg);
   const my=y0+(s-1)*rowH/2;
   svgEl('path',{class:'wire',d:'M'+busX+' '+my+'H'+(busX+50),style:'stroke-width:6'},svg);svgEl('path',{class:'flow dc',d:'M'+busX+' '+my+'H'+(busX+50)},svg);
@@ -92,11 +91,12 @@ lab('s2-mppt',root=>{
   drop=svgEl('path',{class:'plot-ref st-ink'},svg);dot=svgEl('circle',{r:8,class:'s2-dot'},svg);mark();
  }
  function mark(){
-  const v=Number(slider.value),a=amps(v),p=watts(v),bp=watts(best()),x=pl.x(v/10),y=pl.y(p);
+  /* the read-out shows current to 2 decimals and power as exactly V x that current, so learners can check it */
+  const v=Number(slider.value),a=Math.round(amps(v)*100)/100,p=watts(v),bp=watts(best()),x=pl.x(v/10),y=pl.y(p);
   dot.setAttribute('cx',x);dot.setAttribute('cy',y);drop.setAttribute('d','M'+x+' '+y+'V'+pl.y(0));
-  out(root,'vT',v+' V');out(root,'v',v);out(root,'a',fmt(a,1));out(root,'p',fmt(p));
-  const pct=Math.round(p/bp*100);out(root,'pct',pct+'% of the best available');
-  $('[data-out=story]',root).innerHTML=pct>=99?'<b>That is the maximum power point.</b> Any step left or right gives less. When a cloud passes the hill changes shape, and the tracker climbs again.':v<best()?'<b>Too far left.</b> The current is fine but the voltage is low, so the panels could give more. Step to the right.':'<b>Too far right.</b> The voltage is high but the current is collapsing. Step back to the left.';
+  out(root,'vT',v+' V');out(root,'v',v);out(root,'a',a.toFixed(2));out(root,'p',fmt(v*a));
+  const top=best(),pct=v===top?100:Math.min(99,Math.round(p/bp*100));out(root,'pct',pct+'% of the best available');
+  $('[data-out=story]',root).innerHTML=v===top?'<b>That is the maximum power point.</b> Any step left or right gives less. When a cloud passes the hill changes shape, and the tracker climbs again.':pct>=97?'<b>Almost at the top.</b> The hill is nearly flat here. One more small step to the '+(v<top?'right':'left')+' gains a little more.':v<top?'<b>Too far left.</b> The current is fine but the voltage is low, so the panels could give more. Step to the right.':'<b>Too far right.</b> The voltage is high but the current is collapsing. Step back to the left.';
  }
  const setV=v=>{slider.value=v;slider.dispatchEvent(new Event('input',{bubbles:true}));};
  root.addEventListener('input',e=>{if(e.isTrusted&&root.dataset.auto==='true')btn.click();mark();});
@@ -169,8 +169,13 @@ lab('s2-meter',root=>{
  root.addEventListener('input',e=>{if(e.isTrusted&&root.dataset.play==='true')btn.click();draw();});
  root.addEventListener('tog',()=>{if(root.dataset.play==='true'){if(Number(slider.value)>=24)slider.value=0;if(R2V.reduce.matches){slider.value=24;btn.click();}slider.dispatchEvent(new Event('input',{bubbles:true}));}});
  draw();
- raf(root,(t,dt)=>{if(root.dataset.play!=='true'||!dt)return;let v=Number(slider.value)+dt*2.4;if(v>=24){v=24;slider.value=v;slider.dispatchEvent(new Event('input',{bubbles:true}));btn.click();return;}
-  slider.value=Math.round(v*4)/4===Number(slider.value)?v:Math.round(v*4)/4;slider._f=v;slider.dispatchEvent(new Event('input',{bubbles:true}));});
+ /* keep the clock in a float: the range input snaps to quarter hours, so adding small steps to its value would never move it */
+ let clock=null;
+ raf(root,(t,dt)=>{if(root.dataset.play!=='true'||!dt){clock=null;return;}
+  if(clock===null)clock=Number(slider.value);
+  clock=Math.min(24,clock+dt*2.4);const q=Math.floor(clock*4)/4;
+  if(q!==Number(slider.value)){slider.value=q;draw();}
+  if(clock>=24){clock=null;btn.click();}});
 });
 
 /* 2.9 why output changes */
@@ -179,7 +184,7 @@ const CLEAR=HS.map(h=>h<=6||h>=18?0:150*Math.pow(Math.sin(Math.PI*(h-6)/12),1.25
 const sumE=a=>a.reduce((x,y)=>x+y,0)*.5;
 lab('s2-day',root=>{
  const svg=$('[data-plot]',root),CL=[1,.95,.5,.9,.4,.85,1,.45,.7,1,.5,.95,.6,1,.4,.9,.55,1,.8,.45,1,.6,.9,.5,1,.7,1,1,1];
- const words=(v,a)=>a[Math.min(a.length-1,Math.floor(v/10*a.length))];
+ const words=(v,a)=>a[v===0?0:v<=3?1:v<=7?2:3];
  function draw(){
   const {heat,dust}=vals(root),sky=root.dataset.sky||'clear',shade=root.dataset.shade==='true';
   const today=CLEAR.map((v,i)=>{let f={clear:1,haze:.82,clouds:CL[i],overcast:.25}[sky];f*=1-heat*.012;f*=1-dust*.012;if(shade&&HS[i]<10)f*=HS[i]<8.5?.35:.35+(HS[i]-8.5)/1.5*.65;return v*f;});
@@ -187,10 +192,10 @@ lab('s2-day',root=>{
   const e=sumE(today),e0=sumE(CLEAR),pct=Math.round(e/e0*100);
   out(root,'heatT',words(heat,['Cool','Warm','Hot','Very hot']));out(root,'dustT',words(dust,['Just cleaned','Light dust','Dusty','Very dusty']));
   out(root,'peak',fmt(Math.max(...today)));out(root,'kwh',fmt(e));out(root,'pct',pct);
-  const why=[];if(sky!=='clear')why.push({haze:'haze',clouds:'passing clouds',overcast:'thick cloud'}[sky]);if(heat>2)why.push('heat');if(dust>2)why.push('dust');if(shade)why.push('morning shade');
+  const why=[];if(sky!=='clear')why.push({haze:'haze',clouds:'passing clouds',overcast:'thick cloud'}[sky]);if(heat)why.push('heat');if(dust)why.push('dust');if(shade)why.push('morning shade');
   out(root,'pctNote',why.length?'Held back by '+why.join(', '):'Nothing is holding it back');
   $('[data-out=story]',root).innerHTML=!why.length?'<b>A perfect day.</b> Output rises with the sun, peaks around midday and falls away in the afternoon.'
-   :'<b>Same plant, '+(100-pct)+'% less energy.</b> Nothing is broken. '+(sky==='clouds'?'Each passing cloud bites a notch out of the curve. ':sky==='overcast'?'Even under thick cloud the plant still produces. ':'')+(shade?'The shade removes most of the early morning. ':'')+(heat>2||dust>2?'Heat and dust shave a little off every hour.':'');
+   :'<b>Same plant, '+(100-pct)+'% less energy.</b> Nothing is broken. '+(sky==='clouds'?'Each passing cloud bites a notch out of the curve. ':sky==='overcast'?'Even under thick cloud the plant still produces. ':'')+(shade?'The shade removes most of the early morning. ':'')+(heat&&dust?'Heat and dust shave a little off every hour.':heat?'Heat shaves a little off every hour.':dust?'Dust shaves a little off every hour.':'');
  }
  root.addEventListener('input',draw);root.addEventListener('seg',draw);root.addEventListener('tog',draw);draw();
 });

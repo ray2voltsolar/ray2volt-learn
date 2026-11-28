@@ -20,7 +20,7 @@ R2V.plot=(svg,o)=>{
  for(let k=0;k<=ticks;k++){const v=max*k/ticks,yy=y(v);
   svgEl('path',{d:'M'+p.l+' '+yy+'H'+(W-p.r),class:k?'d-gridline':'d-axis'},svg);
   svgEl('text',{x:p.l-8,y:yy+4,'text-anchor':'end',class:'d-tick'},svg).textContent=fmt(v,dec);}
- if(o.yUnit)svgEl('text',{x:p.l-8,y:p.t-9,'text-anchor':'end',class:'d-tick'},svg).textContent=o.yUnit;
+ if(o.yUnit)svgEl('text',{x:Math.max(2,p.l-8-o.yUnit.length*6.2),y:p.t-9,class:'d-tick'},svg).textContent=o.yUnit;
  const every=(o.xEvery||1)*(small&&n>7?2:1);o.xLabels.forEach((l,i)=>{if(i%every===0)svgEl('text',{x:x(i),y:H-p.b+18,'text-anchor':'middle',class:'d-tick'},svg).textContent=l;});
  const hl=svgEl('rect',{x:0,y:p.t,width:band?iw/n:0,height:ih,class:'plot-band',opacity:0},svg);
  /* bars */

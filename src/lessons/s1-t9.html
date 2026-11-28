@@ -6,7 +6,7 @@
 
 <section class="blk">
 <h2><span class="n">1</span>Four numbers, four questions</h2>
-<p>Think of a restaurant. It has 80 chairs. It has a licence for 100 guests. Its busiest moment last month had 86 people inside. Three different numbers, all about “size”.</p>
+<p>Think of a restaurant. It owns 150 chairs, though many are stacked in the store room. It has a licence for 100 guests. Its busiest moment last month had 86 people inside. Three different numbers, all about “size”.</p>
 <div class="tiles t2">
  <div class="tile load"><span class="tile-ic"><svg class="ic"><use href="#i-plug"/></svg></span><h4>Connected load</h4><p><b>What is installed?</b> The ratings of all connected equipment added up. Like counting the chairs. It does not mean everything runs together.</p><span class="unit">installed</span></div>
  <div class="tile grid"><span class="tile-ic"><svg class="ic"><use href="#i-stamp"/></svg></span><h4>Sanctioned load / contract demand</h4><p><b>What is agreed?</b> The load the DISCOM has approved, and the maximum demand the customer has contracted for. Like the licence.</p><span class="unit">agreed with the DISCOM</span></div>
@@ -18,7 +18,7 @@
 
 <section class="blk">
 <h2><span class="n">2</span>Maximum demand is a peak, not a total</h2>
-<p>The meter splits the month into short blocks, such as 15 or 30 minutes, and works out the average demand in each one. The <b>highest block of the whole month</b> becomes the recorded maximum demand. One bad half hour sets the figure for the entire bill.</p>
+<p>The meter splits the month into short blocks, such as 15 or 30 minutes, and works out the average demand in each one. The <b>highest block of the whole month</b> becomes the recorded maximum demand. Because it is an average over the block, a motor’s brief starting surge does not set it on its own. But one bad half hour of heavy running can set the figure for the entire bill.</p>
 <p>Below is one day at a factory with a contract demand of 100 kVA. Try the three ways of starting the machines, then add solar.</p>
 <figure class="fig" data-lab="s1-demand">
  <header class="fig-head"><div><p class="eyebrow">Try it</p><h3>Where does the peak come from?</h3></div>
@@ -31,7 +31,7 @@
   <div class="grid"><span>Contract demand</span><strong>100<small>kVA</small></strong><em>Agreed with the DISCOM</em></div>
   <div><span>Result</span><strong style="font-size:22px;line-height:1.45" data-out="status">Within the limit</strong><em data-out="room">14 kVA to spare</em></div>
  </div>
- <figcaption><span data-out="msg"><b>The peak is 86 kVA at 5 pm.</b> That single hour sets the recorded maximum demand for the day.</span><span class="fine">Hourly teaching figures, simplified. Real meters use shorter blocks and the tariff decides the rules.</span><details class="datatable" style="padding:8px 0 0"><summary>Show the numbers</summary><div class="tblwrap"><table class="tbl" data-el="table"></table></div></details></figcaption>
+ <figcaption><span data-out="msg"><b>The peak is 86 kVA at 5 pm.</b> That single hour sets the recorded maximum demand for the day.</span><span class="fine">Hourly teaching figures, simplified. Real meters use shorter blocks and the tariff decides the rules. With solar, the chart assumes a power factor of 0.90 before solar and the same reactive power afterwards, so kVA falls by less than the solar kW.</span><details class="datatable" style="padding:8px 0 0"><summary>Show the numbers</summary><div class="tblwrap"><table class="tbl" data-el="table"></table></div></details></figcaption>
 </figure>
 <div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common mix-up</span><p>“Solar will bring down my demand charge.” <b>Not necessarily.</b> Press <i>Add solar</i> on the normal day. Midday demand drops a lot, but the 5–6 pm peak hardly moves because the sun is low by then. Demand savings depend on <b>when</b> the peak happens and on the tariff’s rules. Never promise them without checking.</p></div></div>
 </section>
@@ -40,7 +40,7 @@
 <h2><span class="n">3</span>Read a service summary</h2>
 <p>Here are four figures from an imaginary customer. Notice the units.</p>
 <div class="tblwrap"><table class="tbl"><thead><tr><th>Field</th><th class="r">Value</th><th>What it tells you</th></tr></thead><tbody>
- <tr><th>Connected load</th><td class="r"><b>80 kW</b></td><td>Total of the equipment ratings. Not what runs continuously.</td></tr>
+ <tr><th>Connected load</th><td class="r"><b>150 kW</b></td><td>Total of the equipment ratings. Not what runs at once.</td></tr>
  <tr><th>Contract demand</th><td class="r"><b>100 kVA</b></td><td>The demand agreed with the DISCOM.</td></tr>
  <tr><th>Recorded maximum demand</th><td class="r"><b>86 kVA</b></td><td>The highest recorded block this month.</td></tr>
  <tr><th>Energy this month</th><td class="r"><b>14,500 kWh</b></td><td>The units used. The odometer reading for the month.</td></tr>
@@ -62,17 +62,17 @@
 <div class="quiz" data-quiz>
  <div class="q"><p class="q-text">Which of these is part of the supply agreement with the DISCOM?</p>
   <button class="opt">Recorded maximum demand</button>
-  <button class="opt" data-correct>Contract demand</button>
   <button class="opt">Monthly kWh</button>
+  <button class="opt" data-correct>Contract demand</button>
   <p class="q-why">Contract demand is agreed in advance. Recorded maximum demand and monthly kWh are both measured by the meter afterwards.</p></div>
  <div class="q"><p class="q-text">A factory’s recorded maximum demand is 86 kVA. What does that mean?</p>
   <button class="opt">It used 86 units in the month</button>
-  <button class="opt">Its machines add up to 86 kVA</button>
   <button class="opt" data-correct>In its busiest metering block of the month, its average demand was 86 kVA</button>
+  <button class="opt">Its machines add up to 86 kVA</button>
   <p class="q-why">Maximum demand is the highest block the meter recorded. It is a peak rate, not an energy total and not the installed equipment.</p></div>
  <div class="q"><p class="q-text">A factory’s demand peaks at 6:30 pm. It installs solar. What happens to its recorded maximum demand?</p>
-  <button class="opt">It falls by the size of the solar plant</button>
   <button class="opt" data-correct>It probably barely changes, because there is little solar output at 6:30 pm</button>
+  <button class="opt">It falls by the size of the solar plant</button>
   <button class="opt">It becomes zero</button>
   <p class="q-why">Solar only reduces grid demand while it is producing. An evening peak is untouched, so the demand charge may stay the same.</p></div>
 </div>

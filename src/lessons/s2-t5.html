@@ -43,8 +43,8 @@
   <rect x="328" y="200" width="56" height="40" rx="8" class="eq-box"/><text x="356" y="225" text-anchor="middle" class="eq-txt" style="font-size:13px">SPD</text>
   <path d="M340 262h32M346 269h20" class="nofill st-ink rnd" stroke-width="3"/>
   <!-- fault marker -->
-  <g data-when="event:trip" class="s2-flash"><path d="M492 126l-14 30h14l-8 26 26-36h-15l11-20z" class="fill-sun st-ink" stroke-width="1.500"/></g>
-  <text x="492" y="206" text-anchor="middle" class="d-sub tx-bad" style="font-weight:700" data-when="event:trip">short circuit here</text>
+  <g data-when="event:trip" class="s2-flash"><path d="M132 136l-14 30h14l-8 26 26-36h-15l11-20z" class="fill-sun st-ink" stroke-width="1.500"/></g>
+  <text x="140" y="118" text-anchor="end" class="d-sub tx-bad" style="font-weight:700" data-when="event:trip">short circuit here</text>
   <g data-when="event:surge" class="s2-flash"><path d="M118 72 100 108h16l-10 30 30-42h-18l12-24z" class="fill-sun st-ink" stroke-width="1.500"/></g>
   <!-- board, loads, meter, grid -->
   <use href="#eq-board" x="546" y="130" width="68" height="68"/><text x="580" y="118" text-anchor="middle" class="d-label">Distribution board</text>
@@ -60,7 +60,7 @@
  </svg></div></div>
  <figcaption>
   <span data-when="event:normal"><b>Normal day: the breaker is closed and solar flows through.</b> Solar brings 50 kW, the grid adds 30 kW and the factory gets its 80 kW.</span>
-  <span data-when="event:trip"><b>The breaker trips by itself.</b> A fault on the cable drew a huge current, so the breaker opened in an instant and cut the solar feeder. The grid now supplies the full 80 kW and the factory keeps running.</span>
+  <span data-when="event:trip"><b>The breaker trips by itself.</b> The cable from the inverter has a short circuit. A huge current rushes in from the grid side, so the breaker opens in a fraction of a second and cuts the faulty cable off. The inverter stops too. The grid now supplies the full 80 kW and the factory keeps running.</span>
   <span data-when="event:off"><b>An electrician has switched the solar feeder off.</b> The same breaker, opened by hand under an authorised procedure. Solar is disconnected. The healthy grid carries the full 80 kW. The panels and DC side upstream can still be live.</span>
   <span data-when="event:surge"><b>The AC-side SPD diverts the spike to earth.</b> Normal power is not interrupted.</span>
   <span class="fine">One simplified inverter path. Real pole counts, ratings and the SPD arrangement come from the approved design. This is not a switching procedure.</span></figcaption>
@@ -73,8 +73,8 @@
 <h2><span class="n">2</span>What is inside, by job</h2>
 <div class="tiles t2">
  <div class="tile bad"><span class="tile-ic"><svg class="ic"><use href="#i-alert"/></svg></span><h4>Overcurrent protection</h4><p>A circuit breaker trips on the overloads and short circuits it is designed and set for. Unlike a fuse, it can be reset once the cause is fixed.</p></div>
- <div class="tile grid"><span class="tile-ic"><svg class="ic"><use href="#i-key"/></svg></span><h4>Switching and isolation</h4><p>A device that lets the solar AC feeder be disconnected. Not every switch also has a protection function.</p></div>
- <div class="tile ac"><span class="tile-ic"><svg class="ic"><use href="#i-bolt"/></svg></span><h4>Surge protection</h4><p>An AC-rated SPD limits brief voltage spikes. It does a different job from overcurrent protection.</p></div>
+ <div class="tile"><span class="tile-ic"><svg class="ic"><use href="#i-key"/></svg></span><h4>Switching and isolation</h4><p>A device that lets the solar AC feeder be disconnected. Not every switch also has a protection function.</p></div>
+ <div class="tile"><span class="tile-ic"><svg class="ic"><use href="#i-bolt"/></svg></span><h4>Surge protection</h4><p>An AC-rated SPD limits brief voltage spikes. It does a different job from overcurrent protection.</p></div>
  <div class="tile"><span class="tile-ic"><svg class="ic"><use href="#i-board"/></svg></span><h4>Terminals, bars, indication</h4><p>Connections carry the power. Lamps or meters, if fitted, show status. They never replace proper electrical testing.</p></div>
 </div>
 <p>Notice what is missing from the list. The ACDB does <b>not</b> generate electricity, does <b>not</b> convert DC to AC and does <b>not</b> work out the bill.</p>
@@ -86,7 +86,7 @@
   <tr><th scope="row">MCB</th><td>Miniature circuit-breaker</td><td>A small breaker family, used on smaller circuits.</td></tr>
   <tr><th scope="row">MCCB</th><td>Moulded-case circuit-breaker</td><td>A larger breaker family, used on bigger feeders.</td></tr>
   <tr><th scope="row">SPD</th><td>Surge protective device</td><td>Diverts short voltage spikes to earth.</td></tr>
-  <tr><th scope="row">RCD</th><td>Residual-current device</td><td>Detects leakage current. Where it is required, it must suit the inverter and installation.</td></tr>
+  <tr><th scope="row">RCD</th><td>Residual-current device</td><td>Switches off when it detects current leaking to earth. Where one is required, its type must suit the inverter and the installation.</td></tr>
  </tbody></table></div>
 <p>These names tell you the <b>family</b> of a device. They do not tell you its rating. Ratings come from the design.</p>
 </section>
@@ -98,7 +98,7 @@
  <div class="vs-mid"><span>VS</span></div>
  <div class="ac"><h4><span class="unit">AC</span>ACDB</h4><p><b>After</b> the inverter.</p><p>Handles the inverter's AC output. Its parts must be rated for AC.</p></div>
 </div>
-<p>Why does the rating matter so much? When a switch opens, a spark jumps across the gap. AC drops to zero a hundred times every second, which helps the spark die out. DC never drops to zero, so a DC spark is much harder to break. A DC switch is built for that harder job.</p>
+<p>Why does the rating matter so much? When a switch opens, a spark jumps across the gap. AC drops to zero a hundred times every second, which helps the spark die out. DC never drops to zero, so a DC spark is much harder to put out. A DC switch is built for that harder job.</p>
 <div class="note warn"><svg class="ic"><use href="#i-shield"/></svg><div><span class="note-tag">Safety</span><p>An AC switch and a DC switch that look alike are <b>not interchangeable</b>. Device selection also depends on the voltage, the current and the fault level available at that point. That is engineering's decision.</p></div></div>
 <div class="note tip"><svg class="ic"><use href="#i-layers"/></svg><div><span class="note-tag">On bigger plants</span><p>With several inverters, each one usually gets its own protected feeder. An AC collection panel then combines them before the connection to the site. The drawing above shows just one path.</p></div></div>
 </section>

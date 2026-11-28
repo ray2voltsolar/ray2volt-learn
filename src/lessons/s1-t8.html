@@ -9,9 +9,10 @@
 <p>Order a lassi and the glass arrives with foam on top. You drink the lassi. The foam does nothing for your thirst, but the glass must still be big enough to hold it.</p>
 <div class="tiles t3">
  <div class="tile load"><span class="tile-ic"><svg class="ic"><use href="#i-drop"/></svg></span><h4>The lassi = kW</h4><p><b>Real power.</b> The part that turns into motion, heat and light. This is the useful work.</p><span class="unit">kilowatts</span></div>
- <div class="tile sun"><span class="tile-ic"><svg class="ic"><use href="#i-cloud"/></svg></span><h4>The foam = kVAr</h4><p><b>Reactive power.</b> Motors need it to build their magnetic fields. It sloshes back and forth and does no work.</p><span class="unit">kilovolt-amperes reactive</span></div>
+ <div class="tile"><span class="tile-ic"><svg class="ic"><use href="#i-cloud"/></svg></span><h4>The foam = kVAr</h4><p><b>Reactive power.</b> Motors need it to build their magnetic fields. It sloshes back and forth and does no work.</p><span class="unit">kilovolt-amperes reactive</span></div>
  <div class="tile grid"><span class="tile-ic"><svg class="ic"><use href="#i-layers"/></svg></span><h4>The glass = kVA</h4><p><b>Apparent power.</b> The total the cables and transformer must be sized for.</p><span class="unit">kilovolt-amperes</span></div>
 </div>
+<p style="margin-top:16px">Where the picture breaks: in a real glass, lassi plus foam fills the glass. Electrical power does not add up that simply. kW and kVAr combine at right angles, like two sides of a triangle, so 80 kW and 60 kVAr make 100 kVA, not 140. You will see that triangle in a moment.</p>
 <div class="formula" style="margin-top:16px"><div class="formula-main"><span class="f">Power factor</span>=<span class="f load">kW</span>÷<span class="f grid">kVA</span></div><small>So kVA = kW ÷ PF, and kW = kVA × PF. Power factor has no unit. Write it as a decimal: 0.80, not 80.</small></div>
 </section>
 
@@ -23,10 +24,10 @@
  <div class="fig-stage"><svg viewBox="0 0 720 300" role="img" aria-label="A right-angled triangle. The base is real power in kW, the upright is reactive power in kVAr and the sloping side is apparent power in kVA. Beside it, two cables compare the current at power factor 1 and at the chosen power factor.">
   <path class="s1-tri" data-el="tri"/>
   <path class="st-load nofill" stroke-width="6" stroke-linecap="round" data-el="base"/>
-  <path class="st-sun nofill" stroke-width="6" stroke-linecap="round" data-el="up"/>
+  <path class="st-muted nofill" stroke-width="6" stroke-linecap="round" data-el="up"/>
   <path class="st-grid nofill" stroke-width="6" stroke-linecap="round" data-el="hyp"/>
   <text class="d-val tx-load" text-anchor="middle" data-el="tb"></text>
-  <text class="d-val tx-sun" data-el="tu"></text>
+  <text class="d-val tx-muted" data-el="tu"></text>
   <text class="d-val tx-grid" text-anchor="end" data-el="th"></text>
   <!-- cables -->
   <text x="560" y="34" text-anchor="middle" class="d-label">Current in the supply cable</text>
@@ -43,7 +44,8 @@
  <div class="fig-read">
   <div class="load"><span>Real power</span><strong><span data-out="kw">80</span><small>kW</small></strong><em>Does the work</em></div>
   <div class="grid"><span>Apparent power</span><strong><span data-out="kva">100</span><small>kVA</small></strong><em data-out="eq">80 ÷ 0.80</em></div>
-  <div class="sun"><span>Reactive power</span><strong><span data-out="kvar">60</span><small>kVAr</small></strong><em>Does no work</em></div>
+  <div><span>Reactive power</span><strong><span data-out="kvar">60</span><small>kVAr</small></strong><em>Does no work</em></div>
+  <div><span>Extra current</span><strong><span data-out="extraN">25</span><small>%</small></strong><em>Compared with power factor 1.00</em></div>
  </div>
  <figcaption><span data-out="msg"><b>80 kW at power factor 0.80 needs 100 kVA.</b> Raise the power factor to 0.95 and the same 80 kW needs only about 84 kVA.</span></figcaption>
 </figure>
@@ -75,7 +77,7 @@
   <button class="opt" data-correct>200 kW</button>
   <button class="opt">250 kW</button>
   <button class="opt">312 kW</button>
-  <p class="q-why">kW = kVA × PF = 250 × 0.80 = 200 kW. The other 20% of its capacity is taken up carrying reactive power.</p></div>
+  <p class="q-why">kW = kVA × PF = 250 × 0.80 = 200 kW. At full load it is also carrying 150 kVAr of reactive power, so it cannot deliver 250 kW of real power at this power factor.</p></div>
  <div class="q"><p class="q-text">A customer says, “My power factor is 0.85, so my motors waste 15% of the power.” What is the right response?</p>
   <button class="opt">“Yes, and solar will recover that 15%.”</button>
   <button class="opt">“Yes, that is what power factor means.”</button>
