@@ -1,32 +1,57 @@
-<p class="lede">“How big is your load?” is the first technical question in any solar conversation. The answer is a power figure, in kilowatts. Power tells you how fast electricity is being used or made at this moment.</p>
+<p class="lede">Power is the quantity used to describe both the load of a business and the output of a solar plant. This lesson defines power, relates it to the voltage and current introduced in lesson 1.2, and sets out the units in which it is expressed. It then distinguishes the power that equipment is rated for from the power it actually draws, a distinction on which every later sizing calculation depends.</p>
 
-<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p>Power is a <b>speedometer reading</b>. It says how fast energy is moving <b>right now</b>, not how much has been used.</p></div>
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>Learning objectives</b><ul>
+ <li>Define power and state its unit and symbol.</li>
+ <li>Calculate the power of a DC or resistive load from its voltage and current.</li>
+ <li>Convert between watts, kilowatts and megawatts, and add the power of several loads.</li>
+ <li>Distinguish rated power, connected load and actual power.</li>
+</ul></div></div>
 
-<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>After this lesson you can</b><p>Convert between W, kW and MW, add up the power of running equipment, and tell rated power from actual power.</p></div></div>
+<div class="bigidea"><span class="bigidea-tag">Key concept</span><p><b>Power</b> is the rate at which energy is transferred or converted, measured in watts (W). It describes what is happening at a particular instant, not how much energy has been used over a period.</p></div>
 
 <section class="blk">
-<h2><span class="n">1</span>Push × flow = power</h2>
-<p>In the last lesson, voltage was the push and current was the flow. Multiply them and you get <b>power</b>: how much work the electricity can do each second. The unit is the <b>watt (W)</b>.</p>
-<div class="formula"><div class="formula-main"><span class="f load">Power (W)</span>=<span class="f sun">Voltage (V)</span>×<span class="f grid">Current (A)</span></div><small>A 230 V heater drawing 10 A takes 230 × 10 = 2,300 W. For AC equipment like motors there is one more factor, which you will meet in lesson 1.8.</small></div>
-<p>Watts are small, so for buildings and solar plants we count in thousands.</p>
-<figure class="fig">
- <header class="fig-head"><div><p class="eyebrow">Infographic</p><h3>The power ladder</h3><p class="sub">Each step up is 1,000 times bigger.</p></div></header>
- <div class="fig-stage"><div class="s1-pl">
-  <div class="s1-pl-step"><span class="s1-pl-unit">W</span><b>watt</b><ul><li>LED bulb · 10 W</li><li>Ceiling fan · 75 W</li><li>Laptop · 60 W</li></ul></div>
-  <div class="s1-pl-x"><span>× 1,000</span><svg class="ic"><use href="#i-arrow"/></svg></div>
-  <div class="s1-pl-step mid"><span class="s1-pl-unit">kW</span><b>kilowatt</b><ul><li>1.5-ton AC · about 1.5 kW</li><li>10 HP motor · about 7.5 kW</li><li>Small factory · 100 kW</li></ul></div>
-  <div class="s1-pl-x"><span>× 1,000</span><svg class="ic"><use href="#i-arrow"/></svg></div>
-  <div class="s1-pl-step big"><span class="s1-pl-unit">MW</span><b>megawatt</b><ul><li>Large factory · 1 MW</li><li>750 kW = 0.75 MW</li><li>This course: 20 to 950 kWp</li></ul></div>
- </div></div>
- <figcaption><b>To convert:</b> W ÷ 1,000 = kW. kW × 1,000 = W. So 2,500 W is 2.5 kW, and 30,000 W is 30 kW.<span class="fine">Motors in India are often sold by horsepower. 1 HP is about 0.746 kW. Appliance figures are typical round values.</span></figcaption>
-</figure>
+<h2><span class="n">1</span>Power as a rate</h2>
+<p><b>Power</b>, symbol <i>P</i>, is the rate at which energy is transferred from one place or form to another. <b>Energy</b> is the capacity to do work, such as turning a shaft or heating water; its SI unit is the joule (J), and its use in electricity metering is the subject of lesson 1.4. The unit of power is the <b>watt</b>, symbol <b>W</b>. One watt is a transfer of one joule of energy each second.</p>
+<div class="formula"><div class="formula-main"><span class="f load">Power (W)</span>=<span class="f sun">Energy (J)</span>÷<span class="f grid">Time (s)</span></div><small>P = E ÷ t. 1 W = 1 J/s.</small></div>
+<p>Because power is a rate, a power figure always refers to a particular moment or to an average over a stated period. A heater drawing 2,000 W converts 2,000 joules of electrical energy into heat in every second that it runs; the figure says nothing about how long it has run. A load draws power at a given instant, and a generating plant supplies power at a given instant. The analogy most often used is the speedometer of a car, which shows the rate of travel at that instant and not the distance covered. The analogy is useful only for this distinction between a rate and a total.</p>
 </section>
 
 <section class="blk">
-<h2><span class="n">2</span>Switch things on and watch the needle</h2>
-<p>A workshop has several machines. Power is whatever is running <b>at this moment</b>, added together. Tap the equipment to switch it on and off.</p>
+<h2><span class="n">2</span>Electrical power from voltage and current</h2>
+<p>Voltage is the energy available to move each unit of charge, and current is the quantity of charge moving each second. Their product is therefore energy per second, which is power. For a DC circuit, and for an AC load that behaves as a simple resistance, such as a heating element, the power is the product of the voltage and the current.</p>
+<div class="formula"><div class="formula-main"><span class="f load">Power (W)</span>=<span class="f sun">Voltage (V)</span>×<span class="f grid">Current (A)</span></div><small>P = V × I. Valid for DC circuits and for resistive AC loads.</small></div>
+<div class="eg"><div class="eg-tag">Worked example</div><h4>Power of a heater and of a module string</h4><p>A heater on a 230 V supply draws a current of 10 A.</p><p class="calc">P = V × I = 230 V × 10 A = <b>2,300 W</b></p><p>A string of solar modules operating at 600 V delivers a direct current of 8 A to an inverter.</p><p class="calc">P = V × I = 600 V × 8 A = 4,800 W = <b>4.8 kW</b></p></div>
+<p>The same relation shows why current matters even when power is fixed. For a given power, a higher voltage requires a lower current, and a lower current produces less heating in the cables that carry it. This principle reappears in lesson 1.6, where it explains why electricity is distributed at high voltage.</p>
+<p>For most AC equipment the relation needs one more factor. In loads such as motors and transformers, the alternating current does not rise and fall exactly in step with the voltage, so the product of the measured voltage and current is larger than the power actually converted. The ratio between the two is the <b>power factor</b>, and for a single-phase load P = V × I × power factor. Power factor is the subject of lesson 1.8, and the three-phase form of the relation is given in lesson 1.7.</p>
+</section>
+
+<section class="blk">
+<h2><span class="n">3</span>Units of power</h2>
+<p>The watt is a small unit for buildings and power plants, so larger multiples are used. A <b>kilowatt</b> (kW) is 1,000 W and a <b>megawatt</b> (MW) is 1,000 kW, or one million watts. Figure 1 places common equipment on this scale.</p>
+<figure class="fig">
+ <header class="fig-head"><div><p class="eyebrow">Comparison</p><h3>Units of power</h3><p class="sub">Each unit is 1,000 times the one before it.</p></div></header>
+ <div class="fig-stage"><div class="s1-pl">
+  <div class="s1-pl-step"><span class="s1-pl-unit">W</span><b>watt</b><ul><li>LED lamp · 10 W</li><li>Ceiling fan · 75 W</li><li>Laptop · 60 W</li></ul></div>
+  <div class="s1-pl-x"><span>× 1,000</span><svg class="ic"><use href="#i-arrow"/></svg></div>
+  <div class="s1-pl-step mid"><span class="s1-pl-unit">kW</span><b>kilowatt</b><ul><li>1.5-ton air conditioner · about 1.5 kW</li><li>10 HP motor · about 7.5 kW</li><li>Small factory · 100 kW</li></ul></div>
+  <div class="s1-pl-x"><span>× 1,000</span><svg class="ic"><use href="#i-arrow"/></svg></div>
+  <div class="s1-pl-step big"><span class="s1-pl-unit">MW</span><b>megawatt</b><ul><li>Large factory · 1 MW</li><li>750 kW = 0.75 MW</li><li>Plants in this course · 20 to 950 kWp</li></ul></div>
+ </div></div>
+ <figcaption>Typical power ratings expressed in watts, kilowatts and megawatts. Dividing by 1,000 converts W to kW and kW to MW; multiplying by 1,000 converts in the other direction.<span class="fine">Appliance figures are typical round values. The kWp, the unit of solar plant capacity, is defined in lesson 1.5.</span></figcaption>
+</figure>
+<div class="tblwrap"><table class="tbl"><thead><tr><th>Power in watts</th><th class="r">Calculation</th><th class="r">Power in kilowatts</th></tr></thead><tbody>
+ <tr><td>100 W</td><td class="r">100 ÷ 1,000</td><td class="r">0.1 kW</td></tr>
+ <tr><td>2,500 W</td><td class="r">2,500 ÷ 1,000</td><td class="r">2.5 kW</td></tr>
+ <tr><td>30,000 W</td><td class="r">30,000 ÷ 1,000</td><td class="r">30 kW</td></tr>
+</tbody></table></div>
+<p>Motors in India are often rated in <b>horsepower</b> (HP), an older unit of mechanical power. One horsepower is about 0.746 kW, so a 10 HP motor is rated at about 10 × 0.746 = 7.46 kW, usually rounded to 7.5 kW. Whatever the unit, any label attached to the number must be kept with it: “50 kW DC”, “50 kW AC” and “50 kWp” are three different statements, and a figure stripped of its label cannot be used reliably.</p>
+</section>
+
+<section class="blk">
+<h2><span class="n">4</span>Total power and connected load</h2>
+<p>When several loads run at the same time, the total power drawn is the sum of their individual powers at that moment. All values must be converted to the same unit before they are added. Figure 2 represents a workshop with six items of equipment; select each item to switch it on or off and observe the total.</p>
 <figure class="fig" data-lab="s1-power">
- <header class="fig-head"><div><p class="eyebrow">Try it</p><h3>A workshop’s power, live</h3></div><div class="fig-tools"><button type="button" class="btn sm" data-act="all">All on</button><button type="button" class="btn sm" data-act="none">All off</button></div></header>
+ <header class="fig-head"><div><p class="eyebrow">Interactive model</p><h3>Total power of a workshop’s equipment</h3></div><div class="fig-tools"><button type="button" class="btn sm" data-act="all">All on</button><button type="button" class="btn sm" data-act="none">All off</button></div></header>
  <div class="fig-stage"><div class="s1-pw">
   <svg viewBox="0 0 320 210" role="img" aria-label="A gauge showing the total power of the equipment that is switched on">
    <path d="M40 172A120 120 0 0 1 280 172" class="s1-g-bg"/>
@@ -34,7 +59,7 @@
    <g class="d-tick"><text x="32" y="194" text-anchor="middle">0</text><text x="160" y="36" text-anchor="middle">15</text><text x="288" y="194" text-anchor="middle">30 kW</text></g>
    <g data-el="needle" class="s1-needle"><path d="M160 172L160 70" class="st-ink nofill" stroke-width="5" stroke-linecap="round"/></g>
    <circle cx="160" cy="172" r="11" class="fill-ink"/>
-   <text x="160" y="140" text-anchor="middle" class="d-val" style="font-size:34px" data-out="kwT">3.4</text><text x="160" y="205" text-anchor="middle" class="d-sub" style="font-size:13px">kW right now</text>
+   <text x="160" y="140" text-anchor="middle" class="d-val" style="font-size:34px" data-out="kwT">3.4</text><text x="160" y="205" text-anchor="middle" class="d-sub" style="font-size:13px">kW at this instant</text>
   </svg>
   <div class="s1-devs" role="group" aria-label="Workshop equipment">
    <button type="button" class="s1-dev" data-kw="0.4" aria-pressed="true"><svg class="ic"><use href="#i-bulb"/></svg><b>Lights</b><span>20 × 20 W = 0.4 kW</span></button>
@@ -46,50 +71,54 @@
   </div>
  </div></div>
  <div class="fig-read">
-  <div class="load"><span>Running now</span><strong><span data-out="kw">3.4</span><small>kW</small></strong><em data-out="w">= 3,400 W</em></div>
-  <div><span>Everything installed</span><strong>27.5<small>kW</small></strong><em>The “connected load”</em></div>
-  <div><span>Share in use</span><strong><span data-out="pct">12</span><small>%</small></strong><em data-out="pctNote">Most equipment is off</em></div>
+  <div class="load"><span>Power drawn</span><strong><span data-out="kw">3.4</span><small>kW</small></strong><em data-out="w">= 3,400 W</em></div>
+  <div><span>Connected load</span><strong>27.5<small>kW</small></strong><em>Sum of all ratings</em></div>
+  <div><span>Share of connected load</span><strong><span data-out="pct">12</span><small>%</small></strong><em data-out="pctNote">Small share of connected load</em></div>
  </div>
- <figcaption><span data-out="msg"><b>Lights and the office AC are on: 0.4 + 3 = 3.4 kW.</b> The needle shows the rate of use at this instant.</span></figcaption>
+ <figcaption><span data-out="msg"><b>Running: Lights + Office AC = 3.4 kW.</b> The gauge shows the total power drawn at this instant.</span><span class="fine">Each item is assumed to draw its full rating when on. Real equipment often runs below its rating.</span></figcaption>
 </figure>
-<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common mix-up</span><p>The total of everything installed (27.5 kW here) is almost never what a business actually draws. Machines cycle, run part-loaded or sit idle. Never size anything by assuming every nameplate runs at full power together.</p></div></div>
+<div class="eg"><div class="eg-tag">Worked example</div><h4>Lights and an air conditioner</h4><p>Twenty lights of 20 W each and one 3 kW air conditioner are switched on together.</p><p class="calc">Lights: 20 × 20 W = 400 W = 0.4 kW<br>Total: 0.4 kW + 3 kW = <b>3.4 kW</b><small>Adding 400 and 3 without converting gives the meaningless figure 403.</small></p><p>This is the power drawn at that moment. To find the energy used, the operating time is also needed (lesson 1.4).</p></div>
+<p>The sum of the ratings of all installed equipment is called the <b>connected load</b>; in Figure 2 it is 0.4 + 0.6 + 3 + 5 + 7.5 + 11 = 27.5 kW. The model shows that the power actually drawn is almost always well below this figure. Machines cycle on and off, run partly loaded or stand idle, and different items are used at different times of day. The connected load is therefore an upper limit, not a measurement of consumption. Lesson 1.9 returns to connected load as it appears on an electricity bill.</p>
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common misconception</span><p>A business whose nameplates add up to 200 kW does not draw 200 kW. The power it draws depends on which machines run together and how heavily they are loaded. No equipment, solar plant included, should be sized on the assumption that every nameplate runs at full power at the same time.</p></div></div>
 </section>
 
 <section class="blk">
-<h2><span class="n">3</span>Rated power and actual power</h2>
-<div class="vs">
- <div class="sun"><h4><svg class="ic"><use href="#i-doc"/></svg>Rated power</h4><p>What the nameplate says. A stated capability under stated conditions.</p><p><b>Example:</b> “Compressor, 7.5 kW.”</p></div>
- <div class="vs-mid"><span>vs</span></div>
- <div class="load"><h4><svg class="ic"><use href="#i-gauge"/></svg>Actual power</h4><p>What it is really using or producing at this moment. It goes up and down.</p><p><b>Example:</b> The compressor idles at 2 kW, then loads up to 7 kW.</p></div>
-</div>
-<p style="margin-top:16px">The same is true for a solar plant. Its rating is fixed, but its actual output climbs in the morning, peaks around noon and falls to zero at night.</p>
-<div class="note tip"><svg class="ic"><use href="#i-bulb"/></svg><div><span class="note-tag">Watch out on motor nameplates</span><p>A motor’s kW or HP rating usually describes the <b>mechanical power at its shaft</b>, not the electricity going in. The electrical input is a little higher because no motor is perfect. If you need a consumption figure from a motor label, ask the technical team.</p></div></div>
-<p>Also keep any label that travels with the number. “50 kW DC”, “50 kW AC” and “50 kWp” are three different statements. If you drop the label, the number stops being useful.</p>
+<h2><span class="n">5</span>Rated power and actual power</h2>
+<p>The <b>rated power</b> of a device is the power stated by its manufacturer for specified operating conditions. It describes a capability or a design operating point. The <b>actual power</b> is the power the device is drawing or producing at a particular time, and it changes with the way the device is used. An air compressor rated at 7.5 kW, for example, may draw about 2 kW while idling and about 7 kW when it is building up pressure. The two figures need not be equal and usually are not.</p>
+<p>A solar plant behaves in the same way. Its rating is fixed, but its actual output rises from zero in the morning, reaches its highest value around midday and falls to zero at night. Lesson 1.5 examines the difference between the rating of a plant and its output in detail.</p>
+<p>The rating on a motor nameplate requires particular care. It usually states the <b>mechanical power at the shaft</b>, that is, the output of the motor, not the electrical power it takes from the supply. Because some energy is lost as heat in every conversion, the electrical input is always greater than the mechanical output. The ratio of output to input is the <b>efficiency</b>, a number less than 1, and the electrical input equals the shaft rating divided by the efficiency.</p>
+<div class="note tip"><svg class="ic"><use href="#i-bulb"/></svg><div><span class="note-tag">Practical note</span><p>A motor’s kW or HP rating should not be used as a consumption figure without checking what it describes. Where an electrical input figure is needed, the technical team should confirm it.</p></div></div>
 </section>
 
 <div class="quiz" data-quiz>
- <div class="q"><p class="q-text">A machine is rated 4,500 W. What is that in kilowatts?</p>
+ <div class="q"><p class="q-text">A machine is rated at 4,500 W. What is its rating in kilowatts?</p>
   <button class="opt">45 kW</button>
   <button class="opt">0.45 kW</button>
   <button class="opt" data-correct>4.5 kW</button>
-  <p class="q-why">Divide watts by 1,000: 4,500 ÷ 1,000 = 4.5 kW.</p></div>
- <div class="q"><p class="q-text">A shop has 20 lights of 20 W each and one 3 kW AC, all switched on. What power is it drawing?</p>
-  <button class="opt" data-correct>3.4 kW</button>
+  <p class="q-why">Divide watts by 1,000: 4,500 ÷ 1,000 = 4.5 kW. The other options result from moving the decimal point by the wrong number of places.</p></div>
+ <div class="q"><p class="q-text">A string of modules delivers 8 A of direct current at 600 V. What power does it deliver?</p>
+  <button class="opt" data-correct>4.8 kW</button>
+  <button class="opt">75 W</button>
+  <button class="opt">4,800 kW</button>
+  <p class="q-why">P = V × I = 600 × 8 = 4,800 W = 4.8 kW. Dividing the voltage by the current gives 75, which is not a power; 4,800 kW results from omitting the conversion from watts to kilowatts.</p></div>
+ <div class="q"><p class="q-text">A shop has 20 lights of 20 W each and one 3 kW air conditioner, all switched on. What total power does it draw?</p>
   <button class="opt">23 kW</button>
+  <button class="opt" data-correct>3.4 kW</button>
   <button class="opt">403 kW</button>
-  <p class="q-why">Lights: 20 × 20 W = 400 W = 0.4 kW. Add the AC: 0.4 + 3 = 3.4 kW. Convert to the same unit before adding.</p></div>
- <div class="q"><p class="q-text">A factory’s nameplates add up to 200 kW. The owner says, “So I use 200 kW.” What is the best reply?</p>
-  <button class="opt">“Correct, so you need a 200 kW solar plant.”</button>
-  <button class="opt" data-correct>“That is what is installed. What actually runs together is usually less, so let us look at your bill and working hours.”</button>
-  <button class="opt">“Then your monthly bill must be 200 units.”</button>
-  <p class="q-why">Installed capacity is a ceiling, not a measurement. Actual power depends on which machines run together and how hard they work.</p></div>
+  <p class="q-why">Lights: 20 × 20 W = 400 W = 0.4 kW. Total: 0.4 + 3 = 3.4 kW. The figure 403 comes from adding watts to kilowatts without converting.</p></div>
+ <div class="q"><p class="q-text">A factory’s equipment nameplates add up to 200 kW. What can be concluded from this figure alone?</p>
+  <button class="opt">The factory draws 200 kW whenever it is operating</button>
+  <button class="opt">The factory needs a 200 kW solar plant</button>
+  <button class="opt" data-correct>Its connected load is 200 kW; the power it actually draws is usually lower and must be established from bills and operating hours</button>
+  <p class="q-why">The sum of ratings is the connected load, an upper limit. Actual power depends on which machines run together and how heavily they are loaded, so it cannot be inferred from nameplates, and it is not a plant size.</p></div>
 </div>
 
-<div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Remember</h3><ul>
- <li>Power is a rate, measured in W, kW or MW. 1 kW = 1,000 W.</li>
- <li>It describes this moment, like a speedometer.</li>
- <li>Rated power is on the nameplate. Actual power is what is really happening.</li>
- <li>Keep the label with the number: DC, AC or peak.</li>
+<div class="recap"><h3>Summary</h3><ul>
+ <li>Power is the rate of energy transfer, P = E ÷ t, measured in watts; one watt is one joule per second.</li>
+ <li>For DC circuits and resistive loads, P = V × I; most AC equipment also requires the power factor, treated in lesson 1.8.</li>
+ <li>1 kW = 1,000 W and 1 MW = 1,000 kW; values must be in the same unit before they are added, and labels such as DC, AC or peak must stay with the number.</li>
+ <li>The connected load is the sum of equipment ratings and is an upper limit; the power actually drawn is usually much lower.</li>
+ <li>Rated power is stated for specified conditions; actual power is what equipment draws or produces at a given time, and a motor’s rating usually describes its shaft output, not its electrical input.</li>
 </ul></div>
 
-<details class="sources"><summary>Sources and further reading</summary><p>The lesson works offline. These optional links need an internet connection.</p><ul><li><a href="https://www.eia.gov/energyexplained/electricity/measuring-electricity.php" target="_blank" rel="noopener noreferrer">EIA · Measuring electricity</a></li></ul></details>
+<details class="sources"><summary>References and further reading</summary><p>The lesson works offline. These links require an internet connection.</p><ul><li><a href="https://www.eia.gov/energyexplained/electricity/measuring-electricity.php" target="_blank" rel="noopener noreferrer">EIA · Measuring electricity</a></li></ul></details>
