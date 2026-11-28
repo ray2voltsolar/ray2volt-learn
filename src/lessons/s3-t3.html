@@ -1,0 +1,126 @@
+<div data-lab="s3-strip" data-stage="2"></div>
+
+<p class="lede">The design is ready. Now somebody has to buy four hundred of one thing, a few of another and several hundred metres of a third. The equipment list is how the design travels from the engineer to the purchase order to the truck.</p>
+
+<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p>One list, one current version. <b>If it is not on the list, it does not get ordered.</b> If it differs from the list, it does not get accepted.</p></div>
+
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>After this lesson you can</b><p>Read any line of an equipment list, say what it tells you and what it leaves open, and explain why “same kWp” does not make two items interchangeable.</p></div></div>
+
+<section class="blk">
+<h2><span class="n">1</span>One list, three jobs</h2>
+<p>Think of ordering food for a wedding. “Sweets, one lot” will get you something. “500 laddus, 40 g each, from this shop, delivered Friday” will get you what you wanted. The equipment list does the same job for a solar plant, and three teams rely on it.</p>
+<div class="chain">
+ <div class="chain-node"><svg class="ic" style="stroke-width:1.700"><use href="#i-ruler"/></svg><b>Engineering defines</b><span>What is needed and why it suits this site</span></div><i class="chain-link grid"></i>
+ <div class="chain-node"><svg class="ic" style="stroke-width:1.700"><use href="#i-clip"/></svg><b>Procurement orders</b><span>What the supplier must provide</span></div><i class="chain-link grid"></i>
+ <div class="chain-node"><svg class="ic" style="stroke-width:1.700"><use href="#i-truck"/></svg><b>Receiving compares</b><span>Whether what arrived matches the order</span></div>
+</div>
+<p>You will hear it called a <span class="term" tabindex="0" data-tip="Bill of materials: the items needed to build the plant.">BOM</span>, a <span class="term" tabindex="0" data-tip="Bill of quantities: items with their quantities, often used for pricing.">BOQ</span> or an equipment schedule. The name varies from company to company. Look at what the document contains and what it is used for.</p>
+</section>
+
+<section class="blk">
+<h2><span class="n">2</span>Open the list</h2>
+<p>Here is a teaching list for our 200 kWp plant. Click any line to see that part light up, and to see what the line still leaves unanswered.</p>
+
+<figure class="fig" data-lab="s3-bom">
+ <header class="fig-head"><div><p class="eyebrow">Interactive</p><h3>Equipment and material list</h3><p class="sub">200 kWp teaching case · illustrative lines, not a real specification</p></div><div class="fig-tools"><span class="s3-badge go"><svg class="ic"><use href="#i-check"/></svg>Current revision · authorised</span></div></header>
+ <div class="s3-bom">
+  <div class="s3-bom-list" role="group" aria-label="Equipment list lines">
+   <div class="s3-bom-head"><span>#</span><span>Description and specification</span><span>Unit</span><span style="text-align:right">Qty</span></div>
+  </div>
+  <div class="s3-bom-side">
+   <svg viewBox="0 0 360 250" role="img" aria-label="A simple plant diagram. The part that matches the selected list line is highlighted.">
+    <g class="s3-part" data-part="modules"><rect x="32" y="20" width="232" height="60" rx="8" class="s3-glow"/>
+     <rect x="40" y="28" width="66" height="44" rx="4" class="eq-pv"/><rect x="115" y="28" width="66" height="44" rx="4" class="eq-pv"/><rect x="190" y="28" width="66" height="44" rx="4" class="eq-pv"/>
+     <path d="M62 28v44M84 28v44M40 50h66M137 28v44M159 28v44M115 50h66M212 28v44M234 28v44M190 50h66" class="eq-pvline"/></g>
+    <g class="s3-part" data-part="structure"><rect x="32" y="76" width="232" height="40" rx="8" class="s3-glow"/>
+     <path d="M40 84h216M58 84v22M110 84v22M186 84v22M238 84v22M50 106h16M102 106h16M178 106h16M230 106h16M58 84l52 22M186 84l52 22" class="nofill st-ink rnd" stroke-width="2.600"/></g>
+    <g class="s3-part" data-part="cables"><path d="M148 110v16H60v24M88 180h52M204 180h52M312 180h36" class="nofill st-sun rnd s3-glow" stroke-width="5" style="stroke-opacity:.35"/>
+     <path d="M148 110v16H60v24M88 180h52" class="nofill st-sun rnd" stroke-width="3"/><path d="M204 180h52M312 180h36" class="nofill st-ac rnd" stroke-width="3"/></g>
+    <g class="s3-part" data-part="dcdb"><rect x="28" y="148" width="64" height="64" rx="12" class="s3-glow"/><use href="#eq-dcdb" x="32" y="152" width="56" height="56"/></g>
+    <g class="s3-part" data-part="inverter"><rect x="136" y="144" width="72" height="72" rx="12" class="s3-glow"/><use href="#eq-inverter" x="140" y="148" width="64" height="64"/></g>
+    <g class="s3-part" data-part="acdb"><rect x="252" y="148" width="64" height="64" rx="12" class="s3-glow"/><use href="#eq-acdb" x="256" y="152" width="56" height="56"/></g>
+    <g class="s3-part" data-part="earth"><circle cx="172" cy="232" r="15" class="s3-glow"/><path d="M172 214v10M160 224h24M164 230h16M168 236h8" class="nofill st-ok rnd" stroke-width="2.800"/><path d="M60 208v16h100M284 208v16h-100" class="nofill st-ok rnd" stroke-width="2" stroke-dasharray="4 4"/></g>
+    <g class="s3-part" data-part="monitor"><rect x="284" y="20" width="62" height="60" rx="10" class="s3-glow"/><rect x="290" y="26" width="50" height="36" rx="6" class="eq-box" stroke-width="2"/><path d="M297 50c4-12 8-12 12-2s8 10 12-2 8-8 12 0" class="nofill st-ac rnd" stroke-width="2.200"/><path d="M305 72h20M315 62v10" class="nofill st-ink rnd" stroke-width="2.200"/></g>
+   </svg>
+   <h4 data-out="bn"></h4>
+   <p><b>This line tells you:</b> <span data-out="btell"></span></p>
+   <p class="open"><b>Still open:</b> <span data-out="bopen"></span></p>
+  </div>
+ </div>
+ <figcaption><b>The list goes well beyond panels.</b> Inverters, mounting, DC and AC protection, cables and their supports, earthing, connectors, labels and monitoring all have to be on it. Section 2 explained what each part does. The list turns them into a defined purchase.<span class="fine">Only the module line carries real numbers in this teaching case. Everything else depends on the actual design.</span></figcaption>
+</figure>
+</section>
+
+<section class="blk">
+<h2><span class="n">3</span>How to read one line</h2>
+<p>Every line has five things to check. Read them together. Any one of them on its own can mislead you.</p>
+<div class="s3-anat">
+ <div style="--ci:var(--sun-ink)"><em>Description</em><b>PV module</b><span>What the item actually is: module, inverter, mounting member, cable.</span></div>
+ <div style="--ci:var(--ac-ink)"><em>Specification / model</em><b>500 Wp · named model</b><span>The agreed type and rating. A look-alike is not automatically equivalent.</span></div>
+ <div style="--ci:var(--grid-ink)"><em>Unit</em><b>pcs</b><span>Pieces, sets or metres.</span></div>
+ <div style="--ci:var(--load-ink)"><em>Quantity</em><b>400</b><span>An explicit number.</span></div>
+ <div style="--ci:var(--ok-ink)"><em>Revision and status</em><b>Rev B · authorised</b><span>Which version is current, and whether purchasing may use it.</span></div>
+</div>
+<p>Then look for <b>scope notes</b>: which accessories are included, what is excluded, and which items are still waiting for technical confirmation.</p>
+<div class="eg"><div class="eg-tag">Worked example · 200 kWp case</div><h4>What the module line adds up to</h4>
+<p class="calc">400 pcs × 500 Wp = 200,000 Wp = <b>200 kWp DC</b></p>
+<p>“400” is the quantity, “pcs” is the unit and “500 Wp” is the rating of each module. That is all this sum proves. It does not decide the inverter capacity, how the modules are wired into strings, or how many units the plant will generate in a day.</p></div>
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Watch for “one lot”</span><p>A line such as “cables, one lot” does not mean an unlimited amount. The lot has a scope, and that scope must be defined somewhere in the technical or procurement records. If you cannot find it, ask.</p></div></div>
+</section>
+
+<section class="blk">
+<h2><span class="n">4</span>Same kWp, different plant</h2>
+<p>A supplier calls: the 500 Wp modules are delayed, but 400 Wp modules are in stock. “It is still 200 kWp, so no problem.” Try the swap.</p>
+<figure class="fig" data-lab="s3-swap">
+ <header class="fig-head"><div><p class="eyebrow">Try it</p><h3>Two ways to write 200 kWp</h3></div>
+  <div class="fig-tools"><div class="seg" data-seg="opt"><button type="button" data-v="a" aria-pressed="true">400 × 500 Wp</button><button type="button" data-v="b">500 × 400 Wp</button></div></div></header>
+ <div class="fig-stage"><div class="s3-dots" aria-hidden="true"></div></div>
+ <div class="fig-read">
+  <div><span>Modules to buy and mount</span><strong data-out="n">400</strong><em>pieces</em></div>
+  <div><span>Rating of each</span><strong><span data-out="wp">500</span><small>Wp</small></strong><em>per module</em></div>
+  <div class="sun"><span>Total on paper</span><strong>200<small>kWp</small></strong><em>identical either way</em></div>
+  <div class="load"><span>Change from the approved list</span><strong data-out="extra">0</strong><em>modules</em></div>
+ </div>
+ <figcaption><span data-out="note"></span></figcaption>
+</figure>
+<p>The count changes, and so do the product’s own characteristics. Space, structure, electrical design, warranty and cost can all move. Equal kWp does not make equipment interchangeable.</p>
+</section>
+
+<section class="blk">
+<h2><span class="n">5</span>When the list has to change</h2>
+<p>Lists do change. Stock runs out, a roof measurement is corrected, the customer adds a building. What matters is that a change goes through the people who own the design before it reaches the purchase order.</p>
+<ol class="steps">
+ <li><h4>Someone proposes a change</h4><p>A supplier offers a substitute, or site conditions differ from the drawing.</p></li>
+ <li><h4>The responsible team reviews it</h4><p>Does it still fit the space, the structure and the electrical design? What happens to warranty and cost?</p><span class="out">Technical and commercial review</span></li>
+ <li><h4>The list is re-issued</h4><p>A new revision is authorised. Everyone works from that one. The old one is retired.</p><span class="out">New current revision</span></li>
+</ol>
+<div class="note tip"><svg class="ic"><use href="#i-check"/></svg><div><span class="note-tag">Field habit</span><p>Before you quote a quantity or a model to anyone, check the revision in the corner of the list. Working from last month’s version is one of the easiest ways to order the wrong thing.</p></div></div>
+</section>
+
+<div class="quiz" data-quiz>
+ <div class="q"><p class="q-text">The list says “400 pcs, 500 Wp”. What does that line establish?</p>
+  <button class="opt" data-correct>The module array is rated 200 kWp DC.</button>
+  <button class="opt">The plant will produce 200 kW all day.</button>
+  <button class="opt">The inverter must be 200 kW.</button>
+  <p class="q-why">400 × 500 Wp = 200 kWp of DC module rating. Inverter capacity, string design and daily generation all come from the design and the site, not from this sum.</p></div>
+ <div class="q"><p class="q-text">A supplier offers 500 modules of 400 Wp in place of 400 modules of 500 Wp. The total is still 200 kWp. Can you approve it?</p>
+  <button class="opt">Yes. The kWp is identical.</button>
+  <button class="opt" data-correct>No. It needs review by the responsible team, because count, space, structure, electrical design, warranty and cost may all change.</button>
+  <button class="opt">Yes, if the supplier gives a discount.</button>
+  <p class="q-why">Equal kWp does not make products interchangeable. A substitution becomes part of the project only after authorised review and an updated list.</p></div>
+ <div class="q"><p class="q-text">You find a line that reads “DC cable · 1 lot”. What is missing?</p>
+  <button class="opt">Nothing. A lot means “as much as needed”.</button>
+  <button class="opt">Only the price.</button>
+  <button class="opt" data-correct>A defined scope: what type, what size and how much the lot actually covers.</button>
+  <p class="q-why">“One lot” refers to a scope that must be defined in the technical or procurement records. Cable lengths depend on this site’s routes, not on plant kWp.</p></div>
+</div>
+
+<div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Remember</h3><ul>
+ <li>Engineering defines, procurement orders and receiving compares, all from the same list.</li>
+ <li>Read description, specification, unit, quantity and revision together.</li>
+ <li>Plant kWp alone does not fix cable lengths, protection ratings or inverter quantities.</li>
+ <li>Equal kWp does not make equipment interchangeable.</li>
+ <li>Substitutions need authorised review and a new revision.</li>
+</ul></div>
+
+<details class="sources"><summary>Sources and further reading</summary><p>The lesson works offline. These optional links need an internet connection.</p><ul><li><a href="https://www.energy.gov/cmei/systems/solar-photovoltaic-system-design-basics" target="_blank" rel="noopener noreferrer">US Department of Energy · PV system design basics</a></li></ul></details>

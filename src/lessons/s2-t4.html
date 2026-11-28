@@ -1,0 +1,137 @@
+<p class="lede">Panels speak DC. The building and the grid speak AC. The inverter is the translator between them, and it is also the brain that decides how hard the panels work.</p>
+
+<div class="s2-here" data-lab="s2-here" data-on="inverter"></div>
+
+<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p>The inverter does three things: it <b>converts</b> DC to AC, it <b>hunts for the best power</b> the panels can give, and it <b>follows the grid</b>. No grid, no output.</p></div>
+
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>After this lesson you can</b><p>Explain DC-to-AC conversion, describe MPPT in one sentence, and say why an ordinary on-grid inverter stops in a power cut.</p></div></div>
+
+<section class="blk">
+<h2><span class="n">1</span>Convert: steady DC in, grid-shaped AC out</h2>
+<p>DC flows steadily in one direction. Grid AC swings back and forth 50 times every second. The inverter's electronics chop and shape the DC until it matches the grid's wave exactly, then feeds it in.</p>
+
+<figure class="fig" data-lab="s2-convert">
+ <header class="fig-head"><div><p class="eyebrow">Animation</p><h3>The translator at work</h3></div>
+  <div class="fig-tools"><div class="seg" data-seg="gridon"><button type="button" data-v="yes" aria-pressed="true">Grid available</button><button type="button" data-v="no">Grid fails</button></div></div></header>
+ <div class="fig-stage"><div class="scroll-x">
+ <svg viewBox="0 0 780 250" role="img" aria-label="Steady DC enters the inverter from the left. A sine wave of AC leaves on the right, in step with the grid's wave.">
+  <text x="24" y="34" class="d-label">DC in</text><text x="24" y="52" class="d-sub">steady, one direction</text>
+  <path class="d-axis" d="M24 150h270"/>
+  <path d="M24 100h270" class="nofill st-sun rnd" stroke-width="4"/>
+  <g data-dots class="fill-sun"></g>
+  <use href="#eq-inverter" x="318" y="60" width="130" height="130"/>
+  <text x="470" y="34" class="d-label">AC out</text>
+  <text x="470" y="52" class="d-sub" data-when="gridon:yes">50 waves a second, in step with the grid</text>
+  <text x="470" y="52" class="d-sub tx-bad" style="font-weight:700" data-when="gridon:no">nothing to follow, so output stops</text>
+  <path class="d-axis" d="M470 125h290"/>
+  <path data-gridwave class="nofill st-grid" stroke-width="2" stroke-dasharray="5 5" data-when="gridon:yes"/>
+  <path data-wave class="nofill st-ac rnd" stroke-width="4"/>
+  <g data-when="gridon:yes"><path d="M486 218h22" class="nofill st-ac rnd" stroke-width="4"/><text x="516" y="222" class="d-sub">inverter output</text><path d="M632 218h22" class="nofill st-grid" stroke-width="2" stroke-dasharray="5 5"/><text x="662" y="222" class="d-sub">grid's own wave</text></g>
+  <g data-when="gridon:no"><rect x="330" y="198" width="106" height="26" rx="13" class="fill-bad-soft"/><text x="383" y="216" text-anchor="middle" class="d-sub tx-bad" style="font-weight:700">AC output off</text></g>
+ </svg></div></div>
+ <figcaption><span data-when="gridon:yes"><b>The inverter copies the grid's rhythm.</b> It reads the grid's wave and pushes its own output exactly in step with it. That is what “grid-following” means.</span><span data-when="gridon:no"><b>Take away the grid and the inverter goes quiet.</b> With no wave to follow it stops supplying AC within moments. The DC side is still live.</span><span class="fine">Waves are slowed down enormously so you can see them. Shapes are illustrative.</span></figcaption>
+</figure>
+
+<div class="tiles t3">
+ <div class="tile sun"><span class="tile-ic"><svg class="ic"><use href="#i-swap"/></svg></span><h4>Convert</h4><p>Power electronics turn the array's DC into AC the building can use.</p></div>
+ <div class="tile ac"><span class="tile-ic"><svg class="ic"><use href="#i-sliders"/></svg></span><h4>Control</h4><p>It sets how the array operates and keeps its output matched to the grid.</p></div>
+ <div class="tile grid"><span class="tile-ic"><svg class="ic"><use href="#i-chart"/></svg></span><h4>Report</h4><p>It measures power and energy and shows status and faults on a screen or app.</p></div>
+</div>
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common mix-up</span><p>An inverter has <b>two different ratings</b>: how much DC it can accept from the panels and how much AC it can deliver. “A 100 kW inverter” normally means its AC output. Ask which one is meant.</p></div></div>
+</section>
+
+<section class="blk">
+<h2><span class="n">2</span>MPPT: finding the top of the hill</h2>
+<p>MPPT stands for <b>maximum power point tracking</b>. A group of panels can work at many combinations of voltage and current, but only one combination gives the most power. That sweet spot moves whenever the light or the temperature changes.</p>
+<p>The inverter finds it the way you would find the top of a hill in fog: take a small step, check whether you are higher, and keep going. If you went down, step back.</p>
+
+<figure class="fig" data-lab="s2-mppt">
+ <header class="fig-head"><div><p class="eyebrow">Lab</p><h3>Be the inverter</h3><p class="sub">Drag the voltage and try to find the most power. Then let the tracker do it.</p></div>
+  <div class="fig-tools"><div class="seg" data-seg="sky"><button type="button" data-v="bright" aria-pressed="true"><svg class="ic"><use href="#i-sun"/></svg>Bright sun</button><button type="button" data-v="cloud"><svg class="ic"><use href="#i-cloud"/></svg>Light cloud</button></div>
+  <button class="tog" type="button" data-tog="auto" aria-pressed="false" data-on="Tracking…" data-off="Auto-track"><svg class="ic"><use href="#i-play"/></svg>Auto-track</button></div></header>
+ <div class="fig-controls"><label class="slider"><span class="slider-top"><span>Operating voltage</span><output data-out="vT">200 V</output></span><input type="range" min="0" max="360" step="5" value="200" data-in="v"><span class="slider-ends"><span>0 V</span><span>360 V</span></span></label></div>
+ <div class="fig-stage"><svg data-plot role="img" aria-label="Power from a group of modules at each operating voltage. The curve rises to a peak and then falls steeply."></svg></div>
+ <div class="legend"><span><i class="bg-s-sun"></i>Power available at each voltage</span><span><i class="s2-dotkey"></i>Where the inverter is working now</span></div>
+ <div class="fig-read">
+  <div class="sun"><span>Voltage</span><strong><span data-out="v">200</span><small>V</small></strong></div>
+  <div class="grid"><span>Current</span><strong><span data-out="a">10</span><small>A</small></strong></div>
+  <div class="ok"><span>Power</span><strong><span data-out="p">2,000</span><small>W</small></strong><em data-out="pct">69% of the best available</em></div>
+ </div>
+ <figcaption><span data-out="story">Too low a voltage wastes what the panels could give. Too high and the current collapses. The peak is in between.</span><span class="fine">An illustrative curve for one small group of modules, not a product specification.</span></figcaption>
+</figure>
+
+<div class="eg"><div class="eg-tag">Worked example</div><h4>Higher voltage is not automatically better</h4>
+ <p>Imagine two possible working points for one group of modules.</p>
+ <p class="calc">300 V × 10 A = <b>3,000 W</b><small>Point A</small></p>
+ <p class="calc">320 V × 9 A = <b>2,880 W</b><small>Point B</small></p>
+ <p>Point A wins, even though its voltage is lower. What counts is voltage <b>times</b> current. The tracker keeps hunting for that product.</p></div>
+
+<div class="tiles t2">
+ <div class="tile ok"><span class="tile-ic"><svg class="ic"><use href="#i-layers"/></svg></span><h4>Several trackers in one inverter</h4><p>An inverter with more than one MPPT input can track different groups separately, for example an east roof and a west roof.</p></div>
+ <div class="tile bad"><span class="tile-ic"><svg class="ic"><use href="#i-x"/></svg></span><h4>What MPPT cannot do</h4><p>It does not create sunlight or remove shade. It only gets the best out of what the panels can give right now.</p></div>
+</div>
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common mix-up</span><p>“Tracking” here has nothing to do with panels that turn to face the sun. MPPT follows an <b>electrical</b> working point. Nothing moves.</p></div></div>
+</section>
+
+<section class="blk">
+<h2><span class="n">3</span>Output has limits</h2>
+<p>An inverter can only deliver up to its AC rating. On a very good day the panels may be able to give more than that. The inverter then holds its output flat at its limit. This is called <b>clipping</b>.</p>
+
+<figure class="fig" data-lab="s2-clip">
+ <header class="fig-head"><div><p class="eyebrow">Lab</p><h3>A flat top on a sunny day</h3></div></header>
+ <div class="fig-controls"><label class="slider ac"><span class="slider-top"><span>Inverter AC rating</span><output data-out="capT">100 kW</output></span><input type="range" min="60" max="130" step="5" value="100" data-in="cap"><span class="slider-ends"><span>60 kW</span><span>130 kW</span></span></label></div>
+ <div class="fig-stage"><svg data-plot role="img" aria-label="Power through one clear day. The inverter output follows what the panels can give until it reaches the inverter's AC rating, then stays flat."></svg></div>
+ <div class="legend"><span><i class="bg-s-sun"></i>What the panels could give</span><span><i class="bg-s-ac"></i>What the inverter delivers</span></div>
+ <div class="fig-read">
+  <div class="ac"><span>Delivered today</span><strong><span data-out="del">0</span><small>kWh</small></strong></div>
+  <div class="sun"><span>Clipped away</span><strong><span data-out="clip">0</span><small>kWh</small></strong><em data-out="clipNote"></em></div>
+ </div>
+ <figcaption><b>A little clipping is a normal design choice.</b> The peak lasts only a short time, so engineers often accept a small flat top. How much is acceptable is their decision.<span class="fine">Illustrative clear-day shape for one array. Not a generation forecast.</span></figcaption>
+</figure>
+
+<ul class="yesno">
+ <li class="n"><svg class="ic"><use href="#i-temp"/></svg><span><b>Conversion is not free.</b> A small part of the incoming energy turns into heat inside the inverter. That is why it needs shade and air around it.</span></li>
+ <li class="n"><svg class="ic"><use href="#i-sliders"/></svg><span><b>Clipping and export limits are different things.</b> Clipping is the inverter's own ceiling. An export limit is a control that holds production back for another reason. Lesson 2.7 returns to it.</span></li>
+</ul>
+</section>
+
+<section class="blk">
+<h2><span class="n">4</span>When the grid fails, the inverter stops</h2>
+<p>You saw it in the first animation. An ordinary on-grid inverter needs the grid's wave to follow. The moment the grid disappears, it stops supplying AC. This protection has a name: <b>anti-islanding</b>.</p>
+<div class="tiles t2">
+ <div class="tile grid"><span class="tile-ic"><svg class="ic"><use href="#i-shield"/></svg></span><h4>Why it is built this way</h4><p>If the inverter kept going, it would feed power into DISCOM lines that repair crews believe are dead. Stopping protects them.</p></div>
+ <div class="tile ok"><span class="tile-ic"><svg class="ic"><use href="#i-clock"/></svg></span><h4>When it comes back</h4><p>After the grid returns, the inverter waits, checks that the supply is healthy, and then reconnects by itself. The waiting time follows the applicable settings.</p></div>
+</div>
+<div class="note warn"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Do not promise this</span><p>A diesel generator does <b>not</b> automatically let the solar plant run during a power cut. Solar working alongside a generator needs a specially engineered control and protection arrangement. That is outside this on-grid course, so never tell a customer “the DG will keep the solar on”.</p></div></div>
+</section>
+
+<div class="quiz" data-quiz>
+ <div class="q"><p class="q-text">Which sentence describes MPPT correctly?</p>
+  <button class="opt">A motor turns the panels to follow the sun across the sky</button>
+  <button class="opt" data-correct>The inverter keeps adjusting the panels' working point to get the most power available right now</button>
+  <button class="opt">The inverter guarantees the panels always give their nameplate power</button>
+  <p class="q-why">MPPT is electrical, not mechanical. It finds the best voltage-and-current combination for the present light and temperature, within the equipment's limits.</p></div>
+ <div class="q"><p class="q-text">At noon the panels could give 110 kW, but the inverter's AC rating is 100 kW. What is the plant's AC output?</p>
+  <button class="opt">110 kW, the inverter passes on whatever arrives</button>
+  <button class="opt" data-correct>100 kW, the output is clipped at the inverter's limit</button>
+  <button class="opt">0 kW, the inverter trips on overload</button>
+  <p class="q-why">The inverter holds its output at its AC capability. The extra 10 kW is simply not produced. This is clipping, and it is a normal operating state.</p></div>
+ <div class="q"><p class="q-text">The grid fails at midday and the factory's diesel generator starts. What should you assume about an ordinary on-grid solar plant?</p>
+  <button class="opt">It restarts and shares the load with the generator</button>
+  <button class="opt">It runs the whole factory because the sun is out</button>
+  <button class="opt" data-correct>It stays off unless a specially engineered solar–generator arrangement exists</button>
+  <p class="q-why">Anti-islanding stops the inverter when the grid fails. A generator does not automatically make solar operation safe or compatible. That needs dedicated engineering.</p></div>
+</div>
+
+<div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Remember</h3><ul>
+ <li>The inverter converts DC to AC, controls the array and reports what is happening.</li>
+ <li>MPPT hunts for the working point with the most power. It follows electricity, not the sun.</li>
+ <li>Output is capped by the inverter's AC rating. The flat top is called clipping.</li>
+ <li>No grid, no AC output. A generator does not change that by itself.</li>
+</ul></div>
+
+<details class="sources"><summary>Sources and further reading</summary><p>The lesson works offline. These optional links need an internet connection.</p><ul>
+ <li><a href="https://www.sma.de/en/partners/knowledgebase/pv-inverters-basic-facts-for-planning-pv-systems" target="_blank" rel="noopener noreferrer">SMA · Inverter functions and MPP tracking</a></li>
+ <li><a href="https://www.energy.gov/cmei/systems/solar-integration-inverters-and-grid-services-basics" target="_blank" rel="noopener noreferrer">US Department of Energy · Inverters and grid services</a></li>
+ <li><a href="https://samrepo.nlr.gov/help/pvwatts_system_design.html" target="_blank" rel="noopener noreferrer">National Laboratory of the Rockies · PVWatts system inputs and losses</a></li>
+</ul></details>

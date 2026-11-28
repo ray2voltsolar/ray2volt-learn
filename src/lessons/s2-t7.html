@@ -1,0 +1,107 @@
+<p class="lede">The net meter stands at the gate between the business and the DISCOM. It counts every unit that comes in and every unit that goes out. It is the only meter the electricity bill cares about.</p>
+
+<div class="s2-here" data-lab="s2-here" data-on="meter,grid"></div>
+
+<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p>One meter, <b>two counters</b>. One counts energy <b>imported</b> from the grid, the other counts energy <b>exported</b> to it. The meter records. It does not store, route or decide.</p></div>
+
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>After this lesson you can</b><p>Trace import and export, read the energy for a period from two meter readings, and separate what the meter measures from how the bill treats it.</p></div></div>
+
+<section class="blk">
+<h2><span class="n">1</span>Two directions through one gate</h2>
+<div class="vs">
+ <div class="grid"><h4><span class="unit">IN</span>Import</h4><p><b>Grid → net meter → distribution board → loads.</b></p><p>Happens when solar is not enough: early morning, cloudy spells, evening and all night.</p></div>
+ <div class="vs-mid"><span>⇄</span></div>
+ <div class="ac"><h4><span class="unit">OUT</span>Export</h4><p><b>Modules → DCDB → inverter → ACDB → board → net meter → grid.</b></p><p>Happens when solar makes more than the building is using, and export is permitted.</p></div>
+</div>
+</section>
+
+<section class="blk">
+<h2><span class="n">2</span>Watch the counters through one day</h2>
+<p>Press play and follow a full day at the factory. The arrow at the meter flips direction during the day, and each counter only ever goes up.</p>
+
+<figure class="fig" data-lab="s2-meter">
+ <header class="fig-head"><div><p class="eyebrow">Animation</p><h3>24 hours at the net meter</h3></div>
+  <div class="fig-tools"><button class="tog" type="button" data-tog="play" aria-pressed="false" data-on="Pause" data-off="Play the day"><svg class="ic"><use href="#i-play"/></svg>Play the day</button></div></header>
+ <div class="fig-controls"><label class="slider grid"><span class="slider-top"><span>Time of day</span><output data-out="tT">00:00</output></span><input type="range" min="0" max="24" step="0.25" value="0" data-in="t"><span class="slider-ends"><span>midnight</span><span>noon</span><span>midnight</span></span></label></div>
+ <div class="fig-stage"><svg data-plot role="img" aria-label="Solar output and factory load through one day. Where the load is above solar the site imports. Where solar is above the load the site exports."></svg></div>
+ <div class="legend"><span><i class="bg-s-ac"></i>Solar output</span><span><i class="bg-s-load"></i>Factory load</span></div>
+ <div class="s2-meterface" aria-live="off">
+  <div class="s2-now" data-now><span class="s2-now-arrow" data-out="arrow">←</span><div><b data-out="nowT">Importing 10 kW</b><span data-out="nowNote">Night load, no solar</span></div></div>
+  <div class="s2-reg grid"><span>IMPORT register · kWh</span><strong data-out="imp">12,400.0</strong><em data-out="impD">+0 kWh today</em></div>
+  <div class="s2-reg ac"><span>EXPORT register · kWh</span><strong data-out="exp">3,000.0</strong><em data-out="expD">+0 kWh today</em></div>
+ </div>
+ <figcaption><b>The arrow is power. The counters are energy.</b> The arrow shows kW right now and can point either way. The registers add up kWh over time, so a single day can add to both of them.<span class="fine">An illustrative day for a 200 kWp plant with export allowed. Not a forecast.</span></figcaption>
+</figure>
+</section>
+
+<section class="blk">
+<h2><span class="n">3</span>Read the change, not the lifetime total</h2>
+<p>The number on a register is everything counted since the meter was installed. To know what happened in a period, subtract the reading at the start from the reading at the end.</p>
+<div class="formula"><div class="formula-main"><span class="f">Energy in the period</span>=<span class="f grid">End reading</span>−<span class="f sun">Start reading</span></div></div>
+<div class="eg"><div class="eg-tag">Worked example</div><h4>One period, two registers</h4>
+ <p class="calc">Import: 12,650 − 12,400 = <b>250 kWh</b><small>imported during the period</small></p>
+ <p class="calc">Export: 3,150 − 3,000 = <b>150 kWh</b><small>exported during the period</small></p>
+ <p>Three things to check before you trust the answer: both readings are from the <b>same register</b>, the start and end <b>times match</b> the period you want, and any <b>meter multiplier</b> printed on the meter or bill has been applied. Section 4 covers multipliers.</p></div>
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common mix-up</span><p>“250 in, 150 out, so the bill is for 100 units.” Not so fast. 250 − 150 = 100 is correct arithmetic, but how export is credited depends on the tariff and the settlement rules. The meter gives you the two numbers. The billing arrangement decides what they are worth.</p></div></div>
+</section>
+
+<section class="blk">
+<h2><span class="n">4</span>What the net meter is not</h2>
+<div class="tiles t3">
+ <div class="tile bad"><span class="tile-ic"><svg class="ic"><use href="#i-x"/></svg></span><h4>Not a battery</h4><p>Exported units go into the network and are used by someone else. Nothing is kept inside the meter for you to take back at night.</p></div>
+ <div class="tile bad"><span class="tile-ic"><svg class="ic"><use href="#i-x"/></svg></span><h4>Not a permission</h4><p>Having a bidirectional meter does not by itself mean export is approved, or that the plant is eligible for credit.</p></div>
+ <div class="tile bad"><span class="tile-ic"><svg class="ic"><use href="#i-x"/></svg></span><h4>Not a price</h4><p>It does not promise that an exported unit earns the same as a purchased unit costs. That is a billing matter for Section 4.</p></div>
+</div>
+<div class="note say"><svg class="ic"><use href="#i-chat"/></svg><div><span class="note-tag">Say it to a customer</span><p class="say-q">“The meter keeps two separate counts: what you bought and what you sent out. How the sent-out units are valued depends on your approved arrangement with the DISCOM.”</p></div></div>
+</section>
+
+<section class="blk">
+<h2><span class="n">5</span>What if export is not allowed?</h2>
+<p>Some approvals limit export, sometimes to zero. The sun does not know that. So a control system watches the flow at the grid connection and tells the inverter to make less whenever the building cannot use everything.</p>
+
+<figure class="fig">
+ <header class="fig-head"><div><p class="eyebrow">Compare</p><h3>Same sun, same load, two rules</h3><p class="sub">The panels could give 120 kW. The factory is using 80 kW.</p></div>
+  <div class="fig-tools"><div class="seg" data-seg="rule"><button type="button" data-v="free" aria-pressed="true">Export allowed</button><button type="button" data-v="zero">Zero export</button></div></div></header>
+ <div class="fig-stage">
+  <div class="s2-bars">
+   <div class="s2-barrow"><span>Panels could give</span><div class="s2-track"><i class="sun" style="width:100%">120 kW</i></div></div>
+   <div class="s2-barrow"><span>Inverter produces</span><div class="s2-track"><i class="ac" data-when="rule:free" style="width:100%">120 kW</i><i class="ac" data-when="rule:zero" style="width:66.67%">80 kW</i><i class="ghost" data-when="rule:zero" style="width:33.33%">40 kW held back</i></div></div>
+   <div class="s2-barrow"><span>Factory uses</span><div class="s2-track"><i class="load" style="width:66.67%">80 kW</i></div></div>
+   <div class="s2-barrow"><span>Exported</span><div class="s2-track"><i class="ac" data-when="rule:free" style="width:33.33%">40 kW</i><i class="none" data-when="rule:zero">0 kW</i></div></div>
+  </div>
+ </div>
+ <figcaption><span data-when="rule:free"><b>Export allowed:</b> the inverter produces everything the panels can give. The factory takes 80 kW and 40 kW goes out through the net meter.</span><span data-when="rule:zero"><b>Zero export:</b> the controller holds the inverter back to 80 kW, matching the load. The other 40 kW of sunshine is simply not turned into electricity. It is not stored anywhere.</span><span class="fine">The meter only measures. The controller and the inverter do the limiting.</span></figcaption>
+</figure>
+<div class="note tip"><svg class="ic"><use href="#i-search"/></svg><div><span class="note-tag">On the job</span><p>Always ask early whether export is permitted for this connection. If it is limited, a plant sized well above the daytime load will spend part of its sunniest hours held back.</p></div></div>
+</section>
+
+<div class="quiz" data-quiz>
+ <div class="q"><p class="q-text">The import register read 12,400 kWh at the start of a period and 12,650 kWh at the end. How much was imported in that period?</p>
+  <button class="opt">12,650 kWh</button>
+  <button class="opt" data-correct>250 kWh</button>
+  <button class="opt">25,050 kWh</button>
+  <p class="q-why">12,650 − 12,400 = 250 kWh. The register shows a running total, so the period's energy is always end minus start, assuming the readings already include any meter multiplier.</p></div>
+ <div class="q"><p class="q-text">On one day the meter records 250 kWh of import and 150 kWh of export. What can you conclude?</p>
+  <button class="opt">The meter is faulty, it cannot do both in one day</button>
+  <button class="opt">The bill for that day will be for exactly 100 kWh</button>
+  <button class="opt" data-correct>Both are normal. What is charged or credited depends on the tariff and settlement rules</button>
+  <p class="q-why">The direction changes through the day, so both counters move. Their difference is 100 kWh, but subtraction alone does not determine the bill.</p></div>
+ <div class="q"><p class="q-text">A customer asks, “The units I export at noon are saved in the meter, so I can use them at night, right?”</p>
+  <button class="opt">Yes, the net meter stores them</button>
+  <button class="opt" data-correct>No. The meter only records them. At night the building imports from the grid as usual</button>
+  <button class="opt">Yes, but only up to the inverter's rating</button>
+  <p class="q-why">A meter measures energy passing through it. Exported units are used elsewhere on the network at that moment. Any benefit comes later, through the billing arrangement.</p></div>
+</div>
+
+<div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Remember</h3><ul>
+ <li>Import comes in, export goes out. One meter counts each separately.</li>
+ <li>Energy for a period = end reading − start reading, on the same register.</li>
+ <li>The meter measures. Permission, limits and credit come from the approved arrangement.</li>
+ <li>With an export limit, extra sunshine is not produced. It is not stored.</li>
+</ul></div>
+
+<details class="sources"><summary>Sources and further reading</summary><p>The lesson works offline. These optional links need an internet connection.</p><ul>
+ <li><a href="https://knowledge-center.solaredge.com/sites/kc/files/solaredge-meter-installation-guide.pdf" target="_blank" rel="noopener noreferrer">SolarEdge · Meter roles and measurement locations</a></li>
+ <li><a href="https://www.solaredge.com/us/support/system-owner/track-energy-production-and-consumption" target="_blank" rel="noopener noreferrer">SolarEdge · Production, consumption and grid exchange</a></li>
+ <li><a href="https://www.electrical-installation.org/enwiki/Sizing_of_electrical_installation_with_solar_production" target="_blank" rel="noopener noreferrer">Schneider Electric · Distribution with solar production</a></li>
+</ul></details>

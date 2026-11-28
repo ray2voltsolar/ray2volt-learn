@@ -1,0 +1,110 @@
+<p class="lede">Monthly units tell you <i>how much</i> electricity a business uses. Solar also needs to know <i>when</i>. A plant with no battery can only serve the load that is running while the sun is up.</p>
+
+<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p>Solar is used on site only in the hours when <b>the load is there to take it</b>. Same monthly units, different timing, very different result.</p></div>
+
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>After this lesson you can</b><p>Match solar and load hour by hour, explain what happens on closed days, and say how strong your evidence about timing really is.</p></div></div>
+
+<section class="blk">
+<h2><span class="n">1</span>One hour at a time</h2>
+<p>Take a single hour. The panels make some energy. The building needs some energy. The building can use whichever of the two is <b>smaller</b>.</p>
+<div class="formula"><div class="formula-main"><span class="f ac">Solar used on site</span> = the smaller of <span class="f sun">solar</span> and <span class="f load">load</span></div><small>Worked out separately for every hour, then added up.</small></div>
+<figure class="fig" data-lab="s4-match">
+ <header class="fig-head"><div><p class="eyebrow">Try it</p><h3>What happens in one hour?</h3></div>
+  <div class="fig-tools"><button class="btn sm" type="button" data-set="120,80">A noon hour</button><button class="btn sm" type="button" data-set="20,80">An evening hour</button></div></header>
+ <div class="fig-controls">
+  <label class="slider"><span class="slider-top"><span>Solar made in this hour</span><output></output></span><input type="range" data-in="solar" data-unit=" kWh" min="0" max="160" step="10" value="120"></label>
+  <label class="slider load"><span class="slider-top"><span>Load in this hour</span><output></output></span><input type="range" data-in="load" data-unit=" kWh" min="0" max="160" step="10" value="80"></label>
+ </div>
+ <div class="fig-stage"><div class="s4-match">
+  <div class="s4-bar2"><b>Where the solar goes</b><div class="s4-split"><i class="on" data-bar="s-on"></i><i class="sur" data-bar="s-sur"></i></div></div>
+  <div class="s4-bar2"><b>Where the load is fed from</b><div class="s4-split"><i class="on" data-bar="l-on"></i><i class="imp" data-bar="l-imp"></i></div></div>
+ </div></div>
+ <div class="fig-read">
+  <div class="ac"><span>Solar used on site</span><strong><span data-out="on">80</span><small>kWh</small></strong><em>Replaces grid units</em></div>
+  <div class="sun"><span>Surplus</span><strong><span data-out="sur">40</span><small>kWh</small></strong><em>Solar with nowhere to go on site</em></div>
+  <div class="grid"><span>Bought from the grid</span><strong><span data-out="imp">0</span><small>kWh</small></strong><em>Load that solar could not cover</em></div>
+ </div>
+ <figcaption><span data-out="say">Solar is bigger. The load takes all it can, and the rest is surplus.</span></figcaption>
+</figure>
+<div class="eg"><div class="eg-tag">Worked example</div><h4>Add the two hours together</h4>
+<p>Noon hour: 120 solar and 80 load gives 80 on site and 40 surplus. Evening hour: 20 solar and 80 load gives 20 on site and 60 bought.</p>
+<p class="calc">On site: 80 + 20 = <b>100 kWh</b> · Surplus: <b>40 kWh</b> · Bought: <b>60 kWh</b></p>
+<p>Now try the shortcut. Total solar is 140 and total load is 160, so “the smaller” would be 140. That is wrong by 40 kWh. The shortcut pretends the noon surplus could be saved for the evening. With no battery it cannot.</p></div>
+</section>
+
+<section class="blk">
+<h2><span class="n">2</span>Three businesses, same energy, three shapes</h2>
+<p>Each of these uses 30,000 kWh a month and has the same 200 kWp plant. The only thing that changes is <b>when</b> the business runs. Watch the teal part of the bars.</p>
+<figure class="fig" data-lab="s4-shape">
+ <header class="fig-head"><div><p class="eyebrow">Interactive chart</p><h3>One working day, hour by hour</h3></div>
+  <div class="fig-tools"><div class="seg" data-seg="pattern"><button type="button" data-v="day" aria-pressed="true"><svg class="ic"><use href="#i-sun"/></svg>Day shift</button><button type="button" data-v="night"><svg class="ic"><use href="#i-moon"/></svg>Night shift</button><button type="button" data-v="continuous"><svg class="ic"><use href="#i-clock"/></svg>Round the clock</button></div></div></header>
+ <div class="fig-stage"><svg data-plot role="img" aria-label="Stacked bars of the building's hourly load, split into solar used on site and energy bought from the grid, with the solar generation curve drawn over them."></svg></div>
+ <div class="legend"><span><i class="bg-s-ac"></i>Solar used on site</span><span><i class="bg-s-grid"></i>Bought from grid</span><span><i class="bg-s-sun"></i>Solar generation (line)</span></div>
+ <div class="s4-bal"><div><h4>Share of the day’s solar that the building uses <span><b data-out="share">98</b>%</span></h4><div class="s4-split"><i class="on" data-bar="share" style="transition:width .6s"></i></div></div></div>
+ <div style="padding:12px 22px 0"><div class="seg" data-seg="dayview"><button type="button" data-v="open" aria-pressed="true">A working day</button><button type="button" data-v="closed">A closed day</button></div></div>
+ <div class="fig-read">
+  <div class="load"><span>Load this day</span><strong><span data-out="load">1,128</span><small>kWh</small></strong></div>
+  <div class="ac"><span>Solar used on site</span><strong><span data-out="onsite">781</span><small>kWh</small></strong></div>
+  <div class="sun"><span>Surplus</span><strong><span data-out="surplus">19</span><small>kWh</small></strong></div>
+  <div class="grid"><span>Bought from grid</span><strong><span data-out="import">347</span><small>kWh</small></strong></div>
+ </div>
+ <figcaption><b>Over the whole month, about <span data-out="mshare">86</span>% of the solar is used on site</b> with this pattern: <span data-out="monsite">20,653</span> kWh of the 24,000 kWh generated. The gap between the amber line and the top of the bars is surplus.<span class="fine">Teaching inputs: 200 kWp, 30,000 kWh a month, 26 working days, 4 kWh per kWp per day. Illustrative shapes, not meter readings.</span></figcaption>
+</figure>
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common mix-up</span><p>“The plant makes 24,000 units and the factory uses 30,000, so all the solar will be used.” Try the night shift above. Midday surplus cannot power the building at midnight. Whether surplus earns any bill credit is a separate metering and settlement question.</p></div></div>
+</section>
+
+<section class="blk">
+<h2><span class="n">3</span>A closed day is a different kind of day</h2>
+<p>Press <b>A closed day</b> in the chart above. The sun does not know it is Sunday. The plant generates the same as on any other day, but the main process is off.</p>
+<div class="tiles t3">
+ <div class="tile sun"><span class="tile-ic"><svg class="ic"><use href="#i-sun"/></svg></span><h4>Solar keeps coming</h4><p>Generation on a closed day is the same as on a working day.</p></div>
+ <div class="tile load"><span class="tile-ic"><svg class="ic"><use href="#i-plug"/></svg></span><h4>Something is still on</h4><p>Security lights, refrigeration, standby equipment. Find out what, or measure it.</p></div>
+ <div class="tile grid"><span class="tile-ic"><svg class="ic"><use href="#i-calendar"/></svg></span><h4>Count the closed days</h4><p>Sundays, holidays, annual shutdowns. With four closed days in a 30-day month, over 13% of the plant’s output arrives on a closed day.</p></div>
+</div>
+<p>Our teaching model assumes a closed day uses <b>15% of a working day’s energy</b>, spread evenly over 24 hours. That figure is visible so you can question it. It is not a default for real factories.</p>
+<div class="vs">
+ <div class="bad"><h4>Assume zero load</h4><p>Every closed-day unit becomes surplus. This <b>understates</b> on-site use if anything is still running.</p></div>
+ <div class="vs-mid"><span>vs</span></div>
+ <div class="bad"><h4>Assume a full working day</h4><p>Solar looks fully used. This <b>overstates</b> on-site use, and the saving with it.</p></div>
+</div>
+</section>
+
+<section class="blk">
+<h2><span class="n">4</span>How strong is your evidence about timing?</h2>
+<p>You will rarely have perfect data. What matters is knowing which rung of the ladder you are standing on, and saying so.</p>
+<ol class="steps">
+ <li><h4>A monthly bill</h4><p>Gives the month’s energy, the recorded demand and the charges. It cannot tell you what happened hour by hour.</p><span class="out">Weakest for timing</span></li>
+ <li><h4>Working hours from the customer</h4><p>Tells you the likely working periods and the closures. It does not tell you how heavily the machines actually ran.</p><span class="out">Reported</span></li>
+ <li><h4>Interval meter or logger data</h4><p>Measured load at dated intervals. Check the units and look for gaps. Ask whether that period is typical of other seasons.</p><span class="out">Measured</span></li>
+ <li><h4>Known changes ahead</h4><p>A new line, an extra shift, a planned closure. These explain why next year may differ, once someone puts a number on them.</p><span class="out">Forward-looking</span></li>
+</ol>
+<div class="note tip"><svg class="ic"><use href="#i-check"/></svg><div><span class="note-tag">Field tip</span><p>If your daylight share comes from “we work 9 to 6”, write <b>estimated</b> next to it. Even hourly data hides swings inside the hour, so a real design uses suitable data and proper modelling.</p></div></div>
+</section>
+
+<div class="quiz" data-quiz>
+ <div class="q"><p class="q-text">In one hour the panels make 60 kWh and the building needs 100 kWh. What happens?</p>
+  <button class="opt">60 on site, 40 surplus, nothing bought</button>
+  <button class="opt" data-correct>60 on site, no surplus, 40 bought from the grid</button>
+  <button class="opt">100 on site, no surplus, nothing bought</button>
+  <p class="q-why">On-site use is the smaller of the two: 60 kWh. All the solar is used, so there is no surplus. The load still needs 100 − 60 = 40 kWh from the grid.</p></div>
+ <div class="q"><p class="q-text">Two businesses each use 30,000 kWh a month and each has the same 200 kWp plant. One runs a day shift, the other a night shift. Which uses more of its solar on site?</p>
+  <button class="opt" data-correct>The day-shift business</button>
+  <button class="opt">The night-shift business</button>
+  <button class="opt">They are equal, because the monthly units are equal</button>
+  <p class="q-why">The plant generates the same 24,000 kWh for both. The day shift has its load running while that energy arrives. In the teaching model it uses about 86% of the solar on site, against about 18% for the night shift.</p></div>
+ <div class="q"><p class="q-text">A factory is closed on Sunday. What does its rooftop plant do that day?</p>
+  <button class="opt">Nothing. It switches off with the factory</button>
+  <button class="opt">It stores the day’s energy for Monday</button>
+  <button class="opt" data-correct>It generates as usual. Standby loads use a little and the rest is surplus</button>
+  <p class="q-why">An on-grid plant keeps generating whenever the sun and the grid are present. With no battery nothing is stored, so only the loads still running that day can use it.</p></div>
+</div>
+
+<div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Remember</h3><ul>
+ <li>Match solar and load hour by hour. Never match monthly totals.</li>
+ <li>In each hour, on-site use is the smaller of solar and load.</li>
+ <li>Closed days still generate. Count them, and count their standby load.</li>
+ <li>A working-hours answer is useful evidence, but it is not a meter.</li>
+</ul></div>
+
+<details class="sources"><summary>Sources and further reading</summary><p>The lesson works offline. This optional link needs an internet connection.</p><ul>
+<li><a href="https://samrepo.nlr.gov/help/electric_load.html" target="_blank" rel="noopener noreferrer">National Laboratory of the Rockies · SAM electric-load data and scaling</a></li></ul></details>

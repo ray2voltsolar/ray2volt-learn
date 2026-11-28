@@ -1,0 +1,141 @@
+<p class="lede">One panel on its own is small. Wire many of them together the right way and you have a power plant. This lesson is about the two ways of wiring and what each one does.</p>
+
+<div class="s2-here" data-lab="s2-here" data-on="modules"></div>
+
+<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p>Panels joined <b>in a line</b> add up their voltage. Lines placed <b>side by side</b> add up their current.</p></div>
+
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>After this lesson you can</b><p>Tell a cell, a module, a string and an array apart, and work out what series and parallel connections do to voltage and current.</p></div></div>
+
+<section class="blk">
+<h2><span class="n">1</span>Four words, from small to big</h2>
+<figure class="fig">
+ <header class="fig-head"><div><p class="eyebrow">Zoom out</p><h3>Cell → module → string → array</h3></div></header>
+ <div class="fig-stage"><div class="scroll-x">
+ <svg viewBox="0 0 760 240" role="img" aria-label="A cell is one square. A module holds many cells. A string is a row of modules joined in series. An array is all the strings of the plant.">
+  <defs>
+   <g id="s2-mod"><rect width="30" height="44" rx="3" class="eq-pv"/><path d="M10 0v44M20 0v44M0 11h30M0 22h30M0 33h30" class="eq-pvline"/></g>
+   <g id="s2-modS"><rect width="20" height="28" rx="2" class="eq-pv"/><path d="M10 0v28M0 9.300h20M0 18.700h20" class="eq-pvline"/></g>
+  </defs>
+  <!-- cell -->
+  <g class="s2-pop" style="--i:0"><rect x="42" y="74" width="52" height="52" rx="6" class="eq-pv"/><path d="M68 74v52M42 100h52" class="eq-pvline"/>
+   <text x="68" y="160" text-anchor="middle" class="d-label">Cell</text><text x="68" y="178" text-anchor="middle" class="d-sub">turns light into DC</text></g>
+  <path d="M118 100h34m-9-8 9 8-9 8" class="nofill st-muted rnd" stroke-width="2.500"/>
+  <!-- module -->
+  <g class="s2-pop" style="--i:1"><rect x="178" y="42" width="78" height="116" rx="6" class="eq-pv"/><path d="M197.500 42v116M217 42v116M236.500 42v116M178 61.300h78M178 80.700h78M178 100h78M178 119.300h78M178 138.700h78" class="eq-pvline"/>
+   <rect x="174" y="38" width="86" height="124" rx="8" class="nofill st-ink" stroke-width="3"/>
+   <text x="217" y="186" text-anchor="middle" class="d-label">Module (panel)</text><text x="217" y="204" text-anchor="middle" class="d-sub">many cells, sealed and framed</text></g>
+  <path d="M284 100h34m-9-8 9 8-9 8" class="nofill st-muted rnd" stroke-width="2.500"/>
+  <!-- string -->
+  <g class="s2-pop" style="--i:2"><path class="wire" d="M340 100h168" style="stroke-width:4"/><path class="flow dc" d="M340 100h168"/>
+   <use href="#s2-mod" x="346" y="78"/><use href="#s2-mod" x="386" y="78"/><use href="#s2-mod" x="426" y="78"/><use href="#s2-mod" x="466" y="78"/>
+   <text x="424" y="160" text-anchor="middle" class="d-label">String</text><text x="424" y="178" text-anchor="middle" class="d-sub">modules joined in a line</text></g>
+  <path d="M530 100h34m-9-8 9 8-9 8" class="nofill st-muted rnd" stroke-width="2.500"/>
+  <!-- array -->
+  <g class="s2-pop" style="--i:3">
+   <g><use href="#s2-modS" x="590" y="40"/><use href="#s2-modS" x="614" y="40"/><use href="#s2-modS" x="638" y="40"/><use href="#s2-modS" x="662" y="40"/><use href="#s2-modS" x="686" y="40"/><use href="#s2-modS" x="710" y="40"/></g>
+   <g><use href="#s2-modS" x="590" y="76"/><use href="#s2-modS" x="614" y="76"/><use href="#s2-modS" x="638" y="76"/><use href="#s2-modS" x="662" y="76"/><use href="#s2-modS" x="686" y="76"/><use href="#s2-modS" x="710" y="76"/></g>
+   <g><use href="#s2-modS" x="590" y="112"/><use href="#s2-modS" x="614" y="112"/><use href="#s2-modS" x="638" y="112"/><use href="#s2-modS" x="662" y="112"/><use href="#s2-modS" x="686" y="112"/><use href="#s2-modS" x="710" y="112"/></g>
+   <text x="660" y="168" text-anchor="middle" class="d-label">Array</text><text x="660" y="186" text-anchor="middle" class="d-sub">every string on the roof</text></g>
+ </svg></div></div>
+ <figcaption><b>“Panel” and “module” mean the same thing.</b> Engineers say module, customers say panel. A plant's kWp is simply the Wp of all its modules added up. <a href="#s1-t5">Lesson 1.5</a> covers what that rating does and does not promise.</figcaption>
+</figure>
+</section>
+
+<section class="blk">
+<h2><span class="n">2</span>Series and parallel: try it</h2>
+<p>Each module below works at <b>40 V and 10 A</b>. Add modules to a string, then add more strings, and watch which number grows.</p>
+
+<figure class="fig" data-lab="s2-strings">
+ <header class="fig-head"><div><p class="eyebrow">Lab</p><h3>Build a small array</h3><p class="sub">Identical modules in identical sunlight.</p></div></header>
+ <div class="fig-controls">
+  <label class="slider"><span class="slider-top"><span>Modules in each string (series)</span><output data-out="nT">2</output></span><input type="range" min="1" max="6" step="1" value="2" data-in="n"><span class="slider-ends"><span>1</span><span>6</span></span></label>
+  <label class="slider grid"><span class="slider-top"><span>Strings side by side (parallel)</span><output data-out="sT">1</output></span><input type="range" min="1" max="4" step="1" value="1" data-in="s"><span class="slider-ends"><span>1</span><span>4</span></span></label>
+ </div>
+ <div class="fig-stage"><div class="scroll-x"><svg viewBox="0 0 740 300" role="img" aria-label="Rows of modules. Each row is a string. The rows join on the right and go to the inverter." data-svg></svg></div></div>
+ <div class="fig-read">
+  <div class="sun"><span>Voltage</span><strong><span data-out="v">80</span><small>V</small></strong><em data-out="vNote">2 modules × 40 V</em></div>
+  <div class="grid"><span>Current</span><strong><span data-out="a">10</span><small>A</small></strong><em data-out="aNote">1 string × 10 A</em></div>
+  <div class="ok"><span>Power (V × A)</span><strong><span data-out="p">800</span><small>W</small></strong><em data-out="pNote">2 modules × 400 W each</em></div>
+ </div>
+ <figcaption><span data-out="story"><b>Series adds voltage.</b> The same 10 A passes through every module in the string, and each module adds its 40 V.</span><span class="fine">Teaching numbers only. Real strings are much longer, and their length is an engineering decision.</span></figcaption>
+</figure>
+
+<div class="tiles t2">
+ <div class="tile sun"><span class="tile-ic"><svg class="ic"><use href="#i-layers"/></svg></span><h4>Series is like stacking torch cells</h4><p>Put two 1.5 V cells end to end in a torch and you get 3 V. The same current runs through both. Modules in a string behave the same way.</p><span class="unit">Voltage adds · current stays</span></div>
+ <div class="tile grid"><span class="tile-ic"><svg class="ic"><use href="#i-swap"/></svg></span><h4>Parallel is like adding lanes</h4><p>A second lane does not make cars faster, it lets more cars through. A second string adds its current while the voltage stays the same.</p><span class="unit">Current adds · voltage stays</span></div>
+</div>
+
+<div class="note tip"><svg class="ic"><use href="#i-wrench"/></svg><div><span class="note-tag">Leave the design to design</span><p>How many modules go in a string is not your call on site. Engineers check the voltage on a cold morning, the current limits and the inverter's allowed input range. You only need to recognise the two relationships.</p></div></div>
+</section>
+
+<section class="blk">
+<h2><span class="n">3</span>Why the grouping matters: shade</h2>
+<p>Modules in a string are tied together, like people walking in a line holding a rope. If one slows down, the line feels it. Press the button to put a shadow on one module.</p>
+
+<figure class="fig">
+ <header class="fig-head"><div><p class="eyebrow">Animation</p><h3>Two strings, one shadow</h3></div>
+  <div class="fig-tools"><div class="seg" data-seg="shade"><button type="button" data-v="none" aria-pressed="true">No shade</button><button type="button" data-v="one">Shade one module</button></div></div></header>
+ <div class="fig-stage"><div class="scroll-x">
+ <svg viewBox="0 0 760 250" role="img" aria-label="Two strings of five modules feed two separate inputs on an inverter. A shadow on one module of string A reduces string A. String B is not affected.">
+  <text x="30" y="34" class="d-label">String A</text><text x="30" y="146" class="d-label">String B</text>
+  <path class="wire" d="M30 72h540v24h46" style="stroke-width:4"/><path class="wire" d="M30 184h540v-24h46" style="stroke-width:4"/>
+  <path class="flow dc" data-when="shade:none" d="M30 72h540v24h46"/><path class="flow dc slow" data-when="shade:one" d="M30 72h540v24h46" opacity=".55"/>
+  <path class="flow dc" d="M30 184h540v-24h46"/>
+  <g>
+   <g transform="translate(60 48)"><rect width="72" height="48" rx="4" class="eq-pv"/><path d="M24 0v48M48 0v48M0 24h72" class="eq-pvline"/></g>
+   <g transform="translate(160 48)"><rect width="72" height="48" rx="4" class="eq-pv"/><path d="M24 0v48M48 0v48M0 24h72" class="eq-pvline"/></g>
+   <g transform="translate(260 48)"><rect width="72" height="48" rx="4" class="eq-pv"/><path d="M24 0v48M48 0v48M0 24h72" class="eq-pvline"/></g>
+   <g transform="translate(360 48)"><rect width="72" height="48" rx="4" class="eq-pv"/><path d="M24 0v48M48 0v48M0 24h72" class="eq-pvline"/></g>
+   <g transform="translate(460 48)"><rect width="72" height="48" rx="4" class="eq-pv"/><path d="M24 0v48M48 0v48M0 24h72" class="eq-pvline"/></g>
+  </g>
+  <g>
+   <g transform="translate(60 160)"><rect width="72" height="48" rx="4" class="eq-pv"/><path d="M24 0v48M48 0v48M0 24h72" class="eq-pvline"/></g>
+   <g transform="translate(160 160)"><rect width="72" height="48" rx="4" class="eq-pv"/><path d="M24 0v48M48 0v48M0 24h72" class="eq-pvline"/></g>
+   <g transform="translate(260 160)"><rect width="72" height="48" rx="4" class="eq-pv"/><path d="M24 0v48M48 0v48M0 24h72" class="eq-pvline"/></g>
+   <g transform="translate(360 160)"><rect width="72" height="48" rx="4" class="eq-pv"/><path d="M24 0v48M48 0v48M0 24h72" class="eq-pvline"/></g>
+   <g transform="translate(460 160)"><rect width="72" height="48" rx="4" class="eq-pv"/><path d="M24 0v48M48 0v48M0 24h72" class="eq-pvline"/></g>
+  </g>
+  <g data-when="shade:one" class="s2-shadow"><path d="M246 30h100l-14 84h-72z"/><text x="296" y="26" text-anchor="middle" class="d-sub" style="font-weight:700">shadow of a water tank</text></g>
+  <use href="#eq-inverter" x="616" y="72" width="112" height="112"/>
+  <text x="672" y="62" text-anchor="middle" class="d-sub">Input 1 · Input 2</text>
+  <g data-when="shade:none"><rect x="372" y="106" width="150" height="26" rx="13" class="fill-ok-soft"/><text x="447" y="124" text-anchor="middle" class="d-sub tx-ok" style="font-weight:700">A: full output</text></g>
+  <g data-when="shade:one"><rect x="372" y="106" width="150" height="26" rx="13" class="fill-bad-soft"/><text x="447" y="124" text-anchor="middle" class="d-sub tx-bad" style="font-weight:700">A: whole string reduced</text></g>
+  <rect x="372" y="218" width="150" height="26" rx="13" class="fill-ok-soft"/><text x="447" y="236" text-anchor="middle" class="d-sub tx-ok" style="font-weight:700">B: full output</text>
+ </svg></div></div>
+ <figcaption><span data-when="shade:none"><b>Even light, even output.</b> Both strings work at their best point.</span><span data-when="shade:one"><b>One shaded module holds back its whole string.</b> String A can drop by more than one module's share. String B is on a separate inverter input, so it carries on at full output.</span><span class="fine">Illustrative. How much is lost depends on the layout and the equipment. One shaded module does not mean the whole plant stops.</span></figcaption>
+</figure>
+
+<p>This is why engineers care about <b>which modules share a string</b>. Modules that see the same light, the same tilt and the same direction are grouped together. Groups that behave differently go to separate inverter inputs.</p>
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common mix-up</span><p>“All the strings are joined into one pair of wires.” Not necessarily. A DCDB may combine suitable strings, or it may keep them as separate circuits all the way to the inverter. The design decides.</p></div></div>
+<div class="note say"><svg class="ic"><use href="#i-chat"/></svg><div><span class="note-tag">Say it to a customer</span><p class="say-q">“That water tank shades only one panel, but panels work in teams. Our engineers will lay out the strings so the shadow costs you as little as possible.”</p></div></div>
+</section>
+
+<div class="quiz" data-quiz>
+ <div class="q"><p class="q-text">Three identical modules, each at 40 V and 10 A, are connected in series. What does the string give?</p>
+  <button class="opt" data-correct>120 V and 10 A</button>
+  <button class="opt">40 V and 30 A</button>
+  <button class="opt">120 V and 30 A</button>
+  <p class="q-why">Series adds voltage: 3 × 40 V = 120 V. The same 10 A flows through all three. This is arithmetic for learning, not a wiring instruction.</p></div>
+ <div class="q"><p class="q-text">Two matching strings, each at 80 V and 10 A, are connected in parallel. What do you get?</p>
+  <button class="opt">160 V and 10 A</button>
+  <button class="opt" data-correct>80 V and 20 A</button>
+  <button class="opt">160 V and 20 A</button>
+  <p class="q-why">Parallel adds current: 10 A + 10 A = 20 A. The voltage stays at 80 V.</p></div>
+ <div class="q"><p class="q-text">A customer says, “A tree shades just one panel in the afternoon, so I lose just one panel's output.” What is the best reply?</p>
+  <button class="opt">Correct, each panel works completely on its own</button>
+  <button class="opt">Any shade at all shuts down the entire plant</button>
+  <button class="opt" data-correct>It can affect the whole string that panel belongs to, so engineering should look at the layout</button>
+  <p class="q-why">Modules in a string interact. The loss can be bigger than one module's share, but it does not automatically stop the plant. The effect depends on the layout and equipment.</p></div>
+</div>
+
+<div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Remember</h3><ul>
+ <li>Cell → module → string → array: the same thing at four zoom levels.</li>
+ <li>Series adds voltage. Parallel adds current.</li>
+ <li>Modules in a string affect each other, so shade and grouping matter.</li>
+ <li>Recognise the principle. Leave string sizing to the design team.</li>
+</ul></div>
+
+<details class="sources"><summary>Sources and further reading</summary><p>The lesson works offline. These optional links need an internet connection.</p><ul>
+ <li><a href="https://www.energy.gov/cmei/systems/solar-photovoltaic-cell-basics" target="_blank" rel="noopener noreferrer">US Department of Energy · Photovoltaic cell basics</a></li>
+ <li><a href="https://pvpmc.sandia.gov/modeling-guide/3-dc-array-iv/" target="_blank" rel="noopener noreferrer">Sandia National Laboratories · DC array relationships</a></li>
+</ul></details>

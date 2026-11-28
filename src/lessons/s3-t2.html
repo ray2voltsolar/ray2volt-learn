@@ -1,0 +1,146 @@
+<div data-lab="s3-strip" data-stage="1"></div>
+
+<p class="lede">A big, clean roof looks like an easy yes. It is only a good start. The first visit exists to bring back facts and honest question marks, so that engineers can give the real answer.</p>
+
+<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p>On a site visit you are a <b>reporter, not a judge</b>. You record what you saw and what is still unknown. Engineering decides if it is feasible.</p></div>
+
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>After this lesson you can</b><p>Collect the five site-screening inputs, write them down so engineering can use them, and say clearly what a first visit cannot prove.</p></div></div>
+
+<section class="blk">
+<h2><span class="n">1</span>Walk the roof</h2>
+<p>This is the factory roof seen from above. Tap the five numbered spots to see what to record at each one. Then drag the time slider and watch what one water tank and one tree do to the usable space.</p>
+
+<figure class="fig" data-lab="s3-site">
+ <header class="fig-head"><div><p class="eyebrow">Interactive</p><h3>Five things to check on a first visit</h3></div></header>
+ <div class="s3-tabs" role="group" aria-label="Site screening inputs">
+  <button type="button" class="tog" data-h="0" aria-pressed="true">1 · Roof condition</button>
+  <button type="button" class="tog" data-h="1" aria-pressed="false">2 · Shading</button>
+  <button type="button" class="tog" data-h="2" aria-pressed="false">3 · Space</button>
+  <button type="button" class="tog" data-h="3" aria-pressed="false">4 · Access</button>
+  <button type="button" class="tog" data-h="4" aria-pressed="false">5 · Electrical supply</button>
+ </div>
+ <div class="fig-stage"><div class="scroll-x">
+ <svg viewBox="0 0 760 400" role="img" aria-label="Plan view of a factory roof with a water tank, skylights, air-conditioning units, a nearby tree, a ladder, a gate and a meter room. Shadows from the tank and tree move across the roof with the time of day.">
+  <rect width="760" height="400" rx="18" class="s3-yard"/>
+  <rect y="364" width="760" height="36" class="s3-road"/><path d="M0 382h760" class="nofill st-line" stroke-width="2" stroke-dasharray="14 12"/>
+  <text x="24" y="26" class="d-tick">WEST · evening sun</text><text x="736" y="26" text-anchor="end" class="d-tick">EAST · morning sun</text>
+  <path d="M100 48Q380 4 660 48" class="nofill st-sun" stroke-width="1.500" stroke-dasharray="3 6"/>
+  <g data-sun><circle r="22" class="eq-sunfill" opacity=".25"/><circle r="12" class="eq-sunfill"/></g>
+  <!-- roof -->
+  <rect x="110" y="60" width="490" height="240" rx="6" class="s3-roof"/>
+  <g data-slots></g>
+  <!-- skylights -->
+  <g class="fill-grid-soft st-grid" stroke-width="1.800"><rect x="242" y="118" width="34" height="38" rx="3"/><rect x="432" y="118" width="34" height="38" rx="3"/><rect x="242" y="202" width="34" height="38" rx="3"/><rect x="432" y="202" width="34" height="38" rx="3"/></g>
+  <path d="M242 118l34 38M432 118l34 38M242 202l34 38M432 202l34 38" class="nofill st-grid" stroke-width="1.200"/>
+  <!-- AC units -->
+  <g><rect x="508" y="244" width="34" height="38" rx="4" class="eq-box" stroke-width="2"/><circle cx="525" cy="263" r="10" class="eq-screen"/><rect x="546" y="244" width="34" height="38" rx="4" class="eq-box" stroke-width="2"/><circle cx="563" cy="263" r="10" class="eq-screen"/></g>
+  <!-- leak -->
+  <path d="M362 170l8 6-5 7 9 5-4 8" class="nofill st-load rnd" stroke-width="3"/><path d="M386 172c5 7 8 10 8 14a8 8 0 0 1-16 0c0-4 3-7 8-14z" class="fill-load"/>
+  <!-- shadows -->
+  <path data-shadow="tank" class="s3-shadow" stroke-width="42" d="M145 95L145 95"/>
+  <path data-shadow="tree" class="s3-shadow" stroke-width="70" d="M652 206L652 206"/>
+  <!-- tank + tree -->
+  <circle cx="145" cy="95" r="18" class="s3-tank"/><circle cx="145" cy="95" r="9" class="nofill st-ink" stroke-width="1.500"/>
+  <circle cx="652" cy="206" r="32" class="fill-ok-soft st-ok" stroke-width="2.500"/><circle cx="642" cy="198" r="12" class="fill-ok" opacity=".35"/><circle cx="662" cy="214" r="10" class="fill-ok" opacity=".35"/>
+  <!-- ladder, gate, delivery path -->
+  <path d="M88 236v60M102 236v60M88 248h14M88 260h14M88 272h14M88 284h14" class="nofill st-ink rnd" stroke-width="2.500"/>
+  <path d="M230 364V330Q230 318 218 318H112" class="nofill st-muted rnd" stroke-width="2.500" stroke-dasharray="6 6"/>
+  <path d="M196 364h68" class="nofill st-sun rnd" stroke-width="6"/><text x="230" y="356" text-anchor="middle" class="d-tick">GATE</text>
+  <!-- meter room -->
+  <rect x="628" y="296" width="84" height="56" rx="6" class="eq-box"/><use href="#eq-meter" x="650" y="302" width="42" height="42"/>
+  <path d="M628 318H612V300" class="nofill st-grid rnd" stroke-width="2.500" stroke-dasharray="5 5"/>
+  <!-- labels -->
+  <text x="100" y="92" text-anchor="end" class="d-sub" style="font-weight:700">Water</text><text x="100" y="106" text-anchor="end" class="d-sub" style="font-weight:700">tank</text>
+  <text x="690" y="170" text-anchor="middle" class="d-sub" style="font-weight:700">Tree</text>
+  <text x="670" y="290" text-anchor="middle" class="d-sub" style="font-weight:700">Meter room</text>
+  <text x="62" y="228" text-anchor="middle" class="d-sub" style="font-weight:700">Roof access</text>
+  <!-- hotspots -->
+  <g class="s3-hot" data-h="0" tabindex="0" role="button" aria-label="1. Roof condition"><circle cx="412" cy="162" r="13" class="ring s3-pulse"/><circle cx="412" cy="162" r="13" class="core"/><text x="412" y="167" text-anchor="middle">1</text></g>
+  <g class="s3-hot" data-h="1" tabindex="0" role="button" aria-label="2. Shading"><circle cx="180" cy="74" r="13" class="ring s3-pulse"/><circle cx="180" cy="74" r="13" class="core"/><text x="180" y="79" text-anchor="middle">2</text></g>
+  <g class="s3-hot" data-h="2" tabindex="0" role="button" aria-label="3. Available space"><circle cx="294" cy="116" r="13" class="ring s3-pulse"/><circle cx="294" cy="116" r="13" class="core"/><text x="294" y="121" text-anchor="middle">3</text></g>
+  <g class="s3-hot" data-h="3" tabindex="0" role="button" aria-label="4. Access and logistics"><circle cx="176" cy="332" r="13" class="ring s3-pulse"/><circle cx="176" cy="332" r="13" class="core"/><text x="176" y="337" text-anchor="middle">4</text></g>
+  <g class="s3-hot" data-h="4" tabindex="0" role="button" aria-label="5. Electrical supply"><circle cx="726" cy="324" r="13" class="ring s3-pulse"/><circle cx="726" cy="324" r="13" class="core"/><text x="726" y="329" text-anchor="middle">5</text></g>
+ </svg></div></div>
+ <div class="s3-hotpanel">
+  <span class="tile-ic" data-hic><svg class="ic"><use href="#i-home"/></svg></span>
+  <div><h4 data-out="ht"></h4><p><b>Record:</b> <span data-out="hrec"></span></p><p class="cant"><svg class="ic" style="width:17px;height:17px;vertical-align:-3px;margin-right:4px"><use href="#i-alert"/></svg><span data-out="hcant"></span></p><p><b>Who confirms:</b> <span data-out="hwho"></span></p></div>
+ </div>
+ <div class="fig-controls">
+  <label class="slider"><span class="slider-top"><span>Time of your visit</span><output data-out="time">3:30 pm</output></span><input type="range" min="7" max="17" step="0.5" value="15.5" data-in="hour" aria-label="Time of day"><span class="slider-ends"><span>7 am</span><span>5 pm</span></span></label>
+ </div>
+ <div class="legend"><span><i class="ac"></i>Clear slot</span><span><i style="background:var(--bad)"></i>In shade right now</span><span><i style="background:var(--line-2)"></i>Taken by roof items</span></div>
+ <div class="fig-read">
+  <div><span>Panel slots on the bare roof</span><strong>60</strong><em>Gross roof area</em></div>
+  <div><span>Lost to tank, skylights, AC units</span><strong>7</strong><em>Before any shade</em></div>
+  <div class="load"><span>In shade right now</span><strong data-out="shade">0</strong><em data-out="shadeNote"></em></div>
+  <div class="ac"><span>Clear right now</span><strong data-out="clear">53</strong><em>Changes with the hour</em></div>
+ </div>
+ <figcaption><b>One visit shows you one moment.</b> Come at noon and this roof looks almost shade-free. Come at 8 am or 4 pm and a different part is dark. That is why you note the time, and why the design team does the real shade study.<span class="fine">A simplified teaching picture. Slot counts and shadow shapes are illustrative, not a layout or a shade analysis.</span></figcaption>
+</figure>
+</section>
+
+<section class="blk">
+<h2><span class="n">2</span>A fact, a question, an owner</h2>
+<p>Every useful observation has three parts. What you saw, the question it raises, and who is able to answer it. If you skip the last two, the fact just sits in a notebook.</p>
+<div class="tblwrap"><table class="tbl"><thead><tr><th scope="col">Record the fact</th><th scope="col">Flag the question</th><th scope="col">Who confirms</th></tr></thead><tbody>
+ <tr><td>The customer reports a leak near the store.</td><td>Does the roof need repair before solar work?</td><td>Roof specialist and engineering team</td></tr>
+ <tr><td>A water tank shades part of the roof in the afternoon.</td><td>How does this affect usable space and yield?</td><td>Solar design team</td></tr>
+ <tr><td>The bill and the customer’s stated supply capacity differ.</td><td>Which connection information is current?</td><td>Technical team, with customer and utility records</td></tr>
+</tbody></table></div>
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common mix-up</span><p>“I saw the roof and it looks fine” is an observation. “The roof is suitable” is an engineering decision. Never let the first one travel through the company dressed up as the second.</p></div></div>
+</section>
+
+<section class="blk">
+<h2><span class="n">3</span>Write a site note engineering can use</h2>
+<p>A good site note is boring on purpose. Each line says what, where it came from, when, and whether it is confirmed. Here is the note from our 200 kWp case.</p>
+<div class="s3-notecard">
+ <div class="s3-notecard-head"><span>Site note · 200 kWp teaching case</span><span>Visit time recorded · photos taken with permission</span></div>
+ <div class="s3-notecard-row"><b>Roof</b><span>Customer reports a leak near the store. An old roof drawing was handed over.</span><span class="s3-badge wait">Open · engineering review</span></div>
+ <div class="s3-notecard-row"><b>Shade</b><span>Water tank shadow seen on the west side at 3:30 pm. Tree on the east boundary.</span><span class="s3-badge wait">Open · design team</span></div>
+ <div class="s3-notecard-row"><b>Space</b><span>Four skylights and two AC units on the roof. No expansion planned, according to the owner.</span><span class="s3-badge info">Recorded</span></div>
+ <div class="s3-notecard-row"><b>Access</b><span>Entry through the main gate with the site contact. Trucks can reach the west wall.</span><span class="s3-badge info">Recorded</span></div>
+ <div class="s3-notecard-row"><b>Supply</b><span>Copy of a recent bill collected. Supply capacity stated by the customer does not match the bill.</span><span class="s3-badge wait">Open · technical team</span></div>
+ <div class="s3-notecard-row"><b>Target size</b><span>Customer wants about 200 kWp.</span><span class="s3-badge hold">Subject to feasibility</span></div>
+</div>
+<p>Look at the roof line. The old drawing and a clear-looking photograph are <b>inputs</b> for engineering. They are not a structural approval. Until engineers have reviewed them, roof suitability stays unconfirmed and so does the 200 kWp target.</p>
+<div class="note warn"><svg class="ic"><use href="#i-shield"/></svg><div><span class="note-tag">Stay safe on a first visit</span><p>Go only where you are authorised and accompanied. Do not climb onto a roof that has not been cleared as safe. Never open an electrical board or take a live measurement. Copy supply details from the bill and the service documents instead.</p></div></div>
+</section>
+
+<section class="blk">
+<h2><span class="n">4</span>Small plant or large, the rule is the same</h2>
+<div class="tiles t3">
+ <div class="tile sun"><span class="tile-big">30</span><h4>kWp enquiry</h4><p>Small does not mean “no checks”. It still needs a feasibility review.</p></div>
+ <div class="tile ac"><span class="tile-big">200</span><h4>kWp enquiry</h4><p>Our teaching case. One roof, one open roof question, one target that waits for engineering.</p></div>
+ <div class="tile grid"><span class="tile-big">750</span><h4>kWp enquiry</h4><p>May involve several roof areas or electrical connection points. More to record, same method.</p></div>
+</div>
+<p>Plant size on its own does not tell you which checks are needed or which approval route applies. The site does.</p>
+<div class="note say"><svg class="ic"><use href="#i-chat"/></svg><div><span class="note-tag">Say it to a customer</span><p class="say-q">“Your roof looks promising. I have noted the leak you mentioned and the shade from the tank. Our engineers will review these and confirm what size is feasible before we commit to a number.”</p></div></div>
+</section>
+
+<div class="quiz" data-quiz>
+ <div class="q"><p class="q-text">A roof looks large, new and clear in the photos. What can you tell the customer?</p>
+  <button class="opt">“It is approved for solar.”</button>
+  <button class="opt" data-correct>“It looks promising. Engineering still has to confirm the structure and the electrical side.”</button>
+  <button class="opt">“We can fit exactly 200 kWp.”</button>
+  <p class="q-why">Appearance is a starting point. Structural and electrical feasibility, and the final capacity, are confirmed by engineers.</p></div>
+ <div class="q"><p class="q-text">You visit at noon and see no shade on the roof. What should the site note say?</p>
+  <button class="opt">“No shading at this site.”</button>
+  <button class="opt">Nothing. Shade is the design team’s job.</button>
+  <button class="opt" data-correct>“No shade seen at 12 noon. Water tank on the west side and a tree on the east boundary noted.”</button>
+  <p class="q-why">One observation covers one moment. Record the time and the obstructions so the design team can work out the rest of the day and year.</p></div>
+ <div class="q"><p class="q-text">The customer says their supply is bigger than the figure on the bill. What do you do?</p>
+  <button class="opt">Use the customer’s figure. They know their own factory.</button>
+  <button class="opt">Open the main board and check the rating yourself.</button>
+  <button class="opt" data-correct>Record both figures and their sources, and flag it for the technical team to confirm.</button>
+  <p class="q-why">Record facts with their sources and leave the mismatch open. Opening boards and live measurements are technical tasks for qualified people.</p></div>
+</div>
+
+<div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Remember</h3><ul>
+ <li>Five inputs: roof condition, shading, space, access and electrical supply.</li>
+ <li>Record each fact with its source, date and time.</li>
+ <li>Gross roof area is not usable solar area, and one photo is not a shade study.</li>
+ <li>Unknowns stay open until someone qualified closes them.</li>
+ <li>Engineers confirm feasibility and the final capacity.</li>
+</ul></div>
+
+<details class="sources"><summary>Sources and further reading</summary><p>The lesson works offline. These optional links need an internet connection.</p><ul><li><a href="https://www.energy.gov/cmei/femp/life-cycle-photovoltaic-systems-install-and-commission-photovoltaic-system" target="_blank" rel="noopener noreferrer">US Department of Energy · Installation and commissioning</a></li></ul></details>

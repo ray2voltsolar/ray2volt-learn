@@ -1,0 +1,127 @@
+<p class="lede">Between the panels and the inverter sits a plain grey box that most customers never notice. It is there for the day something goes wrong, and for the day someone needs to work safely.</p>
+
+<div class="s2-here" data-lab="s2-here" data-on="dcdb"></div>
+
+<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p>The DCDB changes nothing about the electricity. <b>DC goes in, DC comes out.</b> Its three jobs are to protect, to isolate and to absorb surges.</p></div>
+
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>After this lesson you can</b><p>Say what a DCDB is for, and tell a fuse, a DC isolator and a surge protective device apart by the job each one does.</p></div></div>
+
+<section class="blk">
+<h2><span class="n">1</span>Open the box</h2>
+<p>Here is a simple DCDB with two strings coming in. Press each button to see which part reacts.</p>
+
+<figure class="fig">
+ <header class="fig-head"><div><p class="eyebrow">Interactive</p><h3>Three parts, three different days</h3></div></header>
+ <div class="fig-controls" style="display:block;padding-bottom:0"><div class="seg" data-seg="event">
+  <button type="button" data-v="normal" aria-pressed="true"><svg class="ic"><use href="#i-sun"/></svg>Normal day</button>
+  <button type="button" data-v="fault"><svg class="ic"><use href="#i-alert"/></svg>Too much current</button>
+  <button type="button" data-v="isolate"><svg class="ic"><use href="#i-wrench"/></svg>Maintenance</button>
+  <button type="button" data-v="surge"><svg class="ic"><use href="#i-bolt"/></svg>Voltage surge</button>
+ </div></div>
+ <div class="fig-stage"><div class="scroll-x">
+ <svg viewBox="0 0 780 340" role="img" aria-label="Inside a DCDB. Two strings enter through fuses, join, pass through a DC isolator and leave for the inverter. A surge protective device branches off to earth.">
+  <!-- cabinet -->
+  <rect x="150" y="34" width="430" height="278" rx="18" class="s2-cab"/>
+  <rect x="150" y="34" width="430" height="34" rx="18" class="s2-cabtop"/><text x="172" y="57" class="d-label">DCDB</text><text x="558" y="57" text-anchor="end" class="d-sub">DC in · DC out</text>
+  <!-- strings -->
+  <use href="#eq-panel" x="14" y="78" width="60" height="60"/><text x="44" y="150" text-anchor="middle" class="d-sub">String 1</text>
+  <use href="#eq-panel" x="14" y="176" width="60" height="60"/><text x="44" y="248" text-anchor="middle" class="d-sub">String 2</text>
+  <!-- wires -->
+  <path class="wire" d="M74 112h246v50"/><path class="wire" d="M74 210h246v-48"/><path class="wire" d="M320 162h74"/><path class="wire" d="M446 162h220"/>
+  <path class="wire" d="M510 162v44M510 246v34" style="stroke-width:4"/>
+  <!-- flows -->
+  <path class="flow dc" data-when="event:normal|surge|fault" d="M74 112h246v50"/>
+  <path class="flow dc" data-when="event:normal|surge" d="M74 210h246v-48"/>
+  <path class="flow dc" data-when="event:normal|surge" d="M320 162h74M446 162h220"/>
+  <path class="flow dc slow" data-when="event:fault" d="M320 162h74M446 162h220"/>
+  <path class="flow s2-zap fast" data-when="event:surge" d="M510 162v44M510 246v34"/>
+  <!-- fuses -->
+  <g><rect x="196" y="100" width="56" height="24" rx="7" class="eq-box"/><path d="M204 112h40" class="eq-icon dc"/></g>
+  <g data-when="event:normal|isolate|surge"><rect x="196" y="198" width="56" height="24" rx="7" class="eq-box"/><path d="M204 210h40" class="eq-icon dc"/></g>
+  <g data-when="event:fault"><rect x="196" y="198" width="56" height="24" rx="7" class="fill-bad-soft st-bad" stroke-width="2.600"/><path d="M204 210h12M232 210h12" class="nofill st-bad rnd" stroke-width="2.600"/><path d="M220 202l4 8-4 8M228 202l-4 8 4 8" class="nofill st-bad rnd s2-spark" stroke-width="2"/></g>
+  <text x="224" y="90" text-anchor="middle" class="d-label">Fuses</text>
+  <!-- isolator -->
+  <circle cx="394" cy="162" r="6" class="fill-ink"/><circle cx="446" cy="162" r="6" class="fill-ink"/>
+  <path data-when="event:normal|fault|surge" d="M394 162h52" class="nofill st-ink rnd" stroke-width="6"/>
+  <path data-when="event:isolate" d="M394 162l44-30" class="nofill st-bad rnd" stroke-width="6"/>
+  <text x="420" y="118" text-anchor="middle" class="d-label">DC isolator</text>
+  <text x="420" y="194" text-anchor="middle" class="d-sub" data-when="event:normal|fault|surge">closed</text>
+  <text x="420" y="194" text-anchor="middle" class="d-sub tx-bad" style="font-weight:700" data-when="event:isolate">OPEN · locked off</text>
+  <!-- SPD -->
+  <rect x="482" y="206" width="56" height="40" rx="8" class="eq-box"/><text x="510" y="231" text-anchor="middle" class="eq-txt" style="font-size:13px">SPD</text>
+  <path d="M494 282h32M500 290h20M506 298h8" class="nofill st-ink rnd" stroke-width="3"/>
+  <text x="548" y="290" class="d-sub">earth</text>
+  <g data-when="event:surge" class="s2-flash"><path d="M112 20 92 62h18l-12 36 34-48h-20l14-30z" class="fill-sun st-ink" stroke-width="1.500"/></g>
+  <!-- inverter -->
+  <use href="#eq-inverter" x="666" y="118" width="88" height="88"/><text x="710" y="226" text-anchor="middle" class="d-label">Inverter</text>
+  <!-- badges -->
+  <g data-when="event:isolate"><rect x="84" y="146" width="150" height="28" rx="14" class="fill-bad-soft"/><text x="159" y="165" text-anchor="middle" class="d-sub tx-bad" style="font-weight:700">⚠ this side still live</text></g>
+  <g data-when="event:isolate"><rect x="596" y="84" width="150" height="26" rx="13" class="fill-ok-soft"/><text x="671" y="102" text-anchor="middle" class="d-sub tx-ok" style="font-weight:700">cut off from array</text></g>
+ </svg></div></div>
+ <figcaption>
+  <span data-when="event:normal"><b>Normal day: everything simply passes through.</b> DC from each string runs through its fuse, through the closed isolator and on to the inverter. The SPD sits on a side branch and does nothing.</span>
+  <span data-when="event:fault"><b>The fuse on string 2 has blown.</b> A fault pushed too much current through that circuit, so its fuse melted and cut it off before the cable could overheat. String 1 keeps working. Someone must find the cause before the fuse is replaced.</span>
+  <span data-when="event:isolate"><b>The isolator is open and locked.</b> The inverter side is now separated from the array, so authorised staff can work on it. The array side is still live, because nobody can switch off the sun.</span>
+  <span data-when="event:surge"><b>The SPD catches the spike.</b> A sudden voltage surge, for example from nearby lightning, is diverted down the side branch to earth in a fraction of a second. Normal power keeps flowing to the inverter.</span>
+  <span class="fine">A teaching sketch with the front open, not a wiring drawing. Real boxes differ in the number of inputs and the parts fitted.</span></figcaption>
+</figure>
+</section>
+
+<section class="blk">
+<h2><span class="n">2</span>Three jobs you should never mix up</h2>
+<div class="tiles t3">
+ <div class="tile sun"><span class="tile-ic"><svg class="ic"><use href="#i-dc"/></svg></span><h4>String fuse</h4><p><b>The sacrificial link.</b> If too much current flows in its circuit, it melts and breaks the path.</p><span class="unit">Not an on/off switch</span></div>
+ <div class="tile grid"><span class="tile-ic"><svg class="ic"><use href="#i-key"/></svg></span><h4>DC isolator</h4><p><b>The gate you shut and lock.</b> A DC-rated switch that separates the array from the inverter for safe work.</p><span class="unit">Not an automatic trip, unless that is also fitted</span></div>
+ <div class="tile ac"><span class="tile-ic"><svg class="ic"><use href="#i-bolt"/></svg></span><h4>SPD</h4><p><b>The safety valve for voltage.</b> A surge protective device diverts a brief voltage spike to earth.</p><span class="unit">Not a fuse, not an energy saver, not full lightning protection</span></div>
+</div>
+<p>The box also holds the <b>terminals, enclosure and cable entries</b>. They keep the connections tight and keep water and dust out. On a roof in the monsoon, that matters as much as the parts inside.</p>
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common mix-up</span><p>“The power flows through the SPD.” It does not. Fuses and the isolator sit <b>in line</b> with the power. The SPD hangs on a <b>side branch</b> and only carries current during a surge.</p></div></div>
+</section>
+
+<section class="blk">
+<h2><span class="n">3</span>Same job, many names and shapes</h2>
+<p>DCDB means <b>DC distribution board</b> (or box). On site you will also hear <i>array junction box</i> and <i>string combiner box</i>. People use the names loosely, so the name on the door tells you very little.</p>
+<div class="tiles t3">
+ <div class="tile"><span class="tile-ic"><svg class="ic"><use href="#i-layers"/></svg></span><h4>A combiner</h4><p>Joins several suitable strings into fewer outgoing circuits.</p></div>
+ <div class="tile"><span class="tile-ic"><svg class="ic"><use href="#i-dc"/></svg></span><h4>A pass-through box</h4><p>Keeps every string separate and only adds switching or surge protection.</p></div>
+ <div class="tile"><span class="tile-ic"><svg class="ic"><use href="#i-inverter"/></svg></span><h4>No separate box</h4><p>Some inverters have the DC switch and surge protection built in.</p></div>
+</div>
+<div class="note tip"><svg class="ic"><use href="#i-clip"/></svg><div><span class="note-tag">On the job</span><p>Do not judge a quote by whether it shows a separate DCDB. An external box is a design choice, not a mark of quality. To know what is really fitted, read the <b>equipment schedule</b>: number of inputs, fuses, isolator, SPD.</p></div></div>
+</section>
+
+<section class="blk">
+<h2><span class="n">4</span>The rule that keeps people alive</h2>
+<div class="note warn"><svg class="ic"><use href="#i-shield"/></svg><div><span class="note-tag">Safety</span><p><b>You cannot switch off the sun.</b> Stopping the inverter or opening an AC breaker does not make the panels safe. While there is daylight, the array and its DC cables can carry dangerous voltage.</p><p>This lesson teaches you to recognise the equipment. Opening enclosures and operating isolators is only for authorised electrical staff following the proper procedure.</p></div></div>
+</section>
+
+<div class="quiz" data-quiz>
+ <div class="q"><p class="q-text">What kind of electricity leaves the DCDB?</p>
+  <button class="opt">AC, because the DCDB converts it</button>
+  <button class="opt" data-correct>DC, the same kind that entered</button>
+  <button class="opt">Neither, the DCDB stores it</button>
+  <p class="q-why">The DCDB only connects, protects and isolates. The conversion to AC happens in the next box, the inverter.</p></div>
+ <div class="q"><p class="q-text">Lightning strikes nearby and causes a brief voltage spike on the DC cables. Which part is designed to deal with it?</p>
+  <button class="opt">The string fuse</button>
+  <button class="opt">The DC isolator</button>
+  <button class="opt" data-correct>The surge protective device (SPD)</button>
+  <p class="q-why">An SPD limits short voltage surges by diverting them to earth. A fuse reacts to too much current, and an isolator is a manual switch. They are not substitutes for each other.</p></div>
+ <div class="q"><p class="q-text">At noon the inverter is switched off and the AC breaker is open. Are the DC cables on the roof safe to handle?</p>
+  <button class="opt">Yes, the plant is off</button>
+  <button class="opt" data-correct>No, sunlit panels still put voltage on the DC side</button>
+  <button class="opt">Yes, as long as the net meter shows zero</button>
+  <p class="q-why">Panels produce voltage whenever light falls on them. Switching off the AC side does nothing to the DC side. Only authorised staff with the right procedure work there.</p></div>
+</div>
+
+<div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Remember</h3><ul>
+ <li>DC enters the DCDB and DC leaves it. Nothing is converted.</li>
+ <li>Fuse = too much current. Isolator = safe separation. SPD = voltage surges.</li>
+ <li>The box name does not tell you what is inside. Check the equipment schedule.</li>
+ <li>The DC side stays live in daylight, whatever is switched off.</li>
+</ul></div>
+
+<details class="sources"><summary>Sources and further reading</summary><p>The lesson works offline. These optional links need an internet connection.</p><ul>
+ <li><a href="https://www.phoenixcontact.com/en-de/products/surge-protection/surge-protection-for-photovoltaic-systems/string-combiner-boxes-for-photovoltaic-systems?p=11" target="_blank" rel="noopener noreferrer">Phoenix Contact · String combiner equipment</a></li>
+ <li><a href="https://www.electrical-installation.org/enwiki/Elementary_switching_devices" target="_blank" rel="noopener noreferrer">Schneider Electric · Switching and isolation devices</a></li>
+ <li><a href="https://www.electrical-installation.org/enwiki/SPD_for_photovoltaic_applications" target="_blank" rel="noopener noreferrer">Schneider Electric · PV surge protection and bonding</a></li>
+ <li><a href="https://www.sma.de/en/products/solar-inverters/sunny-tripower-x-60" target="_blank" rel="noopener noreferrer">SMA · Commercial inverter with integrated surge protection</a></li>
+</ul></details>

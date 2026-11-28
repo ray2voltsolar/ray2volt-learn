@@ -1,0 +1,112 @@
+<p class="lede">Every building already has a main panel where grid power arrives and is shared out to the machines, lights and sockets. Solar connects to that same panel. Understanding this one box explains the whole bill.</p>
+
+<div class="s2-here" data-lab="s2-here" data-on="board"></div>
+
+<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p>The distribution board is a <b>meeting point</b>. Solar and grid both feed it, the loads draw from it, and the net meter only sees <b>the difference</b>.</p></div>
+
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>After this lesson you can</b><p>Work out import or export from solar output and load, and explain why solar used inside the building never passes through the net meter.</p></div></div>
+
+<section class="blk">
+<h2><span class="n">1</span>Two words: busbar and feeder</h2>
+<div class="tiles t2">
+ <div class="tile sun"><span class="tile-ic"><svg class="ic"><use href="#i-dc"/></svg></span><h4>Busbar</h4><p>A thick metal bar inside the board that everything connects to. Think of it as the common pipe that every tap and every outlet is joined to.</p></div>
+ <div class="tile load"><span class="tile-ic"><svg class="ic"><use href="#i-cable"/></svg></span><h4>Feeder</h4><p>A circuit that leaves or enters the board: to a machine shop, a lighting panel, another board, or from the solar plant. Each feeder has its own protective device.</p></div>
+</div>
+<p>In our plant the <b>solar feeder</b> comes in from the ACDB, the <b>load feeders</b> go out to the business, and one more connection goes through the net meter to the grid.</p>
+</section>
+
+<section class="blk">
+<h2><span class="n">2</span>Balance the board yourself</h2>
+<p>Move the two sliders. The busbar always balances: whatever comes in must go out at the same moment.</p>
+
+<figure class="fig" data-lab="s2-board">
+ <header class="fig-head"><div><p class="eyebrow">Lab</p><h3>Solar in, loads out, grid makes up the difference</h3></div></header>
+ <div class="fig-controls">
+  <label class="slider ac"><span class="slider-top"><span>Solar arriving from the ACDB</span><output data-out="solarT">50 kW</output></span><input type="range" min="0" max="150" step="5" value="50" data-in="solar"><span class="slider-ends"><span>0 kW · night</span><span>150 kW</span></span></label>
+  <label class="slider load"><span class="slider-top"><span>What the business is using</span><output data-out="loadT">80 kW</output></span><input type="range" min="20" max="120" step="5" value="80" data-in="load"><span class="slider-ends"><span>20 kW</span><span>120 kW</span></span></label>
+ </div>
+ <div class="fig-stage"><div class="scroll-x">
+ <svg viewBox="0 0 790 380" role="img" aria-label="A distribution board with a busbar. The solar feeder enters from the left, three load feeders leave downwards, and the grid connects on the right through the net meter.">
+  <rect x="244" y="36" width="292" height="204" rx="18" class="s2-cab"/><rect x="244" y="36" width="292" height="34" rx="18" class="s2-cabtop"/>
+  <text x="266" y="59" class="d-label">Distribution board</text>
+  <path class="wire" d="M96 132h184"/><path class="wire" d="M500 132h96M664 132h46"/>
+  <path class="wire" d="M314 140v130M390 140v130M466 140v130"/>
+  <path class="flow ac" data-f="solar" d="M96 132h184"/>
+  <path class="flow load" data-f="l1" d="M314 140v130"/><path class="flow load" data-f="l2" d="M390 140v130"/><path class="flow load" data-f="l3" d="M466 140v130"/>
+  <path class="flow grid" data-f="grid" d="M500 132h96M664 132h46"/>
+  <rect x="276" y="122" width="228" height="20" rx="5" class="s2-bus"/><text x="390" y="110" text-anchor="middle" class="d-sub" style="font-weight:700">busbar</text>
+  <g class="eq-box"><rect x="300" y="170" width="28" height="34" rx="6"/><rect x="376" y="170" width="28" height="34" rx="6"/><rect x="452" y="170" width="28" height="34" rx="6"/></g>
+  <path d="M314 180v14M390 180v14M466 180v14" class="eq-icon"/>
+  <use href="#eq-acdb" x="28" y="98" width="68" height="68"/><text x="62" y="186" text-anchor="middle" class="d-label">Solar feeder</text><text x="62" y="202" text-anchor="middle" class="d-sub">from the ACDB</text>
+  <use href="#eq-meter" x="596" y="98" width="68" height="68"/><text x="630" y="186" text-anchor="middle" class="d-label">Net meter</text>
+  <use href="#eq-tower" x="706" y="68" width="72" height="96"/><text x="742" y="186" text-anchor="middle" class="d-label">Grid</text>
+  <g><rect x="282" y="270" width="64" height="44" rx="10" class="d-card"/><text x="314" y="297" text-anchor="middle" class="d-sub" style="font-weight:700">Machines</text>
+   <rect x="358" y="270" width="64" height="44" rx="10" class="d-card"/><text x="390" y="297" text-anchor="middle" class="d-sub" style="font-weight:700">Lighting</text>
+   <rect x="434" y="270" width="64" height="44" rx="10" class="d-card"/><text x="466" y="297" text-anchor="middle" class="d-sub" style="font-weight:700">Cooling</text></g>
+  <rect x="320" y="332" width="140" height="30" rx="15" class="fill-load-soft"/><text x="390" y="352" text-anchor="middle" class="d-val tx-load" data-out="loadP">80 kW load</text>
+  <rect x="108" y="84" width="120" height="30" rx="15" class="fill-ac-soft"/><text x="168" y="104" text-anchor="middle" class="d-val tx-ac" data-out="solarP">50 kW →</text>
+  <rect x="556" y="22" width="216" height="30" rx="15" data-gridpill class="fill-grid-soft"/><text x="664" y="42" text-anchor="middle" class="d-val" data-out="gridP">← 30 kW import</text>
+ </svg></div></div>
+ <div class="legend"><span><i class="ac"></i>Solar AC</span><span><i class="grid"></i>Grid import</span><span><i class="load"></i>Used by the business</span></div>
+ <div class="fig-read">
+  <div class="ac"><span>Solar arriving</span><strong><span data-out="solar">50</span><small>kW</small></strong></div>
+  <div class="load"><span>Loads taking</span><strong><span data-out="load">80</span><small>kW</small></strong></div>
+  <div class="grid"><span data-out="gridLabel">Net meter sees: import</span><strong><span data-out="grid">30</span><small>kW</small></strong><em data-out="gridNote">The grid makes up the shortfall</em></div>
+ </div>
+ <figcaption><span data-out="story"></span><div class="s2-balance" data-out="balance"></div><span class="fine">Total real power at one moment, with losses ignored and export assumed to be allowed. Real metering also deals with separate phases and transformer losses.</span></figcaption>
+</figure>
+
+<div class="cols2">
+ <div class="eg"><div class="eg-tag">Try this first</div><h4>Both sources share</h4><p>Set solar to <b>50</b> and load to <b>80</b>.</p><p class="calc">80 − 50 = <b>30 kW import</b></p><p>Solar and grid feed the loads together.</p></div>
+ <div class="eg"><div class="eg-tag">Then this</div><h4>The meter reverses</h4><p>Push solar up to <b>120</b>. Leave load at <b>80</b>.</p><p class="calc">120 − 80 = <b>40 kW export</b></p><p>The surplus leaves through the net meter.</p></div>
+</div>
+</section>
+
+<section class="blk">
+<h2><span class="n">3</span>“Solar first” is only a figure of speech</h2>
+<p>We often say “solar supplies the business first, and the grid tops up”. It is a handy way to describe a lower import. But no device is choosing. Electricity does not queue, and the net meter is not a gatekeeper. Sources and loads joined to the same busbar simply balance.</p>
+<div class="note tip"><svg class="ic"><use href="#i-eye"/></svg><div><span class="note-tag">The key picture</span><p>Loads branch off <b>before</b> the net meter. So the meter sees only what is exchanged with the grid. It can show 30 kW of import while the plant is making 50 kW and the factory is using 80 kW. All three numbers are true at once.</p></div></div>
+<div class="note say"><svg class="ic"><use href="#i-chat"/></svg><div><span class="note-tag">Say it to a customer</span><p class="say-q">“Your machines will use the solar power directly. The meter only counts what you still take from the DISCOM, and whatever extra you send back.”</p></div></div>
+</section>
+
+<section class="blk">
+<h2><span class="n">4</span>An empty slot is not an invitation</h2>
+<p>The customer's board was built for one source: the grid. Connecting solar adds a second one. Before that happens, engineering has to check the board itself.</p>
+<ul class="yesno">
+ <li><svg class="ic" style="background:var(--sun-soft);color:var(--sun-ink)"><use href="#i-search"/></svg><span><b>Busbar rating.</b> Can the bar carry current from both sources?</span></li>
+ <li><svg class="ic" style="background:var(--sun-soft);color:var(--sun-ink)"><use href="#i-search"/></svg><span><b>Cables.</b> Are the existing cables sized for the new flows?</span></li>
+ <li><svg class="ic" style="background:var(--sun-soft);color:var(--sun-ink)"><use href="#i-search"/></svg><span><b>Protective devices.</b> Do the breakers still protect correctly with a second source?</span></li>
+ <li><svg class="ic" style="background:var(--sun-soft);color:var(--sun-ink)"><use href="#i-search"/></svg><span><b>Fault currents.</b> What could flow in a fault, and can the equipment withstand it?</span></li>
+</ul>
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Do not say this on a site visit</span><p>“There is a spare breaker space, so we can connect here.” A free slot proves nothing. The actual connection point may even be at a different board or voltage level. Take photos of the board and its labels, and let engineering decide.</p></div></div>
+</section>
+
+<div class="quiz" data-quiz>
+ <div class="q"><p class="q-text">Solar supplies 70 kW and the business uses 100 kW. What does the net meter register?</p>
+  <button class="opt">100 kW import, the full load</button>
+  <button class="opt" data-correct>30 kW import</button>
+  <button class="opt">70 kW export</button>
+  <p class="q-why">70 kW is supplied locally by solar and never crosses the meter. The grid only has to add the remaining 30 kW.</p></div>
+ <div class="q"><p class="q-text">Later, solar is at 120 kW and the load is 80 kW. Export is allowed. What happens at the net meter?</p>
+  <button class="opt" data-correct>40 kW flows out to the grid</button>
+  <button class="opt">120 kW flows out to the grid</button>
+  <button class="opt">Nothing, the extra 40 kW stays in the board</button>
+  <p class="q-why">The board cannot hold power. The 40 kW the loads do not take leaves through the net meter. 80 kW of solar is used on site.</p></div>
+ <div class="q"><p class="q-text">A customer's main board has a free breaker space. What does that tell you about connecting a solar plant there?</p>
+  <button class="opt">It confirms the board can take the plant</button>
+  <button class="opt">It means only a small plant will fit</button>
+  <button class="opt" data-correct>Nothing yet. Busbar, cables, protection and fault levels must be checked first</button>
+  <p class="q-why">A second source changes the currents the board has to handle. Only an engineering review of the ratings can say whether, and where, the plant can connect.</p></div>
+</div>
+
+<div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Remember</h3><ul>
+ <li>A distribution board shares power through a common busbar and separate feeders.</li>
+ <li>Solar + import = load + export, with losses set aside.</li>
+ <li>The net meter is on the grid branch. It never sees solar used on site.</li>
+ <li>An existing board must be checked before solar is connected to it.</li>
+</ul></div>
+
+<details class="sources"><summary>Sources and further reading</summary><p>The lesson works offline. These optional links need an internet connection.</p><ul>
+ <li><a href="https://www.electrical-installation.org/enwiki/Sizing_of_electrical_installation_with_solar_production" target="_blank" rel="noopener noreferrer">Schneider Electric · Distribution with solar production</a></li>
+ <li><a href="https://www.solaredge.com/us/support/system-owner/track-energy-production-and-consumption" target="_blank" rel="noopener noreferrer">SolarEdge · Production, consumption and grid exchange</a></li>
+</ul></details>

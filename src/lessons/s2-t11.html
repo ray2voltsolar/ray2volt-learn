@@ -1,0 +1,132 @@
+<p class="lede">You have walked the whole plant, box by box. Now see whether you can follow the power on your own. Work each answer out in your head before you tap.</p>
+
+<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p>If you can <b>follow the power</b> and say <b>what each box is for</b>, you can answer almost any question a customer asks about the plant.</p></div>
+
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>In this check</b><p>Twelve quick questions across the section, one case study with real numbers, and three answers to practise saying out loud.</p></div></div>
+
+<section class="blk">
+<h2><span class="n">1</span>Your one-page plant reference</h2>
+<div class="s2-here" data-lab="s2-here" data-on="modules,dcdb,inverter,acdb,board,meter,grid" data-label="The whole chain"></div>
+<div class="tblwrap" style="margin-top:14px"><table class="tbl">
+ <thead><tr><th scope="col">Part</th><th scope="col">Its main job</th><th scope="col">Lesson</th></tr></thead>
+ <tbody>
+  <tr><th scope="row">Modules and strings</th><td>Make DC from light and group it to suit the inverter.</td><td><a href="#s2-t2">2.2</a></td></tr>
+  <tr><th scope="row">DCDB</th><td>DC-side connections, isolation and protection.</td><td><a href="#s2-t3">2.3</a></td></tr>
+  <tr><th scope="row">Inverter</th><td>Converts DC to AC, tracks the best power, follows the grid.</td><td><a href="#s2-t4">2.4</a></td></tr>
+  <tr><th scope="row">ACDB</th><td>AC-side connections, switching and protection for the solar feeder.</td><td><a href="#s2-t5">2.5</a></td></tr>
+  <tr><th scope="row">Distribution board</th><td>Joins solar and grid supply to the business circuits.</td><td><a href="#s2-t6">2.6</a></td></tr>
+  <tr><th scope="row">Net meter</th><td>Counts grid import and export.</td><td><a href="#s2-t7">2.7</a></td></tr>
+  <tr><th scope="row">Structure, cables, earthing</th><td>Hold the plant up, carry the power, protect people.</td><td><a href="#s2-t8">2.8</a></td></tr>
+ </tbody></table></div>
+</section>
+
+<div class="quiz" data-quiz data-title="Section 2 check">
+ <div class="q"><p class="q-text">Solar is producing 90 kW and the business is using 65 kW. Export is allowed. Where does the difference go?</p>
+  <button class="opt" data-correct>25 kW flows from the board through the net meter to the grid</button>
+  <button class="opt">25 kW is held in the inverter until it is needed</button>
+  <button class="opt">25 kW drains away through the earthing</button>
+  <p class="q-why">The 65 kW used on site goes straight from the board to the loads. Only the 25 kW surplus crosses the net meter. Nothing is stored and nothing goes to earth.</p></div>
+ <div class="q"><p class="q-text">It is night. Which path carries power to the business?</p>
+  <button class="opt">Grid → net meter → inverter → board → loads</button>
+  <button class="opt" data-correct>Grid → net meter → distribution board → loads</button>
+  <button class="opt">Modules → DCDB → inverter → ACDB → board → loads</button>
+  <p class="q-why">Grid power enters through the net meter to the board. It does not need to pass through the solar inverter, which is on a different branch.</p></div>
+ <div class="q"><p class="q-text">Two matching strings each work at 120 V and 10 A. They are connected in parallel. What is the result?</p>
+  <button class="opt">240 V and 10 A</button>
+  <button class="opt" data-correct>120 V and 20 A</button>
+  <button class="opt">240 V and 20 A</button>
+  <p class="q-why">Parallel adds current and keeps voltage the same. Series would add the voltages instead. Real string design needs further engineering checks.</p></div>
+ <div class="q"><p class="q-text">Which box converts DC to AC, and what do the boxes on either side of it do?</p>
+  <button class="opt">The DCDB converts. The inverter and ACDB protect</button>
+  <button class="opt">The ACDB converts. The DCDB and inverter protect</button>
+  <button class="opt" data-correct>The inverter converts. The DCDB and ACDB connect, switch and protect on their own sides</button>
+  <p class="q-why">Only the inverter changes the kind of electricity. DC enters and leaves the DCDB. AC enters and leaves the ACDB.</p></div>
+ <div class="q"><p class="q-text">Which statement about a fuse and an SPD is correct?</p>
+  <button class="opt">They do the same job, so either one is enough</button>
+  <button class="opt" data-correct>A fuse breaks the circuit on too much current. An SPD diverts brief voltage surges</button>
+  <button class="opt">A fuse handles lightning. An SPD handles overloads</button>
+  <p class="q-why">They solve different problems and are not substitutes. The fuse sits in line with the power. The SPD sits on a side branch to earth.</p></div>
+ <div class="q"><p class="q-text">Does MPPT mean the inverter can always deliver the panels' nameplate power?</p>
+  <button class="opt">Yes, that is what “maximum power” means</button>
+  <button class="opt">Yes, except at night</button>
+  <button class="opt" data-correct>No. It finds the best power available right now, within the equipment's limits</button>
+  <p class="q-why">MPPT works with the sunlight and module conditions of the moment. Output is also capped by the inverter and any controls, and an on-grid inverter delivers nothing in a grid outage.</p></div>
+ <div class="q"><p class="q-text">At noon an electrician opens the solar AC breaker in the ACDB. Which parts can still be live?</p>
+  <button class="opt">Nothing. The whole plant is now dead</button>
+  <button class="opt" data-correct>The sunlit modules and DC wiring, and the board, which is still fed by the grid</button>
+  <button class="opt">Only the net meter</button>
+  <p class="q-why">The breaker interrupts one AC path. The DC side stays live in daylight and the building's board still has grid supply. Isolation and proving dead are technical tasks.</p></div>
+ <div class="q"><p class="q-text">Solar supplies 45 kW and the business is using 110 kW. What does the net meter register?</p>
+  <button class="opt">110 kW import</button>
+  <button class="opt" data-correct>65 kW import</button>
+  <button class="opt">45 kW export</button>
+  <p class="q-why">110 − 45 = 65 kW comes from the grid. The 45 kW of solar is used locally and never crosses the meter.</p></div>
+ <div class="q"><p class="q-text">The plant was sized to match the factory's load exactly. The grid fails at noon on a clear day. What happens?</p>
+  <button class="opt">The plant carries the whole factory, because the sizes match</button>
+  <button class="opt">The plant carries half the factory</button>
+  <button class="opt" data-correct>The inverter stops supplying AC. An ordinary on-grid plant is not a backup</button>
+  <p class="q-why">Size has nothing to do with it. A grid-following inverter needs the grid. With the grid down it stops, while the sunlit DC wiring can still carry voltage.</p></div>
+ <div class="q"><p class="q-text">In normal running, what happens to solar power the building cannot use?</p>
+  <button class="opt">It flows into the ground through the earthing</button>
+  <button class="opt" data-correct>It is exported where allowed, or production is held back</button>
+  <button class="opt">It collects in the net meter for the night</button>
+  <p class="q-why">Earthing is for faults and surges. The meter only measures. Surplus is either exported under the approved arrangement or simply not produced.</p></div>
+ <div class="q"><p class="q-text">A site has a bidirectional net meter. What does that prove?</p>
+  <button class="opt">Export is permitted and paid at the retail tariff</button>
+  <button class="opt">Export is permitted, at a lower rate</button>
+  <button class="opt" data-correct>Only that exchange in both directions can be measured</button>
+  <p class="q-why">The meter measures. Permission to export, any limits and the way export is credited all come from the approved arrangement.</p></div>
+ <div class="q"><p class="q-text">For one day: generation 800 kWh, export 300 kWh, import 200 kWh. What did the business consume?</p>
+  <button class="opt">1,000 kWh</button>
+  <button class="opt" data-correct>700 kWh</button>
+  <button class="opt">500 kWh</button>
+  <p class="q-why">Solar used on site = 800 − 300 = 500 kWh. Consumption = 500 + 200 = 700 kWh. Check: 800 + 200 = 700 + 300.</p></div>
+</div>
+
+<section class="blk">
+<h2><span class="n">2</span>Put it together: one plant, several measurements</h2>
+<div class="eg"><div class="eg-tag">Case study</div><h4>The 200 kWp teaching plant</h4>
+ <p>A business has a 200 kWp on-grid plant with no battery and no other generator. Ignore small losses.</p>
+ <div class="tiles t2" style="margin-bottom:0">
+  <div class="tile fill ac"><h4>At one moment</h4><p>Solar AC output: <b>50 kW</b><br>Load: <b>80 kW</b></p></div>
+  <div class="tile fill sun"><h4>Over the full day</h4><p>Generation: <b>600 kWh</b><br>Export: <b>150 kWh</b> · Import: <b>250 kWh</b></p></div>
+ </div></div>
+
+<div class="quiz" data-quiz data-title="Case study questions" style="margin-top:20px">
+ <div class="q"><p class="q-text">At that moment, how much is being imported and along which path?</p>
+  <button class="opt">80 kW: grid → net meter → board → loads</button>
+  <button class="opt" data-correct>30 kW: grid → net meter → board → loads</button>
+  <button class="opt">30 kW: grid → inverter → ACDB → board → loads</button>
+  <p class="q-why">80 − 50 = 30 kW from the grid, through the net meter and the board. Solar supplies the other 50 kW through the DCDB, inverter and ACDB.</p></div>
+ <div class="q"><p class="q-text">Over the day, how much solar was used on site and how much did the business consume?</p>
+  <button class="opt" data-correct>450 kWh used on site, 700 kWh consumed</button>
+  <button class="opt">600 kWh used on site, 850 kWh consumed</button>
+  <button class="opt">You can work it out from the 50 kW snapshot alone</button>
+  <p class="q-why">600 − 150 = 450 kWh on site. 450 + 250 = 700 kWh consumed. A single kW snapshot cannot give daily energy. You need the whole day's readings.</p></div>
+ <div class="q"><p class="q-text">How many of the 600 generated units passed outward through the net meter?</p>
+  <button class="opt">All 600</button>
+  <button class="opt">450</button>
+  <button class="opt" data-correct>Only the 150 that were exported</button>
+  <p class="q-why">The other 450 kWh went from the board straight to the loads. The net meter never saw them.</p></div>
+</div>
+</section>
+
+<section class="blk">
+<h2><span class="n">3</span>Say it out loud</h2>
+<p>Customers ask these in their own words. Answer aloud first, then compare.</p>
+<details class="reveal"><summary>Trace solar power from the roof all the way to a machine.</summary><div class="reveal-body"><p>Modules → DCDB → inverter → ACDB → distribution board → load. The power used on site never passes through the net meter.</p></div></details>
+<details class="reveal"><summary>Explain MPPT in one sentence.</summary><div class="reveal-body"><p>The inverter keeps adjusting the working point of the connected modules to get the most power available under the present conditions, within the equipment's limits.</p></div></details>
+<details class="reveal"><summary>Why can a plant give less than its nameplate on a hot, sunny day?</summary><div class="reveal-body"><p>Output depends on the light reaching the modules, the cell temperature, losses and operating limits. Hotter cells give less power in the same light, so heat works against the plant even when the sun is strong.</p></div></details>
+</section>
+
+<div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Remember</h3><ul>
+ <li>Every box has one clear job. Only the inverter converts.</li>
+ <li>The distribution board separates local use from grid import and export.</li>
+ <li>Power (kW), energy (kWh), billing and backup are four different conversations.</li>
+</ul></div>
+
+<details class="sources"><summary>Sources and further reading</summary><p>The lesson works offline. These optional links need an internet connection.</p><ul>
+ <li><a href="https://www.energy.gov/cmei/systems/solar-integration-inverters-and-grid-services-basics" target="_blank" rel="noopener noreferrer">US Department of Energy · Inverters and grid services</a></li>
+ <li><a href="https://www.electrical-installation.org/enwiki/Sizing_of_electrical_installation_with_solar_production" target="_blank" rel="noopener noreferrer">Schneider Electric · Distribution with solar production</a></li>
+ <li><a href="https://knowledge-center.solaredge.com/sites/kc/files/solaredge-meter-installation-guide.pdf" target="_blank" rel="noopener noreferrer">SolarEdge · Meter roles and measurement locations</a></li>
+</ul></details>

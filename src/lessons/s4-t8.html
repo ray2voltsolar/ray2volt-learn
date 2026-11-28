@@ -1,0 +1,114 @@
+<p class="lede">A first plant size comes from one division. The skill is in what you do next: treat the answer as a candidate and try to knock it down with three more checks.</p>
+
+<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p>Start from <b>energy</b>: target kWh ÷ yield gives a starting kWp. Then test it against <b>timing, roof and connection</b>.</p></div>
+
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>After this lesson you can</b><p>Work out an energy-based starting size from a year of bills, and explain to a customer why that number is not yet the design.</p></div></div>
+
+<section class="blk">
+<h2><span class="n">1</span>Four checks, in order</h2>
+<p>Every preliminary size passes through the same four gates. This lesson does the first. The next two lessons do the rest.</p>
+<div class="s4-pipe">
+ <div><b>Energy</b><span>How many units a year could solar sensibly aim at?</span><span class="s4-st ok">This lesson</span></div>
+ <div><b>Timing</b><span>Does the load run when the sun shines?</span><span class="s4-st">Lessons 4.7 and 4.9</span></div>
+ <div><b>Roof</b><span>Is there usable, sound, unshaded space?</span><span class="s4-st">Lesson 4.10</span></div>
+ <div><b>Connection</b><span>What does the supply and its rules allow?</span><span class="s4-st">Lesson 4.10</span></div>
+</div>
+<p>Write down where each input came from and how sure you are of it. A neat number built on a weak input is still a weak number.</p>
+</section>
+
+<section class="blk">
+<h2><span class="n">2</span>What a “yield” means</h2>
+<p><b>Specific yield</b> is the energy you get from each kWp of panels over a stated period. In this course we use a round teaching figure: <b>4 kWh per kWp per day</b>.</p>
+<figure class="fig">
+ <div class="fig-stage"><div class="s4-yield"><svg viewBox="0 0 520 190" role="img" aria-label="One kilowatt-peak of panels fills a container with 4 kilowatt-hours over one day.">
+  <use href="#eq-sun" x="6" y="6" width="70" height="70"/>
+  <g class="sc-rays"><path d="M66 60 118 96M74 44 150 88"/></g>
+  <use href="#eq-panel" x="96" y="70" width="110" height="110"/>
+  <text x="151" y="186" text-anchor="middle" class="d-label">1 kWp of panels</text>
+  <path class="wire" d="M206 120H330"/><path class="flow dc" d="M206 120H330"/>
+  <text x="268" y="106" text-anchor="middle" class="d-sub">one day</text>
+  <rect x="340" y="40" width="74" height="130" rx="10" class="d-card"/>
+  <rect x="346" y="46" width="62" height="118" rx="6" class="fill-sun s4-fill"/>
+  <path d="M340 75h10M340 104h10M340 134h10" class="st-ink nofill" stroke-width="1.5"/>
+  <text x="430" y="100" class="d-val" style="font-size:22px">4 kWh</text><text x="430" y="120" class="d-sub">in the day</text><text x="430" y="138" class="d-sub">(teaching figure)</text>
+ </svg></div></div>
+ <figcaption><b>Yield is energy over a day, not power at a moment.</b> At this yield, 200 kWp makes 200 × 4 = 800 kWh on the example day. It does not make 200 kW all day, and it does not make 800 kWh every single day.</figcaption>
+</figure>
+<div class="cols2">
+ <div class="panelbox"><h4><svg class="ic k-sun"><use href="#i-sun"/></svg>What a real yield depends on</h4><p>Location and weather, the direction and tilt of the panels, shading, heat, the equipment chosen, losses and downtime. A proper estimate is site-specific, dated, and states its loss assumptions. It also varies by season. A repeating “average day” is only a teaching shortcut.</p></div>
+ <div class="panelbox"><h4><svg class="ic k-load"><use href="#i-alert"/></svg>Do not take losses off twice</h4><p>Our 4 already means usable AC energy <i>after</i> losses. Knocking off another 15 or 20% “for losses” makes the plant look worse than the assumption says. Always ask whether a yield figure is before or after losses.</p></div>
+</div>
+<p class="calc">Over a year: 4 kWh/kWp/day × 365 days = <b>1,460 kWh per kWp per year</b></p>
+</section>
+
+<section class="blk">
+<h2><span class="n">3</span>Do the division</h2>
+<div class="formula"><div class="formula-main"><span class="f sun">Starting kWp</span> = <span class="f load">target solar energy per year</span> ÷ <span class="f">yield per kWp per year</span></div><small>Keep both in the same period and the same units: kWh per year ÷ kWh per kWp per year.</small></div>
+<p>Use the factory from lesson 4.6. It uses 3,50,000 kWh a year. Choose how much of that solar should aim at, and see the size that follows.</p>
+<figure class="fig" data-lab="s4-start">
+ <header class="fig-head"><div><p class="eyebrow">Try it</p><h3>From a target to a starting size</h3></div></header>
+ <div class="fig-controls">
+  <label class="slider load"><span class="slider-top"><span>Target solar energy per year</span><output></output></span><input type="range" data-in="target" data-unit=" kWh" min="100000" max="350000" step="10000" value="280000"><span class="slider-ends"><span>1,00,000</span><span>3,50,000 (all of it)</span></span></label>
+  <label class="slider"><span class="slider-top"><span>Assumed yield per kWp per year</span><output></output></span><input type="range" data-in="yield" data-unit=" kWh" min="1100" max="1800" step="10" value="1460"><span class="slider-ends"><span>1,100</span><span>1,800</span></span></label>
+ </div>
+ <div class="fig-stage">
+  <div class="s4-bar2"><b>Yearly use: 3,50,000 kWh<small>target is <span data-out="pct">80</span>% of it</small></b><div class="s4-split"><i class="ld" data-bar="target"></i></div></div>
+  <p class="calc" style="margin:16px 0" data-out="calc">2,80,000 ÷ 1,460 = 191.8 kWp</p>
+  <div class="s4-array" data-array aria-hidden="true"></div>
+  <p class="fine" style="font-size:13.5px;color:var(--muted);margin:8px 0 0">Each block is 10 kWp of panels.</p>
+ </div>
+ <div class="fig-read">
+  <div class="sun"><span>Starting capacity</span><strong><span data-out="kwp">191.8</span><small>kWp</small></strong><em>A candidate to test</em></div>
+  <div><span>Yield per day</span><strong><span data-out="perday">4.0</span><small>kWh/kWp</small></strong><em>Yearly figure ÷ 365</em></div>
+ </div>
+ <figcaption><b>With the teaching inputs: 2,80,000 ÷ 1,460 ≈ 191.8 kWp.</b> A round 200 kWp candidate can then be examined. The 2,80,000 target is only an example choice. It is not a required percentage of anyone’s consumption.</figcaption>
+</figure>
+
+<h3>Read the answer carefully</h3>
+<div class="tiles t2">
+ <div class="tile load"><span class="tile-big">239.7 kWp</span><h4>If you aimed at all 3,50,000 kWh</h4><p>3,50,000 ÷ 1,460. The yearly totals would match. That does not mean all the solar is used on site or that the grid import disappears. Night load and closed days still exist.</p></div>
+ <div class="tile sun"><span class="tile-big">2,92,000 kWh</span><h4>What 200 kWp generates in a year</h4><p>200 × 1,460. This is <b>generation</b>. It is not on-site use, and it is not the number of units taken off the bill.</p></div>
+</div>
+</section>
+
+<section class="blk">
+<h2><span class="n">4</span>The same sum for three sizes</h2>
+<p>These three sizes appear all through the course. Here is what each generates in the 30-day teaching month at a yield of 4, and the question the sum leaves open.</p>
+<div class="tblwrap"><table class="tbl"><thead><tr><th scope="col">Candidate</th><th scope="col">Generation in 30 days</th><th scope="col">What you still do not know</th></tr></thead><tbody>
+ <tr><th scope="row">30 kWp</th><td>30 × 4 × 30 = <b>3,600 kWh</b></td><td>How much of it overlaps a small business’s actual load?</td></tr>
+ <tr><th scope="row">200 kWp</th><td>200 × 4 × 30 = <b>24,000 kWh</b></td><td>What happens at midday and on closed days?</td></tr>
+ <tr><th scope="row">750 kWp</th><td>750 × 4 × 30 = <b>90,000 kWh</b></td><td>Does the site need this much when it arrives, and can it fit the plant?</td></tr>
+</tbody></table></div>
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common mix-up</span><p><b>kWp is the DC rating of the panels.</b> The inverter has its own AC rating, and the ratio between the two is a design choice the engineer makes. This simple sum does not size inverters or strings.</p></div></div>
+<div class="note tip"><svg class="ic"><use href="#i-check"/></svg><div><span class="note-tag">Keep periods straight</span><p>The lab in the next lesson uses its own 30-day month with 30,000 kWh of demand. Do not multiply its result by twelve and present it as this factory’s yearly history. They are separate teaching examples.</p></div></div>
+<div class="note say"><svg class="ic"><use href="#i-chat"/></svg><div><span class="note-tag">Say it to a customer</span><p class="say-q">“From your bills, around 200 kWp is a sensible starting point. Before we confirm it, our engineers check your daytime usage, your roof and your connection.”</p></div></div>
+</section>
+
+<div class="quiz" data-quiz>
+ <div class="q"><p class="q-text">A business wants solar to supply 1,46,000 kWh a year. The assumed yield is 1,460 kWh per kWp per year. What is the starting capacity?</p>
+  <button class="opt">10 kWp</button>
+  <button class="opt" data-correct>100 kWp</button>
+  <button class="opt">1,000 kWp</button>
+  <p class="q-why">1,46,000 ÷ 1,460 = 100 kWp. Both numbers are per year, so the periods match. It is a starting candidate, still to be tested against timing, roof and connection.</p></div>
+ <div class="q"><p class="q-text">At a yield of 4 kWh per kWp per day, how much does a 200 kWp plant generate in a 30-day month?</p>
+  <button class="opt">800 kWh</button>
+  <button class="opt">6,000 kWh</button>
+  <button class="opt" data-correct>24,000 kWh</button>
+  <p class="q-why">200 × 4 × 30 = 24,000 kWh. 800 kWh is one day. 6,000 would be 200 × 30 with the yield left out.</p></div>
+ <div class="q"><p class="q-text">You are given a yield of 4 kWh per kWp per day, stated as AC energy after losses. A colleague wants to deduct another 20% “for losses”. Should you?</p>
+  <button class="opt">Yes, losses should always be deducted</button>
+  <button class="opt" data-correct>No, the losses are already inside the 4</button>
+  <button class="opt">Yes, but only for plants above 100 kWp</button>
+  <p class="q-why">The figure is defined as after losses. Deducting them again counts them twice and understates the generation by a fifth.</p></div>
+</div>
+
+<div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Remember</h3><ul>
+ <li>Starting kWp = target kWh per year ÷ yield per kWp per year.</li>
+ <li>Keep the target, the yield and the period in matching units.</li>
+ <li>Generation is not on-site use, and not units off the bill.</li>
+ <li>The first number is a candidate. Engineering confirms the design.</li>
+</ul></div>
+
+<details class="sources"><summary>Sources and further reading</summary><p>The lesson works offline. These optional links need an internet connection.</p><ul>
+<li><a href="https://pvwatts.nlr.gov/" target="_blank" rel="noopener noreferrer">National Laboratory of the Rockies · PVWatts: site-specific PV energy estimation</a></li>
+<li><a href="https://aperc.gov.in/upload/RSTO_FY2026-27.pdf" target="_blank" rel="noopener noreferrer">APERC · corrected retail supply tariff order FY 2026–27, dated 21 April 2026</a></li></ul></details>

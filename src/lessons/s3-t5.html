@@ -1,0 +1,118 @@
+<div data-lab="s3-strip" data-stage="4"></div>
+
+<p class="lede">A truck at the gate feels like progress. It is only progress if the right things are on it, in the right number, undamaged, and somebody wrote that down.</p>
+
+<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p><b>Delivered is not accepted.</b> Count it, match it, inspect it and record it before a single item goes up to the roof.</p></div>
+
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>After this lesson you can</b><p>Follow an item from the approved list to usable stock, run the four checks on a delivery, and report a problem delivery correctly.</p></div></div>
+
+<section class="blk">
+<h2><span class="n">1</span>From an approved list to usable stock</h2>
+<p>Procurement is three hand-offs. At every one, the item description and the quantity must stay traceable back to the list.</p>
+<div class="chain">
+ <div class="chain-node"><svg class="ic" style="stroke-width:1.700"><use href="#i-clip"/></svg><b>Confirm the reference</b><span>The authorised list, at its current revision</span></div><i class="chain-link grid"></i>
+ <div class="chain-node"><svg class="ic" style="stroke-width:1.700"><use href="#i-calendar"/></svg><b>Order and plan delivery</b><span>Agree what is supplied and how the site will receive it</span></div><i class="chain-link grid"></i>
+ <div class="chain-node"><svg class="ic" style="stroke-width:1.700"><use href="#i-search"/></svg><b>Receive and reconcile</b><span>Record quantity, identity, condition and any mismatch</span></div>
+</div>
+<p>Delivery dates depend on real supply and on the site being ready. This is a process, not a promise of lead time.</p>
+</section>
+
+<section class="blk">
+<h2><span class="n">2</span>Four words that mean four different things</h2>
+<p>Our case has 400 modules on order. Each small square below is one module. Step through the four statuses and watch how little the first three actually prove.</p>
+
+<figure class="fig" data-lab="s3-delivery">
+ <header class="fig-head"><div><p class="eyebrow">Interactive</p><h3>Where are the 400 modules?</h3></div>
+  <div class="fig-tools"><div class="seg" data-seg="step">
+   <button type="button" data-v="ordered" aria-pressed="true">Ordered</button>
+   <button type="button" data-v="dispatched">Dispatched</button>
+   <button type="button" data-v="received">Received</button>
+   <button type="button" data-v="checked">Checked</button>
+  </div></div></header>
+ <div class="fig-stage">
+  <svg viewBox="0 0 760 140" role="img" aria-label="A truck travels from the supplier to the site as the status changes from ordered to dispatched to received.">
+   <rect width="760" height="140" rx="18" class="sc-sky"/><path d="M0 104h760v18a18 18 0 0 1-18 18H18a18 18 0 0 1-18-18z" class="s3-road"/><path d="M20 122h720" class="nofill st-line" stroke-width="2" stroke-dasharray="14 12"/>
+   <rect x="22" y="46" width="88" height="58" rx="4" class="sc-bld"/><path d="M16 46h100" class="sc-roofline"/><rect x="50" y="68" width="32" height="36" rx="3" class="sc-win"/><text x="66" y="34" text-anchor="middle" class="d-label">Supplier</text>
+   <rect x="650" y="46" width="88" height="58" rx="4" class="sc-bld"/><path d="M644 46h100" class="sc-roofline"/><rect x="666" y="64" width="22" height="18" rx="3" class="sc-win"/><rect x="700" y="64" width="22" height="18" rx="3" class="sc-win"/><text x="694" y="34" text-anchor="middle" class="d-label">Your site</text>
+   <g data-truck class="s3-truckmove">
+    <rect x="120" y="60" width="72" height="42" rx="5" class="eq-box"/><path d="M192 102V74h20l14 14v14z" class="eq-box"/><rect x="198" y="80" width="14" height="10" rx="2" class="eq-screen"/>
+    <text x="156" y="86" text-anchor="middle" class="d-val">400</text>
+    <circle cx="140" cy="104" r="9" class="fill-ink"/><circle cx="206" cy="104" r="9" class="fill-ink"/><circle cx="140" cy="104" r="3.500" class="fill-surface"/><circle cx="206" cy="104" r="3.500" class="fill-surface"/>
+   </g>
+   <g data-when="step:checked"><circle cx="634" cy="30" r="14" class="fill-ok-soft st-ok" stroke-width="2"/><use href="#i-search" x="624" y="20" width="20" height="20" class="s3-ico ok" stroke-width="2.400"/></g>
+  </svg>
+  <div class="s3-tally" aria-hidden="true" style="margin-top:14px"></div>
+ </div>
+ <div class="legend"><span><i style="background:var(--sun)"></i>On the way</span><span><i style="background:var(--s-muted)"></i>On site, unchecked</span><span><i class="ok"></i>No damage noted</span><span><i style="background:var(--bad)"></i>Held for review</span></div>
+ <div class="fig-read">
+  <div><span>Ordered</span><strong data-out="o">400</strong></div>
+  <div><span>Dispatched</span><strong data-out="d">0</strong></div>
+  <div><span>Received on site</span><strong data-out="r">0</strong></div>
+  <div class="ok"><span>No damage noted</span><strong data-out="ok">0</strong></div>
+  <div class="load"><span>Held for review</span><strong data-out="h">0</strong></div>
+ </div>
+ <figcaption><span data-out="story"></span><span class="fine">“No damage noted” still passes through the normal acceptance checks. An intact box does not prove what is inside.</span></figcaption>
+</figure>
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common mix-up</span><p>A supplier’s “dispatched” message is not evidence of receipt. A signed delivery note is not evidence of acceptance. Track ordered, dispatched, received and still-outstanding as separate numbers.</p></div></div>
+</section>
+
+<section class="blk">
+<h2><span class="n">3</span>Before the truck leaves the supplier</h2>
+<p>Most delivery problems are created days earlier. Three checks prevent them.</p>
+<ul class="yesno">
+ <li class="y"><svg class="ic"><use href="#i-check"/></svg><span><b>The reference is settled.</b> The technical specification and purchasing scope are authorised. Open substitutions and quantity questions are resolved.</span></li>
+ <li class="y"><svg class="ic"><use href="#i-check"/></svg><span><b>The site can receive.</b> There is a named contact, a way in for the truck, a plan for unloading and somewhere suitable to store the material.</span></li>
+ <li class="y"><svg class="ic"><use href="#i-check"/></svg><span><b>The numbers are tracked separately.</b> What is ordered, what is dispatched, what is received and what is still outstanding.</span></li>
+</ul>
+<p>Choosing a substitute, releasing a purchase order and accepting a technical deviation stay with the people authorised to do them. Your job is to make sure the question reaches them early.</p>
+</section>
+
+<section class="blk">
+<h2><span class="n">4</span>Four checks at the gate</h2>
+<div class="tiles t2">
+ <div class="tile sun"><span class="tile-ic"><svg class="ic"><use href="#i-search"/></svg></span><h4>1 · Right item?</h4><p>Compare model labels and key ratings with the approved order. Keep serial or batch records where they apply.</p></div>
+ <div class="tile grid"><span class="tile-ic"><svg class="ic"><use href="#i-calc"/></svg></span><h4>2 · Right number?</h4><p>Compare counts and units with the delivery note and the order. Record part deliveries and shortages.</p></div>
+ <div class="tile load"><span class="tile-ic"><svg class="ic"><use href="#i-eye"/></svg></span><h4>3 · Visible condition?</h4><p>Record damaged packaging or equipment through the proper receiving process. Take photos.</p></div>
+ <div class="tile ok"><span class="tile-ic"><svg class="ic"><use href="#i-doc"/></svg></span><h4>4 · Paperwork and decision</h4><p>Keep the receipt and discrepancy records. Keep suspect items marked and out of installation until the responsible team decides.</p></div>
+</div>
+</section>
+
+<section class="blk">
+<h2><span class="n">5</span>Accept or hold? Decide first, then check</h2>
+<details class="reveal"><summary>The model on the inverter carton is one letter different from the order. The supplier says it is “the newer version, same thing”.</summary><div class="reveal-body"><p><b>Hold.</b> A similar-looking item is not automatically equivalent. Record the mismatch and send it for technical and commercial review. It becomes an accepted replacement only after authorised approval and an updated list.</p></div></details>
+<details class="reveal"><summary>The delivery note says 400 modules. Your count on site is 380.</summary><div class="reveal-body"><p><b>Record a part delivery.</b> 380 received, 20 outstanding. Do not sign for 400. The shortage goes on the discrepancy record so procurement can chase it.</p></div></details>
+<details class="reveal"><summary>All cartons are present and look perfect from outside.</summary><div class="reveal-body"><p><b>Receive, then follow the normal acceptance checks.</b> An intact box does not prove internal condition or technical acceptance. “Received” is the honest status for now.</p></div></details>
+<details class="reveal"><summary>Two pallets arrive on a day when the site has no space, and the driver wants to unload in the factory’s loading bay.</summary><div class="reveal-body"><p><b>Stop and call the site contact.</b> Storage and unloading should have been agreed before dispatch. Blocking a business route to save an hour creates a much bigger problem with the customer.</p></div></details>
+
+<div class="eg"><div class="eg-tag">200 kWp teaching case</div><h4>Two modules arrive damaged</h4>
+<p>The order is 400 modules. All 400 arrive, but two have visible damage. The receiving record reads:</p>
+<p class="calc">400 received · <b>2 held for review</b> · 398 no visible damage noted<small>The 398 still go through the normal acceptance checks.</small></p>
+<p>Procurement and the technical team use the discrepancy record to arrange a replacement or a review. The two damaged modules stay outside the installation stock until that decision is made.</p></div>
+<div class="note say"><svg class="ic"><use href="#i-chat"/></svg><div><span class="note-tag">Say it to a customer</span><p class="say-q">“All 400 modules reached your site today. Two were damaged in transit and have been set aside. We are arranging replacements, and none of the damaged ones will be installed.”</p></div></div>
+</section>
+
+<div class="quiz" data-quiz>
+ <div class="q"><p class="q-text">The site guard has signed the delivery note for 400 modules. Are all 400 ready to install?</p>
+  <button class="opt">Yes. The signature proves it.</button>
+  <button class="opt" data-correct>No. Receipt and acceptance are different. Items still need to be matched and inspected, and any damaged ones held.</button>
+  <button class="opt">Yes, if the truck has already left.</button>
+  <p class="q-why">A delivery note shows that something arrived. Identity, quantity and condition checks decide what can go into installation stock.</p></div>
+ <div class="q"><p class="q-text">To avoid a two-week delay, the supplier offers a different inverter model. What is the next step?</p>
+  <button class="opt">Accept it. A delay is worse.</button>
+  <button class="opt">Reject it without telling anyone.</button>
+  <button class="opt" data-correct>Send the proposal for technical and commercial review, and update the controlled records only if it is approved.</button>
+  <p class="q-why">Compatibility, scope and warranty may all change. Only the authorised roles can accept a substitute, and the list must be updated before it counts.</p></div>
+ <div class="q"><p class="q-text">Two of 400 delivered modules have cracked glass. What goes in the report?</p>
+  <button class="opt">“400 received, all OK.” Two is a small number.</button>
+  <button class="opt" data-correct>“400 received, 2 held for review”, with photos, and a request to procurement and the technical team.</button>
+  <button class="opt">“398 received.”</button>
+  <p class="q-why">All 400 did arrive, so that number is true. The two damaged modules are recorded, kept separate and escalated before installation.</p></div>
+</div>
+
+<div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Remember</h3><ul>
+ <li>Order from the authorised list at its current revision.</li>
+ <li>Ordered, dispatched, received and accepted are four separate facts.</li>
+ <li>At the gate: right item, right number, visible condition, paperwork.</li>
+ <li>Suspect items stay marked and out of installation until someone authorised decides.</li>
+ <li>Escalate discrepancies before installation, not after.</li>
+</ul></div>

@@ -1,0 +1,136 @@
+<p class="lede">A customer calls: “Yesterday the plant made 800 units. Today only 500. Is something broken?” Usually nothing is. A solar plant's output is meant to change. This lesson shows you why, so you can answer calmly.</p>
+
+<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p>The plant's rating never changes. Its output changes <b>every minute</b>, because it depends on the light reaching the cells, the condition of the modules, and any limits on the way out.</p></div>
+
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>After this lesson you can</b><p>Name the main reasons output goes up and down, and tell apart a normal change, a loss, clipping, curtailment and downtime.</p></div></div>
+
+<section class="blk">
+<h2><span class="n">1</span>Same plant, different days</h2>
+<p>The dashed line is this plant on a perfect day: clear sky, cool, clean, no shade. The filled shape is today. Change the conditions and see what happens to today's energy.</p>
+
+<figure class="fig" data-lab="s2-day">
+ <header class="fig-head"><div><p class="eyebrow">Lab</p><h3>Make your own weather</h3></div></header>
+ <div class="fig-controls" style="display:block;padding-bottom:0"><div class="seg" data-seg="sky">
+  <button type="button" data-v="clear" aria-pressed="true"><svg class="ic"><use href="#i-sun"/></svg>Clear</button>
+  <button type="button" data-v="haze">Hazy</button>
+  <button type="button" data-v="clouds"><svg class="ic"><use href="#i-cloud"/></svg>Passing clouds</button>
+  <button type="button" data-v="overcast">Overcast</button>
+ </div></div>
+ <div class="fig-controls">
+  <label class="slider"><span class="slider-top"><span>Module temperature</span><output data-out="heatT">Cool</output></span><input type="range" min="0" max="10" step="1" value="0" data-in="heat"><span class="slider-ends"><span>cool</span><span>very hot</span></span></label>
+  <label class="slider grid"><span class="slider-top"><span>Dust on the glass</span><output data-out="dustT">Just cleaned</output></span><input type="range" min="0" max="10" step="1" value="0" data-in="dust"><span class="slider-ends"><span>clean</span><span>very dusty</span></span></label>
+ </div>
+ <div class="fig-controls" style="display:flex;flex-wrap:wrap;gap:8px;padding-top:6px"><button class="tog" type="button" data-tog="shade" aria-pressed="false"><svg class="ic"><use href="#i-home"/></svg>Morning shade from a parapet wall</button></div>
+ <div class="fig-stage"><svg data-plot role="img" aria-label="Plant output through the day. A dashed reference line shows a perfect day. The filled area shows output under the chosen conditions."></svg></div>
+ <div class="legend"><span><i class="bg-s-muted"></i>A perfect day</span><span><i class="bg-s-ac"></i>Today</span></div>
+ <div class="fig-read">
+  <div class="ac"><span>Highest output today</span><strong><span data-out="peak">150</span><small>kW</small></strong></div>
+  <div class="sun"><span>Energy today</span><strong><span data-out="kwh">0</span><small>kWh</small></strong><em>the area under the curve</em></div>
+  <div><span>Compared with a perfect day</span><strong><span data-out="pct">100</span><small>%</small></strong><em data-out="pctNote">Nothing is holding it back</em></div>
+ </div>
+ <figcaption><span data-out="story"><b>A perfect day.</b> Output rises with the sun, peaks around midday and falls away in the afternoon.</span><span class="fine">Illustrative shapes and sizes for a 200 kWp plant. Not a forecast or a guaranteed yield.</span></figcaption>
+</figure>
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Two surprises</span><p><b>Cloudy is not “off”.</b> A plant under cloud still produces, just less. And <b>hotter is not better.</b> Solar cells run on light, not heat. For ordinary crystalline-silicon modules, a hotter cell gives less power in the same light.</p></div></div>
+</section>
+
+<section class="blk">
+<h2><span class="n">2</span>Everything that moves the curve</h2>
+<h3>Before the light reaches the cells</h3>
+<div class="tiles t4">
+ <div class="tile sun"><span class="tile-ic"><svg class="ic"><use href="#i-sun"/></svg></span><h4>Time and season</h4><p>The sun's height in the sky changes through the day and the year.</p></div>
+ <div class="tile sun"><span class="tile-ic"><svg class="ic"><use href="#i-cloud"/></svg></span><h4>Weather</h4><p>Clouds and haze cut the light. Monsoon months are lower.</p></div>
+ <div class="tile sun"><span class="tile-ic"><svg class="ic"><use href="#i-ruler"/></svg></span><h4>Tilt and direction</h4><p>Which way the modules face decides how squarely the light lands.</p></div>
+ <div class="tile sun"><span class="tile-ic"><svg class="ic"><use href="#i-home"/></svg></span><h4>Shade</h4><p>A parapet, tree, tank or the next row. The loss can exceed the shaded area.</p></div>
+</div>
+<h3>After the light arrives</h3>
+<div class="tiles t4">
+ <div class="tile load"><span class="tile-ic"><svg class="ic"><use href="#i-temp"/></svg></span><h4>Module heat</h4><p>Hotter cells give less power in the same light.</p></div>
+ <div class="tile load"><span class="tile-ic"><svg class="ic"><use href="#i-drop"/></svg></span><h4>Dirt</h4><p>Dust, soot and bird droppings block light until cleaned off.</p></div>
+ <div class="tile load"><span class="tile-ic"><svg class="ic"><use href="#i-cable"/></svg></span><h4>Electrical losses</h4><p>Cables, connections, mismatched modules and DC-to-AC conversion.</p></div>
+ <div class="tile load"><span class="tile-ic"><svg class="ic"><use href="#i-sliders"/></svg></span><h4>Limits and outages</h4><p>Inverter limits, export limits, breakdowns and grid failures.</p></div>
+</div>
+</section>
+
+<section class="blk">
+<h2><span class="n">3</span>Four words people use loosely</h2>
+<p>All four mean “less than the sun could have given”, but for different reasons. Each one leaves a different fingerprint on the curve.</p>
+
+<figure class="fig" data-lab="s2-terms">
+ <header class="fig-head"><div><p class="eyebrow">Spot the difference</p><h3>Loss, clipping, curtailment, downtime</h3></div></header>
+ <div class="fig-controls" style="display:block;padding-bottom:0"><div class="seg" data-seg="term">
+  <button type="button" data-v="loss" aria-pressed="true">Loss</button><button type="button" data-v="clip">Clipping</button><button type="button" data-v="curtail">Curtailment</button><button type="button" data-v="down">Downtime</button>
+ </div></div>
+ <div class="fig-stage"><svg data-plot role="img" aria-label="A day curve showing what the sun could give and what was delivered, for the selected case."></svg></div>
+ <div class="legend"><span><i class="bg-s-sun"></i>What the sun could give</span><span><i class="bg-s-ac"></i>What was delivered</span></div>
+ <figcaption>
+  <span data-when="term:loss"><b>Loss: a little less, all day long.</b> Energy that disappears on the way, mostly as heat in cables and in the inverter. The delivered curve has the same shape, just slightly lower.</span>
+  <span data-when="term:clip"><b>Clipping: a flat top.</b> The panels could give more than the inverter can deliver, so the output stays at the inverter's limit for a while.</span>
+  <span data-when="term:curtail"><b>Curtailment: a deliberate hold-back.</b> A control tells the inverter to produce less, for example because of an export limit while the factory is on its lunch break.</span>
+  <span data-when="term:down"><b>Downtime: a hole.</b> The plant, or part of it, is not available: a tripped breaker, a fault, maintenance, or a grid outage.</span>
+  <span class="fine">Illustrative shapes for a 200 kWp plant.</span></figcaption>
+</figure>
+</section>
+
+<section class="blk">
+<h2><span class="n">4</span>Percent losses stack, they do not add</h2>
+<p>Losses happen one after another. Each one takes its share of <b>whatever is left</b>, not of the original amount.</p>
+
+<figure class="fig" data-lab="s2-loss">
+ <header class="fig-head"><div><p class="eyebrow">Lab</p><h3>Two losses in a row</h3></div></header>
+ <div class="fig-controls">
+  <label class="slider"><span class="slider-top"><span>First loss</span><output data-out="aT">5%</output></span><input type="range" min="0" max="20" step="1" value="5" data-in="a"></label>
+  <label class="slider grid"><span class="slider-top"><span>Second loss</span><output data-out="bT">2%</output></span><input type="range" min="0" max="20" step="1" value="2" data-in="b"></label>
+ </div>
+ <div class="fig-stage"><div class="s2-bars">
+  <div class="s2-barrow"><span>Start</span><div class="s2-track"><i class="sun" style="width:100%">100 kWh</i></div></div>
+  <div class="s2-barrow"><span>After the first loss</span><div class="s2-track"><i class="ac" data-bar="1" style="width:95%">95 kWh</i></div></div>
+  <div class="s2-barrow"><span>After the second loss</span><div class="s2-track"><i class="ac" data-bar="2" style="width:93.100%">93.1 kWh</i></div></div>
+ </div></div>
+ <figcaption><span data-out="story"><b>100 → 95 → 93.1 kWh.</b> The second loss takes 2% of 95, which is 1.9, not 2.</span><span class="fine">The percentages are for practice. They are not assumed loss rates for any project.</span></figcaption>
+</figure>
+<div class="note tip"><svg class="ic"><use href="#i-calc"/></svg><div><span class="note-tag">On the job</span><p>Never add up loss percentages from different documents. Some may already be inside a number you are using, and you would count them twice. Proper energy estimates come from the engineering team's model.</p></div></div>
+</section>
+
+<section class="blk">
+<h2><span class="n">5</span>“Today is lower” is not “something is broken”</h2>
+<p>When someone reports low production, run through these before anyone says the word fault.</p>
+<ol class="steps">
+ <li><h4>Compare like with like</h4><p>The same time of day? A full day against a full day? This month against the same month last year?</p></li>
+ <li><h4>Check the weather</h4><p>Was it cloudy, hazy or raining at the site, not in your town?</p></li>
+ <li><h4>Check the grid</h4><p>Any power cuts? The plant produces nothing while the grid is down.</p></li>
+ <li><h4>Check the timestamp</h4><p>Is the monitoring data fresh, or is the screen showing an old reading? Lesson 2.10 goes deeper.</p></li>
+</ol>
+<div class="note say"><svg class="ic"><use href="#i-chat"/></svg><div><span class="note-tag">Say it to a customer</span><p class="say-q">“Output follows the weather, so one low day is normal. Let us compare the same period under similar conditions. If it still looks low, our technical team will investigate.”</p></div></div>
+</section>
+
+<div class="quiz" data-quiz>
+ <div class="q"><p class="q-text">It is a very hot, clear afternoon in May. Why might the plant produce less than its nameplate rating?</p>
+  <button class="opt">It cannot. Hot sun always gives the most power</button>
+  <button class="opt" data-correct>Hot cells give less power in the same light, and there are always some losses and limits</button>
+  <button class="opt">Solar panels stop working above room temperature</button>
+  <p class="q-why">Output depends on light at the modules, cell temperature, losses and operating limits. Higher cell temperature generally lowers the power of crystalline-silicon modules.</p></div>
+ <div class="q"><p class="q-text">The day's curve rises normally, then runs perfectly flat for two hours around noon, then falls normally. What is the most likely explanation?</p>
+  <button class="opt">Dust on the panels</button>
+  <button class="opt" data-correct>Clipping at the inverter's limit, or a production limit</button>
+  <button class="opt">A power cut</button>
+  <p class="q-why">Dust lowers the whole curve. A power cut leaves a hole down to zero. A flat top means output is being held at a ceiling.</p></div>
+ <div class="q"><p class="q-text">100 kWh passes through a stage that loses 5%, then a stage that loses 2%. How much is left?</p>
+  <button class="opt">93.0 kWh</button>
+  <button class="opt" data-correct>93.1 kWh</button>
+  <button class="opt">90.0 kWh</button>
+  <p class="q-why">100 × 0.95 = 95. Then 95 × 0.98 = 93.1. The second loss applies to what is left, so the answer is slightly better than subtracting 7%.</p></div>
+</div>
+
+<div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Remember</h3><ul>
+ <li>Power changes through the day. Energy is the area under the curve.</li>
+ <li>Light drives solar. Heat works against it.</li>
+ <li>Loss, clipping, curtailment and downtime are four different things.</li>
+ <li>Compare the same period and conditions before suspecting a fault.</li>
+</ul></div>
+
+<details class="sources"><summary>Sources and further reading</summary><p>The lesson works offline. These optional links need an internet connection.</p><ul>
+ <li><a href="https://www.energy.gov/cmei/systems/solar-radiation-basics" target="_blank" rel="noopener noreferrer">US Department of Energy · Solar radiation basics</a></li>
+ <li><a href="https://pvpmc.sandia.gov/modeling-guide/1-weather-design-inputs/shading-soiling-and-reflection-losses/soiling-losses/" target="_blank" rel="noopener noreferrer">Sandia National Laboratories · Soiling losses</a></li>
+ <li><a href="https://pvpmc.sandia.gov/modeling-guide/3-dc-array-iv/" target="_blank" rel="noopener noreferrer">Sandia National Laboratories · DC array relationships</a></li>
+ <li><a href="https://samrepo.nlr.gov/help/pvwatts_system_design.html" target="_blank" rel="noopener noreferrer">National Laboratory of the Rockies · PVWatts system inputs and losses</a></li>
+</ul></details>
