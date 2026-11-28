@@ -15,4 +15,4 @@
 .sc-rays path{fill:none;stroke:var(--sun);stroke-width:3.500;stroke-linecap:round;stroke-dasharray:3 13;animation:flow 1s linear infinite}.sc-rays.weak path{opacity:.45;animation-duration:2s}
 .sc-sunspin{transform-box:fill-box;transform-origin:center;animation:spin 40s linear infinite}
 .sc-gear{transform-box:fill-box;transform-origin:center;animation:spin 3s linear infinite}
-[data-mode=outage] .sc-tower{opacity:.35}[data-mode=outage] .eq-led{fill:var(--bad);animation:none}[data-mode=night] .eq-led{fill:var(--muted);animation:none}
+[data-mode=outage] .sc-tower{opacity:.35}[data-mode=outage]{--led:var(--bad);--led-anim:none}[data-mode=night]{--led:var(--s-muted);--led-anim:none}

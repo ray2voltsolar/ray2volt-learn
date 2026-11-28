@@ -226,7 +226,8 @@ mark{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--sun) 45%
 .eq-icon{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .eq-icon.dc{stroke:var(--sun-ink)}.eq-icon.ac{stroke:var(--ac-ink)}
 .eq-stroke{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round}
-.eq-led{fill:var(--ok);animation:blink 1.6s infinite}
+/* the status light lives inside the icon sprite, so scenes switch it with the --led and --led-anim variables */
+.eq-led{fill:var(--led,var(--ok));animation:var(--led-anim,blink 1.6s infinite)}
 .eq-txt{font:700 11px var(--body);fill:var(--ink)}
 .eq-pv{fill:var(--pv);stroke:#0B1226;stroke-width:2}.eq-pvline{stroke:var(--pv-line);stroke-width:1.3;fill:none}
 .eq-tower{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}

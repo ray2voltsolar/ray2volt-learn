@@ -33,7 +33,7 @@ const sections=[
  ['Installation and customer coordination','Building on a working site without stopping the customer’s business.',6],
  ['Commissioning: ready to operate','The tests and sign-offs between “installed” and “switched on”.',6],
  ['Customer handover','Giving the customer the keys: documents, logins, training and open items.',5],
- ['Maintenance and support','Keeping the plant earning for 25 years: cleaning, checks and fault response.',6],
+ ['Maintenance and support','Keeping the plant performing after handover: cleaning, checks and fault response.',6],
  ['Check your understanding','Project situations: what is done, what is pending, what is blocking?',8]]},
 {title:'Bill reading and preliminary sizing',short:'Bills and sizing',icon:'i-doc',color:'c-load',description:'Read an electricity bill line by line, then turn it into a sensible first plant size.',topics:[
  ['Bill anatomy and meter readings','Where everything lives on a bill, and how meter readings become units.',7],
