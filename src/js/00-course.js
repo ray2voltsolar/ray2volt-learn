@@ -35,7 +35,7 @@ const sections=[
  ['Customer handover','Giving the customer the keys: documents, logins, training and open items.',5],
  ['Maintenance and support','Keeping the plant earning for 25 years: cleaning, checks and fault response.',6],
  ['Check your understanding','Project situations: what is done, what is pending, what is blocking?',8]]},
-{title:'Bill reading and preliminary sizing',short:'Bills and sizing',icon:'i-doc',color:'c-load',description:'Read a real electricity bill line by line, then turn it into a sensible first plant size.',topics:[
+{title:'Bill reading and preliminary sizing',short:'Bills and sizing',icon:'i-doc',color:'c-load',description:'Read an electricity bill line by line, then turn it into a sensible first plant size.',topics:[
  ['Bill anatomy and meter readings','Where everything lives on a bill, and how meter readings become units.',7],
  ['Demand and power factor on a bill','The charges that have nothing to do with how many units you used.',6],
  ['How charges form the total','Rebuild the rupee total from its parts and see which parts solar can touch.',6],

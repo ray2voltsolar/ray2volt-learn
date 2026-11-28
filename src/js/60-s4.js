@@ -238,7 +238,7 @@ lab('s4-match',root=>{
   const w=v=>(v/160*100)+'%';
   $('[data-bar=s-on]',root).style.width=w(on);$('[data-bar=s-sur]',root).style.width=w(solar-on);
   $('[data-bar=l-on]',root).style.width=w(on);$('[data-bar=l-imp]',root).style.width=w(load-on);
-  out(root,'say',solar>load?'Solar is bigger. The load takes all it can, and the rest is surplus.':solar<load?'Load is bigger. Every bit of solar is used, and the grid tops up the rest.':'A perfect match. Nothing spare and nothing bought.');}
+  out(root,'say',!solar&&!load?'No solar and no load in this hour. Nothing moves.':solar>load?'Solar is bigger. The load takes all it can, and the rest is surplus.':solar<load?'Load is bigger. Every bit of solar is used, and the grid tops up the rest.':'A perfect match. Nothing spare and nothing bought.');}
  root.addEventListener('input',paint);
  root.addEventListener('click',e=>{const p=e.target.closest('[data-set]');if(!p)return;const [s,l]=p.dataset.set.split(',');
   [['solar',s],['load',l]].forEach(([k,v])=>{const i=$('[data-in='+k+']',root);i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}));});});
@@ -270,7 +270,9 @@ lab('s4-lab',root=>{
   catch(err){$('[data-err]',root).textContent='Enter a monthly demand between 0 and 10,00,000 kWh to see results.';$('[data-results]',root).hidden=true;return;}
   $('[data-err]',root).textContent='';$('[data-results]',root).hidden=false;
   const k=n=>fmt(n,1);
-  out(root,'gen',k(r.generation));out(root,'on',k(r.onsite));out(root,'sur',k(r.surplus));out(root,'imp',k(r.imports));out(root,'dem',k(r.load));
+  /* display values: surplus and import are taken from the rounded figures, so both balances add up on screen */
+  const bal=x=>{const g=r1(x.generation!=null?x.generation:x.solar),l=r1(x.load),o=r1(x.onsite);return {g,l,o,s:r1(g-o),i:r1(l-o)};},d=bal(r);
+  out(root,'gen',k(d.g));out(root,'on',k(d.o));out(root,'sur',k(d.s));out(root,'imp',k(d.i));out(root,'dem',k(d.l));
   out(root,'selfuse',r.generation?fmt(r.onsite/r.generation*100,0)+'% of solar is used on site':'No generation');
   out(root,'cover',r.load?fmt(r.onsite/r.load*100,0)+'% of demand is met by solar':'No demand');
   const fg=(a,b)=>{const t=a+b||1;return [(a/t*100)+'%',(b/t*100)+'%'];};
@@ -281,15 +283,15 @@ lab('s4-lab',root=>{
   const closed=root.dataset.dayview==='closed',rows=closed?r.closedDay:r.operatingDay;
   drawDay(svg,rows,niceMax(Math.max(1,...r.operatingDay.map(x=>Math.max(x.load,x.solar)))));
   out(root,'daycap',closed?(r.closedDays?'Closed day: '+k(r.dailyLoad*constants.closedRatio)+' kWh of standby load, spread evenly, against '+k(input.capacity*input.yieldPerDay)+' kWh of solar. There are '+r.closedDays+' of these in the month.':'There are no closed days with these inputs. Every day is an operating day.'):'Operating day: '+k(r.dailyLoad)+' kWh of load against '+k(input.capacity*input.yieldPerDay)+' kWh of solar. There are '+r.openDays+' of these in the month.');
-  $('[data-hourly]',root).innerHTML=r.operatingDay.map((x,h)=>'<tr><th scope="row">'+hours[h]+':00</th><td class="r">'+k(x.load)+'</td><td class="r">'+k(x.solar)+'</td><td class="r">'+k(x.onsite)+'</td><td class="r">'+k(x.surplus)+'</td><td class="r">'+k(x.imports)+'</td><td class="r">'+k(r.closedDay[h].load)+'</td><td class="r">'+k(r.closedDay[h].onsite)+'</td></tr>').join('');
+  $('[data-hourly]',root).innerHTML=r.operatingDay.map((x,h)=>{const e=bal(x);return '<tr><th scope="row">'+hours[h]+':00</th><td class="r">'+k(e.l)+'</td><td class="r">'+k(e.g)+'</td><td class="r">'+k(e.o)+'</td><td class="r">'+k(e.s)+'</td><td class="r">'+k(e.i)+'</td><td class="r">'+k(r.closedDay[h].load)+'</td><td class="r">'+k(r.closedDay[h].onsite)+'</td></tr>';}).join('');
   $('[data-work]',root).innerHTML=
-   '<li><h4>Generation</h4><p>'+input.capacity+' kWp × '+input.yieldPerDay+' kWh/kWp/day × 30 days = <b>'+k(r.generation)+' kWh</b>.</p></li>'+
-   '<li><h4>Load on one operating day</h4><p>'+fmt(input.monthlyKwh)+' ÷ ('+r.openDays+' + '+r.closedDays+' × 0.15) = <b>'+k(r.dailyLoad)+' kWh/day</b>. Each closed day uses 15% of that, spread evenly over 24 hours.</p></li>'+
+   '<li><h4>Generation</h4><p>'+input.capacity+' kWp × '+input.yieldPerDay+' kWh/kWp/day × 30 days = <b>'+k(d.g)+' kWh</b>.</p></li>'+
+   '<li><h4>Load on one operating day</h4><p>'+k(d.l)+' ÷ ('+r.openDays+' + '+r.closedDays+' × 0.15) = <b>'+k(r.dailyLoad)+' kWh/day</b>. Each closed day uses 15% of that, spread evenly over 24 hours.</p></li>'+
    '<li><h4>Match hour by hour</h4><p>Spread the day’s load using the chosen pattern and the solar using the fixed solar shape. In every hour, on-site use is the smaller of load and solar.</p></li>'+
-   '<li><h4>Add up the month</h4><p>Operating-day on-site use × '+r.openDays+' + closed-day on-site use × '+r.closedDays+' = <b>'+k(r.onsite)+' kWh</b> used on site.</p></li>'+
-   '<li><h4>The two balances</h4><p>Surplus = '+k(r.generation)+' − '+k(r.onsite)+' = <b>'+k(r.surplus)+' kWh</b>. Import = '+fmt(input.monthlyKwh)+' − '+k(r.onsite)+' = <b>'+k(r.imports)+' kWh</b>.</p></li>'+
-   '<li><h4>The teaching bill</h4><p>Before = '+fmt(input.monthlyKwh)+' × ₹8 + ₹12,000 = '+inr(r.before)+'. After = '+k(r.imports)+' × ₹8 + ₹12,000 = '+inr(r.after)+'. Export credit = ₹0.</p></li>';
-  $('[data-compare]',root).innerHTML=[30,200,750].map(c=>{const x=calculate({...input,capacity:c});return '<tr'+(c===input.capacity?' class="total"':'')+'><th scope="row">'+c+' kWp</th><td class="r">'+k(x.generation)+'</td><td class="r">'+k(x.onsite)+'</td><td class="r">'+k(x.surplus)+'</td><td class="r">'+k(x.imports)+'</td><td class="r">'+(x.generation?fmt(x.onsite/x.generation*100,0)+'%':'–')+'</td></tr>';}).join('');
+   '<li><h4>Add up the month</h4><p>Operating-day on-site use × '+r.openDays+' + closed-day on-site use × '+r.closedDays+' = <b>'+k(d.o)+' kWh</b> used on site.</p></li>'+
+   '<li><h4>The two balances</h4><p>Surplus = '+k(d.g)+' − '+k(d.o)+' = <b>'+k(d.s)+' kWh</b>. Import = '+k(d.l)+' − '+k(d.o)+' = <b>'+k(d.i)+' kWh</b>.</p></li>'+
+   '<li><h4>The teaching bill</h4><p>Before = '+k(d.l)+' × ₹8 + ₹12,000 = '+inr(r.before)+'. After = '+k(d.i)+' × ₹8 + ₹12,000 = '+inr(r.after)+'. Export credit = ₹0.</p></li>';
+  $('[data-compare]',root).innerHTML=[30,200,750].map(c=>{const x=calculate({...input,capacity:c}),e=bal(x);return '<tr'+(c===input.capacity?' class="total"':'')+'><th scope="row">'+c+' kWp</th><td class="r">'+k(e.g)+'</td><td class="r">'+k(e.o)+'</td><td class="r">'+k(e.s)+'</td><td class="r">'+k(e.i)+'</td><td class="r">'+(x.generation?fmt(x.onsite/x.generation*100,0)+'%':'–')+'</td></tr>';}).join('');
  }
  root.addEventListener('input',update);root.addEventListener('seg',update);
  root.addEventListener('click',e=>{const p=e.target.closest('[data-preset]');if(p)apply(p.dataset.preset==='reset'?DEF:PRE[p.dataset.preset]);});
