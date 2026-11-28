@@ -45,7 +45,7 @@ const sections=[
  ['Daily usage patterns and closures','Same monthly units, very different solar fit. Timing is everything.',6],
  ['Preliminary sizing step by step','From yearly units to a candidate kWp in four checks.',7],
  ['Compare capacities and usage','A sizing lab: change one thing at a time and watch what happens.',8],
- ['Constraints and missing information','Roof, connection, rules, budget: what can shrink the candidate size.',6],
+ ['Constraints and missing information','Roof, connection and missing facts: what can shrink the candidate size.',6],
  ['Before-and-after solar bills','What the bill looks like once the plant is running.',7],
  ['Check your understanding','Bills and sizing problems with full workings.',10]]},
 {title:'Customer needs and value proposition',description:'Connect the project to the customer’s business.',topics:[
@@ -138,7 +138,7 @@ const glossary=[
 ['O&M','Operations and maintenance. Cleaning, checks, monitoring and fault response after handover.','s3-t9'],
 ['LT and HT','Low-tension and high-tension supply. Larger customers take supply at high voltage through their own transformer and have a different tariff and bill layout.','s4-t5'],
 ['Multiplying factor (MF)','A number printed on some bills. The difference in meter readings is multiplied by it to get the real units.','s4-t5'],
-['kVAh','Apparent energy. Some tariffs bill on kVAh instead of kWh, so a poor power factor raises the bill.','s4-t2'],
+['kVAh','Apparent energy. Some tariffs bill on kVAh instead of kWh. On those tariffs a poor power factor raises the billed units.','s4-t2'],
 ['Fixed or demand charge','A charge linked to the size of the connection or the demand, not to how many units were used.','s4-t3'],
 ['Energy charge','The part of the bill that depends on units consumed. This is the part solar reduces most directly.','s4-t3'],
 ['Self-use','The share of solar generation the business uses directly on site, at the moment it is produced.','s4-t7'],
