@@ -26,7 +26,7 @@
   <label class="slider grid"><span class="slider-top"><span>Running time</span><output data-out="h">4 hours</output></span><input type="range" min="1" max="10" step="1" value="4" data-in="h"><span class="slider-ends"><span>1 hour</span><span>10 hours</span></span></label>
  </div>
  <div class="fig-read">
-  <div class="sun"><span>Energy used</span><strong><span data-out="e">12</span><small>kWh</small></strong><em data-out="eq">3 kW × 4 hours</em></div>
+  <div class="load"><span>Energy used</span><strong><span data-out="e">12</span><small>kWh</small></strong><em data-out="eq">3 kW × 4 hours</em></div>
   <div><span>On the bill</span><strong><span data-out="u">12</span><small>units</small></strong><em>1 unit = 1 kWh</em></div>
   <div><span>Cost at ₹8 a unit</span><strong data-out="rs">₹96</strong><em>Example rate only</em></div>
  </div>
@@ -78,7 +78,7 @@
 <h2><span class="n">5</span>Three slips to avoid</h2>
 <div class="tiles t3">
  <div class="tile bad"><span class="tile-ic"><svg class="ic"><use href="#i-x"/></svg></span><h4>“kW per hour”</h4><p>There is no such unit for energy. kWh is kW <b>times</b> hours, not kW divided by hours.</p></div>
- <div class="tile bad"><span class="tile-ic"><svg class="ic"><use href="#i-x"/></svg></span><h4>Peak × 24</h4><p>Multiplying the highest kW by all the hours always overstates the energy. Use the real pattern or the average.</p></div>
+ <div class="tile bad"><span class="tile-ic"><svg class="ic"><use href="#i-x"/></svg></span><h4>Peak × 24</h4><p>Multiplying the highest kW by all the hours overstates the energy whenever the load changes, which is almost always. Use the real pattern or the average.</p></div>
  <div class="tile bad"><span class="tile-ic"><svg class="ic"><use href="#i-x"/></svg></span><h4>All “units” are kWh</h4><p>Some business bills count <b>kVAh</b> instead. It is a different quantity. Copy the unit exactly as the bill prints it.</p></div>
 </div>
 </section>

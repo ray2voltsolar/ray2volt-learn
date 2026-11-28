@@ -10,7 +10,7 @@
 <div class="tiles t3">
  <div class="tile sun"><span class="tile-ic"><svg class="ic"><use href="#i-sun"/></svg></span><h4>Strong, direct light</h4><p>1,000 watts of light on every square metre. Like a clear noon sun hitting the panel square on.</p></div>
  <div class="tile grid"><span class="tile-ic"><svg class="ic"><use href="#i-temp"/></svg></span><h4>A cool cell</h4><p>Cell temperature of 25 °C. On a real roof in summer, cells run far hotter, and hot cells give less.</p></div>
- <div class="tile ac"><span class="tile-ic"><svg class="ic"><use href="#i-eye"/></svg></span><h4>A standard sky</h4><p>A defined colour mix of sunlight, so every lab uses the same “sun”.</p></div>
+ <div class="tile ac"><span class="tile-ic"><svg class="ic"><use href="#i-eye"/></svg></span><h4>A standard sky</h4><p>A defined colour mix of sunlight, called AM1.5, so every lab uses the same “sun”.</p></div>
 </div>
 <p style="margin-top:16px">A real roof almost never matches all three at once. So a 600 Wp module usually produces <b>less than 600 W</b>, and its output keeps changing with the sun, the heat, dust and shade.</p>
 </section>
@@ -38,15 +38,15 @@
 <p>Take a 30 kWp plant and follow it through one clear day. Drag the time slider. The rating never moves. The output climbs and falls. The energy counts up.</p>
 <figure class="fig" data-lab="s1-day">
  <header class="fig-head"><div><p class="eyebrow">Try it</p><h3>A day in the life of a 30 kWp plant</h3></div></header>
- <div class="fig-stage"><svg role="img" aria-label="Output of a 30 kWp plant through one clear day. It rises from zero at 6 am to about 18 kW at midday and falls back to zero by 6 pm." data-el="chart"></svg></div>
- <div class="legend"><span><i class="bg-s-sun"></i>Output through the day</span><span><i class="bg-s-muted"></i>Rating on the label</span></div>
+ <div class="fig-stage"><svg role="img" aria-label="Output of a 30 kWp plant through one clear day. It rises from zero at 5 am to about 18 kW at midday and falls back to zero by 6 pm." data-el="chart"></svg></div>
+ <div class="legend"><span><i class="bg-s-ac"></i>AC output through the day</span><span><i class="bg-s-muted"></i>Rating on the label</span></div>
  <div class="fig-controls">
   <label class="slider"><span class="slider-top"><span>Time of day</span><output data-out="t">12:00</output></span><input type="range" min="5" max="19" step="1" value="12" data-in="t"><span class="slider-ends"><span>5 am</span><span>7 pm</span></span></label>
  </div>
  <div class="fig-read">
   <div><span>Rated capacity</span><strong>30<small>kWp</small></strong><em>Fixed. It is a label.</em></div>
-  <div class="sun"><span>Output right now</span><strong><span data-out="kw">18</span><small>kW</small></strong><em data-out="kwNote">The best moment of the day</em></div>
-  <div class="ac"><span>Energy so far today</span><strong><span data-out="kwh">66</span><small>kWh</small></strong><em>Ends the day at 120 kWh</em></div>
+  <div class="ac"><span>Output right now</span><strong><span data-out="kw">18</span><small>kW</small></strong><em data-out="kwNote">The best moment of the day</em></div>
+  <div class="ac"><span>Energy so far today</span><strong><span data-out="kwh">63</span><small>kWh</small></strong><em>Ends the day at 120 kWh</em></div>
  </div>
  <figcaption><b>Even at its best moment, this plant gives about 18 kW, not 30.</b> Over the whole day it makes 120 kWh. Another site, another month or a cloudy day would give different figures.<span class="fine">Illustrative clear-day figures, not a forecast.</span><details class="datatable" style="padding:8px 0 0"><summary>Show the numbers</summary><div class="tblwrap"><table class="tbl" data-el="table"></table></div></details></figcaption>
 </figure>
@@ -81,9 +81,9 @@
   <button class="opt" data-correct>This is normal. Real conditions rarely match the lab conditions behind the kWp label</button>
   <p class="q-why">kWp is measured with strong direct light on a cool cell. A hot roof, a slanting sun and small losses all bring the real output below the label.</p></div>
  <div class="q"><p class="q-text">A customer asks, “How many units will a 50 kWp plant give me?” Which answer is most honest?</p>
+  <button class="opt" data-correct>“kWp is the size. The units depend on your site and the season, so we estimate them separately.”</button>
   <button class="opt">“50 units every hour of daylight.”</button>
   <button class="opt">“50 units a day.”</button>
-  <button class="opt" data-correct>“kWp is the size. The units depend on your site and the season, so we estimate them separately.”</button>
   <p class="q-why">Capacity (kWp) and energy (kWh) are different things. Energy needs an estimate based on the site, not a multiplication by daylight hours.</p></div>
 </div>
 
