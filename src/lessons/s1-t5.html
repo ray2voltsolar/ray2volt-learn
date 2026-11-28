@@ -1,25 +1,39 @@
-<p class="lede">Every solar plant is sold by one number: its kWp. “A 100 kWp plant” sounds like a promise of 100 kW all day. It is not. It is a label for the size of the array, and knowing exactly what it means will save you from the most common misunderstanding in solar sales.</p>
+<p class="lede">The size of a solar plant is stated as a capacity in kilowatt-peak (kWp). This lesson defines the watt-peak and the standard test conditions under which it is measured, explains why the output of a plant in operation is lower than its rating, and shows how array capacity is calculated. It then separates the three quantities most often confused in solar work: the capacity of a plant, its output at a moment and the energy it generates over a period.</p>
 
-<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p>kWp is the <b>size on the label</b>, like engine size on a car. It tells you how big the plant is, <b>not how much it will produce today</b>.</p></div>
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>Learning objectives</b><ul>
+ <li>Define the watt-peak and state the standard test conditions.</li>
+ <li>Explain why the operating output of a plant is normally below its rated capacity.</li>
+ <li>Calculate the capacity of an array from the number and rating of its modules.</li>
+ <li>Distinguish module capacity (kWp), inverter capacity (kW AC), output (kW) and generation (kWh), and calculate a DC/AC ratio.</li>
+</ul></div></div>
 
-<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>After this lesson you can</b><p>Calculate an array’s kWp from its modules, and keep three numbers apart: rated capacity (kWp), output right now (kW) and energy for the day (kWh).</p></div></div>
+<div class="bigidea"><span class="bigidea-tag">Key concept</span><p>The <b>kilowatt-peak</b> (kWp) rating of a plant is the sum of the DC power ratings of its modules under standard test conditions. It describes the size of the array, not the power it delivers at a given moment or the energy it generates in a day.</p></div>
 
 <section class="blk">
-<h2><span class="n">1</span>What the “p” stands for</h2>
-<p><b>Wp</b> means <b>watt-peak</b>. It is the DC power a solar module gives under one fixed set of laboratory conditions, called <span class="term" tabindex="0" data-tip="Standard Test Conditions: the same lab recipe used by every manufacturer, so module ratings can be compared.">STC</span>. Every manufacturer tests the same way, so a 600 Wp module from one brand can be compared fairly with a 600 Wp module from another.</p>
-<div class="tiles t3">
- <div class="tile sun"><span class="tile-ic"><svg class="ic"><use href="#i-sun"/></svg></span><h4>Strong, direct light</h4><p>1,000 watts of light on every square metre. Like a clear noon sun hitting the panel square on.</p></div>
- <div class="tile grid"><span class="tile-ic"><svg class="ic"><use href="#i-temp"/></svg></span><h4>A cool cell</h4><p>Cell temperature of 25 °C. On a real roof in summer, cells run far hotter, and hot cells give less.</p></div>
- <div class="tile ac"><span class="tile-ic"><svg class="ic"><use href="#i-eye"/></svg></span><h4>A standard sky</h4><p>A defined colour mix of sunlight, called AM1.5, so every lab uses the same “sun”.</p></div>
-</div>
-<p style="margin-top:16px">A real roof almost never matches all three at once. So a 600 Wp module usually produces <b>less than 600 W</b>, and its output keeps changing with the sun, the heat, dust and shade.</p>
+<h2><span class="n">1</span>The watt-peak and standard test conditions</h2>
+<p>The <b>watt-peak</b>, symbol <b>Wp</b>, is the DC power that a solar module delivers under a defined set of laboratory conditions called <span class="term" tabindex="0" data-tip="Standard Test Conditions: the reference conditions under which every module is rated, so that ratings can be compared.">standard test conditions</span> (<b>STC</b>). A <b>kilowatt-peak</b> (kWp) is 1,000 Wp. Because every manufacturer rates its modules under the same conditions, a 600 Wp module from one manufacturer can be compared directly with a 600 Wp module from another.</p>
+<p>Standard test conditions specify three things. The first is expressed as <b>irradiance</b>, the power of sunlight falling on a surface per unit area, measured in watts per square metre (W/m²).</p>
+<dl class="defs">
+ <dt>Irradiance 1,000 W/m²</dt><dd>Strong, direct light, comparable to a clear midday sun falling perpendicularly on the module.</dd>
+ <dt>Cell temperature 25 °C</dt><dd>The temperature of the solar cells themselves, not of the air. On a roof in sunshine, cells operate considerably hotter than this, and a hotter cell produces less power.</dd>
+ <dt>Air mass 1.5 (AM1.5)</dt><dd>A defined spectrum, or mix of colours, of sunlight: that of light which has passed through 1.5 times the thickness of atmosphere it would cross with the sun directly overhead. It gives every laboratory the same reference “sun”.</dd>
+</dl>
+<p>A 600 Wp module is therefore rated at 600 W under these conditions. The rating is a reference value for comparison. It is not a guarantee of output at any other time, and it is not an absolute ceiling either: under unusually cold, bright conditions a module can briefly deliver slightly more than its rating.</p>
 </section>
 
 <section class="blk">
-<h2><span class="n">2</span>Add up the modules</h2>
-<p>The capacity of a plant is simply the module rating multiplied by the number of modules.</p>
+<h2><span class="n">2</span>Operating output and the rating</h2>
+<p>A module on a roof seldom experiences all three standard conditions together, so its output is usually below its rating and changes continually. The principal reasons are the following. The current a module produces is approximately proportional to the irradiance, which is lower in the morning and evening, under cloud and when the sun strikes the module at an angle. Its power falls as the cell temperature rises above 25 °C, which it does on most sunny days. Dust on the glass and shade on part of the array reduce the light reaching the cells. Finally, energy is lost in the DC and AC cables and in the inverter’s conversion from DC to AC, so the AC power delivered to the building is lower again than the DC power at the modules.</p>
+<p>The kWp rating is measured on the DC side, at the modules, under standard conditions; a meter on the AC side records output after all of these effects. A plant that delivers less AC power than its kWp rating on a clear afternoon is therefore behaving normally. Lesson 2.9 treats each factor in detail.</p>
+</section>
+
+<section class="blk">
+<h2><span class="n">3</span>Capacity of an array</h2>
+<p>The capacity of an array is the sum of the ratings of its modules. When all modules have the same rating, the capacity is the number of modules multiplied by the module rating, divided by 1,000 to convert watt-peak to kilowatt-peak.</p>
+<div class="formula"><div class="formula-main"><span class="f sun">Capacity (kWp)</span>=<span class="f">Number of modules</span>×<span class="f">Module rating (Wp)</span>÷<span class="f">1,000</span></div><small>A DC rating under standard test conditions.</small></div>
+<p>Figure 1 applies this formula. Choose a module rating and change the number of modules; each cell of the grid represents one module.</p>
 <figure class="fig" data-lab="s1-kwp">
- <header class="fig-head"><div><p class="eyebrow">Try it</p><h3>Build an array</h3></div>
+ <header class="fig-head"><div><p class="eyebrow">Interactive model</p><h3>Capacity of an array</h3></div>
   <div class="fig-tools"><div class="seg" data-seg="wp"><button type="button" data-v="400">400 Wp</button><button type="button" data-v="500">500 Wp</button><button type="button" data-v="600" aria-pressed="true">600 Wp</button><button type="button" data-v="650">650 Wp</button></div></div></header>
  <div class="fig-stage"><div class="s1-roof" data-el="roof" aria-hidden="true"></div></div>
  <div class="fig-controls">
@@ -27,71 +41,79 @@
  </div>
  <div class="fig-read">
   <div class="sun"><span>Array capacity</span><strong><span data-out="kwp">30</span><small>kWp</small></strong><em>DC rating of all modules</em></div>
-  <div><span>The sum</span><strong style="font-size:21px;line-height:1.5" data-out="eq">50 × 600 Wp</strong><em data-out="wp">= 30,000 Wp ÷ 1,000</em></div>
+  <div><span>Calculation</span><strong style="font-size:21px;line-height:1.5" data-out="eq">50 × 600 Wp</strong><em data-out="wp">= 30,000 Wp ÷ 1,000</em></div>
  </div>
- <figcaption><b>Modules × rating ÷ 1,000 = kWp.</b> This is arithmetic, not design advice. How many modules a roof can really take is an engineering question.</figcaption>
+ <figcaption>Array capacity as the number of modules multiplied by the module rating.<span class="fine">Illustrative ratings. This is capacity arithmetic, not a sizing recommendation: the number of modules a roof can take is an engineering question.</span></figcaption>
 </figure>
+<div class="eg"><div class="eg-tag">Worked example</div><h4>A 30 kWp array</h4><p>A design contains 50 modules, each rated at 600 Wp.</p><p class="calc">50 × 600 Wp = 30,000 Wp<br>30,000 Wp ÷ 1,000 = <b>30 kWp</b></p><p>This is the rated DC capacity of the array. The inverter is specified separately, as section 5 explains.</p></div>
 </section>
 
 <section class="blk">
-<h2><span class="n">3</span>One plant, three numbers</h2>
-<p>Take a 30 kWp plant and follow it through one clear day. Drag the time slider. The rating never moves. The output climbs and falls. The energy counts up.</p>
+<h2><span class="n">4</span>Capacity, power and energy of one plant</h2>
+<p>Three quantities describe the same plant, and each answers a different question. The <b>capacity</b>, in kWp, states how large the array is. The <b>output</b>, in kW, states the power the plant is delivering at a particular moment. The <b>generation</b>, in kWh, states the energy it has delivered over a period. Figure 2 follows an illustrative 30 kWp plant through one clear day. Move the time slider and observe the three read-outs.</p>
 <figure class="fig" data-lab="s1-day">
- <header class="fig-head"><div><p class="eyebrow">Try it</p><h3>A day in the life of a 30 kWp plant</h3></div></header>
+ <header class="fig-head"><div><p class="eyebrow">Interactive chart</p><h3>Output of a 30 kWp plant on a clear day</h3></div></header>
  <div class="fig-stage"><svg role="img" aria-label="Output of a 30 kWp plant through one clear day. It rises from zero at 5 am to about 18 kW at midday and falls back to zero by 6 pm." data-el="chart"></svg></div>
- <div class="legend"><span><i class="bg-s-ac"></i>AC output through the day</span><span><i class="bg-s-muted"></i>Rating on the label</span></div>
+ <div class="legend"><span><i class="bg-s-ac"></i>AC output through the day</span><span><i class="bg-s-muted"></i>Rated capacity</span></div>
  <div class="fig-controls">
   <label class="slider"><span class="slider-top"><span>Time of day</span><output data-out="t">12:00</output></span><input type="range" min="5" max="19" step="1" value="12" data-in="t"><span class="slider-ends"><span>5 am</span><span>7 pm</span></span></label>
  </div>
  <div class="fig-read">
-  <div><span>Rated capacity</span><strong>30<small>kWp</small></strong><em>Fixed. It is a label.</em></div>
-  <div class="ac"><span>Output right now</span><strong><span data-out="kw">18</span><small>kW</small></strong><em data-out="kwNote">The best moment of the day</em></div>
-  <div class="ac"><span>Energy so far today</span><strong><span data-out="kwh">63</span><small>kWh</small></strong><em>Ends the day at 120 kWh</em></div>
+  <div><span>Rated capacity</span><strong>30<small>kWp</small></strong><em>Fixed rating</em></div>
+  <div class="ac"><span>Output at this time</span><strong><span data-out="kw">18</span><small>kW</small></strong><em data-out="kwNote">Highest output of the day</em></div>
+  <div class="ac"><span>Energy since sunrise</span><strong><span data-out="kwh">63</span><small>kWh</small></strong><em>Daily total: 120 kWh</em></div>
  </div>
- <figcaption><b>In this example, even at its best moment the plant gives about 18 kW, not 30.</b> Over the whole day it makes 120 kWh. Another site, another month or a cloudy day would give different figures.<span class="fine">Illustrative clear-day figures, not a forecast.</span><details class="datatable" style="padding:8px 0 0"><summary>Show the numbers</summary><div class="tblwrap"><table class="tbl" data-el="table"></table></div></details></figcaption>
+ <figcaption>Illustrative AC output of a 30 kWp plant on one clear day. Even at its highest, the output is about 18 kW, and the generation for the day is 120 kWh. A different site, month or cloudier day would give different figures.<span class="fine">Illustrative clear-day figures, not a forecast.</span><details class="datatable" style="padding:8px 0 0"><summary>Show the numbers</summary><div class="tblwrap"><table class="tbl" data-el="table"></table></div></details></figcaption>
 </figure>
-<div class="tblwrap"><table class="tbl"><thead><tr><th>Number</th><th>Example</th><th>What it answers</th></tr></thead><tbody>
- <tr><th>Capacity</th><td><b>30 kWp</b> DC</td><td>How big is the array? Sum of the module labels.</td></tr>
- <tr><th>Power</th><td><b>18 kW</b> AC</td><td>How much is it producing at this moment?</td></tr>
- <tr><th>Energy</th><td><b>120 kWh</b></td><td>How much did it produce over the day? This is what cuts the bill.</td></tr>
+<p>The rating stays at 30 kWp throughout. The output rises from zero after sunrise, reaches about 18 kW around noon and falls to zero by evening. The generation accumulates from sunrise: 63 kWh by noon and 120 kWh by the end of the day. As lesson 1.4 showed, the generation is the area under the output curve.</p>
+<div class="tblwrap"><table class="tbl"><thead><tr><th>Quantity</th><th>Example</th><th>Meaning</th></tr></thead><tbody>
+ <tr><th>Capacity</th><td><b>30 kWp</b> DC</td><td>The sum of the module ratings under standard test conditions.</td></tr>
+ <tr><th>Output</th><td><b>18 kW</b> AC</td><td>The AC power delivered at one moment, here the highest of the day.</td></tr>
+ <tr><th>Generation</th><td><b>120 kWh</b></td><td>The energy delivered over the day. This is the quantity that reduces purchased units.</td></tr>
 </tbody></table></div>
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common misconception</span><p>Daily generation is not the capacity multiplied by the hours of daylight. For the plant in Figure 2, 30 kWp × 12 hours would suggest 360 kWh, three times the actual 120 kWh. The 120 kWh is the energy the plant would produce if it ran at its full 30 kWp rating for only 120 ÷ 30 = 4 hours, because for most of the day it operates well below its rating. A generation estimate for a real site requires site data, a solar-yield model, an allowance for losses and stated assumptions; Section 4 introduces a first-pass method.</p></div></div>
 </section>
 
 <section class="blk">
-<h2><span class="n">4</span>“A 200 kW system” is an unfinished sentence</h2>
-<p>A plant has more than one size, and people quote whichever suits them. Always ask which one is meant.</p>
-<div class="tiles t3">
- <div class="tile sun"><span class="tile-ic"><svg class="ic"><use href="#i-panel"/></svg></span><h4>Module capacity</h4><p>The DC rating of the panels, in <b>kWp</b>. The usual “size” of a plant.</p><span class="unit">e.g. 30 kWp DC</span></div>
- <div class="tile ac"><span class="tile-ic"><svg class="ic"><use href="#i-inverter"/></svg></span><h4>Inverter capacity</h4><p>The most AC power the inverter can deliver, in <b>kW</b>. Often a little smaller than the kWp.</p><span class="unit">e.g. 25 kW AC</span></div>
- <div class="tile grid"><span class="tile-ic"><svg class="ic"><use href="#i-stamp"/></svg></span><h4>Approved limit</h4><p>What the DISCOM allows this connection to install or export.</p><span class="unit">from the approval</span></div>
-</div>
-<div class="note tip"><svg class="ic"><use href="#i-bulb"/></svg><div><span class="note-tag">Why the inverter can be smaller</span><p>The chart above shows why. The panels rarely reach their label, so an inverter slightly smaller than the array is seldom the limit. Whether a given pairing is right depends on the detailed design, so leave the choice to engineering.</p></div></div>
-<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common mix-up</span><p>“30 kWp × 12 hours of daylight = 360 units a day.” <b>No.</b> The plant is nowhere near 30 kW for most of those hours. A real generation estimate uses site data, losses and stated assumptions. You will do a first-pass version in Section 4.</p></div></div>
+<h2><span class="n">5</span>Module, inverter and approved capacities</h2>
+<p>A plant has more than one capacity, and the phrase “a 200 kW system” is incomplete until its basis is stated. Three figures are in common use, and they describe different parts of the installation.</p>
+<dl class="defs">
+ <dt>Module capacity</dt><dd>The DC rating of the array in <b>kWp</b>, for example 30 kWp DC. This is the figure usually meant by the “size” of a plant.</dd>
+ <dt>Inverter capacity</dt><dd>The highest AC power the inverter can deliver, in <b>kW</b>, for example 25 kW AC. It is often somewhat smaller than the module capacity.</dd>
+ <dt>Approved limit</dt><dd>The capacity that the DISCOM permits the connection to install or export, as stated in the approval.</dd>
+</dl>
+<p>The ratio of module capacity to inverter capacity is called the <b>DC/AC ratio</b>. For an illustrative design of 30 kWp DC with a 25 kW AC inverter, the ratio is 30 ÷ 25 = 1.2. A ratio above 1 is possible because, as Figure 2 shows, the array seldom delivers its full rating, so an inverter smaller than the array rarely limits the output. On the occasions when the array could deliver more DC power than the inverter can convert, the inverter holds its output at its own rating and the excess is not used; this is called <b>clipping</b>. Whether a given combination is suitable depends on the detailed design, the equipment specifications and the connection requirements, and the choice belongs to engineering.</p>
 </section>
 
 <div class="quiz" data-quiz>
- <div class="q"><p class="q-text">A design uses 200 modules of 550 Wp each. What is the array capacity?</p>
+ <div class="q"><p class="q-text">A design uses 200 modules rated at 550 Wp each. What is the array capacity?</p>
   <button class="opt">1,10,000 kWp</button>
   <button class="opt" data-correct>110 kWp</button>
   <button class="opt">11 kWp</button>
-  <p class="q-why">200 × 550 = 1,10,000 Wp. Divide by 1,000: 110 kWp.</p></div>
- <div class="q"><p class="q-text">On a clear afternoon a 100 kWp plant is producing 68 kW. What is the most likely explanation?</p>
+  <p class="q-why">200 × 550 = 1,10,000 Wp, and 1,10,000 ÷ 1,000 = 110 kWp. The first option omits the conversion from Wp to kWp; the third divides by 10,000.</p></div>
+ <div class="q"><p class="q-text">On a clear afternoon a 100 kWp plant is delivering 68 kW. What is the most likely explanation?</p>
   <button class="opt">The plant is faulty</button>
-  <button class="opt">The inverter must be too small</button>
-  <button class="opt" data-correct>This is normal. Real conditions rarely match the lab conditions behind the kWp label</button>
-  <p class="q-why">kWp is measured with strong direct light on a cool cell. A hot roof, a slanting sun and small losses all bring the real output below the label.</p></div>
- <div class="q"><p class="q-text">A customer asks, “How many units will a 50 kWp plant give me?” Which answer is most honest?</p>
-  <button class="opt" data-correct>“kWp is the size. The units depend on your site and the season, so we estimate them separately.”</button>
-  <button class="opt">“50 units every hour of daylight.”</button>
-  <button class="opt">“50 units a day.”</button>
-  <p class="q-why">Capacity (kWp) and energy (kWh) are different things. Energy needs an estimate based on the site, not a multiplication by daylight hours.</p></div>
+  <button class="opt">The inverter is too small</button>
+  <button class="opt" data-correct>The plant is operating normally, because actual conditions rarely match standard test conditions</button>
+  <p class="q-why">The kWp rating is measured at 1,000 W/m² with the cells at 25 °C. Hot cells, a sun at an angle and losses in cables and the inverter bring the AC output below the rating.</p></div>
+ <div class="q"><p class="q-text">A plant has 60 kWp of modules and a 50 kW inverter. What is its DC/AC ratio?</p>
+  <button class="opt">0.83</button>
+  <button class="opt">10</button>
+  <button class="opt" data-correct>1.2</button>
+  <p class="q-why">DC/AC ratio = module capacity ÷ inverter capacity = 60 ÷ 50 = 1.2. Dividing the other way gives 0.83, and subtracting gives 10, which is not a ratio.</p></div>
+ <div class="q"><p class="q-text">A customer asks how many units a 50 kWp plant will generate. Which statement is correct?</p>
+  <button class="opt" data-correct>kWp states the size of the array; the units depend on the site and the season and must be estimated separately</button>
+  <button class="opt">It will generate 50 units in every hour of daylight</button>
+  <button class="opt">It will generate 50 units a day</button>
+  <p class="q-why">Capacity (kWp) and generation (kWh) are different quantities. Generation requires a site-specific estimate; multiplying the capacity by daylight hours overstates it, and equating kWp with daily units confuses capacity with energy.</p></div>
 </div>
 
-<div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Remember</h3><ul>
- <li>kWp = number of modules × module Wp ÷ 1,000. It is a DC label from a lab test.</li>
- <li>Real output (kW) is usually below the kWp and changes all day.</li>
- <li>Energy (kWh) is what reduces the bill, and it must be estimated for the site.</li>
- <li>Ask “kWp DC, kW AC or approved limit?” whenever someone quotes a plant size.</li>
+<div class="recap"><h3>Summary</h3><ul>
+ <li>The watt-peak is the DC power of a module under standard test conditions: 1,000 W/m² irradiance, 25 °C cell temperature and the AM1.5 spectrum.</li>
+ <li>Operating output is usually below the rating because of lower irradiance, higher cell temperature, dust, shade and losses in cables and the inverter.</li>
+ <li>Array capacity in kWp = number of modules × module rating in Wp ÷ 1,000.</li>
+ <li>Capacity (kWp), output at a moment (kW) and generation over a period (kWh) are different quantities; generation is the area under the output curve and must be estimated for the site.</li>
+ <li>Module capacity, inverter capacity and the approved limit are separate figures; their ratio, such as a DC/AC ratio of 1.2, is decided by engineering.</li>
 </ul></div>
 
-<details class="sources"><summary>Sources and further reading</summary><p>The lesson works offline. These optional links need an internet connection.</p><ul><li><a href="https://www.energy.gov.au/solar/get-know-solar-technology/solar-panels" target="_blank" rel="noopener noreferrer">Australian Government · Solar panel capacity</a></li></ul></details>
+<details class="sources"><summary>References and further reading</summary><p>The lesson works offline. These links require an internet connection.</p><ul><li><a href="https://www.energy.gov.au/solar/get-know-solar-technology/solar-panels" target="_blank" rel="noopener noreferrer">Australian Government · Solar panel capacity</a></li></ul></details>

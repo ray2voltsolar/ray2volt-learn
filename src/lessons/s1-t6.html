@@ -1,46 +1,67 @@
-<p class="lede">Solar panels and buildings do not speak the same electrical language. Panels produce DC. The building and the grid run on AC. A solar plant is built around the one device that translates between them.</p>
+<p class="lede">A solar plant contains equipment of two electrical kinds. The modules produce direct current, while the building and the grid use alternating current. This lesson defines the two forms of current and the quantities that describe alternating current, explains why the grid uses AC, and describes the functions of the inverter that connects the two sides of a plant. It ends with the reason an ordinary on-grid plant cannot supply a building during a grid outage.</p>
 
-<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p>Panels make <b>DC</b>. Buildings and the grid use <b>AC</b>. The <b>inverter</b> is the translator in between.</p></div>
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>Learning objectives</b><ul>
+ <li>Define direct current and alternating current, and the cycle, period and frequency of an AC supply.</li>
+ <li>Calculate the period of an AC supply from its frequency.</li>
+ <li>Explain why electricity is transmitted and distributed as AC.</li>
+ <li>Describe the functions of a grid-following inverter, including anti-islanding protection.</li>
+</ul></div></div>
 
-<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>After this lesson you can</b><p>Tell DC from AC, say which side of a plant is which, and explain what the inverter does and does not do.</p></div></div>
+<div class="bigidea"><span class="bigidea-tag">Key concept</span><p>In <b>direct current</b> (DC) the current flows in one direction; in <b>alternating current</b> (AC) it reverses direction periodically, 50 times a second in India. Solar modules produce DC, the building and the grid use AC, and the <b>inverter</b> converts one into the other in step with the grid.</p></div>
 
 <section class="blk">
-<h2><span class="n">1</span>Watch the difference</h2>
-<p>In <b>direct current</b>, charge moves one way, like water in a river. In <b>alternating current</b>, it swings back and forth, like a saw. Both deliver energy. They just move differently.</p>
+<h2><span class="n">1</span>Direct current</h2>
+<p><b>Direct current</b> (DC) is current that flows in one direction only. A DC source has a fixed <b>polarity</b>: one terminal is always positive and the other always negative, and current always leaves the source by the positive terminal and returns by the negative one. Batteries, solar modules and the output of a phone charger are DC sources.</p>
+<p>“Direct” refers to direction, not to constancy. The voltage and current of a solar module rise and fall with the sunlight and with the operating point the inverter chooses, but the direction of the current does not reverse, so the supply is still DC.</p>
+</section>
+
+<section class="blk">
+<h2><span class="n">2</span>Alternating current</h2>
+<p><b>Alternating current</b> (AC) is current that reverses its direction periodically. The voltage that drives it alternates in polarity in the same rhythm, each terminal being positive for half the time and negative for the other half. In a public supply the voltage follows a smooth wave, called a <b>sine wave</b>, that rises from zero to a positive peak, falls through zero to a negative peak and returns to zero.</p>
+<dl class="defs">
+ <dt>Cycle</dt><dd>One complete repetition of the waveform, from zero through the positive and negative peaks back to zero.</dd>
+ <dt>Period</dt><dd>The time taken by one cycle, symbol <i>T</i>, measured in seconds (s).</dd>
+ <dt>Frequency</dt><dd>The number of cycles completed each second, symbol <i>f</i>, measured in <b>hertz</b> (Hz). One hertz is one cycle per second. The frequency of the Indian grid is 50 Hz.</dd>
+</dl>
+<div class="formula"><div class="formula-main"><span class="f">Period (s)</span>=<span class="f">1</span>÷<span class="f ac">Frequency (Hz)</span></div><small>T = 1 ÷ f.</small></div>
+<div class="eg"><div class="eg-tag">Worked example</div><h4>Period of the Indian grid</h4><p class="calc">T = 1 ÷ f = 1 ÷ 50 Hz = 0.02 s = <b>20 milliseconds</b></p><p>The current changes direction twice in each cycle, so on a 50 Hz supply it reverses 100 times every second.</p></div>
+<p>Figure 1 compares the two forms of current. In each band, the left side represents the movement of charge in a conductor and the right side the voltage plotted against time.</p>
 <figure class="fig" data-lab="s1-acdc">
- <header class="fig-head"><div><p class="eyebrow">Animation</p><h3>One way, or back and forth</h3></div><div class="fig-tools"><button type="button" class="tog" data-tog="paused" data-on="Play" data-off="Pause" aria-pressed="false"><svg class="ic"><use href="#i-pause"/></svg>Pause</button></div></header>
- <div class="fig-stage"><svg viewBox="0 0 720 320" role="img" aria-label="Top: DC, with charges moving steadily in one direction and a flat voltage line. Bottom: AC, with charges swinging back and forth and a wave-shaped voltage line.">
+ <header class="fig-head"><div><p class="eyebrow">Animation</p><h3>Direct and alternating current</h3></div><div class="fig-tools"><button type="button" class="tog" data-tog="paused" data-on="Play" data-off="Pause" aria-pressed="false"><svg class="ic"><use href="#i-pause"/></svg>Pause</button></div></header>
+ <div class="fig-stage"><svg viewBox="0 0 720 320" role="img" aria-label="Top: DC, with charges moving steadily in one direction and a voltage line that stays positive. Bottom: AC, with charges moving back and forth and a wave-shaped voltage line that alternates above and below zero.">
   <!-- DC lane -->
   <rect x="0" y="6" width="720" height="146" rx="16" class="fill-sun-soft"/>
-  <text x="24" y="38" class="d-label tx-sun" style="font-size:22px">DC</text><text x="70" y="37" class="d-sub" style="font-size:13.500px">direct current · one direction, steady</text>
+  <text x="24" y="38" class="d-label tx-sun" style="font-size:22px">DC</text><text x="70" y="37" class="d-sub" style="font-size:13.500px">direct current · fixed polarity</text>
   <path d="M30 96H330" class="s1-tube"/><g data-el="dc" class="s1-q dc"></g>
   <path d="M130 124h100m-10-7 10 7-10 7" class="st-sun nofill rnd" stroke-width="3"/>
   <path d="M390 100H696M390 54V136" class="d-axis"/><text x="386" y="58" text-anchor="end" class="d-tick">+</text><text x="386" y="104" text-anchor="end" class="d-tick">0</text><text x="386" y="138" text-anchor="end" class="d-tick">−</text>
   <path d="M390 66H696" class="st-sun nofill" stroke-width="4" stroke-linecap="round"/><circle r="7" cy="66" class="fill-sun" data-el="dcm"/>
   <!-- AC lane -->
   <rect x="0" y="166" width="720" height="150" rx="16" class="fill-ac-soft"/>
-  <text x="24" y="198" class="d-label tx-ac" style="font-size:22px">AC</text><text x="70" y="197" class="d-sub" style="font-size:13.500px">alternating current · back and forth</text>
+  <text x="24" y="198" class="d-label tx-ac" style="font-size:22px">AC</text><text x="70" y="197" class="d-sub" style="font-size:13.500px">alternating current · direction reverses</text>
   <path d="M30 258H330" class="s1-tube"/><g data-el="ac" class="s1-q ac"></g>
   <g data-el="arrow"><path d="M130 286h100m-10-7 10 7-10 7" class="st-ac nofill rnd" stroke-width="3"/></g>
   <path d="M390 258H696M390 208V308" class="d-axis"/><text x="386" y="216" text-anchor="end" class="d-tick">+</text><text x="386" y="262" text-anchor="end" class="d-tick">0</text><text x="386" y="304" text-anchor="end" class="d-tick">−</text>
   <path class="st-ac nofill" stroke-width="4" stroke-linecap="round" data-el="wave"/><circle r="7" class="fill-ac" data-el="acm"/>
-  <text x="696" y="198" text-anchor="end" class="d-sub">one full swing = one cycle</text>
+  <text x="696" y="198" text-anchor="end" class="d-sub">two cycles shown</text>
  </svg></div>
- <figcaption><b>The grid in India swings 50 times every second.</b> That is its frequency: 50 hertz, written 50 Hz. The animation is slowed down enormously so you can see it.<span class="fine">The dots are a picture of charge moving, not real electrons, which drift very slowly. Energy still reaches the load almost instantly.</span></figcaption>
+ <figcaption>Movement of charge and voltage against time for DC (top) and AC (bottom). The DC voltage stays on one side of zero; the AC voltage alternates above and below it, and the charges move back and forth instead of travelling along the conductor.<span class="fine">Schematic and slowed down by a very large factor: the real grid completes 50 cycles a second. The dots represent charge schematically; real electrons drift very slowly, although energy reaches the load almost instantly.</span></figcaption>
 </figure>
-<div class="vs">
- <div class="sun"><h4><span class="unit">DC</span>Direct current</h4><p>One direction. Has a fixed <b>plus</b> and <b>minus</b>.</p><p><b>Where:</b> batteries, solar panels, the output of a phone charger.</p></div>
- <div class="vs-mid"><span>vs</span></div>
- <div class="ac"><h4><span class="unit">AC</span>Alternating current</h4><p>Reverses direction many times a second. A transformer can easily step its voltage up or down, which is why the grid uses it.</p><p><b>Where:</b> the grid, wall sockets, motors, almost every machine in a factory.</p></div>
-</div>
-<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common mix-up</span><p>“Direct” does not mean “constant”. A panel’s DC voltage and current still rise and fall with the sunlight. DC only means the direction does not flip.</p></div></div>
+<p>The figure shows that in an AC circuit charge does not travel from the source to the load; it oscillates about a fixed position, yet energy is still delivered, because the work done on the load does not depend on the direction of the current. A heating element warms whichever way the current flows.</p>
+<p>Because an AC voltage changes continuously, the figure quoted for a supply is not its peak but its <b>root-mean-square</b> (RMS) value: the DC voltage that would produce the same heating in a resistor. For a sine wave the peak is √2, about 1.414, times the RMS value. A 230 V supply therefore swings between about +325 V and −325 V, since 230 × 1.414 ≈ 325. All AC voltages and currents in this course are RMS values unless stated otherwise.</p>
 </section>
 
 <section class="blk">
-<h2><span class="n">2</span>Where each one lives in a plant</h2>
-<p>Every solar plant has a DC side and an AC side. The inverter is the border between them.</p>
+<h2><span class="n">3</span>Reasons for the use of AC</h2>
+<p>Public electricity systems use AC chiefly because its voltage can be changed efficiently by a <b>transformer</b>, a device with no moving parts that works only with alternating current. This matters because of the losses in conductors. When a current <i>I</i> flows through a conductor of resistance <i>R</i>, power equal to <i>I</i>² × <i>R</i> is lost as heat. Since power is voltage multiplied by current (lesson 1.3), a given power can be carried either at low voltage and high current or at high voltage and low current. Raising the voltage tenfold reduces the current to a tenth and the heating loss in the same conductor to a hundredth.</p>
+<p>Electricity is therefore generated at moderate voltage, raised by transformers for transmission over long distances, and lowered again in stages for distribution, for example to the 11,000 V supply of a large consumer and the 230 V of a socket outlet. A secondary advantage concerns switching. An alternating current passes through zero twice in every cycle, which helps a switch interrupt the arc that forms between its contacts as it opens. A direct current has no such zero, so switches and protective devices for DC circuits must be designed specifically for DC.</p>
+</section>
+
+<section class="blk">
+<h2><span class="n">4</span>The DC and AC sides of a solar plant</h2>
+<p>Every solar plant has a DC side and an AC side, and the inverter is the boundary between them. The modules and the cables that connect them to the inverter form the DC side. The inverter output, the building’s distribution board, the net meter and the grid form the AC side.</p>
 <div class="chain">
- <div class="chain-node"><svg viewBox="0 0 80 80"><use href="#eq-panel"/></svg><b>Panels</b><span>DC side</span></div>
+ <div class="chain-node"><svg viewBox="0 0 80 80"><use href="#eq-panel"/></svg><b>Modules</b><span>DC side</span></div>
  <div class="chain-link"></div>
  <div class="chain-node is-on"><svg viewBox="0 0 80 80"><use href="#eq-inverter"/></svg><b>Inverter</b><span>DC in, AC out</span></div>
  <div class="chain-link ac"></div>
@@ -48,48 +69,57 @@
  <div class="chain-link two"></div>
  <div class="chain-node"><svg viewBox="0 0 80 80"><use href="#eq-tower"/></svg><b>Grid</b><span>AC side</span></div>
 </div>
-<p>This split matters on site. DC and AC use different cables, different switches and different protection devices, and they are never interchangeable. In Section 2 you will meet the DCDB and the ACDB, one protection box for each side.</p>
+<p>The distinction has practical consequences. Because DC and AC behave differently, particularly when a circuit is interrupted, the two sides use different cables, switches and protective devices, and equipment rated for one cannot be assumed suitable for the other. Section 2 describes the protection boxes on each side, the DC distribution box (DCDB) and the AC distribution box (ACDB).</p>
 </section>
 
 <section class="blk">
-<h2><span class="n">3</span>The inverter’s three jobs</h2>
-<div class="tiles t3">
- <div class="tile sun"><span class="tile-big">1</span><h4>Convert</h4><p>Turns the panels’ DC into AC that machines can use.</p></div>
- <div class="tile ac"><span class="tile-big">2</span><h4>Match the grid</h4><p>Locks on to the grid’s 50 Hz rhythm and works at the grid’s voltage, so solar and grid power blend smoothly.</p></div>
- <div class="tile grid"><span class="tile-big">3</span><h4>Protect</h4><p>Watches the grid constantly and switches off if the grid fails or goes out of range.</p></div>
-</div>
-<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">What it does not do</span><p>An inverter does not create or increase energy. It converts it, and a small part, typically a few percent, is lost as heat on the way. Say “converts”, never “boosts”.</p></div></div>
+<h2><span class="n">5</span>Functions of the inverter</h2>
+<p>The inverter of an on-grid plant performs three functions.</p>
+<dl class="defs">
+ <dt>Conversion</dt><dd>It converts the DC power of the array into AC power at the voltage and frequency of the building supply.</dd>
+ <dt>Synchronisation</dt><dd>It is <b>grid-following</b>: it continuously measures the voltage, frequency and timing of the grid waveform and delivers its own current in step with it. It does not set the voltage or frequency itself; it takes them from the grid. This is what allows solar and grid power to supply the same loads together.</dd>
+ <dt>Protection</dt><dd>It monitors the grid and disconnects if the grid fails or its voltage or frequency moves outside permitted limits. Disconnection on loss of the grid is called <b>anti-islanding</b>. An <i>island</i> is a part of the network that remains energised by local generation after being separated from the main grid; anti-islanding protection prevents the plant from creating one.</dd>
+</dl>
+<p>The inverter converts energy; it does not create or increase it. Some energy, typically a few percent, is lost as heat during conversion, so the AC energy delivered is slightly less than the DC energy received. A larger inverter connected to the same modules does not produce more energy, because the energy comes from the array.</p>
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common misconception</span><p>An inverter is sometimes described as “boosting” the electricity. The accurate description is that it converts DC to AC with a small loss. The phrase “converts electricity” should be used, never “increases electricity”.</p></div></div>
 </section>
 
 <section class="blk">
-<h2><span class="n">4</span>Why on-grid solar is not backup</h2>
-<div class="eg"><div class="eg-tag">Picture this</div><h4>An office during a power cut</h4><p>It is a bright afternoon and the DISCOM supply fails. The office has a 50 kWp on-grid plant. The lights still go out.</p><p>The inverter follows the grid’s rhythm. With no grid, it has nothing to follow, and for safety it must stop. A bigger inverter does not change this. Backup needs a separate, specially designed system.</p></div>
-<div class="note warn"><svg class="ic"><use href="#i-shield"/></svg><div><span class="note-tag">Safety</span><p>When the inverter switches off, the AC side goes dead, but the <b>DC side stays live</b>. Panels keep producing voltage as long as light falls on them.</p></div></div>
+<h2><span class="n">6</span>The on-grid plant during a grid outage</h2>
+<p>The functions described above explain why an ordinary on-grid plant provides no backup supply.</p>
+<div class="eg"><div class="eg-tag">Worked example</div><h4>An office during a grid outage</h4><p>An office has a 50 kWp on-grid plant. On a bright afternoon the DISCOM supply fails, and the lights go out although the array is in full sun.</p><p>The inverter is grid-following, so without a grid it has no reference to follow, and its anti-islanding protection requires it to disconnect. A larger inverter would behave in the same way. Supplying the office during outages would require a separate, specially designed system and a technical assessment of its own.</p></div>
+<div class="note warn"><svg class="ic"><use href="#i-shield"/></svg><div><span class="note-tag">Safety</span><p>When the inverter disconnects, the AC side of the plant is no longer supplied by it, but the <b>DC side remains live</b>. The modules produce voltage whenever light falls on them, and the DC cables must be treated as live throughout daylight hours.</p></div></div>
 </section>
 
 <div class="quiz" data-quiz>
  <div class="q"><p class="q-text">Which part of an on-grid plant is on the DC side?</p>
   <button class="opt">The net meter</button>
   <button class="opt">The factory’s machines</button>
-  <button class="opt" data-correct>The solar panels and the cables from them to the inverter</button>
-  <p class="q-why">Panels produce DC. Everything after the inverter, including the building, the meter and the grid, is AC.</p></div>
- <div class="q"><p class="q-text">The grid frequency in India is 50 Hz. What does that tell you?</p>
-  <button class="opt" data-correct>The current completes 50 back-and-forth cycles every second</button>
-  <button class="opt">The plant’s capacity is 50 kW</button>
-  <button class="opt">The voltage is 50 V</button>
-  <p class="q-why">Frequency counts cycles per second. It says nothing about capacity or consumption.</p></div>
- <div class="q"><p class="q-text">A customer asks, “Will a bigger inverter give me more units from the same panels?” What is correct?</p>
-  <button class="opt">Yes, inverters multiply the energy</button>
-  <button class="opt" data-correct>No. The inverter only converts what the panels supply, minus a small loss</button>
+  <button class="opt" data-correct>The solar modules and the cables from them to the inverter</button>
+  <p class="q-why">The modules produce DC. Everything after the inverter, including the building, the net meter and the grid, is on the AC side.</p></div>
+ <div class="q"><p class="q-text">The frequency of the Indian grid is 50 Hz. What is the period of one cycle?</p>
+  <button class="opt" data-correct>20 milliseconds</button>
+  <button class="opt">50 seconds</button>
+  <button class="opt">2 seconds</button>
+  <p class="q-why">T = 1 ÷ f = 1 ÷ 50 = 0.02 s = 20 ms. Taking the frequency itself as the period gives 50 s, and an error in the decimal point gives 2 s.</p></div>
+ <div class="q"><p class="q-text">Why is electricity transmitted over long distances at high voltage?</p>
+  <button class="opt">High voltage increases the energy carried by each unit of electricity</button>
+  <button class="opt" data-correct>For a given power, a higher voltage needs a lower current, which reduces the heating loss in the conductors</button>
+  <button class="opt">DC cannot be carried at low voltage</button>
+  <p class="q-why">Power is voltage × current, and the loss in a conductor is I² × R. Raising the voltage lowers the current for the same power, and the loss falls with the square of the current. Transformers make this practical for AC.</p></div>
+ <div class="q"><p class="q-text">A customer asks whether a larger inverter will produce more units from the same modules. What is correct?</p>
+  <button class="opt">Yes, because the inverter multiplies the energy it receives</button>
   <button class="opt">Yes, but only at night</button>
-  <p class="q-why">An inverter is a converter, not a source. The energy comes from the panels.</p></div>
+  <button class="opt" data-correct>No, because the inverter only converts the energy the modules supply, with a small loss</button>
+  <p class="q-why">An inverter is a converter, not a source. The energy comes from the array, and a few percent of it is lost as heat in conversion.</p></div>
 </div>
 
-<div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Remember</h3><ul>
- <li>DC flows one way. AC swings back and forth, 50 times a second in India.</li>
- <li>Panels are DC. The building and grid are AC. The inverter sits between them.</li>
- <li>The inverter converts, matches the grid and protects. It does not add energy.</li>
- <li>No grid means no output from an ordinary on-grid inverter, but the DC side stays live.</li>
+<div class="recap"><h3>Summary</h3><ul>
+ <li>Direct current flows in one direction with fixed polarity, although its magnitude may vary; alternating current reverses direction periodically.</li>
+ <li>Frequency is the number of cycles per second in hertz, and the period is T = 1 ÷ f; the Indian grid runs at 50 Hz, a period of 20 ms.</li>
+ <li>AC voltages are quoted as RMS values; a 230 V supply has a peak of about 325 V.</li>
+ <li>AC is used for distribution because transformers allow transmission at high voltage and low current, which reduces I² × R losses.</li>
+ <li>The inverter converts DC to AC, follows the grid’s voltage and frequency, and disconnects when the grid fails (anti-islanding); it does not add energy, and the DC side stays live in daylight.</li>
 </ul></div>
 
-<details class="sources"><summary>Sources and further reading</summary><p>The lesson works offline. These optional links need an internet connection.</p><ul><li><a href="https://www.energy.gov/cmei/systems/solar-integration-inverters-and-grid-services-basics" target="_blank" rel="noopener noreferrer">US Department of Energy · Inverters and grid services</a></li></ul></details>
+<details class="sources"><summary>References and further reading</summary><p>The lesson works offline. These links require an internet connection.</p><ul><li><a href="https://www.energy.gov/cmei/systems/solar-integration-inverters-and-grid-services-basics" target="_blank" rel="noopener noreferrer">US Department of Energy · Inverters and grid services</a></li></ul></details>
