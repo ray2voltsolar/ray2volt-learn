@@ -52,7 +52,7 @@
   <label class="slider"><span class="slider-top"><span>Assumed yield per kWp per year</span><output></output></span><input type="range" data-in="yield" data-unit=" kWh" min="1100" max="1800" step="10" value="1460"><span class="slider-ends"><span>1,100</span><span>1,800</span></span></label>
  </div>
  <div class="fig-stage">
-  <div class="s4-bar2"><b>Yearly use: 3,50,000 kWh<small>target is <span data-out="pct">80</span>% of it</small></b><div class="s4-split"><i class="ld" data-bar="target"></i></div></div>
+  <div class="s4-bar2"><b>Yearly use: 3,50,000 kWh<small>target is <span data-out="pct">80</span>% of it</small></b><div class="s4-split"><i class="sur" data-bar="target"></i></div></div>
   <p class="calc" style="margin:16px 0" data-out="calc">2,80,000 ÷ 1,460 = 191.8 kWp</p>
   <div class="s4-array" data-array aria-hidden="true"></div>
   <p class="fine" style="font-size:13.5px;color:var(--muted);margin:8px 0 0">Each block is 10 kWp of panels.</p>
@@ -96,8 +96,8 @@
   <button class="opt" data-correct>24,000 kWh</button>
   <p class="q-why">200 × 4 × 30 = 24,000 kWh. 800 kWh is one day. 6,000 would be 200 × 30 with the yield left out.</p></div>
  <div class="q"><p class="q-text">You are given a yield of 4 kWh per kWp per day, stated as AC energy after losses. A colleague wants to deduct another 20% “for losses”. Should you?</p>
-  <button class="opt">Yes, losses should always be deducted</button>
   <button class="opt" data-correct>No, the losses are already inside the 4</button>
+  <button class="opt">Yes, losses should always be deducted</button>
   <button class="opt">Yes, but only for plants above 100 kWp</button>
   <p class="q-why">The figure is defined as after losses. Deducting them again counts them twice and understates the generation by a fifth.</p></div>
 </div>

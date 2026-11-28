@@ -6,7 +6,7 @@
 
 <section class="blk">
 <h2><span class="n">1</span>A year of one connection</h2>
-<p>This is twelve months of kWh for the factory behind HT bill C. Tap a month. Then switch to <b>Per day</b> and watch which differences survive.</p>
+<p>This is twelve months of kWh for one fictional HT factory. Tap a month. Then switch to <b>Per day</b> and watch which differences survive.</p>
 <figure class="fig" data-lab="s4-year">
  <header class="fig-head"><div><p class="eyebrow">Interactive chart</p><h3>Twelve bills, April to March</h3></div>
   <div class="fig-tools"><div class="seg" data-seg="view"><button type="button" data-v="total" aria-pressed="true">Total per bill</button><button type="button" data-v="day">Per day</button></div></div></header>
@@ -14,7 +14,7 @@
  <div class="legend"><span><i class="bg-s-load"></i><span data-when="view:total">kWh in each billing period</span><span data-when="view:day">kWh per calendar day</span></span><span data-out="avg"></span></div>
  <div class="s4-months" data-months aria-label="Pick a month"></div>
  <div class="s4-callout">
-  <div><i>Month</i><b data-out="month">February</b></div><div><i>Days billed</i><b data-out="days">28</b></div><div><i>kWh · per day</i><b><span data-out="kwh">26,600</span> · <span data-out="perday">950.0</span></b></div><span></span>
+  <div><i>Month</i><b data-out="month">February</b></div><div><i>Days billed</i><b data-out="days">28</b></div><div><i>kWh billed</i><b data-out="kwh">26,600</b></div><div><i>kWh per day</i><b data-out="perday">950</b></div>
   <p data-out="note"></p>
  </div>
  <details class="datatable" style="margin-top:14px"><summary>Show the numbers</summary><div class="tblwrap"><table class="tbl"><thead><tr><th scope="col">Period</th><th scope="col" class="r">Days</th><th scope="col" class="r">kWh</th><th scope="col" class="r">kWh per day</th></tr></thead><tbody>
@@ -86,8 +86,8 @@
  <div class="q"><p class="q-text">June shows 31,500 kWh over 30 days. July shows 27,900 kWh over 31 days. What is the daily use in each?</p>
   <button class="opt" data-correct>June 1,050 and July 900 kWh per day</button>
   <button class="opt">June 1,016 and July 930 kWh per day</button>
-  <button class="opt">Both about 990 kWh per day</button>
-  <p class="q-why">31,500 ÷ 30 = 1,050 and 27,900 ÷ 31 = 900. Each month is divided by its own days. Dividing June by 31 and July by 30 gives the second answer.</p></div>
+  <button class="opt">Both about 974 kWh per day</button>
+  <p class="q-why">31,500 ÷ 30 = 1,050 and 27,900 ÷ 31 = 900. Each month is divided by its own days. Dividing June by 31 and July by 30 gives the second answer. Pooling both months (59,400 ÷ 61) gives about 974 and hides the difference.</p></div>
  <div class="q"><p class="q-text">One month in a customer’s history is far lower than the rest. What do you do with it?</p>
   <button class="opt">Delete it so the average is not dragged down</button>
   <button class="opt">Replace it with the average of the other eleven</button>

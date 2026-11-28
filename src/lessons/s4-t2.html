@@ -61,7 +61,7 @@
  <header class="fig-head"><div><p class="eyebrow">Try it</p><h3>100 kW of useful power</h3></div></header>
  <div class="fig-controls"><label class="slider load"><span class="slider-top"><span>Power factor</span><output data-out="pf">0.80</output></span><input type="range" data-in="pf" min="0.70" max="1" step="0.01" value="0.80"><span class="slider-ends"><span>0.70</span><span>1.00</span></span></label></div>
  <div class="fig-stage"><div class="s4-hrows">
-  <div class="s4-hrow d"><span class="s4-hname">Useful power<small>kW</small></span><span class="s4-htrack"><i data-bar="kw"></i></span><span class="s4-hval">100 kW</span></div>
+  <div class="s4-hrow"><span class="s4-hname">Useful power<small>kW</small></span><span class="s4-htrack"><i data-bar="kw"></i></span><span class="s4-hval">100 kW</span></div>
   <div class="s4-hrow b"><span class="s4-hname">What the supply carries<small>kVA</small></span><span class="s4-htrack"><i data-bar="kva"></i></span><span class="s4-hval"><span data-out="kva">125</span> kVA</span></div>
  </div></div>
  <figcaption><b>The work done is the same. The pull on the supply is not.</b> At a power factor of <span data-out="pf">0.80</span>, 100 kW needs <span data-out="kva">125</span> kVA. That is <span data-out="extra">25</span> kVA more than the useful power. At 0.95 it is about 105.3 kVA.</figcaption>
@@ -99,9 +99,9 @@
   <button class="opt" data-correct>Nothing directly, because the panels are not producing at 8 pm</button>
   <p class="q-why">Demand is recorded at the moment of the peak. If that moment is after sunset, the plant’s output is zero and the grid carries the whole peak.</p></div>
  <div class="q"><p class="q-text">A load draws 100 kW at a power factor of 0.80. How many kVA does the supply carry?</p>
+  <button class="opt" data-correct>125 kVA</button>
   <button class="opt">80 kVA</button>
   <button class="opt">100 kVA</button>
-  <button class="opt" data-correct>125 kVA</button>
   <p class="q-why">kVA = kW ÷ power factor = 100 ÷ 0.80 = 125 kVA. Multiplying instead of dividing gives 80, which would mean the supply carries less than the useful power. That cannot happen.</p></div>
 </div>
 
