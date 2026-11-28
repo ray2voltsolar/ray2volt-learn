@@ -1,20 +1,26 @@
 <div data-lab="s3-strip" data-stage="5"></div>
 
-<p class="lede">The crew does not arrive at an empty plot. It arrives at a factory that is busy making things. Installation is half construction work and half coordination with a customer who needs the business to keep running.</p>
+<p class="lede">Installation assembles the accepted material into a plant, usually on a site where the customer’s business continues to operate. This lesson describes the phases of installation and their order, the matters that must be agreed with the site, the way in which a constraint holds particular tasks and those that depend on them, and the treatment of planned shutdowns and of changes requested while the work is in progress.</p>
 
-<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p>Installation runs on <b>two calendars at once</b>: ours and the customer’s. Agree access, deliveries and shutdowns early, or the site will decide the schedule for you.</p></div>
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>Learning objectives</b><ul>
+ <li>Describe the four phases of installation and explain their usual order.</li>
+ <li>Identify the matters to be coordinated with the customer’s site and who agrees each of them.</li>
+ <li>Explain how a constraint holds a specific task and the tasks that depend on it, and report a delay accordingly.</li>
+ <li>Explain why a production constraint may change the work plan but never the safety requirements of the work.</li>
+</ul></div></div>
 
-<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>After this lesson you can</b><p>Describe the four installation phases, list what has to be coordinated with the site, and explain why one blocker stops one task and not the whole job.</p></div></div>
+<div class="bigidea"><span class="bigidea-tag">Key concept</span><p>Installation is governed by two schedules at once: the <b>execution plan</b> for the technical work and the operating schedule of the customer’s site. Access, deliveries, storage and any planned shutdown are agreed in advance, and a constraint that arises holds only the task it applies to and the tasks that depend on that task.</p></div>
 
 <section class="blk">
-<h2><span class="n">1</span>Watch a plant go up</h2>
-<p>Press <b>Build it</b>, or drag the slider yourself. Notice the order: the work area first, then supports, then modules, then electrical equipment, and inspection last.</p>
+<h2><span class="n">1</span>Inputs and phases of installation</h2>
+<p>Installation is stage 5 of the project. Its inputs are accepted material, the approved design, and agreed access and work zones. It is carried out by the installation team together with the customer’s site contact, and its outputs are the completed installation work and a list of items still pending. The <b>execution plan</b> is the confirmed plan that sets the sequence, timing and site arrangements of the installation work; it, not a general rule, determines the order and overlap of activities on a particular project.</p>
+<p>Figure 1 shows a typical high-level sequence. The slider, or the play button, advances the work from an empty roof to an inspected installation.</p>
 
 <figure class="fig" data-lab="s3-install">
- <header class="fig-head"><div><p class="eyebrow">Animation</p><h3>Four phases of installation</h3></div>
-  <div class="fig-tools"><button type="button" class="tog" data-build aria-pressed="false"><svg class="ic"><use href="#i-play"/></svg>Build it</button></div></header>
+ <header class="fig-head"><div><p class="eyebrow">Animation</p><h3>Phases of installation</h3></div>
+  <div class="fig-tools"><button type="button" class="tog" data-build aria-pressed="false"><svg class="ic"><use href="#i-play"/></svg>Play</button></div></header>
  <div class="fig-stage"><div class="scroll-x">
- <svg class="s3-build" viewBox="0 0 760 300" role="img" aria-label="A factory roof on which a solar plant is built step by step: work zone and materials, mounting structure, modules, inverter and board, cables, labels and inspection ticks.">
+ <svg class="s3-build" viewBox="0 0 760 300" role="img" aria-label="A factory roof on which a solar plant is built step by step: work zone and materials, mounting structure, modules, inverter and board, cables, labels and inspection marks.">
   <rect class="sc-sky" width="760" height="300" rx="18"/>
   <g class="anim sc-sunspin"><use href="#eq-sun" x="14" y="6" width="80" height="80"/></g>
   <path class="sc-ground" d="M0 250h760v32a18 18 0 0 1-18 18H18a18 18 0 0 1-18-18z"/>
@@ -48,34 +54,37 @@
  </svg></div></div>
  <div class="s3-phase">
   <div><b>1 · Prepare</b>Access, work zones, materials</div>
-  <div><b>2 · Supports and modules</b>Mounting system, then the array</div>
+  <div><b>2 · Supports and modules</b>Mounting structure, then the array</div>
   <div><b>3 · Electrical</b>Inverter, protection, cables</div>
   <div><b>4 · Complete and inspect</b>Connections, labels, checks</div>
  </div>
  <div class="fig-controls">
   <label class="slider"><span class="slider-top"><span data-out="phase">Prepare the work area</span><output data-out="pct">0%</output></span><input type="range" min="0" max="100" step="1" value="0" data-in="p" aria-label="Installation progress"><span class="slider-ends"><span>Empty roof</span><span>Installed and inspected</span></span></label>
  </div>
- <figcaption><span data-out="note"></span><span class="fine">A typical high-level order. The site execution plan decides the real sequence and overlap. This is an explanation of the process, not a method for installing or wiring equipment.</span></figcaption>
+ <figcaption><span data-out="note"></span><span class="fine">A typical high-level order; the execution plan for the site determines the actual sequence and overlap. The figure explains the process and is not a method for installing or wiring equipment.</span></figcaption>
 </figure>
+
+<p>The order follows from physical dependencies. The work area, access routes and storage are prepared first, because no material can be handled safely until they exist. The mounting structure precedes the modules because the modules are fixed to it. The inverter, the protection equipment and the cables follow, and the final connection to the building’s electrical system comes late in the sequence because it may require a planned shutdown of the supply. The last phase completes the connections, labels the equipment and inspects the installation against the design. This inspection confirms that the work is finished as designed; it is distinct from the commissioning tests described in lesson 3.7, which establish whether the plant may operate. A completed and inspected installation is therefore still not an operating plant.</p>
 </section>
 
 <section class="blk">
-<h2><span class="n">2</span>Four things to agree with the site</h2>
-<p>Think of renovating a kitchen while the family still has to cook dinner every night. The building work is the easy part. The planning around daily life is what makes or breaks it.</p>
-<div class="tiles t2">
- <div class="tile sun"><span class="tile-ic"><svg class="ic"><use href="#i-key"/></svg></span><h4>Access and work zones</h4><p>Which areas the crew needs, who authorises entry, and any limits around staff, vehicles or production.</p></div>
- <div class="tile ac"><span class="tile-ic"><svg class="ic"><use href="#i-truck"/></svg></span><h4>Deliveries and storage</h4><p>Where material can arrive and be kept without blocking the routes the business uses.</p></div>
- <div class="tile load"><span class="tile-ic"><svg class="ic"><use href="#i-plug"/></svg></span><h4>Planned shutdowns</h4><p>Whether the supply must be interrupted, which operations that affects, and a window agreed by the technical team and the customer.</p></div>
- <div class="tile grid"><span class="tile-ic"><svg class="ic"><use href="#i-chat"/></svg></span><h4>Communication</h4><p>The site contacts, how updates are shared, and who can confirm a change to the work plan.</p></div>
-</div>
+<h2><span class="n">2</span>Coordination with the site</h2>
+<p>A C&amp;I site is usually a working business, and the customer in the case study wants production to continue during most of the work. Four matters must therefore be agreed with the site before the work they affect begins. The table states what is established for each and who agrees it.</p>
+<div class="tblwrap"><table class="tbl"><thead><tr><th scope="col">Matter</th><th scope="col">What must be established</th><th scope="col">Agreed by</th></tr></thead><tbody>
+ <tr><th scope="row">Access and work zones</th><td>Which areas the crew needs, who authorises entry, and any restrictions concerning staff, vehicles or production</td><td>Installation team and the customer’s site contact</td></tr>
+ <tr><th scope="row">Deliveries and storage</th><td>Where material can arrive and be kept without obstructing routes the business uses</td><td>Installation team and the site contact</td></tr>
+ <tr><th scope="row">Planned shutdowns</th><td>Whether an interruption of supply is required, which operations it affects, and the agreed window</td><td>Technical team and the customer</td></tr>
+ <tr><th scope="row">Communication</th><td>The site contacts, how updates are given, and who may confirm a change to the work plan</td><td>Project team and the customer</td></tr>
+</tbody></table></div>
+<p>A <b>planned shutdown</b> is an interruption of the site’s electricity supply, arranged in advance, during which work that cannot be done safely with the supply live is carried out. Because it stops the customer’s operations, its timing is a matter for agreement between the technical team and the customer, not for the installation crew alone.</p>
 </section>
 
 <section class="blk">
-<h2><span class="n">3</span>One blocker stops one task</h2>
-<p>When something goes wrong on site, people say “the project is stuck”. Usually only one part is. Switch the problems on and off and see exactly which tasks they hold.</p>
+<h2><span class="n">3</span>Constraints and dependencies</h2>
+<p>When a problem arises on site, it is often reported as “the project is stuck”, although usually only part of the work is affected. A <b>constraint</b> is a condition that prevents a particular task from proceeding, such as heavy rain for roof work or the absence of an agreed shutdown window for the final connection. Figure 2 lists six installation tasks and their dependencies. Each constraint can be switched on to show which tasks it holds.</p>
 <figure class="fig" data-lab="s3-hold">
- <header class="fig-head"><div><p class="eyebrow">Try it</p><h3>What is actually held?</h3><p class="sub">Tap a problem to switch it on.</p></div></header>
- <div class="s3-chips" role="group" aria-label="Site problems">
+ <header class="fig-head"><div><p class="eyebrow">Interactive model</p><h3>Effect of site constraints on installation tasks</h3><p class="sub">Select a constraint to apply it; select it again to remove it.</p></div></header>
+ <div class="s3-chips" role="group" aria-label="Site constraints">
   <button type="button" class="tog" data-b="rain" aria-pressed="false"><svg class="ic"><use href="#i-cloud"/></svg>Heavy rain</button>
   <button type="button" class="tog" data-b="roof" aria-pressed="false"><svg class="ic"><use href="#i-home"/></svg>Roof repair not finished</button>
   <button type="button" class="tog" data-b="access" aria-pressed="false"><svg class="ic"><use href="#i-key"/></svg>Access not authorised</button>
@@ -87,63 +96,69 @@
   <div><span>Tasks that can proceed</span><strong data-out="go">6</strong></div>
   <div><span>Tasks held or waiting</span><strong data-out="stop">0</strong></div>
  </div>
- <figcaption><span data-out="msg"></span><span class="fine">A simplified teaching sequence. Real dependencies come from the site execution plan.</span></figcaption>
+ <figcaption><span data-out="msg"></span><span class="fine">A simplified sequence for teaching. The actual dependencies come from the execution plan for the site.</span></figcaption>
 </figure>
-<p>Finishing one activity does not remove a constraint on another. Mounting can be complete while the electrical connection is still pending. When you report a delay, name the task, the cause and what will clear it.</p>
+<p>The model distinguishes two ways in which a task can be stopped. A task is <i>held</i> when a constraint applies to it directly, and it is <i>waiting</i> when an earlier task on which it depends has not been completed. Heavy rain, for example, holds the roof tasks, and the final connection then waits because the cables cannot be completed, while the inverter and protection equipment can still be mounted. Completion of one activity does not remove a constraint on another: the mounting can be finished while the electrical connection remains pending. A useful report of a delay therefore names the task affected, the cause, and what will clear it.</p>
 </section>
 
 <section class="blk">
-<h2><span class="n">4</span>The shutdown that production cannot afford</h2>
-<div class="eg"><div class="eg-tag">200 kWp teaching case</div><h4>Production must keep running</h4>
-<p>The final connection needs a short planned interruption of supply. The proposed window is Tuesday, mid-shift. The customer’s main process cannot stop then. What should happen?</p></div>
+<h2><span class="n">4</span>Planned shutdowns and production</h2>
+<div class="eg"><div class="eg-tag">Case study</div><h4>A shutdown window that conflicts with production</h4>
+<p>The final connection of the 200 kWp plant requires a short planned interruption of supply. The proposed window is Tuesday, mid-shift, and the customer’s main process cannot stop at that time. Figure 3 sets out three possible responses.</p></div>
 <figure class="fig" data-lab="s3-shutdown">
- <header class="fig-head"><div><p class="eyebrow">Your call</p><h3>Pick a way forward</h3></div></header>
+ <header class="fig-head"><div><p class="eyebrow">Decision exercise</p><h3>Responses to a conflicting shutdown window</h3></div></header>
  <div class="s3-slotrow">
-  <button type="button" class="s3-pick" aria-pressed="false"><b>Keep the proposed slot</b><small>Tuesday, mid-shift. The crew is already booked.</small></button>
-  <button type="button" class="s3-pick" aria-pressed="false"><b>Agree a new slot</b><small>Sit with the operations contact and the technical team.</small></button>
-  <button type="button" class="s3-pick" aria-pressed="false"><b>Skip the shutdown</b><small>Make the connection with the supply live.</small></button>
+  <button type="button" class="s3-pick" aria-pressed="false"><b>Keep the proposed window</b><small>Tuesday, mid-shift. The crew is already booked.</small></button>
+  <button type="button" class="s3-pick" aria-pressed="false"><b>Agree a new window</b><small>With the site’s operations contact and the technical team.</small></button>
+  <button type="button" class="s3-pick" aria-pressed="false"><b>Avoid the shutdown</b><small>Make the connection with the supply live.</small></button>
  </div>
- <div class="s3-verdict"><svg class="ic"><use href="#i-question"/></svg><p>Choose an option to see what happens.</p></div>
- <figcaption>The production constraint changes the work plan. It never changes the safety requirements of the work.</figcaption>
+ <div class="s3-verdict"><svg class="ic"><use href="#i-question"/></svg><p>Select an option to see the assessment.</p></div>
+ <figcaption>Three responses to a shutdown window that conflicts with the customer’s production, with an assessment of each.<span class="fine">The production constraint changes the work plan. It never changes the safety requirements of the work.</span></figcaption>
 </figure>
-<div class="note warn"><svg class="ic"><use href="#i-shield"/></svg><div><span class="note-tag">Safety comes first</span><p>Qualified teams follow the approved design and the site’s work controls. Pressure to finish, from us or from the customer, is never a reason to work on live equipment as a shortcut.</p></div></div>
+<p>The exercise shows the general rule for conflicts between the execution plan and the site’s operations. The plan is adjusted to find a window that is technically workable and acceptable to the business, and if none can be found the connection waits and the matter is escalated. What is never adjusted is the method of work: a production constraint does not justify connecting to live equipment as a shortcut.</p>
+<div class="note warn"><svg class="ic"><use href="#i-shield"/></svg><div><span class="note-tag">Safety</span><p>Qualified teams follow the approved design and the site’s work controls. Pressure to finish, whether from within the company or from the customer, is never a reason to work on live equipment as a shortcut.</p></div></div>
 </section>
 
 <section class="blk">
-<h2><span class="n">5</span>When the customer asks for “one small change”</h2>
-<p>“Can you put the inverter on the other wall?” sounds small. It can mean a longer cable route, different materials, more cost and a later finish. So a change request is reviewed and authorised before it becomes part of the plan.</p>
+<h2><span class="n">5</span>Changes requested during installation</h2>
+<p>Customers sometimes request changes once work has begun, and a request that sounds minor may not be. Moving the inverter to a different wall, for example, can lengthen the cable route, change the materials required, add cost and delay completion. A <b>change request</b> is therefore reviewed and authorised before it becomes part of the execution plan, in three steps.</p>
 <ol class="steps">
- <li><h4>Record the request</h4><p>What exactly is being asked, and by whom.</p></li>
- <li><h4>Review the knock-on effects</h4><p>Design, materials, cost and schedule.</p><span class="out">Technical and commercial review</span></li>
- <li><h4>Authorise, then update the plan</h4><p>Only now does the crew build it the new way.</p><span class="out">Confirmed execution plan</span></li>
+ <li><h4>The request is recorded</h4><p>What exactly is requested, and by whom.</p></li>
+ <li><h4>Its effects are reviewed</h4><p>The effect on the design, the materials, the cost and the schedule.</p><span class="out">Technical and commercial review</span></li>
+ <li><h4>The change is authorised and the plan updated</h4><p>Only then does the crew carry out the work in the new way.</p><span class="out">Confirmed execution plan</span></li>
 </ol>
-<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Size is not a calendar</span><p>A small site with awkward access can be harder than a large one with open space. Across 30, 200 and 750 kWp projects, coordination depends on site constraints. Take dates from the confirmed execution plan, never from the kWp.</p></div></div>
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common misconception</span><p>Plant capacity is not a reliable guide to the installation schedule. A small site with difficult access can be more demanding than a large one with open space, and across 30, 200 and 750 kWp projects the coordination required depends on the constraints of the site. Dates are taken from the confirmed execution plan, not inferred from the kWp.</p></div></div>
 </section>
 
 <div class="quiz" data-quiz>
- <div class="q"><p class="q-text">The mounting structure and modules are finished. The final connection needs a shutdown that has not been agreed. What is the correct status?</p>
+ <div class="q"><p class="q-text">The mounting structure and modules are complete. The final connection requires a shutdown that has not yet been agreed. Which status report is correct?</p>
   <button class="opt" data-correct>“Mounting and modules complete. Electrical connection pending an agreed shutdown window.”</button>
   <button class="opt">“Installation complete.”</button>
   <button class="opt">“Project delayed.”</button>
-  <p class="q-why">Name what is done and what is pending, with its cause. Completion of one activity does not remove a constraint on another.</p></div>
- <div class="q"><p class="q-text">The proposed shutdown window clashes with production. What is the next step?</p>
-  <button class="opt">Go ahead anyway. The crew is booked.</button>
-  <button class="opt" data-correct>Agree a technically workable alternative with the technical team and the site’s operations contact.</button>
-  <button class="opt">Make the connection live so production is not interrupted.</button>
-  <p class="q-why">The production constraint changes the plan. It does not justify live work as a shortcut.</p></div>
- <div class="q"><p class="q-text">Halfway through, the customer asks for the inverter to be moved to a different wall. What happens first?</p>
-  <button class="opt">The crew moves it. The customer is always right.</button>
-  <button class="opt">It is refused. The design is frozen.</button>
+  <p class="q-why">The report names what is complete and what is pending, with its cause. The second option overstates progress, since the connection is part of installation; the third gives no information about what is held or why.</p></div>
+ <div class="q"><p class="q-text">The proposed shutdown window conflicts with the customer’s production. What is the next step?</p>
+  <button class="opt">Proceed as planned, because the crew is booked.</button>
+  <button class="opt">Make the connection live so that production is not interrupted.</button>
+  <button class="opt" data-correct>Agree a technically workable alternative window with the technical team and the site’s operations contact.</button>
+  <p class="q-why">The production constraint changes the plan. Proceeding without agreement disrupts the customer, and live work is never justified as a shortcut.</p></div>
+ <div class="q"><p class="q-text">Part-way through the work, the customer asks for the inverter to be moved to a different wall. What happens first?</p>
+  <button class="opt">The crew moves it, since the customer has asked.</button>
   <button class="opt" data-correct>The request is reviewed for its effect on design, materials, cost and schedule, and authorised before the plan changes.</button>
-  <p class="q-why">A new location can change cable routes, materials, cost and timing. Review and authorisation come before the change reaches the crew.</p></div>
+  <button class="opt">The request is refused, because the design is fixed.</button>
+  <p class="q-why">A new location can change cable routes, materials, cost and timing. Review and authorisation come before the change reaches the crew. Changes are possible, so automatic refusal is also wrong.</p></div>
+ <div class="q"><p class="q-text">In Figure 2, heavy rain stops all roof work. Which task can still proceed, provided the other constraints are absent?</p>
+  <button class="opt">Fixing the modules</button>
+  <button class="opt">Making the final connection</button>
+  <button class="opt" data-correct>Mounting the inverter and protection equipment</button>
+  <p class="q-why">Rain holds the roof tasks, including the modules and the cable runs. The final connection waits because it depends on the cables. Mounting the inverter and protection depends only on the prepared work area and on the inverter having been delivered, so it can proceed.</p></div>
 </div>
 
-<div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Remember</h3><ul>
- <li>Four phases: prepare, supports and modules, electrical equipment, complete and inspect.</li>
- <li>Agree access, storage, shutdowns and communication with the site early.</li>
- <li>A blocker holds its own task and whatever depends on it. Report it that precisely.</li>
- <li>A production constraint never justifies live work.</li>
- <li>Scope changes are reviewed and authorised first. Dates come from the confirmed plan.</li>
+<div class="recap"><h3>Summary</h3><ul>
+ <li>Installation proceeds in four phases: preparation of the work area, supports and modules, electrical equipment, and completion and inspection, in an order set by the execution plan.</li>
+ <li>The installation inspection confirms that the work is finished as designed; it does not establish that the plant may operate.</li>
+ <li>Access and work zones, deliveries and storage, planned shutdowns and communication are agreed with the site before the work they affect.</li>
+ <li>A constraint holds its own task and the tasks that depend on it, and a delay should be reported by task, cause and what will clear it.</li>
+ <li>A production constraint changes the work plan but never justifies live work, and change requests are reviewed and authorised before the plan changes.</li>
 </ul></div>
 
-<details class="sources"><summary>Sources and further reading</summary><p>The lesson works offline. These optional links need an internet connection.</p><ul><li><a href="https://www.energy.gov/cmei/femp/life-cycle-photovoltaic-systems-install-and-commission-photovoltaic-system" target="_blank" rel="noopener noreferrer">US Department of Energy · Installation and commissioning</a></li></ul></details>
+<details class="sources"><summary>References and further reading</summary><p>The lesson works offline. These links require an internet connection.</p><ul><li><a href="https://www.energy.gov/cmei/femp/life-cycle-photovoltaic-systems-install-and-commission-photovoltaic-system" target="_blank" rel="noopener noreferrer">US Department of Energy · Installation and commissioning</a></li></ul></details>

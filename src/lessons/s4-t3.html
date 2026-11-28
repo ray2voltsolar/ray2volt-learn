@@ -1,84 +1,88 @@
-<p class="lede">The figure at the bottom of a bill is built in layers. Rebuild it by hand once and you will always know which layers solar can touch and which it cannot.</p>
+<p class="lede">The amount payable on a bill is the sum of several components of different kinds: charges calculated on energy, charges calculated on the capacity of the connection, levies and adjustments, and movements on the customer’s account. This lesson reconstructs the amount payable of LT bill A from its lines, classifies each line by the quantity on which it is charged, and explains why only the charges proportional to energy respond directly to solar generation. It also introduces time-of-day pricing.</p>
 
-<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p>A bill is <b>this month’s charges plus account history</b>. Solar only works on the part that follows the units bought.</p></div>
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>Learning objectives</b><ul>
+ <li>Reconstruct the current-period charges and the amount payable of a bill from its lines.</li>
+ <li>Distinguish charges proportional to energy from charges independent of energy, and account movements from charges.</li>
+ <li>Explain why the average cost per unit is not the value of a unit of energy avoided by solar.</li>
+ <li>Calculate an energy charge under time-of-day pricing from the energy in each band.</li>
+</ul></div></div>
 
-<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>After this lesson you can</b><p>Rebuild an amount payable from its lines, say what each line is charged on, and explain why “total ÷ units” is not what a solar unit saves.</p></div></div>
+<div class="bigidea"><span class="bigidea-tag">Key concept</span><p>Each charge on a bill is a rate multiplied by a quantity. A charge whose quantity is the energy drawn from the grid is <b>proportional to energy</b> and changes when that energy changes; a charge whose quantity is the sanctioned load or a demand is <b>independent of energy</b>. Arrears and credits are <b>account movements</b>, not charges for the period. Only the first group responds directly to the energy a solar plant supplies on site.</p></div>
 
 <section class="blk">
-<h2><span class="n">1</span>Build the bill, one line at a time</h2>
-<p>This is the workshop bill from lesson 4.1. Press <b>Start again</b>, then add the lines one by one and watch the total grow. Then switch on <b>What can solar touch?</b></p>
+<h2><span class="n">1</span>The structure of the amount payable</h2>
+<p>A bill is built in two stages. The <b>current-period charges</b> are calculated from the quantities measured in the billing period and from the tariff. The <b>amount payable</b> is then obtained by adding the account movements: balances brought forward from earlier bills and any late-payment charges are added, and credits already recorded are subtracted.</p>
+<div class="formula"><div class="formula-main"><span class="f">Amount payable</span> = <span class="f sun">current-period charges</span> + <span class="f">arrears</span> − <span class="f">credits</span></div><small>Current-period charges = energy charge + fixed or demand charge + time-of-day adjustment + duties and adjustments, as applicable to the tariff.</small></div>
+<p>An <b>account movement</b> is an amount that arises from the history of the account rather than from the electricity supplied in the period. <b>Arrears</b> are unpaid amounts carried forward from earlier bills; a <b>credit</b> is an amount held in the customer’s favour. Neither represents energy consumed in the billing period, and neither is affected by the consumption of that period.</p>
+<p>Figure 1 rebuilds the amount payable of LT bill A line by line. <b>Start again</b> clears the ledger and <b>Add next line</b> adds one line at a time; the toggle marks the lines that respond to solar generation.</p>
 <figure class="fig" data-lab="s4-build">
- <header class="fig-head"><div><p class="eyebrow">Interactive</p><h3>LT bill A, rebuilt</h3></div>
-  <div class="fig-tools"><button class="btn sm" type="button" data-act="reset">Start again</button><button class="btn sm primary" type="button" data-act="next">Add next line</button><button class="tog" type="button" data-tog="touch" aria-pressed="false"><svg class="ic"><use href="#i-sun"/></svg>What can solar touch?</button></div></header>
+ <header class="fig-head"><div><p class="eyebrow">Interactive model</p><h3>Reconstruction of LT bill A</h3></div>
+  <div class="fig-tools"><button class="btn sm" type="button" data-act="reset">Start again</button><button class="btn sm primary" type="button" data-act="next">Add next line</button><button class="tog" type="button" data-tog="touch" aria-pressed="false"><svg class="ic"><use href="#i-sun"/></svg>Show response to solar</button></div></header>
  <div class="fig-stage">
   <div class="s4-ledger">
-   <div class="s4-led" data-amt="24000" data-kind="energy" data-touchable="yes"><span><b>Energy charge <em>moves with units</em></b><small>3,000 kWh × ₹8</small></span><strong>₹24,000</strong></div>
-   <div class="s4-led" data-amt="1000" data-kind="fixed" data-touchable="no"><span><b>Fixed charge <em>stays</em></b><small>25 kW × ₹40, charged on the connection</small></span><strong>₹1,000</strong></div>
-   <div class="s4-led" data-amt="180" data-kind="levy" data-touchable="yes"><span><b>Duty <em>per unit on this bill</em></b><small>3,000 kWh × ₹0.06</small></span><strong>₹180</strong></div>
-   <div class="s4-led" data-amt="150" data-kind="levy" data-touchable="yes"><span><b>Period adjustment <em>per unit on this bill</em></b><small>3,000 kWh × ₹0.05</small></span><strong>₹150</strong></div>
-   <div class="s4-led" data-amt="1200" data-kind="history" data-touchable="no"><span><b>Previous balance <em>account history</em></b><small>Unpaid from an earlier bill</small></span><strong>+ ₹1,200</strong></div>
-   <div class="s4-led" data-amt="-200" data-kind="history" data-touchable="no"><span><b>Credit already recorded <em>account history</em></b><small>An account credit, not solar export</small></span><strong>− ₹200</strong></div>
+   <div class="s4-led" data-amt="24000" data-kind="energy" data-touchable="yes"><span><b>Energy charge <em>varies with energy</em></b><small>3,000 kWh × ₹8</small></span><strong>₹24,000</strong></div>
+   <div class="s4-led" data-amt="1000" data-kind="fixed" data-touchable="no"><span><b>Fixed charge <em>independent of energy</em></b><small>25 kW × ₹40, charged on the sanctioned load</small></span><strong>₹1,000</strong></div>
+   <div class="s4-led" data-amt="180" data-kind="levy" data-touchable="yes"><span><b>Duty <em>per kWh on this bill</em></b><small>3,000 kWh × ₹0.06</small></span><strong>₹180</strong></div>
+   <div class="s4-led" data-amt="150" data-kind="levy" data-touchable="yes"><span><b>Period adjustment <em>per kWh on this bill</em></b><small>3,000 kWh × ₹0.05</small></span><strong>₹150</strong></div>
+   <div class="s4-led" data-amt="1200" data-kind="history" data-touchable="no"><span><b>Previous balance <em>account movement</em></b><small>Unpaid from an earlier bill</small></span><strong>+ ₹1,200</strong></div>
+   <div class="s4-led" data-amt="-200" data-kind="history" data-touchable="no"><span><b>Credit already recorded <em>account movement</em></b><small>An account credit, not solar export</small></span><strong>− ₹200</strong></div>
   </div>
   <div class="s4-prop" aria-hidden="true"></div>
-  <div class="s4-keys"><span><i class="imp"></i>Energy</span><span><i class="ld"></i>Fixed</span><span><i class="sur"></i>Duty and adjustment</span><span><i class="oth"></i>Account history</span></div>
-  <div class="s4-total"><span data-out="stage">This is the amount payable</span><strong data-out="total">₹26,330</strong></div>
+  <div class="s4-keys"><span><i class="imp"></i>Energy</span><span><i class="ld"></i>Fixed</span><span><i class="sur"></i>Duty and adjustment</span><span><i class="oth"></i>Account movements</span></div>
+  <div class="s4-total"><span data-out="stage">Amount payable</span><strong data-out="total">₹26,330</strong></div>
  </div>
- <figcaption><b>Two stops on the way down.</b> After the first four lines you have the current-period charges: ₹25,330. That is what April cost. The last two lines are account history, and they take it to ₹26,330 payable.<span class="fine">Teaching bill with invented rates. On a real bill, check what each duty or adjustment is actually charged on before assuming it follows the units.</span></figcaption>
+ <figcaption>The amount payable of LT bill A built up from its six lines, with a bar showing the share of each kind of line. The running total passes through the current-period charges, ₹25,330, before the account movements take it to ₹26,330.<span class="fine">Teaching bill with invented rates. On a real bill, the basis of each duty or adjustment must be checked before it is assumed to vary with energy.</span></figcaption>
 </figure>
-<div class="note tip"><svg class="ic"><use href="#i-check"/></svg><div><span class="note-tag">Field tip</span><p>Use the bill’s own plus and minus signs. If a payment is already included in a closing balance, do not subtract it a second time.</p></div></div>
+<div class="eg"><div class="eg-tag">Worked example</div><h4>Reconciliation of LT bill A</h4><p class="calc">Current-period charges = 24,000 + 1,000 + 180 + 150 = <b>₹25,330</b><br>Amount payable = 25,330 + 1,200 − 200 = <b>₹26,330</b></p><p>The net account movement is 1,200 − 200 = ₹1,000. It belongs to earlier periods and would appear on the bill whatever the consumption in April.</p></div>
+<div class="note tip"><svg class="ic"><use href="#i-check"/></svg><div><span class="note-tag">Practical note</span><p>The signs printed on the bill are used as they stand. If a payment has already been included in a closing balance, it is not subtracted a second time.</p></div></div>
 </section>
 
 <section class="blk">
-<h2><span class="n">2</span>Think of a phone plan</h2>
-<p>A postpaid phone bill has the same four layers. Customers understand this comparison at once.</p>
-<div class="tiles t4">
- <div class="tile grid"><span class="tile-ic"><svg class="ic"><use href="#i-bolt"/></svg></span><h4>Usage</h4><p>Pay for what you used.</p><span class="unit">Energy charge</span></div>
- <div class="tile load"><span class="tile-ic"><svg class="ic"><use href="#i-key"/></svg></span><h4>Rental</h4><p>Pay to have the connection at all.</p><span class="unit">Fixed or demand charge</span></div>
- <div class="tile sun"><span class="tile-ic"><svg class="ic"><use href="#i-stamp"/></svg></span><h4>Taxes and fees</h4><p>Add-ons with their own rules.</p><span class="unit">Duty · surcharge · adjustment</span></div>
- <div class="tile"><span class="tile-ic"><svg class="ic"><use href="#i-calendar"/></svg></span><h4>Last month’s dues</h4><p>Nothing to do with this month’s use.</p><span class="unit">Arrears · credits · late fee</span></div>
-</div>
-</section>
-
-<section class="blk">
-<h2><span class="n">3</span>Read every line by what it is charged on</h2>
-<p>Each line is a rate multiplied by a quantity. The skill is asking: <b>which quantity?</b></p>
-<div class="tblwrap"><table class="tbl"><thead><tr><th scope="col">Line</th><th scope="col">Why it is there</th><th scope="col">Ask this</th></tr></thead><tbody>
- <tr><th scope="row">Energy charge</th><td>Payment for the energy billed.</td><td>Is it charged on kWh or kVAh? One flat rate, slabs, or time bands?</td></tr>
- <tr><th scope="row">Fixed or demand charge</th><td>Payment for supply capacity.</td><td>Which quantity: sanctioned load, contract demand or billing demand? In kW or kVA?</td></tr>
- <tr><th scope="row">Time of day (ToD)</th><td>Energy can cost more or less at different hours.</td><td>Are band rates shown in full, or is it a separate adjustment line? Never apply both.</td></tr>
- <tr><th scope="row">Duty, levy, surcharge, adjustment</th><td>A defined add-on.</td><td>What is it charged on, and for which period? Names and workings vary.</td></tr>
- <tr><th scope="row">Arrears, credit, late charge</th><td>Account history and payment timing.</td><td>Which month does it belong to? It is not this month’s electricity.</td></tr>
+<h2><span class="n">2</span>Charges proportional to energy and charges independent of it</h2>
+<p>Every charge line has the form <i>charge = rate × quantity</i>, and the lines differ in the quantity used. A charge is <b>proportional to energy</b> when its quantity is the billed energy, so that a reduction in energy produces a proportional reduction in the charge. On LT bill A the energy charge, the duty and the period adjustment are of this kind. A charge is <b>independent of energy</b> when its quantity is a property of the connection or of demand, such as the sanctioned load, the contract demand or the billing demand. The fixed charge of LT bill A, 25 kW × ₹40, is the same whatever energy is consumed.</p>
+<p>A solar plant connected behind the meter supplies part of the site’s load directly, and the energy drawn through the meter falls by the amount of generation used on site. Charges proportional to energy therefore fall with it. Charges independent of energy change only if their own quantity changes. A fixed charge on sanctioned load does not change; a demand charge changes only if the billing demand changes, which depends on the time of the maximum demand and on the agreement (lesson 4.2). Account movements are unaffected, because they are not calculated from the period’s quantities at all.</p>
+<div class="tblwrap"><table class="tbl"><thead><tr><th scope="col">Line</th><th scope="col">Purpose</th><th scope="col">Quantity to identify</th></tr></thead><tbody>
+ <tr><th scope="row">Energy charge</th><td>Payment for the energy billed.</td><td>kWh or kVAh; a single rate, slabs or time-of-day bands.</td></tr>
+ <tr><th scope="row">Fixed or demand charge</th><td>Payment for the capacity of the supply.</td><td>Sanctioned load, contract demand or billing demand, in kW or kVA.</td></tr>
+ <tr><th scope="row">Time of day (ToD)</th><td>Different pricing of energy at different hours.</td><td>Whether full band rates are shown, or a base rate with a separate adjustment line. The two are never applied together.</td></tr>
+ <tr><th scope="row">Duty, levy, surcharge, adjustment</th><td>A defined addition to the charges.</td><td>The quantity and period on which it is calculated. Names and methods vary between bills.</td></tr>
+ <tr><th scope="row">Arrears, credit, late charge</th><td>Account history and timing of payment.</td><td>The period to which the amount belongs. It is not the current period’s electricity.</td></tr>
 </tbody></table></div>
+<p>As an analogy, a post-paid telephone bill has a similar structure: a usage charge, a monthly rental for the connection, taxes and fees, and any dues carried over from the previous month. The analogy illustrates the separation between usage, connection and account history. It does not extend to demand charges, which have no counterpart in a usage-and-rental plan, or to the dependence of electricity charges on the time of use.</p>
 </section>
 
 <section class="blk">
-<h2><span class="n">4</span>The “rupees per unit” trap</h2>
-<p>Customers often say, “I pay about nine rupees a unit.” They got it by dividing the bill by the units. Look at what that division gives for bill A.</p>
-<div class="tiles t3">
- <div class="tile bad"><span class="tile-big">₹8.78</span><h4>Payable ÷ units</h4><p>₹26,330 ÷ 3,000. Includes the fixed charge <b>and</b> an old balance.</p><span class="unit">A rough ratio only</span></div>
- <div class="tile sun"><span class="tile-big">₹8.44</span><h4>Current charges ÷ units</h4><p>₹25,330 ÷ 3,000. Better, but the fixed charge is still inside.</p><span class="unit">Still not the saving</span></div>
- <div class="tile ok"><span class="tile-big">₹8.00</span><h4>The energy rate</h4><p>What one more unit, or one less, actually costs on the energy line.</p><span class="unit">Printed on the bill</span></div>
-</div>
-<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common mix-up</span><p>Multiplying solar units by ₹8.78 overstates the saving. A unit that solar replaces does not remove the fixed charge or last month’s dues. Use the lines that genuinely follow the units, and state your assumption.</p></div></div>
+<h2><span class="n">3</span>Average cost per unit and the energy rate</h2>
+<p>Customers often describe their electricity cost as a single figure per unit, obtained by dividing a bill total by the energy. Such a figure is an <b>average cost per unit</b>. It depends on which total is divided, and it includes charges that do not vary with energy. The quantity relevant to solar is different: it is the change in the bill caused by one kWh less drawn from the grid, which is the sum of the rates of the charges proportional to energy.</p>
+<div class="tblwrap"><table class="tbl"><thead><tr><th scope="col">Figure for LT bill A</th><th scope="col">Calculation</th><th scope="col" class="r">Result</th><th scope="col">What it contains</th></tr></thead><tbody>
+ <tr><th scope="row">Amount payable ÷ energy</th><td>₹26,330 ÷ 3,000 kWh</td><td class="r">₹8.78 per kWh</td><td>The fixed charge and a net ₹1,000 of account movements.</td></tr>
+ <tr><th scope="row">Current-period charges ÷ energy</th><td>₹25,330 ÷ 3,000 kWh</td><td class="r">₹8.44 per kWh</td><td>The fixed charge, which does not vary with energy.</td></tr>
+ <tr><th scope="row">Energy rate</th><td>Printed on the energy line</td><td class="r">₹8.00 per kWh</td><td>The energy charge only.</td></tr>
+ <tr><th scope="row">All per-kWh rates</th><td>₹8 + ₹0.06 + ₹0.05</td><td class="r">₹8.11 per kWh</td><td>Every line proportional to energy on this teaching bill.</td></tr>
+</tbody></table></div>
+<p>On LT bill A, one kWh less drawn from the grid reduces the bill by ₹8.11, provided the duty and the adjustment are indeed charged on imported kWh. The figure of ₹8.78 overstates this value because it spreads the fixed charge and the account movements over the units, although neither would change if the units fell.</p>
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common misconception</span><p>Multiplying the energy supplied by solar by the average cost per unit, ₹8.78 in this example, overstates the effect on the bill. A unit replaced by solar does not remove any part of the fixed charge or of an earlier balance. The estimate uses the rates of the lines that genuinely vary with energy, and the assumption about each line is stated.</p></div></div>
 </section>
 
 <section class="blk">
-<h2><span class="n">5</span>Time of day: when matters, not just how much</h2>
-<p>Some tariffs price energy differently at different hours. Picture 1,000 kWh in a month, split between a ₹10 band and a ₹7 band. Move the split and watch the charge change while the total units stay the same.</p>
+<h2><span class="n">4</span>Time-of-day pricing</h2>
+<p>Under <b>time-of-day</b> (ToD) pricing the day is divided into <b>bands</b>, fixed periods of the day to which different energy rates apply. The energy charge is then the sum, over the bands, of the energy consumed in each band multiplied by the rate of that band.</p>
+<div class="formula"><div class="formula-main"><span class="f">Energy charge</span> = <span class="f">Σ ( E<sub>band</sub> × rate<sub>band</sub> )</span></div><small>E<sub>band</sub> is the energy recorded in each band. The total energy alone is not sufficient to calculate the charge.</small></div>
+<p>Figure 2 applies this to a simplified case of 1,000 kWh per month divided between a ₹10 band and a ₹7 band. The slider changes the division while the total energy stays the same.</p>
 <figure class="fig" data-lab="s4-tod">
- <header class="fig-head"><div><p class="eyebrow">Try it</p><h3>Same 1,000 kWh, different bill</h3></div></header>
- <div class="fig-controls"><label class="slider load"><span class="slider-top"><span>Units used in the ₹10 band</span><output data-out="hi">400</output></span><input type="range" data-in="hi" min="0" max="1000" step="50" value="400"><span class="slider-ends"><span>0 kWh</span><span>1,000 kWh</span></span></label></div>
+ <header class="fig-head"><div><p class="eyebrow">Interactive model</p><h3>Energy charge for 1,000 kWh under two time-of-day bands</h3></div></header>
+ <div class="fig-controls"><label class="slider load"><span class="slider-top"><span>Energy in the ₹10 band</span><output data-out="hi">400</output></span><input type="range" data-in="hi" min="0" max="1000" step="50" value="400"><span class="slider-ends"><span>0 kWh</span><span>1,000 kWh</span></span></label></div>
  <div class="fig-stage"><div class="s4-split grow" style="height:44px"><i class="ld" data-bar="hi"></i><i class="imp" data-bar="lo"></i></div>
   <div class="s4-keys"><span><i class="ld"></i>₹10 band: <b data-out="hi">400</b> kWh = <b data-out="hic">₹4,000</b></span><span><i class="imp"></i>₹7 band: <b data-out="lo">600</b> kWh = <b data-out="loc">₹4,200</b></span></div></div>
  <div class="fig-read">
-  <div><span>Total units</span><strong>1,000<small>kWh</small></strong><em>Never changes</em></div>
-  <div><span>Energy charge</span><strong data-out="cost">₹8,200</strong><em>Depends on the split</em></div>
-  <div><span>Average per unit</span><strong data-out="avg">₹8.20</strong><em>Not a rate on any tariff</em></div>
+  <div><span>Total energy</span><strong>1,000<small>kWh</small></strong><em>Constant</em></div>
+  <div><span>Energy charge</span><strong data-out="cost">₹8,200</strong><em>Depends on the division</em></div>
+  <div><span>Average per unit</span><strong data-out="avg">₹8.20</strong><em>Not a tariff rate</em></div>
  </div>
- <figcaption><b>You cannot rebuild this charge from “1,000 kWh” alone.</b> You need the split between bands. With 400 and 600 it is 400 × ₹10 + 600 × ₹7 = ₹8,200.<span class="fine">These bands and prices are invented. They are not an AP time-of-day schedule.</span></figcaption>
+ <figcaption>The energy charge for a constant 1,000 kWh as the division between two bands changes.<span class="fine">The bands and rates are invented and do not describe any actual time-of-day schedule.</span></figcaption>
 </figure>
-<p>Bills show time-of-day pricing in one of two ways: the full rate for each band, or one base rate for all units plus a separate ToD adjustment line. Work out which method the bill uses. Lesson 4.5 does one in full.</p>
-<p>This is also why a night-shift business and a day-shift business with the same monthly units can get different energy charges. Which one pays more depends on the actual schedule.</p>
+<div class="eg"><div class="eg-tag">Worked example</div><h4>Energy charge with two bands</h4><p>400 kWh is consumed in the ₹10 band and 600 kWh in the ₹7 band.</p><p class="calc">Energy charge = 400 × ₹10 + 600 × ₹7 = 4,000 + 4,200 = <b>₹8,200</b><br>Average per unit = ₹8,200 ÷ 1,000 kWh = ₹8.20</p><p>The average of ₹8.20 belongs to this division only. With all 1,000 kWh in the ₹7 band the charge would be ₹7,000; with all of it in the ₹10 band, ₹10,000.</p></div>
+<p>The figure shows that the charge cannot be reproduced from the total energy without the division between bands. Bills present ToD pricing in one of two equivalent ways: each band at its full rate, or all energy at a base rate followed by a separate ToD adjustment line. The method in use must be identified, and lesson 4.5 works one bill both ways. It follows that two businesses with the same monthly energy but different working hours can have different energy charges; which of them pays more depends on the actual bands and rates.</p>
 </section>
 
 <div class="quiz" data-quiz>
@@ -86,26 +90,27 @@
   <button class="opt">₹45,000</button>
   <button class="opt">₹52,200</button>
   <button class="opt" data-correct>₹51,000</button>
-  <p class="q-why">Add the old balance and subtract the credit: 48,600 + 3,000 − 600 = ₹51,000. Adding the credit gives ₹52,200. Subtracting the balance gives ₹45,000.</p></div>
- <div class="q"><p class="q-text">On LT bill A, which line would stay exactly the same if the workshop used 10% fewer units?</p>
+  <p class="q-why">The balance is added and the credit subtracted: 48,600 + 3,000 − 600 = ₹51,000. Adding the credit gives ₹52,200. Subtracting the balance and the credit gives ₹45,000.</p></div>
+ <div class="q"><p class="q-text">On LT bill A, which line would remain exactly the same if the workshop consumed 10% less energy?</p>
   <button class="opt">Energy charge</button>
   <button class="opt" data-correct>Fixed charge</button>
   <button class="opt">Duty charged per kWh</button>
-  <p class="q-why">The fixed charge is 25 kW × ₹40. It is charged on the sanctioned load, so the units do not enter it. The energy charge and the per-kWh duty both shrink with the units.</p></div>
- <div class="q"><p class="q-text">A customer says: “My bill was ₹26,330 for 3,000 units, so every solar unit saves me ₹8.78.” What is wrong with this?</p>
-  <button class="opt" data-correct>₹8.78 includes the fixed charge and an old balance, which a solar unit does not remove</button>
-  <button class="opt">Nothing. Total ÷ units is the tariff</button>
-  <button class="opt">The real figure is higher, because solar also clears arrears</button>
-  <p class="q-why">₹26,330 ÷ 3,000 = ₹8.78 is a blended ratio. It contains the ₹1,000 fixed charge and a net ₹1,000 of account history. The energy rate on this bill is ₹8 per kWh.</p></div>
+  <p class="q-why">The fixed charge is 25 kW × ₹40, calculated on the sanctioned load, so energy does not enter it. The energy charge and the per-kWh duty are proportional to energy and would both fall by 10%.</p></div>
+ <div class="q"><p class="q-text">A customer reasons: “My bill was ₹26,330 for 3,000 units, so every solar unit saves me ₹8.78.” What is wrong with this reasoning?</p>
+  <button class="opt" data-correct>₹8.78 includes the fixed charge and an earlier balance, which a solar unit does not remove</button>
+  <button class="opt">Nothing; the amount payable divided by units is the tariff rate</button>
+  <button class="opt">The value is higher, because solar also clears arrears</button>
+  <p class="q-why">₹26,330 ÷ 3,000 = ₹8.78 is an average that contains the ₹1,000 fixed charge and a net ₹1,000 of account movements. On this teaching bill the lines proportional to energy total ₹8.11 per kWh, of which the energy rate is ₹8.</p></div>
 </div>
 
-<div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Remember</h3><ul>
- <li>Rebuild the current-period charges first. Add account history afterwards.</li>
- <li>For every line ask: charged on which quantity, for which period?</li>
- <li>Total ÷ units is a rough ratio. It is not the saving per solar unit.</li>
- <li>With time-of-day pricing, the split between bands matters as much as the total.</li>
+<div class="recap"><h3>Summary</h3><ul>
+ <li>The amount payable equals the current-period charges plus arrears minus credits; for LT bill A, 25,330 + 1,200 − 200 = ₹26,330.</li>
+ <li>Each charge is a rate multiplied by a quantity, and the quantity determines whether the charge is proportional to energy or independent of it.</li>
+ <li>Only charges proportional to energy respond directly to energy supplied on site by solar; fixed charges, demand charges and account movements do not change with it.</li>
+ <li>An average cost per unit includes charges that do not vary with energy and therefore overstates the value of a unit avoided; on LT bill A that value is ₹8.11 per kWh, not ₹8.78.</li>
+ <li>Under time-of-day pricing the energy charge is the sum of band energies multiplied by band rates, so it cannot be calculated from total energy alone.</li>
 </ul></div>
 
-<details class="sources"><summary>Sources and further reading</summary><p>The lesson works offline. These optional links need an internet connection. The bill in this lesson is fictional and does not reproduce any tariff.</p><ul>
+<details class="sources"><summary>References and further reading</summary><p>The lesson works offline. These links require an internet connection. The bill in this lesson is fictional and does not reproduce any tariff.</p><ul>
 <li><a href="https://aperc.gov.in/upload/RSTO_FY2026-27.pdf" target="_blank" rel="noopener noreferrer">APERC · corrected retail supply tariff order FY 2026–27, dated 21 April 2026</a></li>
 <li><a href="https://www.apeasternpower.com/MqKfcSkRsjsSlg0NlDDHYCT7dKQ%3D?fileName=TSFY2026-27.pdf&amp;filePath=%2Fupload%2FExternal_Files%2F%2FRegulatory%2FTARIFFORDERS%2F" target="_blank" rel="noopener noreferrer">APEPDCL · FY 2026–27 tariff schedule (printed pages 172–173: category, voltage, billing units and time-of-day distinctions)</a></li></ul></details>

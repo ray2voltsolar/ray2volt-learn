@@ -1,23 +1,34 @@
-<p class="lede">One bill is a single photo of a business. Seasons, shutdowns and busy months only show up when you line up a full year. This lesson shows how to build that year and how to read it.</p>
+<p class="lede">A single bill describes one billing period, and a plant sized from it inherits whatever was unusual about that period. A history of twelve consecutive bills shows the seasonal pattern, the effect of shutdowns and the trend of the business, and it is the normal basis for the energy figure used in preliminary sizing. This lesson describes how such a history is assembled, how periods of different length are put on a common basis, and how unusual months are interpreted.</p>
 
-<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p>One bill is a photo. <b>Twelve bills are the film.</b> Size a plant from the film.</p></div>
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>Learning objectives</b><ul>
+ <li>Explain why a single month is an unreliable basis for sizing.</li>
+ <li>Normalise billing periods of different length by calculating energy per calendar day.</li>
+ <li>Calculate the weighted daily average and the mean monthly energy of a year, and state the use of each.</li>
+ <li>Distinguish confirmed explanations of unusual months from hypotheses, and prepare a history for use in sizing.</li>
+</ul></div></div>
 
-<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>After this lesson you can</b><p>Compare months of different lengths fairly, spot unusual months, and separate reasons you have confirmed from reasons you are guessing.</p></div></div>
+<div class="bigidea"><span class="bigidea-tag">Key concept</span><p>Monthly energy totals combine two effects: the intensity of use and the length of the billing period. Dividing each total by its days billed gives the <b>energy per calendar day</b>, which removes the second effect. The annual daily average is the <b>total energy divided by the total days</b>, a weighted average in which each period counts in proportion to its length.</p></div>
 
 <section class="blk">
-<h2><span class="n">1</span>A year of one connection</h2>
-<p>This is twelve months of kWh for one fictional HT factory. Tap a month. Then switch to <b>Per day</b> and watch which differences survive.</p>
+<h2><span class="n">1</span>Limitations of a single bill</h2>
+<p>A <b>consumption history</b> is the series of energy quantities recorded on consecutive bills of one connection, each with its billing period and days billed. A single bill is one observation from this series, and it may differ from the typical month for several reasons. The activity of many businesses varies with the season, through cooling loads, production cycles or occupancy. Shutdowns and holidays reduce consumption in particular months. Billing periods vary in length, so a long period records more energy than a short one at the same rate of use. Estimated readings and later corrections move energy between periods. Finally, the business itself may expand or contract.</p>
+<p>A plant is expected to operate for many years, and its generation varies through the year as well. Sizing from one month therefore risks a plant that is too large for the typical month if that month was a peak, or too small if it was a trough. A history of twelve consecutive months covers one full seasonal cycle and is the usual minimum basis for the annual energy figure used in lesson 4.8.</p>
+</section>
+
+<section class="blk">
+<h2><span class="n">2</span>A twelve-month history</h2>
+<p>Figure 1 shows twelve months of active energy for one fictional HT factory, from April to March. Selecting a month displays its days, its energy and its energy per day. The <b>Per day</b> view divides each bar by the days in its period, which shows which differences between months remain once period length is removed.</p>
 <figure class="fig" data-lab="s4-year">
- <header class="fig-head"><div><p class="eyebrow">Interactive chart</p><h3>Twelve bills, April to March</h3></div>
+ <header class="fig-head"><div><p class="eyebrow">Chart, interactive</p><h3>Active energy of twelve billing periods, April to March</h3></div>
   <div class="fig-tools"><div class="seg" data-seg="view"><button type="button" data-v="total" aria-pressed="true">Total per bill</button><button type="button" data-v="day">Per day</button></div></div></header>
  <div class="fig-stage"><svg data-plot role="img" aria-label="Bar chart of twelve months of energy use, from 24,000 kWh in November to 34,100 kWh in May. The full numbers are in the table below."></svg></div>
  <div class="legend"><span><i class="bg-s-load"></i><span data-when="view:total">kWh in each billing period</span><span data-when="view:day">kWh per calendar day</span></span><span data-out="avg"></span></div>
- <div class="s4-months" data-months aria-label="Pick a month"></div>
+ <div class="s4-months" data-months aria-label="Select a month"></div>
  <div class="s4-callout">
   <div><i>Month</i><b data-out="month">February</b></div><div><i>Days billed</i><b data-out="days">28</b></div><div><i>kWh billed</i><b data-out="kwh">26,600</b></div><div><i>kWh per day</i><b data-out="perday">950</b></div>
   <p data-out="note"></p>
  </div>
- <details class="datatable" style="margin-top:14px"><summary>Show the numbers</summary><div class="tblwrap"><table class="tbl"><thead><tr><th scope="col">Period</th><th scope="col" class="r">Days</th><th scope="col" class="r">kWh</th><th scope="col" class="r">kWh per day</th></tr></thead><tbody>
+ <details class="datatable" style="margin-top:14px"><summary>Show the data table</summary><div class="tblwrap"><table class="tbl"><thead><tr><th scope="col">Period</th><th scope="col" class="r">Days</th><th scope="col" class="r">kWh</th><th scope="col" class="r">kWh per day</th></tr></thead><tbody>
   <tr><th scope="row">Apr</th><td class="r">30</td><td class="r">30,000</td><td class="r">1,000.0</td></tr>
   <tr><th scope="row">May</th><td class="r">31</td><td class="r">34,100</td><td class="r">1,100.0</td></tr>
   <tr><th scope="row">Jun</th><td class="r">30</td><td class="r">31,500</td><td class="r">1,050.0</td></tr>
@@ -32,81 +43,74 @@
   <tr><th scope="row">Mar</th><td class="r">31</td><td class="r">32,750</td><td class="r">1,056.5</td></tr>
   <tr class="total"><th scope="row">Year</th><td class="r">365</td><td class="r">3,50,000</td><td class="r">958.9</td></tr>
  </tbody></table></div></details>
- <figcaption><b>Month totals mix two things: how busy the factory was, and how long the month was.</b> Dividing by the days removes the second one.<span class="fine">An illustrative history for a fictional factory. It is not measured site data.</span></figcaption>
+ <figcaption>Energy per billing period and per calendar day for a fictional HT factory over one year, with the annual average shown as a dashed line.<span class="fine">An illustrative history for a non-leap year; it is not measured site data.</span></figcaption>
 </figure>
+<p>In the total view, February appears to be one of the weakest months and August an average one. In the per-day view the two are identical, while the difference between May and November persists. The figure therefore separates differences caused by the calendar from differences caused by the business.</p>
 </section>
 
 <section class="blk">
-<h2><span class="n">2</span>Divide by days before you compare</h2>
-<div class="vs">
- <div class="grid"><h4>February</h4><p class="calc">26,600 ÷ 28 = <b>950 kWh/day</b></p><p>Looks like a weak month.</p></div>
- <div class="vs-mid"><span>=</span></div>
- <div class="load"><h4>August</h4><p class="calc">29,450 ÷ 31 = <b>950 kWh/day</b></p><p>Looks like a strong month.</p></div>
-</div>
-<p>Same daily use. August just had three more days. Now try May against November: 1,100 kWh/day against 800 kWh/day. That gap is still there after dividing. It is a real change in the business.</p>
-<h3>Two averages, two different sums</h3>
-<div class="tiles t2">
- <div class="tile grid"><span class="tile-big">958.9</span><h4>kWh per day</h4><p>3,50,000 kWh ÷ 365 days. Total energy over total days. Use this one to compare with any single month.</p></div>
- <div class="tile load"><span class="tile-big">29,167</span><h4>kWh per average month</h4><p>3,50,000 kWh ÷ 12. Handy for a quick picture, but months are not the same length.</p></div>
-</div>
-<div class="note tip"><svg class="ic"><use href="#i-check"/></svg><div><span class="note-tag">Field tip</span><p>For the yearly daily average, divide total kWh by total days. Do not average the twelve daily figures, because a 28-day month would then count as much as a 31-day one.</p></div></div>
+<h2><span class="n">3</span>Normalisation by period length</h2>
+<p>The <b>energy per calendar day</b> of a billing period is its energy divided by its days billed, in kWh per day. It is the appropriate basis for comparing periods of different length, because it expresses each period as a rate of use.</p>
+<div class="formula"><div class="formula-main"><span class="f load">e</span> = <span class="f">E</span> ÷ <span class="f">N</span></div><small>e is energy per calendar day (kWh/day), E the energy of the period (kWh) and N its days billed.</small></div>
+<div class="eg"><div class="eg-tag">Worked example</div><h4>February and August</h4><p class="calc">February: 26,600 kWh ÷ 28 days = <b>950 kWh/day</b><br>August: 29,450 kWh ÷ 31 days = <b>950 kWh/day</b></p><p>The daily rate of use is the same. The difference of 29,450 − 26,600 = 2,850 kWh between the totals is the consumption of August’s three additional days: 3 × 950 = 2,850 kWh. By contrast, May at 34,100 ÷ 31 = 1,100 kWh/day and November at 24,000 ÷ 30 = 800 kWh/day still differ after normalisation, so the difference reflects a real change in activity.</p></div>
+<p>Two averages are commonly calculated for a year, and they have different denominators. The <b>weighted daily average</b> is the total energy divided by the total days; it is the correct reference against which to compare any single period’s energy per day. The <b>mean monthly energy</b> is the total energy divided by twelve; it gives a convenient picture of a typical month but ignores the unequal lengths of the periods.</p>
+<div class="eg"><div class="eg-tag">Worked example</div><h4>Annual averages for the factory</h4><p class="calc">Weighted daily average = 3,50,000 kWh ÷ 365 days ≈ <b>958.9 kWh/day</b><br>Mean monthly energy = 3,50,000 kWh ÷ 12 ≈ <b>29,166.7 kWh</b>, shown rounded as 29,167 kWh</p><p>Comparing a single month’s rate with the weighted daily average shows how far that month departs from the year: for November, 800 ÷ 958.9 ≈ 0.83, so its rate of use is about 17% below the annual average.</p></div>
+<div class="note tip"><svg class="ic"><use href="#i-check"/></svg><div><span class="note-tag">Note</span><p>The annual daily average is obtained by dividing total energy by total days, not by averaging the twelve daily figures. A simple mean of the daily figures gives a 28-day period the same weight as a 31-day period. In this history the two methods happen to give almost the same result, but they diverge when periods differ more in length or when long periods coincide with unusual activity.</p></div></div>
 </section>
 
 <section class="blk">
-<h2><span class="n">3</span>A dip or a spike is a question</h2>
-<p>When a month stands out, do not explain it yourself. Ask, and collect something that confirms the answer.</p>
-<div class="tblwrap"><table class="tbl"><thead><tr><th scope="col">What you see</th><th scope="col">What could confirm the reason</th></tr></thead><tbody>
- <tr><th scope="row">A seasonal rise</th><td>Cooling load, production records, occupancy, seasonal working hours.</td></tr>
- <tr><th scope="row">One low month</th><td>The shutdown or holiday calendar, lower production, meter status, missing billing days.</td></tr>
- <tr><th scope="row">A sudden jump</th><td>New equipment, an extra shift, a changed register or MF, estimated readings, a later correction.</td></tr>
- <tr><th scope="row">A recent change in the business</th><td>Dated expansion or closure details. Last year may no longer describe next year.</td></tr>
+<h2><span class="n">4</span>Interpretation of unusual months</h2>
+<p>A month that departs markedly from the weighted average, after normalisation, requires an explanation, and the explanation must be established rather than assumed. The table below lists common patterns and the evidence that can confirm their cause.</p>
+<div class="tblwrap"><table class="tbl"><thead><tr><th scope="col">Pattern</th><th scope="col">Evidence that can confirm the cause</th></tr></thead><tbody>
+ <tr><th scope="row">Seasonal rise</th><td>Cooling load, production records, occupancy, seasonal working hours.</td></tr>
+ <tr><th scope="row">Single low month</th><td>Shutdown or holiday calendar, reduced production, meter status, missing billing days.</td></tr>
+ <tr><th scope="row">Sudden increase</th><td>New equipment, an additional shift, a changed register or multiplying factor, estimated readings, a later correction.</td></tr>
+ <tr><th scope="row">Recent change in the business</th><td>Dated information on expansion or closure. The previous year may no longer describe the coming one.</td></tr>
 </tbody></table></div>
-<div class="vs">
- <div class="ok"><h4>Confirmed</h4><p>“The site told us November was a production slowdown and May was a production peak.”</p><p><b>You can write it down as a reason.</b></p></div>
- <div class="vs-mid"><span>vs</span></div>
- <div class="sun"><h4>Hypothesis</h4><p>“November is low, so it was probably a holiday month.”</p><p><b>Write it as a guess until someone confirms it.</b></p></div>
-</div>
-<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common mix-up</span><p>Deleting an awkward month to make the chart look smooth. If the month really happened, it stays. Label it and explain it.</p></div></div>
+<p>An explanation is recorded as <b>confirmed</b> when it is supported by the customer or by records, and as a <b>hypothesis</b> otherwise. For the factory of Figure 1, the site has confirmed that November was a production slowdown and May a production peak, so both are recorded as confirmed causes. Had the site not been asked, the statement “November was probably a holiday month” would remain a hypothesis, however plausible.</p>
+<p>Closures affect the history in a particular way. A shutdown lowers the energy of the period in which it falls but does not change its days billed, so it lowers the energy per calendar day. If the shutdown recurs each year, the low month is part of the normal operation of the business; a solar plant continues to generate through it, and much of that generation may find no load on site.</p>
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common misconception</span><p>An awkward month is not removed to make the history appear smoother. If the month occurred, it remains in the record, labelled with its cause. Deleting a recurring shutdown overstates the average consumption and, with it, the share of generation that the site can use.</p></div></div>
 </section>
 
 <section class="blk">
-<h2><span class="n">4</span>Make the year usable</h2>
-<p>Before the twelve numbers go into any sizing sum, run through this list.</p>
+<h2><span class="n">5</span>Preparation of the history for sizing</h2>
+<p>Before the twelve figures are used in any sizing calculation, the history is checked against the following conditions.</p>
 <ul class="yesno">
- <li class="y"><svg class="ic"><use href="#i-check"/></svg><span><b>One connection, one energy basis.</b> All twelve figures are kWh from the same service number. kVAh and demand go in their own columns.</span></li>
- <li class="y"><svg class="ic"><use href="#i-check"/></svg><span><b>Real dates.</b> Record the start date, end date and number of days for each bill, and whether the reading was actual or estimated.</span></li>
- <li class="y"><svg class="ic"><use href="#i-check"/></svg><span><b>No silent gaps.</b> If periods overlap or a month is missing, sort it out. Do not just call it “twelve months”.</span></li>
- <li class="y"><svg class="ic"><use href="#i-check"/></svg><span><b>Existing solar is flagged.</b> With a plant already on the roof, the bill shows only grid import. That is less than what the site really uses.</span></li>
- <li class="y"><svg class="ic"><use href="#i-check"/></svg><span><b>Notes are kept.</b> Demand for each period, any tariff or category change, and what the customer said about each unusual month.</span></li>
+ <li class="y"><svg class="ic"><use href="#i-check"/></svg><span><b>One connection and one energy basis.</b> All twelve figures are kWh from the same service number. kVAh and demand are kept in separate columns.</span></li>
+ <li class="y"><svg class="ic"><use href="#i-check"/></svg><span><b>Actual dates.</b> The start date, end date and days billed of each period are recorded, together with whether the reading was actual or estimated.</span></li>
+ <li class="y"><svg class="ic"><use href="#i-check"/></svg><span><b>No unexplained gaps or overlaps.</b> Missing or overlapping periods are resolved rather than described as twelve full months.</span></li>
+ <li class="y"><svg class="ic"><use href="#i-check"/></svg><span><b>Existing generation identified.</b> Where a plant is already installed, the bills record grid import only, which is less than the total consumption of the site.</span></li>
+ <li class="y"><svg class="ic"><use href="#i-check"/></svg><span><b>Supporting notes retained.</b> The demand of each period, any change of tariff or category, and the customer’s explanation of each unusual month.</span></li>
 </ul>
-<p>Even a clean year only answers “how much”. It does not tell you how much of that use happens in daylight. That is the next lesson.</p>
+<p>A complete and consistent history answers the question of how much energy the site uses. It does not show at what hours that energy is used, and therefore how much of it can coincide with solar generation. That question is the subject of lesson 4.7.</p>
 </section>
 
 <div class="quiz" data-quiz>
- <div class="q"><p class="q-text">June shows 31,500 kWh over 30 days. July shows 27,900 kWh over 31 days. What is the daily use in each?</p>
+ <div class="q"><p class="q-text">June shows 31,500 kWh over 30 days, and July shows 27,900 kWh over 31 days. What is the energy per calendar day of each month?</p>
   <button class="opt" data-correct>June 1,050 and July 900 kWh per day</button>
   <button class="opt">June 1,016 and July 930 kWh per day</button>
   <button class="opt">Both about 974 kWh per day</button>
-  <p class="q-why">31,500 ÷ 30 = 1,050 and 27,900 ÷ 31 = 900. Each month is divided by its own days. Dividing June by 31 and July by 30 gives the second answer. Pooling both months (59,400 ÷ 61) gives about 974 and hides the difference.</p></div>
- <div class="q"><p class="q-text">One month in a customer’s history is far lower than the rest. What do you do with it?</p>
-  <button class="opt">Delete it so the average is not dragged down</button>
-  <button class="opt">Replace it with the average of the other eleven</button>
-  <button class="opt" data-correct>Keep it, and find out why it was low</button>
-  <p class="q-why">A real low month is part of how the business runs. It could be a shutdown that repeats every year, and solar keeps generating through it. Explain it. Do not remove it.</p></div>
- <div class="q"><p class="q-text">A customer already has a small solar plant and gives you twelve bills. What do the kWh on those bills represent?</p>
-  <button class="opt">Everything the site used</button>
-  <button class="opt" data-correct>Only what was bought from the grid, which is less than the site’s total use</button>
-  <button class="opt">What the existing plant generated</button>
-  <p class="q-why">The bill meters grid import. Energy the existing plant supplied directly to the building never passed through that register, so the site’s real use is higher than the bill shows.</p></div>
+  <p class="q-why">31,500 ÷ 30 = 1,050 and 27,900 ÷ 31 = 900. Each month is divided by its own days. Dividing June by 31 and July by 30 gives the second option. Pooling the two months, 59,400 ÷ 61 ≈ 974, conceals the difference between them.</p></div>
+ <div class="q"><p class="q-text">One month in a customer’s history is far lower than the others. How should it be treated?</p>
+  <button class="opt">Deleted, so that it does not lower the average</button>
+  <button class="opt">Replaced by the average of the other eleven months</button>
+  <button class="opt" data-correct>Retained, and its cause established and recorded</button>
+  <p class="q-why">A real low month is part of the operation of the business. It may be a shutdown that recurs every year, during which a plant continues to generate. Deleting or replacing it overstates the typical consumption.</p></div>
+ <div class="q"><p class="q-text">A customer who already has a small solar plant provides twelve bills. What do the kWh on those bills represent?</p>
+  <button class="opt">The total consumption of the site</button>
+  <button class="opt" data-correct>The energy imported from the grid, which is less than the site’s total consumption</button>
+  <button class="opt">The generation of the existing plant</button>
+  <p class="q-why">The bill meters grid import. Energy supplied by the existing plant directly to the building does not pass through that register, so the site’s total consumption is the import plus the generation used on site.</p></div>
 </div>
 
-<div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Remember</h3><ul>
- <li>Compare kWh per day when billing periods have different lengths.</li>
- <li>Yearly daily average = total kWh ÷ total days.</li>
- <li>Unusual months stay in. Label confirmed reasons and guesses differently.</li>
- <li>A yearly total still does not show daytime overlap.</li>
+<div class="recap"><h3>Summary</h3><ul>
+ <li>A single bill may be distorted by season, shutdowns, period length, estimated readings or business change; twelve consecutive months form the usual basis for annual energy.</li>
+ <li>Energy per calendar day, e = E ÷ N, removes the effect of period length; February and August both give 950 kWh/day.</li>
+ <li>The weighted daily average is total energy ÷ total days, 3,50,000 ÷ 365 ≈ 958.9 kWh/day; the mean monthly energy, 3,50,000 ÷ 12 ≈ 29,166.7 kWh, ignores unequal period lengths.</li>
+ <li>Unusual months remain in the history, with their causes recorded as confirmed or as hypotheses.</li>
+ <li>A consistent history establishes how much energy is used but not when it is used, which determines the coincidence with solar generation.</li>
 </ul></div>
 
-<details class="sources"><summary>Sources and further reading</summary><p>The lesson works offline. These optional links need an internet connection. The history in this lesson is fictional.</p><ul>
+<details class="sources"><summary>References and further reading</summary><p>The lesson works offline. These links require an internet connection. The history in this lesson is fictional.</p><ul>
 <li><a href="https://aperc.gov.in/upload/RSTO_FY2026-27.pdf" target="_blank" rel="noopener noreferrer">APERC · corrected retail supply tariff order FY 2026–27, dated 21 April 2026</a></li>
 <li><a href="https://www.apeasternpower.com/MqKfcSkRsjsSlg0NlDDHYCT7dKQ%3D?fileName=TSFY2026-27.pdf&amp;filePath=%2Fupload%2FExternal_Files%2F%2FRegulatory%2FTARIFFORDERS%2F" target="_blank" rel="noopener noreferrer">APEPDCL · FY 2026–27 tariff schedule (printed pages 172–173: category, voltage, billing units and time-of-day distinctions)</a></li></ul></details>

@@ -20,17 +20,17 @@ lab('s2-here',root=>{
 /* 2.1 the full plant in four situations */
 lab('s2-plant',root=>{
  const S={
-  cloudy:{solar:50,load:80,grid:30,gl:'Import at the net meter',status:'DAYTIME · GRID AVAILABLE',sn:'After the inverter',ln:'What the factory is drawing',gn:'The grid fills the gap',lt:'80 kW supplied',gt:'← 30 kW import',
-   story:'<b>Solar and the grid share the load.</b> 50 kW of solar reaches the distribution board. The grid adds the missing 30 kW through the net meter. The factory gets its full 80 kW and every solar unit is used on site.',
+  cloudy:{solar:50,load:80,grid:30,gl:'Import at the net meter',status:'DAYTIME · GRID AVAILABLE',sn:'Inverter AC output',ln:'Demand of the factory',gn:'Grid supplies the shortfall',lt:'80 kW supplied',gt:'← 30 kW import',
+   story:'<b>Solar output below demand.</b> The inverter delivers 50 kW to the distribution board and the grid supplies the remaining 30 kW through the net meter. The loads receive 80 kW, and all of the solar output is consumed on site.',
    bal:chip('ac','50 kW solar')+'+'+chip('grid','30 kW import')+'='+chip('load','80 kW load')},
-  sunny:{solar:120,load:80,grid:40,gl:'Export at the net meter',status:'DAYTIME · GRID AVAILABLE',sn:'After the inverter',ln:'All of it from solar',gn:'The surplus leaves the site',lt:'80 kW supplied',gt:'',
-   story:'<b>The surplus flows out through the net meter.</b> Solar delivers 120 kW to the board. The factory takes 80 kW and the remaining 40 kW goes to the grid. This assumes export is permitted and not limited at this moment.',
+  sunny:{solar:120,load:80,grid:40,gl:'Export at the net meter',status:'DAYTIME · GRID AVAILABLE',sn:'Inverter AC output',ln:'Supplied entirely by solar',gn:'Surplus exported to the grid',lt:'80 kW supplied',gt:'',
+   story:'<b>Solar output above demand.</b> The inverter delivers 120 kW to the distribution board. The loads take 80 kW and the remaining 40 kW flows out through the net meter to the grid. This assumes that export is permitted and is not limited at this moment.',
    bal:chip('ac','120 kW solar')+'='+chip('load','80 kW load')+'+'+chip('ac','40 kW export')},
-  night:{solar:0,load:60,grid:60,gl:'Import at the net meter',status:'NIGHT · GRID AVAILABLE',sn:'No sunlight on the modules',ln:'Night-time load',gn:'The grid supplies everything',lt:'60 kW supplied',gt:'← 60 kW import',
-   story:'<b>The grid runs the factory at night.</b> Solar output is zero. Grid power comes in through the net meter to the board and on to the loads. It does not travel through the inverter.',
+  night:{solar:0,load:60,grid:60,gl:'Import at the net meter',status:'NIGHT · GRID AVAILABLE',sn:'No sunlight on the modules',ln:'Night-time demand',gn:'Grid supplies the whole load',lt:'60 kW supplied',gt:'← 60 kW import',
+   story:'<b>Night.</b> Solar output is zero. Grid power enters through the net meter and passes through the distribution board to the loads. It does not pass through the inverter.',
    bal:chip('ac','0 kW solar')+'+'+chip('grid','60 kW import')+'='+chip('load','60 kW load')},
-  outage:{solar:0,load:0,grid:0,gl:'At the net meter',status:'DAYTIME · GRID OUTAGE',sn:'Inverter has stopped its AC output',ln:'The factory needs 80 kW and gets none',gn:'No exchange with the grid',lt:'0 kW supplied',gt:'',
-   story:'<b>Sunshine does not make this a backup system.</b> With the grid down, the ordinary on-grid inverter stops supplying AC. The factory wants 80 kW and receives nothing. The sunlit modules and DC cables can still carry dangerous voltage, even though no arrows are moving.',
+  outage:{solar:0,load:0,grid:0,gl:'At the net meter',status:'DAYTIME · GRID OUTAGE',sn:'Inverter has stopped its AC output',ln:'Demand of 80 kW; nothing supplied',gn:'No exchange with the grid',lt:'0 kW supplied',gt:'',
+   story:'<b>Grid outage.</b> The inverter detects the loss of the grid and stops its AC output (anti-islanding). The factory requires 80 kW and receives none, although the sun is shining. The sunlit modules and the DC cables remain live even though no power is flowing.',
    bal:chip('ac','0 kW solar')+'+'+chip('grid','0 kW grid')+'='+chip('load','0 kW supplied')}
  };
  function paint(m){const s=S[m]||S.cloudy;
@@ -62,8 +62,8 @@ lab('s2-strings',root=>{
   const v=n*MV,a=s*MA;
   out(root,'nT',n);out(root,'sT',s);out(root,'v',v);out(root,'a',a);out(root,'p',fmt(v*a));
   out(root,'vNote',n+' module'+(n>1?'s':'')+' × 40 V');out(root,'aNote',s+' string'+(s>1?'s':'')+' × 10 A');out(root,'pNote',n*s+' module'+(n*s>1?'s':'')+' × 400 W each');
-  $('[data-out=story]',root).innerHTML=s===1?(n===1?'<b>One module on its own.</b> 40 V pushing 10 A, which is 400 W.':'<b>Series adds voltage.</b> The same 10 A passes through every module in the string, and each module adds its 40 V.')
-   :'<b>Parallel adds current.</b> Every string sits at the same '+v+' V. Each one brings its own 10 A, and the currents join on the way to the inverter.';
+  $('[data-out=story]',root).innerHTML=s===1?(n===1?'<b>A single module.</b> P = V × I = 40 V × 10 A = 400 W.':'<b>Series connection.</b> The same 10 A flows through every module in the string, and the module voltages add: '+n+' × 40 V = '+v+' V.')
+   :'<b>Parallel connection.</b> Every string operates at the same '+v+' V, and the string currents add: '+s+' × 10 A = '+a+' A.';
  }
  root.addEventListener('input',draw);draw();
 });
@@ -98,8 +98,8 @@ lab('s2-mppt',root=>{
   const v=Number(slider.value),a=Math.round(amps(v)*100)/100,p=watts(v),bp=watts(best()),x=pl.x(v/10),y=pl.y(p);
   dot.setAttribute('cx',x);dot.setAttribute('cy',y);drop.setAttribute('d','M'+x+' '+y+'V'+pl.y(0));
   out(root,'vT',v+' V');out(root,'v',v);out(root,'a',a.toFixed(2));out(root,'p',fmt(v*a));
-  const top=best(),pct=v===top?100:Math.min(99,Math.round(p/bp*100));out(root,'pct',pct+'% of the best available');
-  $('[data-out=story]',root).innerHTML=v===top?'<b>That is the maximum power point.</b> Any step left or right gives less. When a cloud passes the hill changes shape, and the tracker climbs again.':pct>=97?'<b>Almost at the top.</b> The hill is nearly flat here. One more small step to the '+(v<top?'right':'left')+' gains a little more.':v<top?'<b>Too far left.</b> The current is fine but the voltage is low, so the panels could give more. Step to the right.':'<b>Too far right.</b> The voltage is high but the current is collapsing. Step back to the left.';
+  const top=best(),pct=v===top?100:Math.min(99,Math.round(p/bp*100));out(root,'pct',pct+'% of the maximum available');
+  $('[data-out=story]',root).innerHTML=v===top?'<b>Maximum power point.</b> A change of voltage in either direction reduces the power. If the irradiance changes, the curve changes shape and the tracker moves to the new maximum.':pct>=97?'<b>Close to the maximum.</b> The curve is nearly flat here; a small step to '+(v<top?'a higher':'a lower')+' voltage increases the power slightly.':v<top?'<b>Below the maximum power point.</b> The current is close to its maximum but the voltage is low, so the product V × I is below the maximum. A higher voltage gives more power.':'<b>Above the maximum power point.</b> The voltage is high but the current is falling steeply, so the product V × I is below the maximum. A lower voltage gives more power.';
  }
  const setV=v=>{slider.value=v;slider.dispatchEvent(new Event('input',{bubbles:true}));};
  root.addEventListener('input',e=>{if(e.isTrusted&&root.dataset.auto==='true')btn.click();mark();});
@@ -120,9 +120,9 @@ lab('s2-clip',root=>{
  function draw(){
   const cap=vals(root).cap,del=avail.map(v=>Math.min(v,cap)),e=del.reduce((a,b)=>a+b,0)*.5,all=avail.reduce((a,b)=>a+b,0)*.5,lost=all-e;
   plot(svg,{...P(290,4),xLabels:hs.map(h=>Math.floor(h)+(h%1?':30':':00')),yUnit:'kW',yMax:150,yTicks:5,dec:0,
-   series:[{name:'Panels could give',data:avail,color:'sun',type:'line',dash:true},{name:'Inverter delivers',data:del,color:'ac',type:'area'}],refs:[{v:cap,label:'Inverter limit '+cap+' kW',color:'ac'}]});
+   series:[{name:'Available from the array',data:avail,color:'sun',type:'line',dash:true},{name:'Inverter AC output',data:del,color:'ac',type:'area'}],refs:[{v:cap,label:'AC rating '+cap+' kW',color:'ac'}]});
   out(root,'capT',cap+' kW');out(root,'del',fmt(e));out(root,'clip',fmt(lost));
-  out(root,'clipNote',lost<1?'No clipping: the inverter is never the limit':fmt(lost/all*100,1)+'% of what the panels could give');
+  out(root,'clipNote',lost<1?'No clipping: the available power never exceeds the rating':fmt(lost/all*100,1)+'% of the energy available from the array');
  }
  root.addEventListener('input',draw);draw();
 });

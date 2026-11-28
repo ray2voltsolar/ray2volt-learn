@@ -1,26 +1,50 @@
-<p class="lede">An on-grid plant is a chain of seven stops, from the panels on the roof to the DISCOM grid. Learn the order once, and every site visit, drawing and customer question in this section will make sense.</p>
+<p class="lede">An on-grid solar plant converts sunlight into electrical energy and delivers it to a building whose electrical installation remains connected to the DISCOM grid. This lesson describes the components of such a plant in the order in which power passes through them, and the principle that determines how solar output, grid supply and the building’s demand are shared at any moment. Each component is then examined in its own lesson in this section.</p>
 
-<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p>Solar and the grid <b>meet at the distribution board</b>. Whatever the building does not take from solar comes from the grid, and whatever it cannot use goes out to the grid.</p></div>
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>Learning objectives</b><ul>
+ <li>Identify the main components of an on-grid plant in the order in which power passes through them.</li>
+ <li>Distinguish the DC side of the plant from the AC side and locate the point of conversion.</li>
+ <li>Apply the power balance at the distribution board to calculate grid import or export.</li>
+ <li>Describe the behaviour of the plant with solar output below and above demand, at night and during a grid outage.</li>
+</ul></div></div>
 
-<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>After this lesson you can</b><p>Name every box on the power path in order, and say where the power flows when solar is low, when solar is high, at night and in a power cut.</p></div></div>
+<div class="bigidea"><span class="bigidea-tag">Key concept</span><p>An on-grid plant operates in parallel with the grid. Its output and the grid supply meet at the building’s distribution board, where at every instant the power entering equals the power leaving: <b>solar + import = load + export</b>. The plant has no storage and stops supplying power when the grid fails.</p></div>
 
-<section class="blk s2">
-<h2><span class="n">1</span>One plant, four situations</h2>
-<p>This is a 200 kWp plant on a factory, drawn as a single line so you can follow it with your finger. Press each button. Watch which paths light up and which way the dots move at the net meter.</p>
+<section class="blk">
+<h2><span class="n">1</span>The components of an on-grid plant</h2>
+<p>An <b>on-grid</b> (grid-connected) plant is a solar plant connected to an electrical installation that is also supplied by the distribution network, and designed to operate only while that network is present. It contains no battery. The plant therefore supplements the grid supply rather than replacing it. When solar output is less than the building’s demand, the grid supplies the difference; when solar output exceeds demand, the surplus can flow out to the grid where the approved arrangement permits it.</p>
+<p>Power passes through seven stages between the roof and the grid, listed in the table below. The modules generate direct current (DC, lesson 1.6). The inverter is the only component that changes the form of the electricity: everything upstream of it carries DC, and everything downstream carries alternating current (AC) synchronised with the grid. The two distribution boxes take their names from the side of the inverter on which they sit.</p>
+<div class="tblwrap"><table class="tbl">
+ <thead><tr><th scope="col">Component</th><th scope="col">Side</th><th scope="col">Function</th><th scope="col">Lesson</th></tr></thead>
+ <tbody>
+  <tr><th scope="row">Solar modules</th><td>DC</td><td>Convert sunlight into DC electrical energy. Modules are connected in strings to give a useful voltage.</td><td>2.2</td></tr>
+  <tr><th scope="row">DC distribution box (DCDB)</th><td>DC</td><td>Connects the strings and provides DC-side isolation, overcurrent protection and surge protection.</td><td>2.3</td></tr>
+  <tr><th scope="row">Inverter</th><td>DC in, AC out</td><td>Converts DC into AC synchronised with the grid and operates the array at its point of maximum power.</td><td>2.4</td></tr>
+  <tr><th scope="row">AC distribution box (ACDB)</th><td>AC</td><td>Provides isolation, overcurrent protection and surge protection for the solar AC feeder.</td><td>2.5</td></tr>
+  <tr><th scope="row">Distribution board</th><td>AC</td><td>The common connection point at which the solar feeder, the grid supply and the building’s load circuits meet.</td><td>2.6</td></tr>
+  <tr><th scope="row">Bidirectional net meter</th><td>AC</td><td>Measures the energy imported from and exported to the grid, in separate registers.</td><td>2.7</td></tr>
+  <tr><th scope="row">Grid</th><td>AC</td><td>The DISCOM network. It supplies any shortfall and receives any permitted surplus.</td><td></td></tr>
+ </tbody></table></div>
+<p>Two features of this arrangement explain most of what is observed on a site. First, the distribution board is a junction, not a stage in a chain: the solar feeder, the grid connection and the load circuits are all connected to it in parallel. Second, the net meter is located on the branch between the board and the grid, not on the solar branch. Solar energy consumed in the building therefore passes from the board to the loads without passing through the net meter, and the net meter records only the energy exchanged with the grid.</p>
+<div class="note tip"><svg class="ic"><use href="#i-eye"/></svg><div><span class="note-tag">Note</span><p>A drawing in which one line represents all the conductors of a circuit is called a <b>single-line diagram</b>. It shows the sequence of equipment and the direction of power flow. It does not show the individual phase, neutral and earth conductors, which appear on the detailed wiring drawings.</p></div></div>
+</section>
+
+<section class="blk">
+<h2><span class="n">2</span>Operation under four conditions</h2>
+<p>Figure 1 represents a 200 kWp plant on a factory as a single-line diagram. The four buttons select four operating conditions. In each condition the coloured lines show the paths that carry power, the direction of movement along them shows the direction of power transfer, and the read-outs give the power at three points: the inverter output, the supply to the loads and the exchange at the net meter.</p>
 
 <figure class="fig" data-lab="s2-plant">
  <header class="fig-head">
-  <div><p class="eyebrow">Interactive</p><h3>Follow the power, box by box</h3></div>
+  <div><p class="eyebrow">Interactive model</p><h3>Power flow in an on-grid plant</h3></div>
   <div class="fig-tools"><button class="tog" type="button" data-tog="paused" aria-pressed="false" data-on="Resume" data-off="Pause"><svg class="ic"><use href="#i-pause"/></svg>Pause</button></div>
  </header>
  <div class="fig-controls" style="display:block;padding-bottom:0"><div class="seg" data-seg="mode">
   <button type="button" data-v="cloudy" aria-pressed="true"><svg class="ic"><use href="#i-cloud"/></svg>Solar below demand</button>
   <button type="button" data-v="sunny"><svg class="ic"><use href="#i-sun"/></svg>Solar above demand</button>
   <button type="button" data-v="night"><svg class="ic"><use href="#i-moon"/></svg>Night</button>
-  <button type="button" data-v="outage"><svg class="ic"><use href="#i-alert"/></svg>Power cut</button>
+  <button type="button" data-v="outage"><svg class="ic"><use href="#i-alert"/></svg>Grid outage</button>
  </div></div>
  <div class="fig-stage"><div class="scroll-x">
- <svg viewBox="0 0 900 450" role="img" aria-label="The full plant in a line: modules, DCDB, inverter, ACDB, distribution board, net meter and grid. The business loads branch off the distribution board.">
+ <svg viewBox="0 0 900 450" role="img" aria-label="Single-line diagram of the plant: modules, DCDB, inverter, ACDB, distribution board, net meter and grid. The business loads branch off the distribution board.">
   <rect class="sc-sky" width="900" height="450" rx="18"/>
   <g class="sc-stars" data-when="mode:night"><circle cx="190" cy="50" r="2"/><circle cx="330" cy="92" r="1.6"/><circle cx="470" cy="46" r="2"/><circle cx="560" cy="110" r="1.6"/><circle cx="250" cy="130" r="1.4"/></g>
   <g data-when="mode:night"><path d="M80 30a34 34 0 1 0 28 54 30 30 0 0 1-28-54z" class="sc-moon"/></g>
@@ -47,20 +71,20 @@
    <g transform="translate(130 220) skewX(-24)"><rect width="36" height="30" rx="2" class="eq-pv"/><path d="M12 0v30M24 0v30M0 15h36" class="eq-pvline"/></g>
    <path d="M44 252l-6 18M146 252l6 18M30 270h130" class="eq-stroke"/>
   </g>
-  <text x="96" y="298" text-anchor="middle" class="d-label">Modules</text><text x="96" y="314" text-anchor="middle" class="d-sub">make DC</text>
+  <text x="96" y="298" text-anchor="middle" class="d-label">Modules</text><text x="96" y="314" text-anchor="middle" class="d-sub">DC source</text>
   <!-- devices -->
   <use href="#eq-dcdb" x="196" y="210" width="68" height="68"/>
-  <text x="230" y="298" text-anchor="middle" class="d-label">DCDB</text><text x="230" y="314" text-anchor="middle" class="d-sub">DC safety box</text>
+  <text x="230" y="298" text-anchor="middle" class="d-label">DCDB</text><text x="230" y="314" text-anchor="middle" class="d-sub">DC protection</text>
   <use href="#eq-inverter" x="316" y="210" width="68" height="68"/>
   <text x="350" y="298" text-anchor="middle" class="d-label">Inverter</text><text x="350" y="314" text-anchor="middle" class="d-sub">DC → AC</text>
   <use href="#eq-acdb" x="436" y="210" width="68" height="68"/>
-  <text x="470" y="298" text-anchor="middle" class="d-label">ACDB</text><text x="470" y="314" text-anchor="middle" class="d-sub">AC safety box</text>
+  <text x="470" y="298" text-anchor="middle" class="d-label">ACDB</text><text x="470" y="314" text-anchor="middle" class="d-sub">AC protection</text>
   <use href="#eq-board" x="556" y="210" width="68" height="68"/>
-  <text x="590" y="186" text-anchor="middle" class="d-label">Distribution board</text><text x="590" y="202" text-anchor="middle" class="d-sub">where the paths meet</text>
+  <text x="590" y="186" text-anchor="middle" class="d-label">Distribution board</text><text x="590" y="202" text-anchor="middle" class="d-sub">common connection point</text>
   <use href="#eq-meter" x="676" y="210" width="68" height="68"/>
-  <text x="710" y="298" text-anchor="middle" class="d-label">Net meter</text><text x="710" y="314" text-anchor="middle" class="d-sub">counts both ways</text>
+  <text x="710" y="298" text-anchor="middle" class="d-label">Net meter</text><text x="710" y="314" text-anchor="middle" class="d-sub">import and export</text>
   <g class="sc-tower"><use href="#eq-tower" x="790" y="176" width="78" height="104"/></g>
-  <text x="829" y="298" text-anchor="middle" class="d-label">Grid</text><text x="829" y="314" text-anchor="middle" class="d-sub">DISCOM supply</text>
+  <text x="829" y="298" text-anchor="middle" class="d-label">Grid</text><text x="829" y="314" text-anchor="middle" class="d-sub">DISCOM network</text>
   <g data-when="mode:outage"><circle cx="829" cy="226" r="22" class="fill-bad-soft st-bad" stroke-width="2.5"/><path d="M820 217l18 18M838 217l-18 18" class="st-bad nofill rnd" stroke-width="4"/></g>
   <!-- loads -->
   <rect x="490" y="350" width="200" height="62" rx="12" class="d-card"/>
@@ -73,93 +97,94 @@
   <g data-when="mode:sunny"><rect x="686" y="130" width="170" height="30" rx="15" class="fill-ac-soft"/><text x="771" y="150" text-anchor="middle" class="d-val tx-ac">40 kW export →</text></g>
   <g data-when="mode:cloudy|night"><rect x="686" y="130" width="170" height="30" rx="15" class="fill-grid-soft"/><text x="771" y="150" text-anchor="middle" class="d-val tx-grid" data-out="gridT">← 30 kW import</text></g>
   <g data-when="mode:outage"><rect x="686" y="130" width="170" height="30" rx="15" class="fill-ink"/><text x="771" y="150" text-anchor="middle" class="d-val tx-inv">Grid unavailable</text></g>
-  <g data-when="mode:outage"><rect x="150" y="150" width="164" height="30" rx="15" class="fill-ink"/><text x="232" y="170" text-anchor="middle" class="d-val tx-inv">⚠ DC still live</text></g>
+  <g data-when="mode:outage"><rect x="150" y="150" width="164" height="30" rx="15" class="fill-ink"/><text x="232" y="170" text-anchor="middle" class="d-val tx-inv">DC side still live</text></g>
   <g data-when="mode:outage"><rect x="296" y="322" width="108" height="24" rx="12" class="fill-ink"/><text x="350" y="339" text-anchor="middle" class="d-sub tx-inv" style="font-weight:700">AC output off</text></g>
  </svg></div></div>
- <div class="legend"><span><i class="sun"></i>DC from modules</span><span><i class="ac"></i>Solar AC</span><span><i class="grid"></i>Grid power</span><span><i class="load"></i>Used by the business</span></div>
+ <div class="legend"><span><i class="sun"></i>DC from the modules</span><span><i class="ac"></i>Solar AC</span><span><i class="grid"></i>Grid supply</span><span><i class="load"></i>Supply to the loads</span></div>
  <div class="fig-read">
-  <div class="ac"><span>Solar AC output</span><strong><span data-out="solar">50</span><small>kW</small></strong><em data-out="solarNote">After the inverter</em></div>
-  <div class="load"><span>Supplied to the loads</span><strong><span data-out="load">80</span><small>kW</small></strong><em data-out="loadNote">What the factory is drawing</em></div>
-  <div class="grid"><span data-out="gridLabel">Import at the net meter</span><strong><span data-out="grid">30</span><small>kW</small></strong><em data-out="gridNote">The grid fills the gap</em></div>
+  <div class="ac"><span>Solar AC output</span><strong><span data-out="solar">50</span><small>kW</small></strong><em data-out="solarNote">Inverter AC output</em></div>
+  <div class="load"><span>Supplied to the loads</span><strong><span data-out="load">80</span><small>kW</small></strong><em data-out="loadNote">Demand of the factory</em></div>
+  <div class="grid"><span data-out="gridLabel">Import at the net meter</span><strong><span data-out="grid">30</span><small>kW</small></strong><em data-out="gridNote">Grid supplies the shortfall</em></div>
  </div>
- <figcaption><span data-out="story"><b>Solar and the grid share the load.</b> 50 kW of solar reaches the distribution board. The grid adds the missing 30 kW through the net meter. The factory gets its full 80 kW and every solar unit is used on site.</span>
+ <figcaption><span data-out="story"><b>Solar output below demand.</b> The inverter delivers 50 kW to the distribution board and the grid supplies the remaining 30 kW through the net meter. The loads receive 80 kW, and all of the solar output is consumed on site.</span>
   <div class="s2-balance" data-out="balance" aria-label="Power balance"></div>
-  <span class="fine">Example readings in kW at one moment, not a generation promise. One inverter is drawn for clarity and small losses are ignored. Real sites follow the approved drawing.</span></figcaption>
+  <span class="fine">Instantaneous power in kW at one moment, not a generation estimate. One inverter is drawn for clarity and small losses are neglected. The equipment on a real site follows the approved drawing.</span></figcaption>
 </figure>
+
+<p>The figure shows that the equipment of the plant is the same in every condition; only the magnitudes and directions of the power flows change. Section 3 states the rule that determines these flows, and section 4 compares the four conditions. One observation belongs here: at night, grid power reaches the loads through the net meter and the distribution board only. It does not pass through the inverter or either distribution box, because they are on the solar branch, which joins the board separately.</p>
 </section>
 
-<section class="blk s2">
-<h2><span class="n">2</span>The journey in seven stops</h2>
-<p>Read the picture from left to right. The power changes form exactly once, at the inverter.</p>
-<ol class="steps">
- <li><h4>Modules</h4><p>Sunlight hits the panels and they produce <b class="k-sun">DC</b> electricity.</p><span class="out">Lesson 2.2</span></li>
- <li><h4>DCDB</h4><p>A safety box on the DC side. It connects the panel circuits and holds their protection and isolation.</p><span class="out">Lesson 2.3</span></li>
- <li><h4>Inverter</h4><p>Converts DC into <b class="k-ac">AC</b> that matches the grid. This is the only box that changes the kind of electricity.</p><span class="out">Lesson 2.4</span></li>
- <li><h4>ACDB</h4><p>A safety box on the AC side, between the inverter and the building's wiring.</p><span class="out">Lesson 2.5</span></li>
- <li><h4>Distribution board</h4><p>The junction. Solar arrives here, the grid arrives here and the building's circuits leave from here.</p><span class="out">Lesson 2.6</span></li>
- <li><h4>Net meter</h4><p>Sits only on the branch to the grid. It counts what comes <b class="k-grid">in</b> and what goes <b class="k-ac">out</b>.</p><span class="out">Lesson 2.7</span></li>
- <li><h4>Grid</h4><p>The DISCOM network. It fills any shortfall and receives any permitted surplus.</p></li>
-</ol>
-<div class="note tip"><svg class="ic"><use href="#i-eye"/></svg><div><span class="note-tag">Notice this</span><p>Solar that the building uses <b>never passes through the net meter</b>. It turns off at the distribution board and goes straight to the machines. The net meter only sees what is exchanged with the grid.</p></div></div>
+<section class="blk">
+<h2><span class="n">3</span>The power balance at the distribution board</h2>
+<p>The distribution board neither stores nor generates energy. Its busbars form a common conductor to which every circuit is connected, and the current flowing into such a junction must at every instant equal the current flowing out of it (Kirchhoff’s current law). Because no energy accumulates in the board, the power flowing in must likewise equal the power flowing out. With small losses neglected, the balance is written as follows.</p>
+<div class="formula"><div class="formula-main"><span class="f ac">Solar</span>+<span class="f grid">Import</span>=<span class="f load">Load</span>+<span class="f ac">Export</span></div><small>All quantities in kW at the same instant. At any one instant the site either imports or exports at the net meter, not both.</small></div>
+<p>No device in the plant decides how the load is shared. The inverter delivers whatever power the array can supply at that moment (lesson 2.4), and each load draws the power it requires. The grid is a very large network whose voltage is maintained by the DISCOM, and it supplies or absorbs the difference. If the load exceeds the solar output, the difference is imported; if the solar output exceeds the load, the difference is exported. The net meter measures a single net flow, so at any instant at most one of the two grid terms is non-zero. The balance applies to total real power (lesson 1.8); it does not describe the individual phases or reactive power, which the single-line diagram omits.</p>
+<div class="eg"><div class="eg-tag">Worked example</div><h4>Import and export at one instant</h4>
+ <p>A plant delivers 50 kW while the factory draws 80 kW. Later the same plant delivers 120 kW while the load is still 80 kW.</p>
+ <p class="calc">Import = Load − Solar = 80 kW − 50 kW = <b>30 kW</b><small>first instant: solar 50 kW + import 30 kW = load 80 kW</small></p>
+ <p class="calc">Export = Solar − Load = 120 kW − 80 kW = <b>40 kW</b><small>second instant: solar 120 kW = load 80 kW + export 40 kW</small></p>
+ <p>In the first case all 50 kW of solar output is consumed on site. In the second, 80 kW of the solar output is consumed on site and 40 kW leaves through the net meter.</p></div>
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common misconception</span><p>The moving dots in Figure 1 show the direction of net real-power transfer. They do not represent the alternation of AC, which on a 50 Hz supply reverses the direction of the current 100 times every second (lesson 1.6). “The supply is AC” and “the site is importing” are two independent statements.</p></div></div>
 </section>
 
-<section class="blk s2">
-<h2><span class="n">3</span>The board is a junction, not a traffic policeman</h2>
-<p>Nobody decides which unit of electricity goes where. Think of the distribution board as a junction of water pipes that holds nothing itself. Solar flows in from one side. If the factory draws more than solar brings, the grid pipe makes up the rest. If solar brings more than the factory draws, the extra flows out along the grid pipe.</p>
-<div class="formula"><div class="formula-main"><span class="f ac">Solar</span>+<span class="f grid">Import</span>=<span class="f load">Load</span>+<span class="f ac">Export</span></div><small>What goes into the board always equals what leaves it, at every moment. At any one instant the site is either importing or exporting, not both.</small></div>
-<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common mix-up</span><p>The moving dots show which way power is <b>being delivered</b>. They are not the 50-times-a-second wiggle of AC from Section 1. “AC alternates” and “the site is importing” are two different statements.</p></div></div>
-</section>
-
-<section class="blk s2">
-<h2><span class="n">4</span>The four situations side by side</h2>
+<section class="blk">
+<h2><span class="n">4</span>The four operating conditions compared</h2>
 <div class="tblwrap"><table class="tbl">
- <thead><tr><th scope="col">Situation</th><th scope="col">Path to watch</th><th scope="col">What happens</th></tr></thead>
+ <thead><tr><th scope="col">Condition</th><th scope="col">Paths carrying power</th><th scope="col">Result</th></tr></thead>
  <tbody>
-  <tr><th scope="row">Solar below demand</th><td>Grid → net meter → board → loads, alongside solar</td><td>The grid supplies the shortfall.</td></tr>
-  <tr><th scope="row">Solar above demand</th><td>Board → net meter → grid</td><td>The surplus is exported, when the approved arrangement allows it.</td></tr>
-  <tr><th scope="row">Night</th><td>Grid → net meter → board → loads</td><td>Grid power does not pass through the inverter.</td></tr>
-  <tr><th scope="row">Power cut</th><td>No AC arrows at all</td><td>An ordinary on-grid plant gives no backup. The DC side may still be live.</td></tr>
+  <tr><th scope="row">Solar below demand</th><td>Solar branch to the board; grid → net meter → board; board → loads</td><td>The grid supplies the shortfall (30 kW in the example).</td></tr>
+  <tr><th scope="row">Solar above demand</th><td>Solar branch to the board; board → loads; board → net meter → grid</td><td>The surplus is exported (40 kW in the example), where the approved arrangement allows export.</td></tr>
+  <tr><th scope="row">Night</th><td>Grid → net meter → board → loads</td><td>The grid supplies the whole load (60 kW). Grid power does not pass through the inverter.</td></tr>
+  <tr><th scope="row">Grid outage</th><td>None on the AC side</td><td>All AC flows are zero. The plant provides no backup, and the DC side can remain live.</td></tr>
  </tbody></table></div>
-<div class="note warn"><svg class="ic"><use href="#i-shield"/></svg><div><span class="note-tag">Safety</span><p>In a power cut the inverter stops its AC output, but sunlit panels and their DC cables can still carry dangerous voltage. “The plant is off” never means “the roof is safe to touch”.</p></div></div>
+<p>The fourth condition needs explanation. An ordinary on-grid inverter is <b>grid-following</b>: it synchronises its output with the voltage of the grid and cannot by itself establish the voltage and frequency that the building’s loads require. It also checks continuously that the grid is present. When the grid fails, the inverter detects the loss and stops its AC output. This protective function, called anti-islanding, is explained in lesson 2.4. A plant without storage therefore supplies nothing during a power cut, whatever its size and however strong the sunlight.</p>
+<div class="note warn"><svg class="ic"><use href="#i-shield"/></svg><div><span class="note-tag">Safety</span><p>In a grid outage the inverter stops its AC output, but sunlit modules continue to produce voltage, and the DC cables between the modules and the inverter remain live. A plant whose output has stopped must never be assumed to be safe to touch. Work on any part of the plant is for qualified personnel only.</p></div></div>
 </section>
 
-<section class="blk s2">
-<h2><span class="n">5</span>What this drawing leaves out</h2>
-<p>A teaching drawing is a map, not the territory. Keep these in mind when you look at a real site.</p>
-<div class="tiles t2">
- <div class="tile ac"><span class="tile-ic"><svg class="ic"><use href="#i-inverter"/></svg></span><h4>More than one inverter</h4><p>Bigger plants use several inverters feeding a common AC panel. Some sites also have a transformer and a different connection point.</p></div>
- <div class="tile sun"><span class="tile-ic"><svg class="ic"><use href="#i-board"/></svg></span><h4>Boxes can be combined</h4><p>DCDB or ACDB functions are sometimes built into the inverter or another panel. The job still exists even when the box does not.</p></div>
- <div class="tile grid"><span class="tile-ic"><svg class="ic"><use href="#i-meter"/></svg></span><h4>A generation meter</h4><p>Where required, a second meter sits on the solar AC branch and counts only solar. Lesson 2.10 explains it.</p></div>
- <div class="tile load"><span class="tile-ic"><svg class="ic"><use href="#i-gauge"/></svg></span><h4>The numbers are snapshots</h4><p>50 kW and 120 kW are example moments. A 200 kWp plant does not sit at one output all day.</p></div>
-</div>
+<section class="blk">
+<h2><span class="n">5</span>Simplifications in the teaching diagram</h2>
+<p>Figure 1 is drawn to show a principle. Real installations differ from it in several respects, and these differences should be expected on site.</p>
+<dl class="defs">
+ <dt>Number of inverters</dt><dd>Larger plants use several inverters, each with its own protected AC feeder, combined in a common AC panel before connection to the site. Some sites also include a transformer, and the connection point may be at a different board or voltage level.</dd>
+ <dt>Combined equipment</dt><dd>The functions of the DCDB or the ACDB are sometimes built into the inverter or another panel. The function is still performed when no separate box is present.</dd>
+ <dt>Generation meter</dt><dd>Where required, a second meter on the solar AC branch measures solar generation only. It is distinct from the net meter and is described in lesson 2.10.</dd>
+ <dt>Instantaneous values</dt><dd>The values of 50 kW and 120 kW are the output at particular moments. A 200 kWp plant does not remain at one output through the day; its output varies continuously with the conditions described in lesson 2.9.</dd>
+ <dt>Losses</dt><dd>Small losses in cables and equipment are neglected so that the balance closes exactly. The equipment installed on a given site follows the approved drawing for that site.</dd>
+</dl>
 </section>
 
 <div class="quiz" data-quiz>
- <div class="q"><p class="q-text">Which list puts the boxes in the right order, starting from the roof?</p>
+ <div class="q"><p class="q-text">Which sequence lists the components in the order in which solar power passes through them, starting from the roof?</p>
   <button class="opt">Modules → inverter → DCDB → ACDB → net meter → distribution board</button>
   <button class="opt" data-correct>Modules → DCDB → inverter → ACDB → distribution board → net meter</button>
   <button class="opt">Modules → ACDB → inverter → DCDB → distribution board → net meter</button>
-  <p class="q-why">DC things come before the inverter (modules, DCDB), AC things after it (ACDB, board). The net meter sits last, on the branch to the grid.</p></div>
- <div class="q"><p class="q-text">It is night. How does power reach the factory's machines?</p>
+  <p class="q-why">The DCDB carries DC and must therefore be upstream of the inverter; the ACDB carries AC and must be downstream. The first option places the DCDB after the conversion, and the third reverses the two boxes. The net meter is on the branch from the board to the grid, so it comes after the board.</p></div>
+ <div class="q"><p class="q-text">At night, by which path does power reach the factory’s loads?</p>
   <button class="opt">Grid → net meter → inverter → distribution board → loads</button>
   <button class="opt">Grid → ACDB → distribution board → loads</button>
   <button class="opt" data-correct>Grid → net meter → distribution board → loads</button>
-  <p class="q-why">Grid power comes in through the net meter straight to the board. The inverter and both safety boxes are on the solar branch, so they are not in this path.</p></div>
- <div class="q"><p class="q-text">Solar is giving 50 kW and the factory is drawing 80 kW. What does the net meter see?</p>
-  <button class="opt" data-correct>30 kW coming in, because solar covers the other 50 kW locally</button>
-  <button class="opt">80 kW coming in, because that is what the factory uses</button>
-  <button class="opt">50 kW going out, because that is what solar makes</button>
-  <p class="q-why">The meter is only on the grid branch. 50 kW of solar goes from the board to the loads without touching it, so the meter sees only the 30 kW the grid adds.</p></div>
+  <p class="q-why">Grid power enters through the net meter and passes from the board to the loads. The inverter and both distribution boxes are on the solar branch, which joins the board separately, so grid power does not pass through them.</p></div>
+ <div class="q"><p class="q-text">The inverter delivers 50 kW and the factory draws 80 kW. What power does the net meter measure?</p>
+  <button class="opt" data-correct>30 kW of import</button>
+  <button class="opt">80 kW of import</button>
+  <button class="opt">50 kW of export</button>
+  <p class="q-why">From the power balance, import = load − solar = 80 − 50 = 30 kW. The 50 kW of solar output passes from the board to the loads without crossing the meter. Taking 80 kW assumes that all consumption is metered at the grid connection, and taking 50 kW of export confuses generation with export.</p></div>
+ <div class="q"><p class="q-text">The grid fails at noon on a clear day. Which statement describes an ordinary on-grid plant without storage?</p>
+  <button class="opt">The inverter continues to supply the loads, because the modules are in sunlight</button>
+  <button class="opt">The whole plant, including the DC cables, is de-energised</button>
+  <button class="opt" data-correct>The inverter has stopped its AC output, and the DC side remains live</button>
+  <p class="q-why">A grid-following inverter detects the loss of the grid and stops its output (anti-islanding), so the loads receive nothing. The modules still produce voltage in daylight, so the DC side remains live; stopping the AC output does not de-energise it.</p></div>
 </div>
 
-<div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Remember</h3><ul>
- <li>Modules → DCDB → inverter → ACDB → distribution board ↔ net meter ↔ grid.</li>
- <li>The distribution board is where solar, grid and loads meet.</li>
- <li>Solar + import = load + export, at every moment.</li>
- <li>Solar used on site never crosses the net meter.</li>
+<div class="recap"><h3>Summary</h3><ul>
+ <li>Power passes from the modules through the DCDB, the inverter and the ACDB to the distribution board, which is connected to the grid through the net meter and supplies the loads.</li>
+ <li>The modules and the DCDB carry DC; the inverter converts DC to AC; everything downstream of the inverter carries AC.</li>
+ <li>At the distribution board, solar + import = load + export at every instant, with losses neglected, and no device decides how the load is shared.</li>
+ <li>Solar energy consumed on site does not pass through the net meter, which records only the exchange with the grid.</li>
+ <li>When the grid fails, an ordinary on-grid inverter stops its AC output, so the plant gives no backup; the DC side remains live in daylight.</li>
 </ul></div>
 
-<details class="sources"><summary>Sources and further reading</summary><p>The lesson works offline. These optional links need an internet connection.</p><ul>
+<details class="sources"><summary>References and further reading</summary><p>The lesson works offline. These links require an internet connection.</p><ul>
  <li><a href="https://www.energy.gov/cmei/systems/solar-integration-inverters-and-grid-services-basics" target="_blank" rel="noopener noreferrer">US Department of Energy · Inverters and grid services</a></li>
  <li><a href="https://www.electrical-installation.org/enwiki/Sizing_of_electrical_installation_with_solar_production" target="_blank" rel="noopener noreferrer">Schneider Electric · Distribution with solar production</a></li>
  <li><a href="https://www.sma.de/en/products/solar-inverters/sunny-tripower-x-60" target="_blank" rel="noopener noreferrer">SMA · Commercial inverter with integrated surge protection</a></li>

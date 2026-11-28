@@ -1,128 +1,136 @@
-<p class="lede">A factory bill has three things the workshop bill did not: a multiplying factor, a second energy register in kVAh, and a demand charge. Take them one at a time and it is the same arithmetic.</p>
+<p class="lede">An HT bill applies the same arithmetic as an LT bill but involves more quantities: register readings that must be multiplied by a multiplying factor, separate active-energy and apparent-energy registers, an energy charge that may be calculated on kVAh, a demand charge and a time-of-day adjustment. This lesson works two fictional HT bills in full. HT bill C belongs to a daytime factory; HT bill D belongs to a factory with the same active energy but a lower power factor and night-heavy operation. The comparison shows why equal kWh does not imply equal bills.</p>
 
-<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p>On an HT bill, <b>every charge has its own quantity</b>. Here energy is charged on kVAh, demand on kVA, and duty on kWh. Match each line to the right one.</p></div>
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>Learning objectives</b><ul>
+ <li>Reproduce the current-period charges and amount payable of an HT bill from its readings and rates.</li>
+ <li>Explain kVAh billing and its relation to kWh and power factor.</li>
+ <li>Express a time-of-day charge either as a base charge with an adjustment or as full band rates, without counting energy twice.</li>
+ <li>Decompose the difference between two HT bills with equal kWh into its causes.</li>
+</ul></div></div>
 
-<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>After this lesson you can</b><p>Rebuild an HT bill total from its readings, unpack a time-of-day line without double counting, and explain why two factories with the same kWh get different bills.</p></div></div>
+<div class="bigidea"><span class="bigidea-tag">Key concept</span><p>On an HT bill each charge is calculated on its own quantity: in the examples of this lesson, the energy charge on <b>kVAh</b>, the demand charge on <b>billing demand in kVA</b> and the duty on <b>kWh</b>. Because kVAh equals kWh divided by the average power factor, two connections with the same active energy can have different billed energy and therefore different energy charges.</p></div>
 
 <section class="blk">
-<h2><span class="n">1</span>HT bill C: a daytime factory</h2>
-<p>Ten steps. The first three produce the quantities. The rest turn them into rupees.</p>
-<figure class="fig" data-lab="s4-bill" data-bill="C" data-steps>
- <header class="fig-head"><div><p class="eyebrow">Step-through bill</p><h3>HT bill C · daytime production</h3></div></header>
- <div class="fig-stage"><div class="s4-billwrap">
-  <div class="s4-paper" data-paper></div>
-  <div class="s4-side"><div class="s4-panel" data-panel>
-   <div class="s4-item" data-zones="id period"><h4>Check what you are holding</h4><p>One HT connection, TRAIN-HT-01, for 30 days. The category and voltage come from the connection records, not from the size of the factory.</p></div>
-   <div class="s4-item" data-zones="reg-kwh" data-odo="50000,50375,kWh"><h4>Active energy: kWh</h4><p>The dial moved by only 375. But this meter sees a sample of the supply, and the bill states MF 80.</p><p class="calc">(50,375 − 50,000) × 80 = <b>30,000 kWh</b></p></div>
-   <div class="s4-item" data-zones="reg-kvah" data-odo="8000,8400,kVAh"><h4>Apparent energy: kVAh</h4><p>A second register on the same meter, same method.</p><p class="calc">(8,400 − 8,000) × 80 = <b>32,000 kVAh</b></p><p>Two energy numbers for the same month. The next step shows which one the tariff charges.</p></div>
-   <div class="s4-item" data-zones="reg-kvah energy"><h4>Energy charge: on kVAh</h4><p>This example bills energy on kVAh. Read the unit printed on the line.</p><p class="calc">32,000 kVAh × ₹7.50 = <b>₹2,40,000</b></p><p>Using the 30,000 kWh figure would give ₹2,25,000. That is ₹15,000 too low.</p></div>
-   <div class="s4-item" data-zones="cd rmd bd dem"><h4>Demand charge: on billing demand</h4><p>Three demand numbers are printed. Only the billing demand goes into the charge.</p><p class="calc">270 kVA × ₹400 = <b>₹1,08,000</b></p></div>
-   <div class="s4-item" data-zones="tod"><h4>Time-of-day adjustment</h4><p>A separate line of + ₹3,000. Take it as given for now. The next section opens it up.</p></div>
-   <div class="s4-item" data-zones="reg-kwh duty"><h4>Duty: back to kWh</h4><p>This line uses the kWh figure, not the kVAh. One bill, different quantities on different lines.</p><p class="calc">30,000 kWh × ₹0.06 = <b>₹1,800</b></p></div>
-   <div class="s4-item" data-zones="adj"><h4>Period adjustment</h4><p>₹1,200, supplied as a teaching line. On a real bill, find out what it is charged on.</p></div>
-   <div class="s4-item" data-zones="energy dem tod duty adj current"><h4>What April cost</h4><p class="calc">2,40,000 + 1,08,000 + 3,000 + 1,800 + 1,200 = <b>₹3,54,000</b></p></div>
-   <div class="s4-item" data-zones="current arrears credit payable"><h4>What the factory pays</h4><p class="calc">3,54,000 + 10,000 − 4,000 = <b>₹3,60,000</b></p><p>The ₹10,000 is an old unpaid balance. The ₹4,000 is an account credit, not solar export.</p></div>
-  </div></div>
- </div></div>
- <figcaption><b>Teaching bill, invented rates.</b> Billing on kVAh, the 270 kVA billing demand and the ToD adjustment are inputs chosen for this example. A real bill tells you its own basis.</figcaption>
-</figure>
-<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common mix-up</span><p>Seeing a dial move by 375 and writing down “375 units”. On an HT meter the dial difference is only the start. Multiply by the MF printed on the bill, once.</p></div></div>
+<h2><span class="n">1</span>Billing on apparent energy</h2>
+<p>An HT meter is normally supplied through current and voltage transformers, so every register difference is multiplied by the multiplying factor (lesson 4.1). The meter also carries more than one register. The <b>active-energy register</b> accumulates kWh; the <b>apparent-energy register</b> accumulates kVAh, the product of voltage and current over time. Some tariffs apply the energy rate to kVAh rather than to kWh. This is called <b>kVAh billing</b>.</p>
+<p>Over a billing period the two energies are related through the average power factor, defined in lesson 4.2 as the ratio of kWh to kVAh.</p>
+<div class="formula"><div class="formula-main"><span class="f load">kVAh</span> = <span class="f grid">kWh</span> ÷ <span class="f">average power factor</span></div><small>Under kVAh billing, energy charge = kVAh × rate per kVAh. For a fixed kWh, a lower power factor increases the billed kVAh and therefore the charge.</small></div>
+<p>kVAh billing therefore places the cost of a low power factor in the energy charge itself, without a separate penalty line. It also means that a reduction in kWh does not translate directly into a reduction in billed energy, because the kVAh after any change depends on the power factor at that time.</p>
 </section>
 
 <section class="blk">
-<h2><span class="n">2</span>Open up the ₹3,000 time-of-day line</h2>
-<p>The bill charged a base rate of ₹7.50 on all 32,000 kVAh. Then it adjusted for the hours when energy costs more or less. Here is the split behind that adjustment.</p>
+<h2><span class="n">2</span>HT bill C: a daytime factory</h2>
+<p>Figure 1 works HT bill C in ten steps. The first three establish the quantities: the identity of the connection, the active energy and the apparent energy. The remaining steps convert those quantities into charges, the current-period total and the amount payable.</p>
+<figure class="fig" data-lab="s4-bill" data-bill="C" data-steps>
+ <header class="fig-head"><div><p class="eyebrow">Worked bill, step by step</p><h3>HT bill C: daytime production</h3></div></header>
+ <div class="fig-stage"><div class="s4-billwrap">
+  <div class="s4-paper" data-paper></div>
+  <div class="s4-side"><div class="s4-panel" data-panel>
+   <div class="s4-item" data-zones="id period"><h4>Connection and period</h4><p>One HT connection, TRAIN-HT-01, billed for 30 days. The category and the supply voltage are read from the connection records; they are not inferred from the size of the factory.</p></div>
+   <div class="s4-item" data-zones="reg-kwh" data-odo="50000,50375,kWh"><h4>Active energy</h4><p>The register difference is only 375, because the meter is supplied through instrument transformers. The bill states MF 80.</p><p class="calc">(50,375 − 50,000) × 80 = <b>30,000 kWh</b></p></div>
+   <div class="s4-item" data-zones="reg-kvah" data-odo="8000,8400,kVAh"><h4>Apparent energy</h4><p>A second register of the same meter, worked by the same method.</p><p class="calc">(8,400 − 8,000) × 80 = <b>32,000 kVAh</b></p><p>The bill therefore carries two energy quantities for one period. The energy line states which of them is charged.</p></div>
+   <div class="s4-item" data-zones="reg-kvah energy"><h4>Energy charge on kVAh</h4><p>This example bills energy on kVAh, as the unit printed on the line shows.</p><p class="calc">32,000 kVAh × ₹7.50 = <b>₹2,40,000</b></p><p>Applying the rate to 30,000 kWh would give ₹2,25,000, which understates the line by ₹15,000.</p></div>
+   <div class="s4-item" data-zones="cd rmd bd dem"><h4>Demand charge on billing demand</h4><p>Three demand quantities are printed. Only the billing demand enters the charge.</p><p class="calc">270 kVA × ₹400 = <b>₹1,08,000</b></p></div>
+   <div class="s4-item" data-zones="tod"><h4>Time-of-day adjustment</h4><p>A separate line of + ₹3,000. It is taken as given here; section 3 shows how it arises from the energy in each band.</p></div>
+   <div class="s4-item" data-zones="reg-kwh duty"><h4>Duty on kWh</h4><p>This line is calculated on the active energy, not on the apparent energy. One bill uses different quantities on different lines.</p><p class="calc">30,000 kWh × ₹0.06 = <b>₹1,800</b></p></div>
+   <div class="s4-item" data-zones="adj"><h4>Period adjustment</h4><p>₹1,200, supplied as a teaching figure. On a real bill the quantity on which it is charged must be established.</p></div>
+   <div class="s4-item" data-zones="energy dem tod duty adj current"><h4>Current-period charges</h4><p class="calc">2,40,000 + 1,08,000 + 3,000 + 1,800 + 1,200 = <b>₹3,54,000</b></p></div>
+   <div class="s4-item" data-zones="current arrears credit payable"><h4>Amount payable</h4><p class="calc">3,54,000 + 10,000 − 4,000 = <b>₹3,60,000</b></p><p>The ₹10,000 is an unpaid earlier balance and the ₹4,000 an account credit. Both are account movements; the credit is unrelated to solar export.</p></div>
+  </div></div>
+ </div></div>
+ <figcaption>HT bill C worked in ten steps, from register readings to the amount payable.<span class="fine">Teaching bill with invented rates. kVAh billing, the 270 kVA billing demand and the ToD adjustment are inputs chosen for this example; a real bill states its own basis.</span></figcaption>
+</figure>
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common misconception</span><p>A register difference of 375 recorded as “375 units” omits the multiplying factor and understates consumption eightyfold. On an HT meter the register difference is only the first step; it is multiplied once by the MF stated on the bill, separately for the kWh and the kVAh registers.</p></div></div>
+</section>
+
+<section class="blk">
+<h2><span class="n">3</span>The time-of-day adjustment</h2>
+<p>HT bill C applies its base rate of ₹7.50 to all 32,000 kVAh and then adds a <b>time-of-day adjustment</b>: the net amount by which the energy in each band is charged above or below the base rate. Figure 2 shows the division of the billed energy between three bands and the adjustment that results.</p>
 <figure class="fig">
- <header class="fig-head"><div><p class="eyebrow">Breakdown</p><h3>32,000 kVAh in three bands</h3></div></header>
+ <header class="fig-head"><div><p class="eyebrow">Diagram and table</p><h3>Division of 32,000 kVAh between three bands</h3></div></header>
  <div class="fig-stage"><div class="s4-split" style="height:40px"><i class="ld" style="width:12.5%"></i><i class="imp" style="width:6.25%"></i><i class="oth" style="width:81.25%"></i></div>
   <div class="s4-keys"><span><i class="ld"></i>Higher-rate band · 4,000 kVAh</span><span><i class="imp"></i>Lower-rate band · 2,000 kVAh</span><span><i class="oth"></i>Remaining hours · 26,000 kVAh</span></div></div>
- <div class="tblwrap" style="margin:16px 22px 0;border-radius:14px"><table class="tbl"><thead><tr><th scope="col">Band</th><th scope="col" class="r">Billed kVAh</th><th scope="col" class="r">Change to base rate</th><th scope="col" class="r">Adjustment</th></tr></thead><tbody>
+ <div class="tblwrap" style="margin:16px 22px 0;border-radius:14px"><table class="tbl"><thead><tr><th scope="col">Band</th><th scope="col" class="r">Billed kVAh</th><th scope="col" class="r">Difference from base rate</th><th scope="col" class="r">Adjustment</th></tr></thead><tbody>
   <tr><th scope="row">Higher-rate band</th><td class="r">4,000</td><td class="r">+ ₹1.00</td><td class="r">+ ₹4,000</td></tr>
   <tr><th scope="row">Lower-rate band</th><td class="r">2,000</td><td class="r">− ₹0.50</td><td class="r">− ₹1,000</td></tr>
   <tr><th scope="row">Remaining hours</th><td class="r">26,000</td><td class="r">₹0</td><td class="r">₹0</td></tr>
   <tr class="total"><th scope="row">Total</th><td class="r">32,000</td><td class="r"></td><td class="r">+ ₹3,000</td></tr>
  </tbody></table></div>
- <figcaption><b>The adjustment is only the difference from the base rate.</b> + ₹4,000 − ₹1,000 = + ₹3,000.<span class="fine">Bands, quantities and rates are invented. No actual AP clock slots are described here.</span></figcaption>
+ <figcaption>The energy of HT bill C in three time-of-day bands and the resulting adjustment. The adjustment is only the difference from the base rate: + ₹4,000 − ₹1,000 = + ₹3,000.<span class="fine">Bands, quantities and rates are invented. No actual clock times or tariff bands are described.</span></figcaption>
 </figure>
-<p>A bill can show this in two ways. Both give the same answer.</p>
-<div class="vs">
- <div class="grid"><h4>Method 1: base + adjustment</h4><p>All units at the base rate, then one adjustment line.</p><p class="calc">32,000 × ₹7.50 = 2,40,000<br>+ 3,000 = <b>₹2,43,000</b></p></div>
- <div class="vs-mid"><span>=</span></div>
- <div class="load"><h4>Method 2: full band rates</h4><p>Each band at its own complete rate.</p><p class="calc">4,000 × ₹8.50 + 2,000 × ₹7.00<br>+ 26,000 × ₹7.50 = <b>₹2,43,000</b></p></div>
-</div>
-<div class="note warn"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Never do both</span><p>If the base rate has already been charged on every unit, do not charge the full band rates as well. That counts the same energy twice.</p></div></div>
+<p>A bill may present the same charge in either of two forms, which give identical results because the full rate of each band is the base rate plus the band’s difference.</p>
+<div class="formula"><div class="formula-main"><span class="f">Method 1</span>: <span class="f">E<sub>total</sub> × base rate</span> + <span class="f">Σ E<sub>band</sub> × (rate<sub>band</sub> − base rate)</span></div><div class="formula-main" style="margin-top:10px"><span class="f">Method 2</span>: <span class="f">Σ E<sub>band</sub> × rate<sub>band</sub></span></div><small>Both methods give the energy charge including time of day. A bill uses one or the other.</small></div>
+<div class="eg"><div class="eg-tag">Worked example</div><h4>Energy and time-of-day charge of HT bill C by both methods</h4><p class="calc">Method 1: 32,000 × ₹7.50 + 3,000 = 2,40,000 + 3,000 = <b>₹2,43,000</b><br>Method 2: 4,000 × ₹8.50 + 2,000 × ₹7.00 + 26,000 × ₹7.50<br>= 34,000 + 14,000 + 1,95,000 = <b>₹2,43,000</b></p><p>The band rates in Method 2 are the base rate plus the differences in Figure 2: ₹7.50 + ₹1.00 = ₹8.50 and ₹7.50 − ₹0.50 = ₹7.00.</p></div>
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common misconception</span><p>Applying the full band rates after the base rate has already been charged on every unit counts the same energy twice. Where a bill shows a base charge and a separate ToD adjustment line, the adjustment already carries the effect of the bands.</p></div></div>
 </section>
 
 <section class="blk">
-<h2><span class="n">3</span>HT bill D: same kWh, bigger bill</h2>
-<p>A different factory. It used exactly the same 30,000 kWh in the month, but it runs mostly at night and its kVAh figure is higher.</p>
+<h2><span class="n">4</span>HT bill D: equal active energy, lower power factor</h2>
+<p>HT bill D belongs to a different factory that consumed the same 30,000 kWh in the month but operates mainly at night and has a lower power factor. Its billing demand and rates are held equal to those of bill C so that the comparison isolates the effect of the billed energy. Figure 3 works the bill.</p>
 <figure class="fig" data-lab="s4-bill" data-bill="D" data-steps>
- <header class="fig-head"><div><p class="eyebrow">Step-through bill</p><h3>HT bill D · night-heavy operation</h3></div></header>
+ <header class="fig-head"><div><p class="eyebrow">Worked bill, step by step</p><h3>HT bill D: night-heavy operation</h3></div></header>
  <div class="fig-stage"><div class="s4-billwrap">
   <div class="s4-paper" data-paper></div>
   <div class="s4-side"><div class="s4-panel" data-panel>
-   <div class="s4-item" data-zones="reg-kwh reg-kvah"><h4>Same kWh, more kVAh</h4><p>30,000 kWh again, but 37,500 kVAh this time.</p><p class="calc">30,000 ÷ 37,500 = <b>0.80</b></p><p>Bill C’s ratio was 0.9375. This factory pulls more kVAh for the same useful energy.</p></div>
-   <div class="s4-item" data-zones="energy"><h4>Energy charge</h4><p>Same rate. More billed kVAh.</p><p class="calc">37,500 × ₹7.50 = <b>₹2,81,250</b></p></div>
-   <div class="s4-item" data-zones="cd bd dem"><h4>Demand charge: held the same</h4><p>Billing demand is kept at 270 kVA on purpose, so the comparison stays clean.</p><p class="calc">270 × ₹400 = <b>₹1,08,000</b></p></div>
-   <div class="s4-item" data-zones="tod"><h4>A larger ToD adjustment</h4><p>+ ₹6,000 against bill C’s + ₹3,000. It is a given input for this example, like the bands in section 2.</p></div>
-   <div class="s4-item" data-zones="duty adj"><h4>Duty and adjustment: unchanged</h4><p>Duty is on kWh, and kWh is the same.</p><p class="calc">30,000 × ₹0.06 = <b>₹1,800</b><br>Adjustment = <b>₹1,200</b></p></div>
-   <div class="s4-item" data-zones="current payable"><h4>The total</h4><p class="calc">2,81,250 + 1,08,000 + 6,000 + 1,800 + 1,200 = <b>₹3,98,250</b></p><p>No old balance or credit this time, so that is also the amount payable.</p></div>
-   <div class="s4-item" data-zones="site"><h4>Two separate facts</h4><p>Running at night does not cause a low power factor. In this example they simply happen together. Timing and power factor are independent, and each has to be checked on its own.</p></div>
+   <div class="s4-item" data-zones="reg-kwh reg-kvah"><h4>Active and apparent energy</h4><p>The bill states 30,000 kWh and 37,500 kVAh. The average power factor is their ratio.</p><p class="calc">30,000 ÷ 37,500 = <b>0.80</b></p><p>The corresponding figure for bill C is 0.9375. Bill D requires more apparent energy for the same active energy.</p></div>
+   <div class="s4-item" data-zones="energy"><h4>Energy charge</h4><p>The same rate applied to a larger billed kVAh.</p><p class="calc">37,500 × ₹7.50 = <b>₹2,81,250</b></p></div>
+   <div class="s4-item" data-zones="cd bd dem"><h4>Demand charge</h4><p>The billing demand is set equal to bill C’s 270 kVA so that the comparison is not affected by demand.</p><p class="calc">270 × ₹400 = <b>₹1,08,000</b></p></div>
+   <div class="s4-item" data-zones="tod"><h4>Time-of-day adjustment</h4><p>+ ₹6,000, against + ₹3,000 on bill C. It is a supplied input for this example, like the bands of section 3.</p></div>
+   <div class="s4-item" data-zones="duty adj"><h4>Duty and period adjustment</h4><p>The duty is calculated on kWh, which is the same as on bill C.</p><p class="calc">30,000 × ₹0.06 = <b>₹1,800</b><br>Adjustment = <b>₹1,200</b></p></div>
+   <div class="s4-item" data-zones="current payable"><h4>Current-period charges and amount payable</h4><p class="calc">2,81,250 + 1,08,000 + 6,000 + 1,800 + 1,200 = <b>₹3,98,250</b></p><p>There is no earlier balance or credit, so this is also the amount payable.</p></div>
+   <div class="s4-item" data-zones="site"><h4>Timing and power factor</h4><p>Night operation does not cause a low power factor; in this example the two simply occur together. Timing of use and power factor are independent characteristics and each must be established separately.</p></div>
   </div></div>
  </div></div>
- <figcaption><b>Teaching bill, invented rates.</b> The pattern of use comes from what the business told us, not from the energy total.</figcaption>
+ <figcaption>HT bill D worked in seven steps.<span class="fine">Teaching bill with invented rates. The pattern of use is information supplied by the business; it cannot be derived from the energy total.</span></figcaption>
 </figure>
 </section>
 
 <section class="blk">
-<h2><span class="n">4</span>Where does the extra ₹44,250 come from?</h2>
+<h2><span class="n">5</span>Decomposition of the difference between bills C and D</h2>
+<p>Bill D’s current-period charges exceed bill C’s by 3,98,250 − 3,54,000 = ₹44,250, although the two factories consumed the same active energy. Figure 4 compares the two bills on three quantities.</p>
 <figure class="fig" data-lab="s4-bars" data-fmt="kwh,kwh,inr" data-units="kWh|kVAh">
- <header class="fig-head"><div><p class="eyebrow">Compare</p><h3>Bill C against bill D</h3></div>
-  <div class="fig-tools"><div class="seg" data-seg="view"><button type="button" data-v="0" aria-pressed="true">kWh used</button><button type="button" data-v="1">kVAh billed</button><button type="button" data-v="2">Current charges</button></div></div></header>
+ <header class="fig-head"><div><p class="eyebrow">Comparison</p><h3>HT bill C and HT bill D</h3></div>
+  <div class="fig-tools"><div class="seg" data-seg="view"><button type="button" data-v="0" aria-pressed="true">kWh consumed</button><button type="button" data-v="1">kVAh billed</button><button type="button" data-v="2">Current charges</button></div></div></header>
  <div class="fig-stage"><div class="s4-hrows">
   <div class="s4-hrow" data-vals="30000,32000,354000"><span class="s4-hname">Bill C<small>daytime</small></span><span class="s4-htrack"><i></i></span><span class="s4-hval"></span></div>
   <div class="s4-hrow b" data-vals="30000,37500,398250"><span class="s4-hname">Bill D<small>night-heavy</small></span><span class="s4-htrack"><i></i></span><span class="s4-hval"></span></div>
  </div></div>
  <figcaption>
-  <span data-when="view:0"><b>Identical.</b> Both factories used 30,000 kWh. If you only looked at kWh you would expect the same bill.</span>
-  <span data-when="view:1"><b>5,500 kVAh more.</b> Bill D is charged on 37,500 kVAh against 32,000. At ₹7.50 that is 5,500 × ₹7.50 = ₹41,250 extra.</span>
-  <span data-when="view:2"><b>₹44,250 more.</b> ₹41,250 comes from the extra kVAh. The other ₹3,000 is the larger time-of-day adjustment (₹6,000 against ₹3,000). Demand, duty and the period adjustment were held the same.</span>
+  <span data-when="view:0"><b>Active energy.</b> Both factories consumed 30,000 kWh. A comparison of kWh alone would suggest equal bills.</span>
+  <span data-when="view:1"><b>Billed apparent energy.</b> Bill D is charged on 37,500 kVAh against 32,000, a difference of 5,500 kVAh. At ₹7.50 this is 5,500 × ₹7.50 = ₹41,250.</span>
+  <span data-when="view:2"><b>Current-period charges.</b> Bill D is ₹44,250 higher. Of this, ₹41,250 arises from the additional kVAh and ₹3,000 from the larger time-of-day adjustment (₹6,000 against ₹3,000). Demand, duty and the period adjustment are equal.</span>
  </figcaption>
 </figure>
-<div class="tiles t3">
- <div class="tile grid"><span class="tile-big">₹41,250</span><h4>More kVAh billed</h4><p>5,500 kVAh × ₹7.50</p></div>
- <div class="tile load"><span class="tile-big">₹3,000</span><h4>Larger ToD adjustment</h4><p>₹6,000 − ₹3,000</p></div>
- <div class="tile"><span class="tile-big">₹0</span><h4>Everything else</h4><p>Demand, duty and adjustment held constant</p></div>
-</div>
-<p>This invented example does not prove that night work always costs more. It shows that <b>equal kWh does not mean equal bills</b>, and that the two factories would also use very different shares of a solar plant’s output.</p>
-<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common mix-up</span><p>Working out an after-solar HT bill by subtracting solar kWh from the billed kVAh. They are different quantities. What solar does to kVAh and to demand needs a proper electrical and tariff assessment. And never size a plant from the rupee total alone.</p></div></div>
+<div class="eg"><div class="eg-tag">Worked example</div><h4>Sources of the ₹44,250 difference</h4><p class="calc">Additional billed energy: (37,500 − 32,000) × ₹7.50 = 5,500 × ₹7.50 = <b>₹41,250</b><br>Larger ToD adjustment: ₹6,000 − ₹3,000 = <b>₹3,000</b><br>Demand, duty and period adjustment: <b>₹0</b><br>Total: 41,250 + 3,000 + 0 = <b>₹44,250</b></p></div>
+<p>The example is constructed and does not show that night operation always costs more; its rates and adjustments are invented. It shows that equal kWh does not imply equal bills when energy is billed on kVAh and time-of-day pricing applies. The two factories would also use very different fractions of the same solar generation on site, because one consumes most of its energy in daylight and the other after sunset (lesson 4.7).</p>
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common misconception</span><p>An after-solar HT bill is not obtained by subtracting the solar kWh from the billed kVAh. The two are different quantities, and the kVAh and maximum demand after installation depend on the power factor and the timing of the remaining imports. These require an electrical and tariff assessment. The rupee total of a bill is likewise not a basis for sizing a plant.</p></div></div>
 </section>
 
 <div class="quiz" data-quiz>
- <div class="q"><p class="q-text">An HT meter’s kVAh register moves from 8,000 to 8,400. MF is 80 and energy is charged at ₹7.50 per kVAh. What is the energy charge?</p>
+ <div class="q"><p class="q-text">An HT meter’s kVAh register moves from 8,000 to 8,400. The MF is 80 and energy is charged at ₹7.50 per kVAh. What is the energy charge?</p>
   <button class="opt">₹3,000</button>
   <button class="opt">₹2,25,000</button>
   <button class="opt" data-correct>₹2,40,000</button>
-  <p class="q-why">(8,400 − 8,000) × 80 = 32,000 kVAh, and 32,000 × ₹7.50 = ₹2,40,000. Forgetting the MF gives 400 × ₹7.50 = ₹3,000. Using 30,000 kWh instead gives ₹2,25,000.</p></div>
- <div class="q"><p class="q-text">A bill charges the base rate on all units and then shows a separate ToD adjustment line. Should you also apply the full band rates to the band units?</p>
-  <button class="opt">Yes, the band rates always apply on top</button>
+  <p class="q-why">(8,400 − 8,000) × 80 = 32,000 kVAh, and 32,000 × ₹7.50 = ₹2,40,000. Omitting the MF gives 400 × ₹7.50 = ₹3,000. Using the 30,000 kWh of the active register instead gives ₹2,25,000.</p></div>
+ <div class="q"><p class="q-text">A bill charges the base rate on all energy and then shows a separate ToD adjustment line. Should the full band rates also be applied to the energy in each band?</p>
+  <button class="opt">Yes, the band rates always apply in addition</button>
   <button class="opt" data-correct>No, that would charge the same energy twice</button>
-  <button class="opt">Only for the higher-rate band</button>
-  <p class="q-why">The adjustment line already carries the difference from the base rate. Base + adjustment and full band rates are two ways of writing the same charge: ₹2,43,000 in bill C either way.</p></div>
- <div class="q"><p class="q-text">Bills C and D both show 30,000 kWh. Why is D’s energy charge higher?</p>
-  <button class="opt" data-correct>Energy is charged on kVAh here, and D has 37,500 kVAh against 32,000</button>
-  <button class="opt">D used more kWh than the bill shows</button>
-  <button class="opt">D has a higher contract demand</button>
-  <p class="q-why">Both have 300 kVA contract demand and 270 kVA billing demand. The difference is the billed kVAh: 5,500 more, worth ₹41,250 at ₹7.50.</p></div>
+  <button class="opt">Only to the higher-rate band</button>
+  <p class="q-why">The adjustment line already carries each band’s difference from the base rate. Base charge plus adjustment and full band rates are two expressions of the same charge: ₹2,43,000 for bill C by either method.</p></div>
+ <div class="q"><p class="q-text">Bills C and D both record 30,000 kWh. Why is bill D’s energy charge higher?</p>
+  <button class="opt" data-correct>Energy is charged on kVAh, and bill D has 37,500 kVAh against 32,000</button>
+  <button class="opt">Bill D consumed more kWh than the bill shows</button>
+  <button class="opt">Bill D has a higher contract demand</button>
+  <p class="q-why">Both bills have a contract demand of 300 kVA and a billing demand of 270 kVA, so demand does not explain the difference. The billed kVAh differs by 5,500, worth 5,500 × ₹7.50 = ₹41,250, because bill D’s average power factor is 0.80 against 0.9375.</p></div>
 </div>
 
-<div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Remember</h3><ul>
- <li>Dial difference × MF = units. Do it separately for kWh and kVAh.</li>
- <li>Read the unit on every charge line. They are not all the same.</li>
- <li>Base + ToD adjustment, or full band rates. Never both.</li>
- <li>Equal kWh does not mean equal bills, or equal benefit from solar.</li>
+<div class="recap"><h3>Summary</h3><ul>
+ <li>Each HT register difference is multiplied once by the MF: for bill C, 375 × 80 = 30,000 kWh and 400 × 80 = 32,000 kVAh.</li>
+ <li>Under kVAh billing the energy charge is kVAh × rate, and kVAh equals kWh divided by the average power factor.</li>
+ <li>Each charge line is calculated on its own quantity; bill C’s current-period charges are ₹3,54,000 and its amount payable ₹3,60,000.</li>
+ <li>A time-of-day charge can be expressed as a base charge plus an adjustment or as full band rates, which give the same result (₹2,43,000 for bill C); applying both counts energy twice.</li>
+ <li>Bills C and D have equal kWh but differ by ₹44,250, of which ₹41,250 arises from 5,500 additional kVAh and ₹3,000 from the time-of-day adjustment.</li>
 </ul></div>
 
-<details class="sources"><summary>Sources and further reading</summary><p>The lesson works offline. These optional links need an internet connection. The bills in this lesson are fictional and do not reproduce any tariff.</p><ul>
+<details class="sources"><summary>References and further reading</summary><p>The lesson works offline. These links require an internet connection. The bills in this lesson are fictional and do not reproduce any tariff.</p><ul>
 <li><a href="https://aperc.gov.in/upload/RSTO_FY2026-27.pdf" target="_blank" rel="noopener noreferrer">APERC · corrected retail supply tariff order FY 2026–27, dated 21 April 2026</a></li>
 <li><a href="https://www.apeasternpower.com/MqKfcSkRsjsSlg0NlDDHYCT7dKQ%3D?fileName=TSFY2026-27.pdf&amp;filePath=%2Fupload%2FExternal_Files%2F%2FRegulatory%2FTARIFFORDERS%2F" target="_blank" rel="noopener noreferrer">APEPDCL · FY 2026–27 tariff schedule (printed pages 172–173: category, voltage, billing units and time-of-day distinctions)</a></li></ul></details>

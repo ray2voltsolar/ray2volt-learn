@@ -4,30 +4,30 @@ const {lab,vals,out,raf,fmt,inr,clamp,svgEl,$,$$,plot,icon,esc,reduce}=R2V;
 
 /* The eight stages of the EPC journey. `les` = the lesson (topic number) that teaches the stage. */
 const ST=[
- {t:'Assess the site',sh:'Assess',ic:'i-search',les:2,sum:'Collect facts about the roof, shade, space, access and supply. Engineers then decide whether the project is feasible.',
-  who:'Sales and survey team collect. Engineers decide.',inp:'Electricity bill, roof details, photos taken with permission, site contacts.',out:'Dated site notes, a list of open questions and an engineering feasibility decision.',hold:'An unanswered question about the roof or the electrical supply.',
-  kase:'The customer mentions a roof leak and hands over an old roof drawing. Feasibility stays open until engineering has reviewed both.'},
- {t:'Define the solution',sh:'Define',ic:'i-ruler',les:3,sum:'Engineering turns the site facts into a design, and the design into an exact list of equipment and materials.',
-  who:'Engineering.',inp:'The feasibility decision, the customer’s needs and the agreed scope.',out:'The current equipment and material list, and a written scope.',hold:'Items still waiting for technical confirmation, or a list nobody has authorised.',
-  kase:'The list shows 400 modules × 500 Wp = 200 kWp DC, plus everything else the design needs.'},
- {t:'Confirm readiness',sh:'Readiness',ic:'i-stamp',les:4,sum:'Track the permissions, documents and conditions that have to be in place before each activity may start.',
-  who:'Project team, with the customer and the approving parties.',inp:'Bill and account details, authorised signatory, ownership or consent information.',out:'A clear status for every approval that applies, with its conditions.',hold:'A missing input, or a decision that has not arrived yet.',
-  kase:'A permission needed for operation is still under review.'},
- {t:'Procure and receive',sh:'Procure',ic:'i-truck',les:5,sum:'Order exactly what the authorised list says, then check that exactly that arrived.',
-  who:'Procurement, with the receiving and technical teams.',inp:'The authorised list at its current revision, and a site ready to receive.',out:'Order, receipt and discrepancy records. Accepted material ready to install.',hold:'Wrong, short or damaged items. An unapproved substitute.',
-  kase:'All 400 modules arrive. Two have visible damage and are held for review.'},
- {t:'Install the plant',sh:'Install',ic:'i-wrench',les:6,sum:'Build the plant on a working site, coordinating access, deliveries and any planned shutdown with the customer.',
-  who:'Installation team, with the customer’s site contact.',inp:'Accepted material, the approved design, agreed access and work zones.',out:'Completed installation work and a clear list of what is still pending.',hold:'Weather, roof repairs, restricted access, missing material or no agreed shutdown window.',
-  kase:'The factory cannot stop its main process in the proposed connection window, so a different slot has to be agreed.'},
- {t:'Commission',sh:'Commission',ic:'i-gauge',les:7,sum:'Qualified people test the installed plant and confirm it may operate as permitted.',
-  who:'The qualified technical team.',inp:'A finished installation and the permissions that apply to operation.',out:'Test and commissioning records. A plant that is allowed to run.',hold:'A blocking technical issue, or a permission that is still pending.',
-  kase:'Installation is complete, but operation waits for the pending permission.'},
- {t:'Hand over',sh:'Hand over',ic:'i-key',les:8,sum:'Give the customer the records, the monitoring login and the guidance they need, and list anything still open.',
-  who:'Project and service contacts, with the customer.',inp:'Commissioning records, equipment and warranty details, a working monitoring account.',out:'A handover pack, a customer who can log in, and an open-item list.',hold:'A missing record or a login that does not work yet.',
-  kase:'The plant is running, but the customer’s monitoring invitation has not worked. It goes on the open-item list.'},
- {t:'Maintain and support',sh:'Maintain',ic:'i-eye',les:9,sum:'Keep watching the plant, keep it clean and inspected, and fix problems through an agreed service route.',
-  who:'Service team and the customer, as the agreement says.',inp:'The handover pack, monitoring data and a service agreement.',out:'Service records and a plant that keeps earning.',hold:'Nobody is sure who is responsible, or whom to call.',
-  kase:'The dashboard shows zero, last updated yesterday. The service team investigates before anyone assumes the plant has stopped.'}
+ {t:'Assess the site',sh:'Assess',ic:'i-search',les:2,sum:'Information about the roof, shading, usable space, access and electrical supply is collected and recorded. Engineering then decides whether the project is feasible and at what capacity.',
+  who:'The sales and survey team collects the information; engineering makes the feasibility decision.',inp:'Electricity bill, roof details and any drawings, photographs taken with permission, site contacts.',out:'Dated site notes, a list of open questions and the engineering feasibility decision.',hold:'An unanswered question about the roof structure or the electrical supply.',
+  kase:'The customer reports a roof leak and provides an old roof drawing. Feasibility remains open until engineering has reviewed both.'},
+ {t:'Define the solution',sh:'Define',ic:'i-ruler',les:3,sum:'Engineering converts the confirmed site information into a design, and the design into a list of the equipment and materials required.',
+  who:'Engineering.',inp:'The feasibility decision, the customer’s requirements and the agreed scope.',out:'The current authorised revision of the equipment and material list, and a written scope.',hold:'Entries awaiting technical confirmation, or a list that has not been authorised.',
+  kase:'The module entry reads 400 modules × 500 Wp = 200 kWp DC. The remaining entries follow from the design.'},
+ {t:'Confirm readiness',sh:'Readiness',ic:'i-stamp',les:4,sum:'The permissions, documents and conditions that each activity requires are identified, and their status is tracked until they are in place.',
+  who:'The project team, with the customer and the approving parties.',inp:'Bill and account details, the authorised signatory, and ownership or consent information.',out:'A recorded status for each applicable approval, with its scope and conditions.',hold:'A missing input, an unanswered query or a decision not yet received.',
+  kase:'A permission required for operation is under review.'},
+ {t:'Procure and receive',sh:'Procure',ic:'i-truck',les:5,sum:'Items are ordered as the authorised list specifies, and each delivery is checked against the order before the material is accepted for installation.',
+  who:'Procurement, with the receiving and technical teams.',inp:'The authorised list at its current revision, and a site prepared to receive deliveries.',out:'Order, receipt and discrepancy records, and accepted material.',hold:'Incorrect, short or damaged items, or a substitute that has not been approved.',
+  kase:'All 400 modules are delivered. Two have visible damage and are held for review.'},
+ {t:'Install the plant',sh:'Install',ic:'i-wrench',les:6,sum:'The plant is built to the approved design, with access, deliveries and any planned shutdown coordinated with the operation of the customer’s site.',
+  who:'The installation team, with the customer’s site contact.',inp:'Accepted material, the approved design, and agreed access and work zones.',out:'Completed installation work and a list of the items still pending.',hold:'Weather, unfinished roof repairs, restricted access, missing material or no agreed shutdown window.',
+  kase:'The factory cannot stop its main process during the proposed connection window, so another window must be agreed.'},
+ {t:'Commission',sh:'Commission',ic:'i-gauge',les:7,sum:'The qualified technical team inspects and tests the installed plant and confirms, together with the applicable permission, that it may be put into operation.',
+  who:'The qualified technical team.',inp:'A completed installation and the permissions that apply to operation.',out:'Test and commissioning records, and a plant that is permitted to operate.',hold:'A technical issue that blocks operation, or a permission that is still pending.',
+  kase:'Installation is complete. Operation awaits the pending permission.'},
+ {t:'Hand over',sh:'Hand over',ic:'i-key',les:8,sum:'The customer receives the records, monitoring access and guidance needed to operate the plant, and any unfinished items are listed with an owner for each.',
+  who:'The project and service contacts, with the customer.',inp:'Commissioning records, equipment and warranty details, and a working monitoring account.',out:'A handover pack, monitoring access confirmed by the customer, and an open-item list.',hold:'A missing record, or monitoring access that does not yet work.',
+  kase:'The plant is operating, but the customer’s monitoring invitation has failed. It is recorded as an open item.'},
+ {t:'Maintain and support',sh:'Maintain',ic:'i-eye',les:9,sum:'The plant’s performance is monitored, routine cleaning and inspection are carried out as agreed, and faults are resolved through an agreed service route.',
+  who:'The service team and the customer, as the service agreement specifies.',inp:'The handover pack, monitoring data and the service agreement.',out:'Service records and continued performance of the plant.',hold:'Uncertainty about who is responsible, or about how to raise a service request.',
+  kase:'The dashboard shows zero output with a timestamp from the previous day. The service team investigates before concluding that the plant has stopped.'}
 ];
 
 /* show/hide scene pieces marked data-st="3" or data-st="5-8" */
@@ -54,7 +54,7 @@ lab('s3-journey',root=>{
   out(root,'count','Stage '+(i+1)+' of '+ST.length);$('.fig-stage svg',root).classList.toggle('s3-off',i===4);
   detail.classList.remove('s3-pop');void detail.offsetWidth;detail.classList.add('s3-pop');
   const sc=$('.scroll-x',root);if(user&&sc&&sc.scrollWidth>sc.clientWidth+4)sc.scrollTo({left:sc.scrollWidth,behavior:reduce.matches?'auto':'smooth'});}
- function stop(){clearInterval(timer);timer=null;const p=$('[data-play]',root);p.setAttribute('aria-pressed','false');p.lastChild.textContent='Play the journey';}
+ function stop(){clearInterval(timer);timer=null;const p=$('[data-play]',root);p.setAttribute('aria-pressed','false');p.lastChild.textContent='Play all stages';}
  function play(){go(0);const p=$('[data-play]',root);p.setAttribute('aria-pressed','true');p.lastChild.textContent='Stop';
   timer=setInterval(()=>{if(!root.isConnected){clearInterval(timer);return;}if(cur>=ST.length-1){stop();return;}go(cur+1);},2600);}
  stops.addEventListener('click',e=>{const b=e.target.closest('.s3-stop');if(!b)return;stop();go(Number(b.dataset.i));});
@@ -83,14 +83,14 @@ lab('s3-site',root=>{
   const free=cells.filter(c=>!c.b).length;
   out(root,'time',clock(h));out(root,'shade',shade);out(root,'clear',free-shade);
   const sun=$('[data-sun]',root),f=(h-7)/10;sun.setAttribute('transform','translate('+(660-f*560)+' '+(34-Math.sin(f*Math.PI)*14)+')');
-  out(root,'shadeNote',shade===0?'No shade on the roof right now':h<12?'The tree shades the east side':'The tank shades the west side');
+  out(root,'shadeNote',shade===0?'No position shaded at this time':h<12?'Tree shades the east side':'Tank shades the west side');
  }
  const H=[
-  {t:'Roof condition',ic:'i-home',rec:'Roof type, rough age if known, reported leaks, visible damage, rust and any planned repairs. Ask for roof or structural drawings if they exist.',cant:'A look from the ground or a clean photo does not certify that the roof is strong enough.',who:'A roof specialist and the engineering team.'},
-  {t:'Shading',ic:'i-sun',rec:'Trees, neighbouring buildings, water tanks, parapets, towers. Write down where you stood and what time it was.',cant:'One photo is one moment. It cannot tell you about shade across the day or the year. Drag the time slider and watch.',who:'The solar design team.'},
-  {t:'Available space',ic:'i-ruler',rec:'Approximate usable area, and what already lives on the roof: skylights, AC units, vents, walkways. Ask about planned expansion.',cant:'Gross roof area is not usable solar area. Look at the dashed slots: those are lost before any shade is counted.',who:'The solar design team.'},
-  {t:'Access and logistics',ic:'i-truck',rec:'Who authorises entry, the site contact, entry restrictions, where a truck can approach, where material can be unloaded and stored, and working hours.',cant:'Do not plan roof access or lifting yourself. Specialist teams decide how people and material reach the roof safely.',who:'The installation team with the customer’s site contact.'},
-  {t:'Electrical supply',ic:'i-plug',rec:'A recent electricity bill and service details: connection type, sanctioned load or contract demand, phase and voltage, and any existing generator or solar plant.',cant:'Do not open a board or take a live measurement. Those are technical tasks for qualified people.',who:'The technical team, with customer and utility records where needed.'}
+  {t:'Roof condition',ic:'i-home',rec:'Roof type, approximate age if known, reported leaks, visible damage, corrosion and any planned repairs. Roof or structural drawings are requested where they exist.',cant:'An inspection from the ground or a clear photograph does not establish that the structure can carry the plant.',who:'A roof specialist and the engineering team.'},
+  {t:'Shading',ic:'i-sun',rec:'Trees, neighbouring buildings, water tanks, parapets and towers, with the position from which, and the time at which, each observation was made.',cant:'An observation records the shading at one moment. It does not establish the shading across the day or the year, as the time slider shows.',who:'The solar design team.'},
+  {t:'Available space',ic:'i-ruler',rec:'Approximate usable area and the existing uses of the roof, such as skylights, air-conditioning units, vents and walkways, together with any planned expansion.',cant:'Gross roof area is not usable area. The dashed positions are lost to roof equipment before any shading is considered.',who:'The solar design team.'},
+  {t:'Access and logistics',ic:'i-truck',rec:'Who authorises entry, the site contact, entry restrictions, the approach for delivery vehicles, the areas for unloading and storage, and working hours.',cant:'Roof access and lifting are planned by specialist teams, who decide how people and material reach the roof safely. They are not decided during screening.',who:'The installation team, with the customer’s site contact.'},
+  {t:'Electrical supply',ic:'i-plug',rec:'A recent electricity bill and the service details: connection type, sanctioned load or contract demand, phase and voltage, and any existing generator or solar plant.',cant:'Electrical boards are not opened and live measurements are not taken during screening. These are tasks for qualified personnel.',who:'The technical team, with customer and DISCOM records where needed.'}
  ];
  const tabs=$$('[data-h]',$('.s3-tabs',root)),hots=$$('.s3-hot',root);
  function pick(i,user=true){const d=H[i];press(tabs,tabs[i]);hots.forEach((g,k)=>{g.classList.toggle('is-on',k===i);g.setAttribute('aria-pressed',String(k===i));});
@@ -105,14 +105,14 @@ lab('s3-site',root=>{
 /* 3.3 equipment list: click a line, see the part */
 lab('s3-bom',root=>{
  const B=[
-  {k:'modules',n:'PV modules',d:'500 Wp each · model per approved list',u:'pcs',q:'400',tell:'400 pieces, each rated 500 Wp. Together that is 200 kWp DC.',open:'The exact model. The approved list must name it. A similar-looking module is not automatically equivalent.'},
-  {k:'inverter',n:'Inverter(s)',d:'Model and rating per design',u:'nos',q:'design',tell:'Which inverter model the design calls for, and how many.',open:'You cannot work this out from “200 kWp”. Inverter capacity and quantity come from the design.'},
-  {k:'structure',n:'Mounting structure',d:'Members and fixings for this roof',u:'set',q:'design',tell:'The members and fixings that hold the array on this particular roof.',open:'“One set” needs a defined scope. A different roof type changes what is inside it.'},
-  {k:'dcdb',n:'DC protection (DCDB)',d:'As designed',u:'nos',q:'design',tell:'Connection, isolation and protection on the panel side of the inverter.',open:'Ratings come from the electrical design, not from the plant size alone.'},
-  {k:'acdb',n:'AC protection (ACDB)',d:'As designed',u:'nos',q:'design',tell:'Protection and isolation between the inverter and the building’s electrical system.',open:'Ratings come from the electrical design, not from the plant size alone.'},
-  {k:'cables',n:'Cables and supports',d:'DC and AC · type and size per design',u:'m',q:'design',tell:'The type, size and length of each cable run, plus the trays or conduits that carry them.',open:'“Cables, one lot” does not mean unlimited. Lengths depend on the routes on this site.'},
-  {k:'earth',n:'Earthing and bonding',d:'Materials per design',u:'set',q:'design',tell:'The conductors and connections that help keep the installation safe.',open:'The arrangement is an engineering decision for this site.'},
-  {k:'monitor',n:'Monitoring, labels, connectors',d:'Per agreed scope',u:'set',q:'design',tell:'The monitoring equipment and the small items that finish the job properly.',open:'Metering items depend on the agreed arrangement. Check whether they are on this list or handled separately.'}
+  {k:'modules',n:'PV modules',d:'500 Wp each · model per approved list',u:'pcs',q:'400',tell:'400 pieces, each rated 500 Wp, giving a total of 200 kWp DC.',open:'The exact model, which the approved list must name. A module of similar appearance or rating is not automatically equivalent.'},
+  {k:'inverter',n:'Inverter(s)',d:'Model and rating per design',u:'nos',q:'design',tell:'The inverter model that the design requires, and the number of units.',open:'Neither the inverter capacity nor the number of units can be derived from the 200 kWp figure. Both are set by the design.'},
+  {k:'structure',n:'Mounting structure',d:'Members and fixings for this roof',u:'set',q:'design',tell:'The members and fixings that support the array on this particular roof.',open:'A quantity of “one set” requires a defined scope. A different roof type changes what the set contains.'},
+  {k:'dcdb',n:'DC protection (DCDB)',d:'As designed',u:'nos',q:'design',tell:'Connection, isolation and protection on the DC side of the inverter.',open:'The ratings are set by the electrical design, not by the plant capacity alone.'},
+  {k:'acdb',n:'AC protection (ACDB)',d:'As designed',u:'nos',q:'design',tell:'Protection and isolation between the inverter and the building’s electrical system.',open:'The ratings are set by the electrical design, not by the plant capacity alone.'},
+  {k:'cables',n:'Cables and supports',d:'DC and AC · type and size per design',u:'m',q:'design',tell:'The type, size and length of each cable run, and the trays or conduits that carry them.',open:'A quantity of “one lot” is not unlimited. The lengths depend on the cable routes on this site.'},
+  {k:'earth',n:'Earthing and bonding',d:'Materials per design',u:'set',q:'design',tell:'The conductors and connections of the earthing and bonding system, which form part of the protection of people and equipment.',open:'The arrangement is an engineering decision for this site.'},
+  {k:'monitor',n:'Monitoring, labels, connectors',d:'Per agreed scope',u:'set',q:'design',tell:'The monitoring equipment and the minor items, such as labels and connectors, that complete the installation.',open:'Metering items depend on the agreed metering arrangement. They may appear on this list or be supplied separately.'}
  ];
  const list=$('.s3-bom-list',root);
  list.insertAdjacentHTML('beforeend',B.map((b,i)=>'<button type="button" class="s3-bom-row" aria-pressed="false" data-i="'+i+'"><span class="no">'+(i+1)+'</span><span><b>'+esc(b.n)+'</b><small>'+esc(b.d)+'</small></span><span>'+b.u+'</span><span class="q">'+(b.q==='design'?'per design':b.q)+'</span></button>').join(''));
@@ -128,7 +128,7 @@ lab('s3-swap',root=>{
  const box=$('.s3-dots',root);
  function paint(v){const n=v==='b'?500:400;box.innerHTML=Array.from({length:n},(_,i)=>'<i'+(i>=400?' class="extra"':'')+' style="animation-delay:'+(i>=400?(i-400)*4:0)+'ms"></i>').join('');
   out(root,'n',fmt(n));out(root,'wp',v==='b'?'400':'500');out(root,'extra',v==='b'?'+100':'0');
-  out(root,'note',v==='b'?'Same 200 kWp on paper. But 100 more modules, of a different product, can change the roof space, the structure, the connections, the string layout, the warranty and the cost. Engineering has to review all of that before anyone says yes.':'This is the approved line: 400 pieces at 500 Wp each.');}
+  out(root,'note',v==='b'?'The total remains 200 kWp, but the proposal adds 100 modules of a different product. The roof area, mounting structure, connections, string layout, warranty and cost may all change, and engineering must review each of them before the substitution can be accepted.':'The approved entry: 400 modules rated 500 Wp each, 200 kWp in total.');}
  root.addEventListener('seg',e=>paint(e.detail.value));paint(root.dataset.opt||'a');
 });
 
@@ -136,12 +136,12 @@ lab('s3-swap',root=>{
 lab('s3-approve',root=>{
  const N=[[210,70],[310,150],[410,230],[500,150],[590,230],[680,150]];
  const S=[
-  {t:'1. Inputs collected',d:'The customer shares what the project team asks for: bill and account details, who is authorised to sign, and proof of the right to use the roof.',st:'Inputs collected',cls:'wait',on:'No. No request has gone to the approving party yet.',act:'Check the inputs are complete and current.'},
-  {t:'2. Request prepared',d:'The project team works out which approvals apply to this site and connection, and prepares the request from the inputs.',st:'Inputs collected',cls:'wait',on:'No. A complete file is still only a file.',act:'Confirm which activity each approval controls.'},
-  {t:'3. Submitted, in review',d:'The request is now with the approving party. Nothing has been decided. This is the status people most often mistake for “done”.',st:'Submitted · in review',cls:'wait',on:'No. A submitted application is not permission to energise.',act:'Record the date and who is following up.'},
-  {t:'4. Query raised and answered',d:'The reviewer may ask for a correction or a missing document. Progress waits until someone answers, so a slow reply here delays everything after it.',st:'In review · query open',cls:'hold',on:'No. The review waits until we reply.',act:'Answer quickly and keep a copy of what was sent.'},
-  {t:'5. Decision and conditions',d:'A decision arrives. Read what it actually permits, which part of the project it covers, and what conditions come with it.',st:'Decision received',cls:'info',on:'Only if this decision covers operation and its conditions are met.',act:'Read the scope and the conditions line by line.'},
-  {t:'6. Activity released',d:'The project team confirms which activity can now start, and files the evidence that proves it.',st:'Permission in place',cls:'go',on:'Yes, for the activity this permission covers.',act:'Tell the teams exactly what is released and what is not.'}
+  {t:'1. Inputs collected',d:'The customer provides the information the project team has requested: bill and account details, the name of the authorised signatory, and evidence of the right to use the roof.',st:'Inputs collected',cls:'wait',on:'No. No request has yet been made to the approving party.',act:'Check that the inputs are complete and current.'},
+  {t:'2. Request prepared',d:'The project team identifies which approvals apply to this site and connection, and prepares the request from the inputs.',st:'Inputs collected',cls:'wait',on:'No. A complete file has not yet been submitted.',act:'Confirm which activity each approval controls.'},
+  {t:'3. Submitted, in review',d:'The request is with the approving party and no decision has been made. This is the status most often mistaken for completion.',st:'Submitted · in review',cls:'wait',on:'No. A submitted application is not permission to energise.',act:'Record the submission date and the person responsible for follow-up.'},
+  {t:'4. Query raised and answered',d:'The reviewer may request a correction or a missing document. The review does not proceed until the query is answered, so a slow reply delays every later step.',st:'In review · query open',cls:'hold',on:'No. The review is suspended until the query is answered.',act:'Answer promptly and keep a copy of the reply.'},
+  {t:'5. Decision and conditions',d:'A decision is received. Before anything is released, its scope, the part of the project it covers and the conditions attached to it must be read.',st:'Decision received',cls:'info',on:'Only if the decision covers operation and its conditions are met.',act:'Read the scope and each condition.'},
+  {t:'6. Activity released',d:'The project team confirms which activity may now start and files the evidence of the permission.',st:'Permission in place',cls:'go',on:'Yes, for the activity that this permission covers.',act:'Inform each team which activities are released and which are not.'}
  ];
  const nodes=$$('.s3-nodeg',root),links=$$('.s3-link',root),tok=$('.s3-token',root),badge=$('[data-out=st]',root);let cur=0,timer=null;
  function go(i,user=true){cur=clamp(i,0,S.length-1);const s=S[cur];
@@ -161,10 +161,10 @@ lab('s3-approve',root=>{
 lab('s3-delivery',root=>{
  const box=$('.s3-tally',root);box.innerHTML=Array.from({length:400},(_,i)=>'<i'+(i===137||i===262?' class="dmg"':'')+'></i>').join('');
  const S={
-  ordered:{x:0,o:400,d:0,r:0,ok:'0',h:0,story:'<b>Ordered.</b> The purchase order matches the authorised list. Nothing has moved yet. Every square is still an empty promise.'},
-  dispatched:{x:210,o:400,d:400,r:0,ok:'0',h:0,story:'<b>Dispatched.</b> The supplier says the truck has left. That message is not evidence that anything reached the site.'},
-  received:{x:410,o:400,d:400,r:400,ok:'0',h:0,story:'<b>Received.</b> The truck is at the gate and the count is 400. The material is on site, but nobody has checked what is inside the count.'},
-  checked:{x:410,o:400,d:400,r:400,ok:'398',h:2,story:'<b>Checked.</b> 398 modules have no visible damage noted. Two are damaged and held for review. Those two stay out of the installation stock until the responsible team decides what happens to them.'}
+  ordered:{x:0,o:400,d:0,r:0,ok:'0',h:0,story:'<b>Ordered.</b> The purchase order matches the authorised list. No material has moved, so none is yet available to the site.'},
+  dispatched:{x:210,o:400,d:400,r:0,ok:'0',h:0,story:'<b>Dispatched.</b> The supplier reports that the consignment has left. This is the supplier’s statement; it is not evidence that anything has reached the site.'},
+  received:{x:410,o:400,d:400,r:400,ok:'0',h:0,story:'<b>Received.</b> The consignment is on site and the count is 400. The material has arrived, but its identity and condition have not yet been checked.'},
+  checked:{x:410,o:400,d:400,r:400,ok:'398',h:2,story:'<b>Checked.</b> No visible damage is noted on 398 modules. Two are damaged and held for review; they are excluded from installation stock until the responsible team decides how they are to be dealt with.'}
  };
  const truck=$('[data-truck]',root);
  function paint(v){const s=S[v]||S.ordered;truck.style.transform='translateX('+s.x+'px)';const sc=$('.scroll-x',root);if(sc&&sc.scrollWidth>sc.clientWidth+4)sc.scrollTo({left:(170+s.x)/760*sc.scrollWidth-sc.clientWidth/2,behavior:reduce.matches?'auto':'smooth'});out(root,'o',s.o);out(root,'d',s.d);out(root,'r',s.r);out(root,'ok',s.ok);out(root,'h',s.h);$('[data-out=story]',root).innerHTML=s.story;}
@@ -179,9 +179,9 @@ lab('s3-install',root=>{
   let k=0;ph.forEach((el,i)=>{const on=p<100&&p>=lim[i]&&p<lim[i+1];el.classList.toggle('is-on',on);el.classList.toggle('is-done',p>=100||p>=lim[i+1]);if(on)k=i;});
   out(root,'phase',p>=100?'Installation complete':names[k]);out(root,'pct',p+'%');
   const sc=$('.scroll-x',root),side=p>=60?1:0;if(sc&&side!==lastSide&&sc.scrollWidth>sc.clientWidth+4){sc.scrollTo({left:side?sc.scrollWidth:0,behavior:reduce.matches?'auto':'smooth'});}lastSide=side;
-  out(root,'note',p>=100?'Finished and inspected. Still not running: commissioning comes next.':['Agree access and work zones. Bring material in without blocking the business.','The mounting system goes up first, then the modules are fixed to it.','Inverter, protection and cables go in. The final connection may need a planned shutdown.','Connections finished, everything labelled, installation checks done.'][k]);}
+  out(root,'note',p>=100?'Installation complete and inspected. The plant is not yet operating: commissioning follows.':['Access and work zones are agreed, and material is brought in without obstructing the business.','The mounting structure is erected first, and the modules are then fixed to it.','The inverter, protection equipment and cables are installed. The final connection may require a planned shutdown.','Connections are completed, equipment is labelled and the installation is inspected.'][k]);}
  input.addEventListener('input',()=>{playing=false;sync();paint();});
- const btn=$('[data-build]',root),sync=()=>{btn.setAttribute('aria-pressed',String(playing));btn.lastChild.textContent=playing?'Pause':'Build it';};
+ const btn=$('[data-build]',root),sync=()=>{btn.setAttribute('aria-pressed',String(playing));btn.lastChild.textContent=playing?'Pause':'Play';};
  btn.addEventListener('click',()=>{if(reduce.matches){input.value=100;input.dispatchEvent(new Event('input',{bubbles:true}));return;}if(!playing&&Number(input.value)>=100)input.value=0;playing=!playing;sync();});
  let acc=0;raf(root,(t,dt)=>{if(!playing)return;acc+=dt*14;if(acc>=1){const v=Math.min(100,Number(input.value)+Math.floor(acc));acc=0;input.value=v;input.style.setProperty('--p',v+'%');paint();if(v>=100){playing=false;sync();}}});
  paint();
@@ -201,7 +201,7 @@ lab('s3-hold',root=>{
   T.forEach((t,i)=>{const b=t.blk.find(x=>on.has(x));state[i]=b?['hold',WHY[b]]:(t.after||[]).some(a=>state[a][0]!=='go')?['wait','Waiting for an earlier task']:['go','Can proceed'];});
   box.innerHTML=T.map((t,i)=>'<div class="s3-task '+state[i][0]+'"><span class="tn">'+(i+1)+'</span><span><b>'+esc(t.n)+'</b><small>'+esc(t.s)+'</small></span><span class="s3-badge '+state[i][0]+'">'+icon(state[i][0]==='go'?'i-check':state[i][0]==='hold'?'i-x':'i-clock')+esc(state[i][1])+'</span></div>').join('');
   const g=state.filter(s=>s[0]==='go').length;out(root,'go',g);out(root,'stop',T.length-g);
-  out(root,'msg',on.size===0?'Nothing is in the way. Every task can proceed in its turn.':g===0?'Everything is stopped. Notice it took a problem at the very start to do that.':'Some tasks are stopped, others carry on. A blocker holds its own task and whatever depends on it, and nothing else.');}
+  out(root,'msg',on.size===0?'No constraint is active. Each task can proceed in its turn.':g===0?'Every task is held. This occurs only when the first task, on which all the others depend, is blocked.':'Some tasks are held and others can proceed. A constraint holds its own task and the tasks that depend on it, and no others.');}
  root.addEventListener('click',e=>{const b=e.target.closest('.s3-chips button');if(!b)return;b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));paint();});
  paint();
 });
@@ -211,9 +211,9 @@ function pickLab(name,V){lab(name,root=>{
  btns.forEach((b,i)=>b.addEventListener('click',()=>pick(i)));
 });}
 pickLab('s3-shutdown',[
- {c:'hold',h:'<b>This clashes with production.</b> The main process cannot stop in that window, so the customer will say no. Pushing ahead anyway damages the relationship before the plant is even running.'},
- {c:'go',h:'<b>This is the right move.</b> The execution team and the site’s operations contact agree a slot that works technically and for the business. The work plan changes. The safety rules do not.'},
- {c:'hold',h:'<b>Never.</b> A production constraint does not justify a live connection as a shortcut. If no window can be found, the connection waits and the issue is escalated.'}
+ {c:'hold',h:'<b>The window conflicts with production.</b> The customer’s main process cannot stop at that time, so the window is not acceptable to the site. Proceeding without agreement would disrupt the business and damage the working relationship before the plant is in operation.'},
+ {c:'go',h:'<b>This is the correct course.</b> The execution team and the site’s operations contact agree a window that is technically workable and acceptable to the business. The work plan changes; the safety requirements do not.'},
+ {c:'hold',h:'<b>This is not permitted.</b> A production constraint never justifies making a connection on live equipment. If no window can be agreed, the connection waits and the matter is escalated.'}
 ]);
 
 /* 3.7 commissioning: four ticks before the plant may run */
@@ -222,7 +222,7 @@ lab('s3-commission',root=>{
  function paint(){const on=checks.map(c=>c.getAttribute('aria-pressed')==='true'),n=on.filter(Boolean).length,all=n===checks.length,left=checks.length-n,open=left+(left===1?' item':' items')+' still open.';
   scene.classList.toggle('s3-off',!all);status.className='s3-status '+(all?'go':n?'wait':'');
   out(root,'s',all?'Commissioned: operating as permitted':on[0]&&!on[1]?'Installation complete. Operation awaiting permission.':'Installed. Not yet operating.');
-  out(root,'sn',all?'Every piece of evidence is on record. Now the plant may run, and the flow lines switch on.':n===0?'Panels on the roof prove nothing yet. Tick the evidence as it comes in.':n===3&&!on[1]?'Everything else is in place, but the permission is still pending. This is the 200 kWp case: the plant waits.':on[1]&&!on[0]?'A permission on paper does not replace the technical checks. '+open:open+' The plant stays off until all four are in.');
+  out(root,'sn',all?'All four kinds of evidence are recorded. The plant may now operate, and the power flow is shown.':n===0?'No evidence has been recorded. Modules on the roof establish nothing about operating readiness.':n===3&&!on[1]?'All other evidence is in place, but the permission is pending. This is the case-study situation: the plant may not operate.':on[1]&&!on[0]?'A permission does not replace the technical checks. '+open:open+' The plant remains off until all four are recorded.');
   out(root,'n',n+' of 4');}
  checks.forEach(c=>c.addEventListener('click',()=>{c.setAttribute('aria-pressed',String(c.getAttribute('aria-pressed')!=='true'));paint();}));
  paint();
@@ -231,11 +231,11 @@ lab('s3-commission',root=>{
 /* 3.8 handover pack */
 lab('s3-pack',root=>{
  const D=[
-  {n:'Equipment and warranty records',ic:'i-shield',what:'Details of what was installed, model and serial records, product documents and the warranty terms that apply.',why:'Without these the customer cannot identify their own equipment or start a warranty claim.',proof:'Records match the installed equipment and the customer has received them.'},
-  {n:'Commissioning and project records',ic:'i-clip',what:'The agreed test and commissioning records, the permissions that apply, completion documents and the final project records the contract lists.',why:'They prove the plant was checked and is allowed to run.',proof:'The customer has the set that the contract specifies.'},
-  {n:'Monitoring access and demo',ic:'i-eye',what:'A login on the customer’s own authorised account, opening the correct plant, with someone showing them how to read it.',why:'A demo on the installer’s phone proves nothing about the customer’s access.',proof:'The customer logs in themselves and sees their own plant.',open:true},
-  {n:'Maintenance and service contacts',ic:'i-chat',what:'Who is responsible for what, how to raise a service request, urgent contacts and the real scope and terms of support.',why:'On the day something looks wrong, the customer must know exactly whom to call.',proof:'The customer can find the service route without asking.'},
-  {n:'Open items and acknowledgement',ic:'i-flag',what:'Every unfinished item with an owner, a next action and a follow-up date, plus a record of what was received and demonstrated.',why:'Signing the handover note does not close unfinished work. Listing it keeps it alive.',proof:'Both sides have the same list.'}
+  {n:'Equipment and warranty records',ic:'i-shield',what:'Details of the installed equipment, model and serial records, product documents and the applicable warranty terms.',why:'They allow the customer to identify the installed equipment and to make a warranty claim through the correct route.',proof:'The records match the installed equipment, and the customer has received them.'},
+  {n:'Commissioning and project records',ic:'i-clip',what:'The agreed test and commissioning records, the applicable permissions, completion documents and the final project records specified in the contract.',why:'They show that the plant was tested and is permitted to operate, and they are the reference for later investigation of faults.',proof:'The customer has received the set of records that the contract specifies.'},
+  {n:'Monitoring access and demonstration',ic:'i-eye',what:'A login to the customer’s own authorised account that opens the correct plant, with a demonstration of how to read the display.',why:'A demonstration on the installer’s device shows that the plant is reporting. It does not show that the customer has access.',proof:'The customer logs in unaided and opens their own plant.',open:true},
+  {n:'Maintenance and service contacts',ic:'i-chat',what:'The allocation of responsibilities, the procedure for raising a service request, urgent contacts, and the actual scope and terms of support.',why:'When a problem appears, the customer must know whom to contact and by what route.',proof:'The customer can find the service route without assistance.'},
+  {n:'Open items and acknowledgement',ic:'i-flag',what:'Each unfinished item with an owner, a next action and a follow-up date, and a record of what was received and demonstrated.',why:'Signing the handover note does not close unfinished work. Listing each item keeps the obligation visible until it is closed.',proof:'Both parties hold the same list.'}
  ];
  const box=$('.s3-pack',root);
  box.innerHTML=D.map((d,i)=>'<button type="button" class="s3-doc" aria-pressed="false" data-i="'+i+'">'+icon(d.ic)+'<b>'+esc(d.n)+'</b><span class="st"></span></button>').join('');
@@ -245,7 +245,7 @@ lab('s3-pack',root=>{
   btn.lastChild.textContent=given[cur]?'Undo':d.open?'Customer has logged in on their own account':'Mark as handed over';
   out(root,'count',n+' of 5');const st=$('.s3-status',root);st.className='s3-status '+(n===5?'go':n?'wait':'');
   out(root,'s',n===5?'Handover complete':n===4&&!given[2]?'Handed over, with one open item':'Handover in progress');
-  out(root,'sn',n===5?'Records, access and understanding are all with the customer. Nothing was closed silently.':n===4&&!given[2]?'This is the 200 kWp case. The login stays on the open-item list with an owner and a follow-up date until the customer gets in.':'Click each item, read what it must contain, then hand it over.');}
+  out(root,'sn',n===5?'Records, access and guidance are with the customer, and no item was closed without evidence.':n===4&&!given[2]?'This is the case-study situation. Monitoring access remains on the open-item list, with an owner and a follow-up date, until the customer can log in.':'Select each item to see what it must contain, then mark it as handed over.');}
  box.addEventListener('click',e=>{const b=e.target.closest('.s3-doc');if(!b)return;cur=Number(b.dataset.i);paint();});
  btn.addEventListener('click',()=>{given[cur]=!given[cur];paint();});
  paint();
@@ -254,9 +254,9 @@ lab('s3-pack',root=>{
 /* 3.9 O&M: the support cycle, dust, and what to do when something looks wrong */
 lab('s3-cycle',root=>{
  const C=[
-  {t:'Observe',d:'Look at the monitoring data regularly. Note trends, alarms and gaps in the data. Monitoring tells you something changed. It does not replace a physical inspection.'},
-  {t:'Care',d:'Arrange the cleaning and inspections the agreement specifies. Trained people look for damage, loose parts and wear that no dashboard can see.'},
-  {t:'Resolve',d:'Raise a service request through the agreed route, track what was done, and confirm the problem is actually gone before closing it.'}
+  {t:'Observe',d:'Monitoring data is reviewed regularly for trends, alarms and gaps in the data. Monitoring shows that something has changed; it does not replace physical inspection.'},
+  {t:'Care',d:'The cleaning and inspections specified in the service agreement are arranged. Trained personnel look for damage, loose components and wear that monitoring cannot detect.'},
+  {t:'Resolve',d:'A service request is raised through the agreed route, the action taken is recorded, and the request is closed only when the problem is confirmed as resolved.'}
  ];
  const nodes=$$('.s3-cycn',root);let cur=0,auto=true,clock=0;
  function go(i){cur=i;nodes.forEach((n,k)=>{n.classList.toggle('is-on',k===i);n.setAttribute('aria-pressed',String(k===i));});out(root,'ct',C[i].t);out(root,'cd',C[i].d);}
@@ -267,13 +267,13 @@ lab('s3-dust',root=>{
  function paint(){const d=vals(root).dust;$$('.s3-dirt',root).forEach(e=>e.setAttribute('opacity',(d/100*.8).toFixed(2)));
   $('.s3-meter i',root).style.width=(100-d*.3)+'%';$$('[data-ray]',root).forEach(e=>e.setAttribute('opacity',(1-d/100*.75).toFixed(2)));
   out(root,'dl',d<15?'Clean':d<45?'Light dust':d<75?'Dusty':'Heavy dirt');out(root,'ll',d<15?'Nearly all of it':d<45?'A little less':d<75?'Noticeably less':'Much less');
-  out(root,'dn',d<15?'Light reaches the cells freely.':d<75?'Some light is blocked before it reaches the cells. Output drifts down so slowly that nobody notices day to day.':'A lot of light never reaches the cells. Bird droppings and thick dust can also shade single cells unevenly.');}
+  out(root,'dn',d<15?'Light reaches the cells without obstruction.':d<75?'Part of the light is blocked before it reaches the cells. Output falls gradually, so the loss is not apparent from one day to the next.':'Much of the light does not reach the cells. Bird droppings and thick deposits can also shade individual cells unevenly.');}
  root.addEventListener('input',paint);paint();
 });
 pickLab('s3-triage',[
- {c:'wait',h:'<b>Do not assume the plant has stopped.</b> An old timestamp means the reading is incomplete evidence. The problem may be the data link, not the generation. Send the service team the site name, when it started, the reading with its units, the last update time and a screenshot.'},
- {c:'wait',h:'<b>Report it to the service team through the agreed route.</b> Persistent unexplained underperformance, recurring alarms, visible damage and water ingress all need trained people. Record the next update and confirm when it is resolved.'},
- {c:'hold',h:'<b>This is an emergency, not a service ticket.</b> Keep people away and use the site’s emergency response route. Do not wait for a routine review and do not attempt a repair.'}
+ {c:'wait',h:'<b>Do not conclude that the plant has stopped.</b> An old timestamp makes the reading incomplete evidence: the fault may lie in the data connection rather than in generation. The service team needs the site name, when the concern began, the reading with its units, the time of the last update and a screenshot.'},
+ {c:'wait',h:'<b>Report the concern to the service team through the agreed route.</b> Persistent unexplained underperformance, recurring alarms, visible damage and water ingress all require trained personnel. Record when the next update is due and confirm when the problem is resolved.'},
+ {c:'hold',h:'<b>This is an emergency, not a service request.</b> Keep people away and use the site’s emergency response route immediately. Do not wait for a routine review and do not attempt a repair.'}
 ]);
 
 })();

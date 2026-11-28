@@ -1,99 +1,126 @@
-<p class="lede">You now have the vocabulary of the whole solar business. This page checks that the words have stuck. Nothing is scored against you and nothing is sent anywhere. Work each one out before you tap.</p>
+<p class="lede">This lesson reviews Section 1. It collects the quantities, units and relations introduced in lessons 1.1 to 1.9, works one problem that combines several of them, and tests understanding with twelve review questions. Nothing is scored or sent anywhere; each answer should be worked out before an option is selected.</p>
 
-<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>You are ready for Section 2 when</b><p>You can use these terms without mixing up capacity, power, energy and demand, and you know which conclusions still need site data or engineering.</p></div></div>
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>Learning objectives</b><ul>
+ <li>Distinguish capacity, power, energy and demand, and state the unit of each.</li>
+ <li>Apply the relations of Section 1 in calculations of power, energy, capacity and apparent power.</li>
+ <li>Identify the conclusions that require operating data, site information or engineering assessment.</li>
+</ul></div></div>
+
+<div class="bigidea"><span class="bigidea-tag">Key concept</span><p>Capacity (kWp), power (kW), energy (kWh), apparent power (kVA) and demand are different quantities. A figure is meaningful only with its unit, the conditions under which it applies and, for energy and demand, the period over which it was measured.</p></div>
 
 <section class="blk">
-<h2><span class="n">1</span>The section on one card</h2>
-<div class="tblwrap"><table class="tbl"><thead><tr><th>Term</th><th>In plain words</th><th>Hold on to this</th></tr></thead><tbody>
- <tr><th><span class="chip">V</span></th><td>Voltage: the push</td><td>Can be present with nothing flowing.</td></tr>
- <tr><th><span class="chip">A</span></th><td>Current: the flow</td><td>A rating is a limit, not a reading.</td></tr>
- <tr><th><span class="chip">kW</span></th><td>Power: the speedometer</td><td>2,500 W = 2.5 kW.</td></tr>
- <tr><th><span class="chip">kWh</span></th><td>Energy: the odometer, one “unit”</td><td>3 kW for 4 hours = 12 kWh.</td></tr>
- <tr><th><span class="chip">kWp</span></th><td>Panel capacity from a lab test</td><td>50 × 600 Wp = 30 kWp. Not daily output.</td></tr>
- <tr><th><span class="chip">AC / DC</span></th><td>Back and forth / one way</td><td>Panels are DC. The inverter converts it to AC.</td></tr>
- <tr><th><span class="chip">1φ / 3φ</span></th><td>One wave or three</td><td>Three waves, 120° apart. Describes the supply, not the consumption.</td></tr>
- <tr><th><span class="chip">kVA</span></th><td>What the supply must carry</td><td>80 kW at PF 0.80 = 100 kVA.</td></tr>
- <tr><th><span class="chip">PF</span></th><td>kW ÷ kVA</td><td>Not efficiency.</td></tr>
- <tr><th><span class="chip">CMD / RMD</span></th><td>Demand agreed / demand recorded</td><td>Neither is monthly kWh or a solar size.</td></tr>
+<h2><span class="n">1</span>Quantities and units of Section 1</h2>
+<p>The table below lists each quantity introduced in the section with its unit, its definition and an example from the lessons.</p>
+<div class="tblwrap"><table class="tbl"><thead><tr><th>Unit</th><th>Quantity and definition</th><th>Example</th></tr></thead><tbody>
+ <tr><th><span class="chip">V</span></th><td>Voltage: the potential difference between two points (1.2)</td><td>Present across an open switch although no current flows.</td></tr>
+ <tr><th><span class="chip">A</span></th><td>Current: the rate of flow of charge (1.2)</td><td>A rated current is a design limit, not a measurement.</td></tr>
+ <tr><th><span class="chip">W, kW</span></th><td>Power: the rate of energy transfer (1.3)</td><td>2,500 W = 2.5 kW.</td></tr>
+ <tr><th><span class="chip">kWh</span></th><td>Energy: power accumulated over time; one kWh is one unit (1.4)</td><td>3 kW for 4 hours = 12 kWh.</td></tr>
+ <tr><th><span class="chip">kWp</span></th><td>Module capacity: DC rating under standard test conditions (1.5)</td><td>50 × 600 Wp = 30 kWp; not daily generation.</td></tr>
+ <tr><th><span class="chip">DC / AC</span></th><td>Current in one direction / current that reverses periodically (1.6)</td><td>Modules produce DC; the inverter converts it to AC at 50 Hz.</td></tr>
+ <tr><th><span class="chip">1φ / 3φ</span></th><td>Supply with one phase / three phases displaced by 120° (1.7)</td><td>About 230 V phase to neutral, about 415 V phase to phase; describes the supply, not the consumption.</td></tr>
+ <tr><th><span class="chip">kVA</span></th><td>Apparent power: voltage × current carried by the supply (1.8)</td><td>80 kW at PF 0.80 = 100 kVA.</td></tr>
+ <tr><th><span class="chip">PF</span></th><td>Power factor: real power ÷ apparent power (1.8)</td><td>Not an efficiency.</td></tr>
+ <tr><th><span class="chip">CMD / RMD</span></th><td>Contract demand: agreed / recorded maximum demand: highest interval average measured (1.9)</td><td>Neither is monthly kWh or a solar capacity.</td></tr>
 </tbody></table></div>
 </section>
 
+<section class="blk">
+<h2><span class="n">2</span>Relations between the quantities</h2>
+<p>The relations below connect the quantities of the table. Each holds under the condition stated, and each was worked through in the lesson indicated.</p>
+<div class="tblwrap"><table class="tbl"><thead><tr><th>Relation</th><th>Condition or note</th><th>Lesson</th></tr></thead><tbody>
+ <tr><td>I = V ÷ R</td><td>Resistive load (Ohm’s law)</td><td>1.2</td></tr>
+ <tr><td>P = V × I</td><td>DC circuit or resistive AC load</td><td>1.3</td></tr>
+ <tr><td>E = P × t</td><td>P is the average power over the period t</td><td>1.4</td></tr>
+ <tr><td>kWp = modules × Wp ÷ 1,000</td><td>DC rating under standard test conditions</td><td>1.5</td></tr>
+ <tr><td>T = 1 ÷ f</td><td>Period of an AC supply; 20 ms at 50 Hz</td><td>1.6</td></tr>
+ <tr><td>V<sub>LL</sub> = √3 × V<sub>LN</sub></td><td>Three-phase supply</td><td>1.7</td></tr>
+ <tr><td>kVA² = kW² + kVAr²; PF = kW ÷ kVA</td><td>Power triangle</td><td>1.8</td></tr>
+ <tr><td>Demand = interval energy ÷ interval length</td><td>Recorded maximum demand is the highest interval in the billing period</td><td>1.9</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="blk">
+<h2><span class="n">3</span>A worked problem</h2>
+<p>The following problem combines power, energy and capacity. Each step should be worked on paper before its solution is opened.</p>
+<div class="eg"><div class="eg-tag">Worked example</div><h4>Electricity use of a workshop</h4><p>A workshop has <b>20 lights of 20 W</b> each and another load measured at <b>3 kW</b>. Assume that all of them operate together at these powers for <b>six hours</b>. The owner is considering an array of <b>50 modules of 600 Wp</b>.</p></div>
+<details class="reveal"><summary>1. Calculate the combined power.</summary><div class="reveal-body"><p class="calc">Lights: 20 × 20 W = 400 W = 0.4 kW<br>Total: 0.4 + 3 = <b>3.4 kW</b></p></div></details>
+<details class="reveal"><summary>2. Calculate the energy used over the six hours.</summary><div class="reveal-body"><p class="calc">E = P × t = 3.4 kW × 6 h = <b>20.4 kWh</b></p></div></details>
+<details class="reveal"><summary>3. Calculate the capacity of the proposed array.</summary><div class="reveal-body"><p class="calc">50 × 600 Wp ÷ 1,000 = <b>30 kWp DC</b></p></div></details>
+<details class="reveal"><summary>4. State whether these results show that the proposal is correctly sized.</summary><div class="reveal-body"><p>They do not. The calculation omits the pattern of the load through the day and the year, a generation estimate for this site, the usable roof area, the connection conditions and the export arrangement. A small simplified example is not a site assessment.</p></div></details>
+<p>The problem also illustrates the distinction stated in the key concept. The array rating (kWp), the power the workshop draws (kW) and the energy it uses (kWh) measure three different things. A solar plant can reduce the units a business buys without reducing the whole bill to zero, because the timing of the load, the energy still imported from the grid and the other charges on the bill all affect the result. Section 4 shows how these are assessed.</p>
+</section>
+
 <div class="quiz" data-quiz data-title="Section 1 check">
- <div class="q"><p class="q-text">What does EPC stand for, and why is a price for panels not an EPC price?</p>
-  <button class="opt">Energy, Power, Capacity. Panels are only the capacity part</button>
-  <button class="opt" data-correct>Engineering, Procurement, Construction. A plant also needs design, other equipment, installation and testing</button>
-  <button class="opt">Electrical Panel Company. Panels are sold separately from wiring</button>
-  <p class="q-why">EPC delivers a working plant. Panels are one item among the design, inverter, structure, cables, protection, installation, testing and whatever approvals and services the contract includes.</p></div>
- <div class="q"><p class="q-text">A switch is open, so no current flows through the machine. Does that prove there is no voltage anywhere in the circuit?</p>
-  <button class="opt" data-correct>No. Voltage can still be present up to the switch</button>
-  <button class="opt">Yes. No current means no voltage</button>
-  <button class="opt">Yes. An open switch makes the whole circuit dead</button>
-  <p class="q-why">Remember the closed tap on a full tank. “Not drawing current” never means “safe to touch”. Electrical checks belong to qualified people.</p></div>
+ <div class="q"><p class="q-text">What does EPC stand for, and why is a price for modules not an EPC price?</p>
+  <button class="opt">Energy, power, capacity; the modules supply only the capacity</button>
+  <button class="opt" data-correct>Engineering, procurement and construction; a plant also requires design, other equipment, installation and testing</button>
+  <button class="opt">Electrical panel company; modules are priced separately from wiring</button>
+  <p class="q-why">An EPC contract delivers a working plant. The modules are one item alongside the design, inverter, structure, cables, protection, installation, testing and any approvals and services the contract includes.</p></div>
+ <div class="q"><p class="q-text">A switch is open, so no current flows through a machine. Does this show that there is no voltage anywhere in the circuit?</p>
+  <button class="opt" data-correct>No; voltage can still be present up to the switch</button>
+  <button class="opt">Yes; where there is no current there is no voltage</button>
+  <button class="opt">Yes; an open switch makes the whole circuit dead</button>
+  <p class="q-why">An open switch breaks the path, so the current is zero, but the source maintains its voltage across the open contacts. Absence of current never means that a conductor is safe to touch, and electrical checks are the work of qualified personnel.</p></div>
  <div class="q"><p class="q-text">A load draws 3,500 W for two hours. What energy does it use?</p>
   <button class="opt">1.75 kWh</button>
   <button class="opt">7,000 kWh</button>
   <button class="opt" data-correct>7 kWh</button>
-  <p class="q-why">3,500 W ÷ 1,000 = 3.5 kW. Then 3.5 kW × 2 h = 7 kWh.</p></div>
+  <p class="q-why">3,500 W ÷ 1,000 = 3.5 kW, and E = 3.5 kW × 2 h = 7 kWh. Dividing by the time gives 1.75, and omitting the conversion to kilowatts gives 7,000.</p></div>
  <div class="q"><p class="q-text">A load draws 2 kW for three hours and then 5 kW for one hour. What is the total energy?</p>
   <button class="opt" data-correct>11 kWh</button>
   <button class="opt">20 kWh</button>
   <button class="opt">28 kWh</button>
-  <p class="q-why">Add the blocks: (2 × 3) + (5 × 1) = 6 + 5 = 11 kWh. Using the 5 kW peak for all four hours would give 20, which is wrong.</p></div>
- <div class="q"><p class="q-text">You know a load draws 2.5 kW. Is that enough to work out its energy use for a day?</p>
+  <p class="q-why">Add the intervals: (2 × 3) + (5 × 1) = 6 + 5 = 11 kWh. Multiplying the 5 kW peak by all four hours gives 20 kWh, which overstates the energy.</p></div>
+ <div class="q"><p class="q-text">A load is known to draw 2.5 kW. Is this sufficient to calculate its energy use for a day?</p>
   <button class="opt">Yes: 2.5 × 24 = 60 kWh</button>
   <button class="opt">Yes: 2.5 units</button>
-  <button class="opt" data-correct>No. You also need to know how long it runs and whether the power changes</button>
-  <p class="q-why">Energy needs time. Without running hours and the real power during them, there is no daily figure.</p></div>
- <div class="q"><p class="q-text">A proposal lists 400 modules of 500 Wp each. What is the capacity, and does it tell you the daily generation?</p>
-  <button class="opt">200 kWp, and it will produce 200 units an hour</button>
+  <button class="opt" data-correct>No; the operating time and any variation in power are also needed</button>
+  <p class="q-why">Energy is power multiplied by time, with the average power over the period. Without the running hours and the actual power during them, no daily figure can be calculated.</p></div>
+ <div class="q"><p class="q-text">A proposal lists 400 modules of 500 Wp each. What is the capacity, and does it establish the daily generation?</p>
+  <button class="opt">200 kWp, and it will generate 200 units an hour</button>
   <button class="opt">20 kWp, and generation depends on the site</button>
-  <button class="opt" data-correct>200 kWp DC, and no: generation needs a site-specific estimate</button>
-  <p class="q-why">400 × 500 ÷ 1,000 = 200 kWp. That is a label for size. Energy in kWh depends on the site, the season and the losses.</p></div>
- <div class="q"><p class="q-text">Which device turns the panels’ DC into AC, and is backup in a power cut automatic?</p>
-  <button class="opt">The net meter, and yes</button>
-  <button class="opt" data-correct>The inverter, and no: an ordinary on-grid plant stops when the grid fails</button>
+  <button class="opt" data-correct>200 kWp DC, and it does not; generation requires a site-specific estimate</button>
+  <p class="q-why">400 × 500 ÷ 1,000 = 200 kWp. This is a rating of size. Generation in kWh depends on the site, the season and the losses; the second option divides by 10,000 instead of 1,000.</p></div>
+ <div class="q"><p class="q-text">Which device converts the DC of the modules into AC, and does the plant supply power automatically during a grid outage?</p>
+  <button class="opt">The net meter, and it does</button>
+  <button class="opt" data-correct>The inverter, and it does not: an ordinary on-grid plant disconnects when the grid fails</button>
   <button class="opt">The distribution board, and only at night</button>
-  <p class="q-why">The inverter converts and follows the grid. Without a grid to follow it shuts down for safety.</p></div>
- <div class="q"><p class="q-text">A bill says the connection is three-phase. What does that tell you?</p>
-  <button class="opt" data-correct>How the supply is arranged. Not the consumption, and not what each machine needs</button>
-  <button class="opt">The customer uses three times the energy of a single-phase customer</button>
-  <button class="opt">Every machine on site is a three-phase machine</button>
-  <p class="q-why">Phase describes the supply. The premises may still have plenty of single-phase equipment, and units come from load and running time.</p></div>
- <div class="q"><p class="q-text">A load draws 72 kW at a power factor of 0.90. What is the kVA, and is the gap between kVA and kW wasted power?</p>
-  <button class="opt">64.8 kVA, and yes</button>
-  <button class="opt" data-correct>80 kVA, and no: they are different quantities and do not subtract into a loss</button>
-  <button class="opt">80 kVA, and yes: 8 kW is wasted</button>
-  <p class="q-why">72 ÷ 0.90 = 80 kVA. The difference is not 8 kW of waste. Power factor is not efficiency.</p></div>
- <div class="q"><p class="q-text">A customer has a contract demand of 100 kVA. Does that make a 100 kWp solar plant suitable or permitted?</p>
-  <button class="opt">Yes, the numbers match</button>
-  <button class="opt">Yes, as long as the power factor is 1.00</button>
-  <button class="opt" data-correct>No. One is a supply agreement in kVA, the other is a panel rating in kWp</button>
-  <p class="q-why">Suitability and permission come from consumption, the daily pattern, the roof, the equipment and the connection rules.</p></div>
- <div class="q"><p class="q-text">Which of these three is recorded by the meter as a peak?</p>
+  <p class="q-why">The inverter converts DC to AC and follows the grid. When the grid fails, its anti-islanding protection disconnects it for the safety of people working on the network.</p></div>
+ <div class="q"><p class="q-text">A bill states that the connection is three-phase. What does this establish?</p>
+  <button class="opt" data-correct>How the supply is arranged; not the consumption, and not the requirements of each machine</button>
+  <button class="opt">That the customer uses three times the energy of a single-phase customer</button>
+  <button class="opt">That every machine on the site is a three-phase machine</button>
+  <p class="q-why">The number of phases describes the supply. The premises may contain much single-phase equipment, and the units depend on the load and its running time.</p></div>
+ <div class="q"><p class="q-text">A load draws 72 kW at a power factor of 0.90. What is its apparent power, and is the difference between kVA and kW a loss?</p>
+  <button class="opt">64.8 kVA, and it is a loss</button>
+  <button class="opt" data-correct>80 kVA, and it is not: the two quantities combine at right angles and cannot be subtracted to give a loss</button>
+  <button class="opt">80 kVA, and 8 kW is lost</button>
+  <p class="q-why">kVA = 72 ÷ 0.90 = 80 kVA. Multiplying by the power factor gives 64.8. The difference of 8 is not 8 kW of waste, and power factor is not efficiency.</p></div>
+ <div class="q"><p class="q-text">A customer has a contract demand of 100 kVA. Does this make a 100 kWp solar plant suitable or permitted?</p>
+  <button class="opt">Yes, because the numbers are equal</button>
+  <button class="opt">Yes, provided the power factor is 1.00</button>
+  <button class="opt" data-correct>No; one is a supply agreement in kVA and the other a module rating in kWp</button>
+  <p class="q-why">Suitability and permission depend on consumption, its daily pattern, the roof, the equipment and the connection rules. The power factor does not convert a contract demand into a plant capacity.</p></div>
+ <div class="q"><p class="q-text">Which of the following is measured by the meter as a peak?</p>
   <button class="opt" data-correct>Recorded maximum demand</button>
   <button class="opt">Contract demand</button>
   <button class="opt">Monthly kWh</button>
-  <p class="q-why">Contract demand is agreed in advance. Monthly kWh is a running total. Recorded maximum demand is the highest metering block of the month.</p></div>
- <div class="q"><p class="q-text">Which statement about a 200 kWp plant is true?</p>
-  <button class="opt">It gives 200 units every hour of daylight</button>
+  <p class="q-why">Contract demand is agreed in advance, and monthly kWh is an accumulated total. Recorded maximum demand is the highest interval average in the billing period.</p></div>
+ <div class="q"><p class="q-text">Which statement about a 200 kWp plant is correct?</p>
+  <button class="opt">It generates 200 units in every hour of daylight</button>
   <button class="opt">It removes the demand charge from the bill</button>
-  <button class="opt">It keeps the factory running in a power cut</button>
-  <button class="opt" data-correct>None of these. 200 kWp is only the DC rating of the panels under test conditions</button>
-  <p class="q-why">Real kWh depends on the site and the sun. Demand savings depend on the load pattern and the tariff. And an ordinary on-grid plant is not backup.</p></div>
+  <button class="opt">It keeps the factory running during a grid outage</button>
+  <button class="opt" data-correct>None of these; 200 kWp is the DC rating of the modules under standard test conditions</button>
+  <p class="q-why">Generation in kWh depends on the site and the sunlight, demand savings depend on the load pattern and the tariff, and an ordinary on-grid plant does not supply power during an outage.</p></div>
 </div>
 
-<section class="blk">
-<h2><span class="n">2</span>Put it all together</h2>
-<div class="eg"><div class="eg-tag">Work it out on paper</div><h4>A workshop’s electricity</h4><p>A workshop has <b>20 lights of 20 W</b> and another load measured at <b>3 kW</b>. Assume they all run together at these powers for <b>six hours</b>. The owner is considering <b>50 modules of 600 Wp</b>.</p></div>
-<details class="reveal"><summary>1. What is the combined power?</summary><div class="reveal-body"><p class="calc">20 × 20 W = 400 W = 0.4 kW<br>0.4 + 3 = <b>3.4 kW</b></p></div></details>
-<details class="reveal"><summary>2. How much energy over the six hours?</summary><div class="reveal-body"><p class="calc">3.4 kW × 6 h = <b>20.4 kWh</b></p></div></details>
-<details class="reveal"><summary>3. What is the capacity of the proposed array?</summary><div class="reveal-body"><p class="calc">50 × 600 Wp ÷ 1,000 = <b>30 kWp DC</b></p></div></details>
-<details class="reveal"><summary>4. Do these sums prove the proposal is the right size?</summary><div class="reveal-body"><p><b>No.</b> You are still missing the full pattern of the load through the day and the year, a generation estimate for this site, the usable roof area, the connection conditions and the export arrangement. A small tidy example is not a site assessment.</p></div></details>
-<div class="note say"><svg class="ic"><use href="#i-chat"/></svg><div><span class="note-tag">One last thought</span><p>A plant rating (kWp), an inverter reading (kW) and a monthly bill (kWh) measure three different things. Solar can cut the units a business buys without bringing the whole bill to zero, because timing, grid imports and other charges all matter. Section 4 shows exactly how.</p></div></div>
-</section>
-
-<div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Three habits to keep</h3><ul>
- <li>Keep the unit beside the number, every time.</li>
- <li>State the conditions and the time period behind any estimate.</li>
- <li>A conclusion is only as strong as the information behind it.</li>
+<div class="recap"><h3>Summary</h3><ul>
+ <li>Voltage and current describe a circuit; power (kW) is their product for a resistive load and describes an instant; energy (kWh) is power accumulated over time.</li>
+ <li>Module capacity (kWp) is a DC rating under standard test conditions and does not state output or generation.</li>
+ <li>On the AC side, apparent power (kVA) and power factor describe the loading of the supply, and phase-to-phase voltage is √3 times phase-to-neutral voltage.</li>
+ <li>Demand figures describe agreed or recorded peak loading over metering intervals and are neither energy nor plant capacity.</li>
+ <li>A figure should always carry its unit, the conditions and period behind it, and no stronger conclusion than the information supports.</li>
 </ul></div>
+
+<details class="sources"><summary>References and further reading</summary><p>The lesson works offline. These links require an internet connection.</p><ul><li><a href="https://www.eia.gov/energyexplained/electricity/measuring-electricity.php" target="_blank" rel="noopener noreferrer">EIA · Measuring electricity</a></li><li><a href="https://www.energy.gov/cmei/systems/solar-integration-inverters-and-grid-services-basics" target="_blank" rel="noopener noreferrer">US Department of Energy · Inverters and grid services</a></li></ul></details>

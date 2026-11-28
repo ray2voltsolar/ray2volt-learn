@@ -1,90 +1,100 @@
-<p class="lede">Two factories can use the same number of units in a month and still get very different bills. The reason is usually demand: how hard the connection was pulled at its busiest moment.</p>
+<p class="lede">Two connections can consume the same energy in a month and still receive very different bills, because many business tariffs charge separately for the demand placed on the supply. This lesson defines demand and distinguishes the three demand quantities printed on an HT bill: contract demand, recorded maximum demand and billing demand. It then shows how a demand charge is formed, how power factor appears on a bill, and why neither responds to solar generation in the simple way that energy does.</p>
 
-<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p>Energy is <b>how much</b> you used. Demand is <b>how hard you pulled at the peak</b>. They sit on separate lines of the bill.</p></div>
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>Learning objectives</b><ul>
+ <li>Define demand and explain how a maximum-demand meter records it.</li>
+ <li>Distinguish contract demand, recorded maximum demand and billing demand, and calculate a demand charge.</li>
+ <li>Calculate apparent power from active power and power factor, and an average power factor from kWh and kVAh registers.</li>
+ <li>Explain why a reduction in energy drawn from the grid does not imply a proportional reduction in demand or kVAh.</li>
+</ul></div></div>
 
-<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>After this lesson you can</b><p>Tell contract demand, recorded demand and billing demand apart, reproduce a demand charge, read a power factor, and explain why solar does not automatically shrink these lines.</p></div></div>
+<div class="bigidea"><span class="bigidea-tag">Key concept</span><p><b>Energy</b> is power accumulated over time and is billed through the energy charge. <b>Demand</b> is the average power drawn over a short metering interval, and the highest value in the billing period is the basis of the demand charge. The demand charge is calculated on the <b>billing demand</b>, which is determined by the tariff and the supply agreement and may differ from both the contract demand and the recorded maximum demand.</p></div>
 
 <section class="blk">
-<h2><span class="n">1</span>Odometer and speedometer</h2>
-<p>A car has two dials, and so does a business connection.</p>
+<h2><span class="n">1</span>Energy and demand</h2>
+<p><b>Demand</b> is the average power drawn by a connection over a short, fixed interval called the <b>demand interval</b>, or integration period, whose length is set by the metering arrangement and the tariff. On HT bills demand is usually stated in <b>kilovolt-amperes</b> (kVA), the unit of apparent power; some tariffs state it in kilowatts (kW). Energy, by contrast, is the integral of power over the whole billing period and is measured in kWh or kVAh.</p>
+<p>The two quantities are related but independent. A given energy can be consumed by a small load operating for a long time or by a large load operating for a short time: 1,000 kWh results from 100 kW for 10 hours or from 200 kW for 5 hours. The energy register cannot distinguish these cases, whereas the demand is twice as high in the second. For this reason a business bill records energy and demand on separate lines.</p>
+<p>The DISCOM must provide conductors, transformers and switchgear large enough for the highest demand of each connection, however briefly that demand occurs. The <b>demand charge</b> recovers the cost of this capacity and is therefore based on demand rather than on energy.</p>
 <div class="vs">
- <div class="grid"><h4><span class="unit">kWh</span>The odometer</h4><p>Adds up everything used over the month. Run a small load for a long time or a big load for a short time and the dial can show the same number.</p><p><b>Billed as the energy charge.</b></p></div>
- <div class="vs-mid"><span>vs</span></div>
- <div class="load"><h4><span class="unit">kVA</span>The speedometer</h4><p>Shows how hard the connection is being pulled right now. The meter remembers the highest reading of the month.</p><p><b>Billed as the demand charge.</b></p></div>
+ <div class="grid"><h4><span class="unit">kWh</span>Energy</h4><p>Power accumulated over the billing period.</p><p>Recorded by a cumulative register.</p><p><b>Basis of the energy charge.</b></p></div>
+ <div class="vs-mid"><span>and</span></div>
+ <div class="load"><h4><span class="unit">kVA</span>Demand</h4><p>Average power over one demand interval.</p><p>The meter retains the highest value in the period.</p><p><b>Basis of the demand charge.</b></p></div>
 </div>
-<p>The DISCOM has to keep wires and transformers big enough for your busiest moment, even if that moment is short. The demand charge is how the bill pays for that capacity.</p>
+<p>As an analogy, energy corresponds to the distance shown by a car’s odometer and demand to the speed shown by its speedometer. The analogy holds for the distinction between an accumulated quantity and a rate. It does not hold in detail: a demand meter averages over an interval rather than indicating an instantaneous value, and it retains the maximum of the period, which a speedometer does not.</p>
 </section>
 
 <section class="blk">
-<h2><span class="n">2</span>The meter remembers the busiest interval</h2>
-<p>Watch one busy day in a factory. The dot is the demand right now. The dotted line is the highest value the meter has seen so far. It only ever moves up.</p>
+<h2><span class="n">2</span>Recorded maximum demand</h2>
+<p>A maximum-demand meter calculates the average demand in each successive demand interval and retains the highest of these values for the billing period. This value is the <b>recorded maximum demand</b> (RMD), introduced in Section 1. Because it is an average over an interval, it is not the momentary current drawn when a motor starts. Nor is it the sum of the nameplate ratings of the equipment on site, because machines do not all operate at full load at the same time.</p>
+<p>Figure 1 follows the demand of a factory through one working day. The moving point shows the demand in the current interval; the horizontal line shows the highest value registered so far. The line can only rise, which reproduces the behaviour of the maximum-demand register.</p>
 <figure class="fig" data-lab="s4-demand">
- <header class="fig-head"><div><p class="eyebrow">Animation</p><h3>How a maximum demand gets recorded</h3></div><div class="fig-tools"><button class="tog" type="button" data-tog="paused" aria-pressed="false" data-on="Resume" data-off="Pause"><svg class="ic"><use href="#i-pause"/></svg>Pause</button></div></header>
+ <header class="fig-head"><div><p class="eyebrow">Chart, animated</p><h3>Recording of maximum demand during one day</h3></div><div class="fig-tools"><button class="tog" type="button" data-tog="paused" aria-pressed="false" data-on="Resume" data-off="Pause"><svg class="ic"><use href="#i-pause"/></svg>Pause</button></div></header>
  <div class="fig-stage"><svg data-plot role="img" aria-label="Demand in kVA through one day. It rises from about 60 at night to a peak of 240 kVA late in the morning, below the billing demand of 270 and the contract demand of 300."></svg></div>
  <div class="fig-read">
-  <div class="load"><span>Demand right now</span><strong><span data-out="now">60</span><small>kVA</small></strong><em>Changes all day</em></div>
-  <div><span>Highest so far</span><strong><span data-out="peak">60</span><small>kVA</small></strong><em>Ends the day at 240</em></div>
-  <div class="grid"><span>Contract demand</span><strong>300<small>kVA</small></strong><em>Fixed by agreement</em></div>
+  <div class="load"><span>Demand in this interval</span><strong><span data-out="now">60</span><small>kVA</small></strong><em>Varies through the day</em></div>
+  <div><span>Maximum registered so far</span><strong><span data-out="peak">60</span><small>kVA</small></strong><em>Reaches 240 by the end of the day</em></div>
+  <div class="grid"><span>Contract demand</span><strong>300<small>kVA</small></strong><em>Fixed by the supply agreement</em></div>
  </div>
- <figcaption><b>The highest interval of the whole month becomes the recorded maximum demand.</b> Here it is 240 kVA. It is measured over the meter’s set intervals, so it is not a split-second motor-starting spike, and it is not the sum of every machine’s nameplate.<span class="fine">An illustrative day shape. The three demand values come from HT teaching bill C.</span></figcaption>
+ <figcaption>The demand of an HT factory through one day, with the running maximum retained by the meter. The highest interval of the billing period becomes the recorded maximum demand, here 240 kVA.<span class="fine">An illustrative daily shape. The three demand values are those of HT teaching bill C.</span></figcaption>
 </figure>
+<p>The figure demonstrates two points used later in this section. First, the recorded maximum demand is set by a single interval, so the time of day at which it occurs determines whether a solar plant can influence it. Second, a monthly bill reports the value of the maximum but usually not its time; that information must be obtained from the site or from interval data.</p>
 </section>
 
 <section class="blk">
-<h2><span class="n">3</span>Three demand numbers, three jobs</h2>
-<div class="tiles t3">
- <div class="tile grid"><span class="tile-big">300</span><h4>Contract demand</h4><p>The capacity the business has <b>agreed</b> with the DISCOM. It lives on paper and changes only when the agreement changes.</p><span class="unit">kVA · agreed</span></div>
- <div class="tile load"><span class="tile-big">240</span><h4>Recorded maximum demand</h4><p>The highest demand the meter actually <b>measured</b> this month. You saw it being set in the animation.</p><span class="unit">kVA · measured</span></div>
- <div class="tile sun"><span class="tile-big">270</span><h4>Billing demand</h4><p>The quantity the demand charge is <b>calculated on</b>. The tariff and agreement decide it, and it can differ from both of the others.</p><span class="unit">kVA · charged</span></div>
-</div>
-
-<p>See them on the bill. Tap each demand box, then the demand charge.</p>
+<h2><span class="n">3</span>Contract demand, recorded maximum demand and billing demand</h2>
+<p>An HT bill commonly prints three demand quantities. They have different origins and different uses.</p>
+<dl class="defs">
+ <dt>Contract demand</dt><dd>The demand, in kVA, that the consumer has agreed with the DISCOM in the supply agreement. It is a contractual quantity and changes only when the agreement is revised. HT bill C states 300 kVA.</dd>
+ <dt>Recorded maximum demand</dt><dd>The highest demand measured by the meter in any demand interval of the billing period. It is a measured quantity and varies from month to month. HT bill C records 240 kVA.</dd>
+ <dt>Billing demand</dt><dd>The demand on which the demand charge is calculated. It is determined by the tariff and the agreement, which may, for example, impose a minimum, and so it may differ from both of the other quantities. HT bill C gives 270 kVA.</dd>
+</dl>
+<div class="formula"><div class="formula-main"><span class="f load">Demand charge (₹)</span> = <span class="f">billing demand (kVA)</span> × <span class="f">demand rate (₹ per kVA per month)</span></div><small>The billing demand, not the recorded or contract demand, is used to reproduce the charge.</small></div>
+<p>Figure 2 shows the demand region of HT bill C. Selecting each demand quantity and then the demand charge displays its definition and the calculation.</p>
 <figure class="fig" data-lab="s4-bill" data-bill="C">
- <header class="fig-head"><div><p class="eyebrow">Interactive bill</p><h3>HT bill C · the demand lines</h3></div></header>
+ <header class="fig-head"><div><p class="eyebrow">Interactive bill</p><h3>HT bill C: demand quantities and the demand charge</h3></div></header>
  <div class="fig-stage"><div class="s4-billwrap">
   <div class="s4-paper" data-paper></div>
   <div class="s4-side"><div class="s4-panel" data-panel>
-   <div class="s4-item" data-zones="cd" data-solar="no"><h4>Contract demand · 300 kVA</h4><p>The agreed ceiling for this connection. Read it from the bill or the supply agreement. Do not work it out from equipment lists.</p></div>
-   <div class="s4-item" data-zones="rmd" data-solar="part"><h4>Recorded maximum demand · 240 kVA</h4><p>The month’s busiest interval. A monthly bill tells you how high the peak was. It usually does not tell you <i>when</i> it happened.</p><span class="use"><b>What you do</b>Ask what time of day the factory is busiest. That decides whether solar can touch this peak at all.</span></div>
-   <div class="s4-item" data-zones="bd" data-solar="part"><h4>Billing demand · 270 kVA</h4><p>Higher than what the meter recorded. Tariffs and agreements can set a minimum or apply other rules. This teaching bill simply gives you 270. On a real account, find out why the two differ.</p></div>
-   <div class="s4-item" data-zones="dem" data-solar="part"><h4>Demand charge</h4><p>Always use the <b>billing</b> demand to reproduce this line.</p><p class="calc">270 kVA × ₹400 = <b>₹1,08,000</b></p><p>If you used the recorded 240 kVA you would get ₹96,000, and your sum would not match the bill.</p></div>
+   <div class="s4-item" data-zones="cd" data-solar="no"><h4>Contract demand: 300 kVA</h4><p>The demand agreed for this connection in the supply agreement. It is read from the bill or the agreement and cannot be derived from a list of equipment.</p></div>
+   <div class="s4-item" data-zones="rmd" data-solar="part"><h4>Recorded maximum demand: 240 kVA</h4><p>The highest demand registered in any interval of the month. A monthly bill states how high the maximum was but usually not when it occurred.</p><span class="use"><b>Use in analysis</b>Establish the time of day of the highest demand. A daytime maximum may be affected by solar generation; a maximum after sunset cannot be.</span></div>
+   <div class="s4-item" data-zones="bd" data-solar="part"><h4>Billing demand: 270 kVA</h4><p>Higher than the recorded value. Tariffs and agreements can impose a minimum or apply other rules. This teaching bill simply supplies 270 kVA; on a real account the reason for the difference must be established.</p></div>
+   <div class="s4-item" data-zones="dem" data-solar="part"><h4>Demand charge</h4><p>The billing demand multiplied by the demand rate.</p><p class="calc">270 kVA × ₹400 = <b>₹1,08,000</b></p><p>Using the recorded 240 kVA would give ₹96,000, which does not reproduce the bill.</p></div>
   </div></div>
  </div></div>
- <figcaption><b>A teaching bill.</b> The rates and the 270 kVA billing demand are invented inputs. This lesson does not teach a rule for deriving billing demand, because the real rule comes from the tariff and the agreement.</figcaption>
+ <figcaption>The demand region of HT bill C, with contract, recorded and billing demand and the demand charge calculated from the billing demand.<span class="fine">A teaching bill: the rates and the 270 kVA billing demand are invented inputs. The lesson does not teach a rule for deriving billing demand, because the actual rule is set by the tariff and the agreement.</span></figcaption>
 </figure>
+<div class="eg"><div class="eg-tag">Worked example</div><h4>Demand charge of HT bill C</h4><p>Billing demand 270 kVA; demand rate ₹400 per kVA per month (teaching figure).</p><p class="calc">Demand charge = 270 × ₹400 = <b>₹1,08,000</b></p><p>Substituting the recorded maximum demand gives 240 × ₹400 = ₹96,000, and substituting the contract demand gives 300 × ₹400 = ₹1,20,000. Neither matches the bill, which confirms that the charge is calculated on the billing demand.</p></div>
 </section>
 
 <section class="blk">
-<h2><span class="n">4</span>Power factor: same work, heavier pull</h2>
-<p>You met power factor in Section 1: <b>power factor = kW ÷ kVA</b>. kW is the useful power doing work. kVA is the total the supply has to carry. Slide the power factor and watch the kVA bar while the kW bar stays still.</p>
+<h2><span class="n">4</span>Power factor on a bill</h2>
+<p>Section 1 defined <b>power factor</b> as the ratio of active power to apparent power, PF = kW ÷ kVA. Active power, in kW, is the power converted into useful work; apparent power, in kVA, is the product of voltage and current that the supply must carry. Power factor lies between 0 and 1. Rearranging the definition gives the apparent power required for a given active power.</p>
+<div class="formula"><div class="formula-main"><span class="f load">kVA</span> = <span class="f">kW</span> ÷ <span class="f">power factor</span></div><small>For a fixed active power, a lower power factor requires a higher apparent power from the supply.</small></div>
+<p>Figure 3 holds the active power at 100 kW and varies the power factor. The active-power bar does not change; the apparent-power bar lengthens as the power factor falls.</p>
 <figure class="fig" data-lab="s4-pf">
- <header class="fig-head"><div><p class="eyebrow">Try it</p><h3>100 kW of useful power</h3></div></header>
+ <header class="fig-head"><div><p class="eyebrow">Interactive model</p><h3>Apparent power required for 100 kW of active power</h3></div></header>
  <div class="fig-controls"><label class="slider load"><span class="slider-top"><span>Power factor</span><output data-out="pf">0.80</output></span><input type="range" data-in="pf" min="0.70" max="1" step="0.01" value="0.80"><span class="slider-ends"><span>0.70</span><span>1.00</span></span></label></div>
  <div class="fig-stage"><div class="s4-hrows">
-  <div class="s4-hrow"><span class="s4-hname">Useful power<small>kW</small></span><span class="s4-htrack"><i data-bar="kw"></i></span><span class="s4-hval">100 kW</span></div>
-  <div class="s4-hrow b"><span class="s4-hname">What the supply carries<small>kVA</small></span><span class="s4-htrack"><i data-bar="kva"></i></span><span class="s4-hval"><span data-out="kva">125</span> kVA</span></div>
+  <div class="s4-hrow"><span class="s4-hname">Active power<small>kW</small></span><span class="s4-htrack"><i data-bar="kw"></i></span><span class="s4-hval">100 kW</span></div>
+  <div class="s4-hrow b"><span class="s4-hname">Apparent power<small>kVA</small></span><span class="s4-htrack"><i data-bar="kva"></i></span><span class="s4-hval"><span data-out="kva">125</span> kVA</span></div>
  </div></div>
- <figcaption><b>The work done is the same. The pull on the supply is not.</b> At a power factor of <span data-out="pf">0.80</span>, 100 kW needs <span data-out="kva">125</span> kVA. That is <span data-out="extra">25</span> kVA more than the useful power. At 0.95 it is about 105.3 kVA.</figcaption>
+ <figcaption>Active and apparent power for a constant 100 kW load. At a power factor of <span data-out="pf">0.80</span>, 100 kW requires <span data-out="kva">125</span> kVA, which is <span data-out="extra">25</span> kVA more than the active power. At 0.95 it requires about 105.3 kVA.</figcaption>
 </figure>
-
-<div class="eg"><div class="eg-tag">Worked example</div><h4>Power factor over a whole month</h4>
-<p>HT bill C has two energy registers for the same 30 days: 30,000 kWh and 32,000 kVAh. Their ratio describes the month as a whole.</p>
-<p class="calc">30,000 kWh ÷ 32,000 kVAh = <b>0.9375</b></p>
-<p>This is an average for the period. It is not a reading at any one moment, so do not combine it with a peak-demand figure taken at a different time. And always use the meter’s own power-factor definition when the bill prints one.</p></div>
+<p>The figure shows that the work done is fixed while the burden on the supply is not. Where demand is billed in kVA, or energy in kVAh, a lower power factor therefore raises the billed quantity for the same useful output.</p>
+<p>A bill can also yield an average power factor for the whole period. When the kWh and kVAh registers cover the same period, their ratio describes the relation between active and apparent energy over that period.</p>
+<div class="eg"><div class="eg-tag">Worked example</div><h4>Average power factor of HT bill C</h4><p>HT bill C records 30,000 kWh and 32,000 kVAh for the same 30 days.</p><p class="calc">Average power factor = 30,000 kWh ÷ 32,000 kVAh = <b>0.9375</b></p><p>This is an average over the billing period, not a value at any instant. It must not be combined with a maximum-demand figure, which refers to a single interval, and where a bill prints its own power-factor figure, the meter’s definition takes precedence.</p></div>
 </section>
 
 <section class="blk">
-<h2><span class="n">5</span>What solar does to these lines</h2>
-<p>Solar reduces the kWh bought from the grid. Everything else needs its own check.</p>
-<div class="tblwrap"><table class="tbl"><thead><tr><th scope="col">What you notice</th><th scope="col">What to check before promising anything</th></tr></thead><tbody>
- <tr><th scope="row">Low power factor or high kVAh</th><td>How the tariff actually treats it. Do not add a separate penalty that the bill does not show.</td></tr>
- <tr><th scope="row">Solar will cut imported kWh</th><td>That does not tell you the new kVAh or the new peak kVA. Those need a technical assessment.</td></tr>
- <tr><th scope="row">The peak happens after sunset</th><td>Daytime solar cannot supply a night-time peak. The recorded demand will not move.</td></tr>
- <tr><th scope="row">Daytime grid demand will fall</th><td>A billing minimum in the agreement may still apply, so the charge may not fall with it.</td></tr>
+<h2><span class="n">5</span>The response of demand and power factor to solar generation</h2>
+<p>A solar plant reduces the active energy drawn from the grid during the hours in which it generates and the site can use that generation. Its effect on the other quantities depends on timing, on the electrical behaviour of the installation and on the tariff, and each must be assessed separately.</p>
+<div class="tblwrap"><table class="tbl"><thead><tr><th scope="col">Observation</th><th scope="col">What must be established before any effect is claimed</th></tr></thead><tbody>
+ <tr><th scope="row">Low power factor or high kVAh</th><td>How the tariff actually treats it. A separate penalty is not assumed if the bill does not show one.</td></tr>
+ <tr><th scope="row">Solar will reduce imported kWh</th><td>The resulting kVAh and maximum demand. These are not determined by the kWh reduction and require technical assessment.</td></tr>
+ <tr><th scope="row">The maximum demand occurs after sunset</th><td>Nothing further: a daytime plant generates nothing at that time, so the recorded maximum demand is unaffected.</td></tr>
+ <tr><th scope="row">Daytime demand from the grid will fall</th><td>Whether a minimum billing demand in the agreement still applies, in which case the charge may not fall.</td></tr>
 </tbody></table></div>
-<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common mix-up</span><p>“Solar will cut my units by 40%, so my demand charge drops 40% too.” No. Units and demand are different quantities, billed on different lines, with different rules.</p></div></div>
-<div class="note say"><svg class="ic"><use href="#i-chat"/></svg><div><span class="note-tag">Say it to a customer</span><p class="say-q">“Solar reduces the units you buy. Your demand charge depends on your peak and your agreement, so we check that part separately instead of guessing.”</p></div></div>
-<div class="note warn"><svg class="ic"><use href="#i-shield"/></svg><div><span class="note-tag">Leave it to engineering</span><p>Correcting power factor means capacitor sizes, inverter settings and changes to the electrical system. This lesson helps you read the bill. It does not tell anyone what to install.</p></div></div>
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common misconception</span><p>A reduction of 40% in imported kWh does not reduce the demand charge by 40%. Energy and demand are different quantities, billed on different lines under different rules, and the demand charge depends on a single interval and on the terms of the agreement.</p></div></div>
+<div class="note say"><svg class="ic"><use href="#i-chat"/></svg><div><span class="note-tag">In practice</span><p>A preliminary assessment states the expected reduction in imported energy and treats the demand charge as a separate item, to be assessed from the time of the maximum demand and the terms of the agreement. Correction of power factor involves capacitor banks, inverter settings and changes to the electrical system; it is the responsibility of the engineering team and is outside the scope of bill reading.</p></div></div>
 </section>
 
 <div class="quiz" data-quiz>
@@ -92,26 +102,27 @@
   <button class="opt">₹1,33,000</button>
   <button class="opt" data-correct>₹1,40,000</button>
   <button class="opt">₹1,75,000</button>
-  <p class="q-why">Use the billing demand: 400 × ₹350 = ₹1,40,000. The recorded 380 kVA gives ₹1,33,000 and the contract 500 kVA gives ₹1,75,000. Neither reproduces the bill.</p></div>
- <div class="q"><p class="q-text">A factory’s busiest interval is around 8 pm. What will rooftop solar do to its recorded maximum demand?</p>
-  <button class="opt">Reduce it by the plant’s kWp</button>
-  <button class="opt">Reduce it in proportion to the units saved</button>
-  <button class="opt" data-correct>Nothing directly, because the panels are not producing at 8 pm</button>
-  <p class="q-why">Demand is recorded at the moment of the peak. If that moment is after sunset, the plant’s output is zero and the grid carries the whole peak.</p></div>
- <div class="q"><p class="q-text">A load draws 100 kW at a power factor of 0.80. How many kVA does the supply carry?</p>
+  <p class="q-why">The charge is calculated on the billing demand: 400 × ₹350 = ₹1,40,000. Using the recorded 380 kVA gives ₹1,33,000, and using the contract 500 kVA gives ₹1,75,000. Neither reproduces the bill.</p></div>
+ <div class="q"><p class="q-text">A factory’s highest demand interval occurs at about 8 pm. What is the direct effect of a rooftop solar plant on its recorded maximum demand?</p>
+  <button class="opt">A reduction equal to the plant’s kWp</button>
+  <button class="opt">A reduction in proportion to the energy saved</button>
+  <button class="opt" data-correct>None, because the plant generates nothing at 8 pm</button>
+  <p class="q-why">The recorded maximum demand is set by the single highest interval. At 8 pm the plant’s output is zero, so the grid supplies the whole of that demand. Subtracting the kWp confuses plant rating with output at the time of the maximum; scaling by energy confuses an accumulated quantity with a rate.</p></div>
+ <div class="q"><p class="q-text">A load draws 100 kW at a power factor of 0.80. What apparent power does the supply carry?</p>
   <button class="opt" data-correct>125 kVA</button>
   <button class="opt">80 kVA</button>
   <button class="opt">100 kVA</button>
-  <p class="q-why">kVA = kW ÷ power factor = 100 ÷ 0.80 = 125 kVA. Multiplying instead of dividing gives 80, which would mean the supply carries less than the useful power. That cannot happen.</p></div>
+  <p class="q-why">kVA = kW ÷ power factor = 100 ÷ 0.80 = 125 kVA. Multiplying instead of dividing gives 80 kVA, which would mean the supply carries less than the active power, which is impossible. 100 kVA would apply only at a power factor of 1.</p></div>
 </div>
 
-<div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Remember</h3><ul>
- <li>Contract demand is agreed, recorded demand is measured, billing demand is charged. All three can differ.</li>
- <li>Use the billing demand to reproduce a demand charge.</li>
- <li>Fewer kWh does not prove fewer kVAh or a lower peak.</li>
- <li>A monthly bill shows how high the peak was, rarely when it happened. Ask.</li>
+<div class="recap"><h3>Summary</h3><ul>
+ <li>Demand is the average power drawn over a short metering interval; energy is power accumulated over the billing period. The same energy can be consumed at very different demands.</li>
+ <li>The recorded maximum demand is the highest interval demand of the period. It is neither a momentary starting current nor the sum of equipment ratings.</li>
+ <li>Contract demand is agreed, recorded maximum demand is measured and billing demand is the basis of the charge; for HT bill C, 270 kVA × ₹400 = ₹1,08,000.</li>
+ <li>Apparent power equals active power divided by power factor, and the ratio of kWh to kVAh registers gives the average power factor of the period, 0.9375 for HT bill C.</li>
+ <li>A reduction in imported kWh does not establish a reduction in kVAh, maximum demand or the demand charge; each requires its own assessment.</li>
 </ul></div>
 
-<details class="sources"><summary>Sources and further reading</summary><p>The lesson works offline. These optional links need an internet connection. The bill in this lesson is fictional and does not reproduce any tariff.</p><ul>
+<details class="sources"><summary>References and further reading</summary><p>The lesson works offline. These links require an internet connection. The bills in this lesson are fictional and do not reproduce any tariff.</p><ul>
 <li><a href="https://aperc.gov.in/upload/RSTO_FY2026-27.pdf" target="_blank" rel="noopener noreferrer">APERC · corrected retail supply tariff order FY 2026–27, dated 21 April 2026</a></li>
 <li><a href="https://www.apeasternpower.com/MqKfcSkRsjsSlg0NlDDHYCT7dKQ%3D?fileName=TSFY2026-27.pdf&amp;filePath=%2Fupload%2FExternal_Files%2F%2FRegulatory%2FTARIFFORDERS%2F" target="_blank" rel="noopener noreferrer">APEPDCL · FY 2026–27 tariff schedule (printed pages 172–173: category, voltage, billing units and time-of-day distinctions)</a></li></ul></details>

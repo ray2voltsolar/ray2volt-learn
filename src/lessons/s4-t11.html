@@ -1,26 +1,45 @@
-<p class="lede">A solar plant does not edit the bill. It changes where the electricity physically comes from. The meter records the new flows, and the bill is then worked out from those readings under the rules of that connection.</p>
+<p class="lede">A solar plant does not alter a bill directly. It changes the physical flows of energy at the site; the meter records the resulting quantities; and the bill is calculated from those quantities under the tariff and the arrangement that apply to the connection. This lesson works a before-and-after comparison in that order, shows why only the generation used on site reduces the energy charge in the example, examines which lines of a bill can change, and sets out how bills before and after commissioning are compared fairly.</p>
 
-<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p>Only solar that is <b>used on site</b> cuts the units you buy. Surplus is a separate question with its own rules.</p></div>
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>Learning objectives</b><ul>
+ <li>Distinguish physical energy flows, bill quantities and settlement.</li>
+ <li>Calculate imports, surplus and the change in current-period charges from an energy balance and a flat tariff.</li>
+ <li>Explain why multiplying total generation by the energy rate overstates the reduction in charges.</li>
+ <li>Identify the conditions for a fair comparison of bills before and after commissioning.</li>
+</ul></div></div>
 
-<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>After this lesson you can</b><p>Build an honest before-and-after bill comparison, and explain why on-site use, export and demand charges each need their own line.</p></div></div>
+<div class="bigidea"><span class="bigidea-tag">Key concept</span><p>Generation used on site reduces the energy imported through the meter, and therefore the charges proportional to imported energy: under a flat rate, the reduction equals on-site use × rate. Surplus is a separate quantity whose treatment depends on the metering and settlement arrangement of the connection, and charges independent of energy, together with account movements, are not reduced by it.</p></div>
 
 <section class="blk">
-<h2><span class="n">1</span>Energy first, rupees second</h2>
-<p>A fully worked example. A business needs 30,000 kWh in a 30-day month. Its plant generates 24,000 kWh, and hour-by-hour matching shows 18,000 kWh of that is used on site. Switch between before and after.</p>
+<h2><span class="n">1</span>Physical flows, bill quantities and settlement</h2>
+<p>Three records describe a site with a solar plant, and most confusion about solar bills arises from mixing them.</p>
+<dl class="defs">
+ <dt>Physical flows</dt><dd>The energy generated, used on site, imported from the grid and exported to it, in kWh. These are measured or modelled and obey the balances of lesson 4.7: generation = on-site use + surplus and consumption = on-site use + import.</dd>
+ <dt>Bill quantities</dt><dd>The quantities on which each charge is calculated: imported kWh or kVAh, the energy in each time-of-day band, and the billing demand. They are derived from the meter registers.</dd>
+ <dt>Settlement</dt><dd>The credits, offsets, carry-forward of balances and payments determined under the arrangement that applies to the connection, including any treatment of exported energy.</dd>
+</dl>
+<p>The physical flows follow from the hourly balance and are the same whatever the tariff. The bill quantities follow from the flows and the metering. Settlement depends on the arrangement that applies to the particular connection: in Andhra Pradesh it is established from the current regulation and its amendments, the tariff category and the connection’s own metering records. A teaching model cannot determine which arrangement applies to a real customer.</p>
+</section>
+
+<section class="blk">
+<h2><span class="n">2</span>A worked before-and-after comparison</h2>
+<p>Consider a business that consumes 30,000 kWh in a 30-day month. A plant generates 24,000 kWh in the same month, and hourly matching shows that 18,000 kWh of this is used on site. These totals are supplied for the example and are not the default result of the model in lesson 4.9. The bill is a flat teaching bill: ₹8 per kWh imported plus ₹12,000 of other charges that do not change, with no value assigned to surplus. The energy balance is established first.</p>
+<div class="formula"><div class="formula-main"><span class="f grid">I</span> = <span class="f load">L</span> − <span class="f ac">U</span></div><div class="formula-main" style="margin-top:10px"><span class="f">S</span> = <span class="f sun">G</span> − <span class="f ac">U</span></div><small>I import, L consumption, U on-site use, S surplus, G generation, all in kWh for the period.</small></div>
+<div class="eg"><div class="eg-tag">Worked example</div><h4>Energy balance and charges</h4><p class="calc">Import = 30,000 − 18,000 = <b>12,000 kWh</b><br>Surplus = 24,000 − 18,000 = <b>6,000 kWh</b><br>Charges before = 30,000 × ₹8 + ₹12,000 = <b>₹2,52,000</b><br>Charges after = 12,000 × ₹8 + ₹12,000 = <b>₹1,08,000</b><br>Reduction = 2,52,000 − 1,08,000 = ₹1,44,000 = 18,000 × ₹8</p><p>The site still imports 12,000 kWh because part of its consumption occurs when the plant generates less than the load or nothing at all.</p></div>
+<p>Figure 1 shows the same comparison as flows of energy and as a division of the bill.</p>
 <figure class="fig">
- <header class="fig-head"><div><p class="eyebrow">Before and after</p><h3>Same business, same month</h3></div>
+ <header class="fig-head"><div><p class="eyebrow">Diagram</p><h3>Energy flows and charges before and after solar</h3></div>
   <div class="fig-tools"><div class="seg" data-seg="view"><button type="button" data-v="before" aria-pressed="true">Before solar</button><button type="button" data-v="after"><svg class="ic"><use href="#i-sun"/></svg>After solar</button></div></div></header>
  <div class="fig-stage"><div class="scroll-x"><svg viewBox="0 0 720 250" role="img" aria-label="Before solar, the grid supplies all 30,000 kilowatt-hours. After solar, the plant supplies 18,000 directly, the grid supplies 12,000, and 6,000 of surplus flows out.">
   <g data-when="view:after">
    <use href="#eq-sun" x="20" y="6" width="54" height="54"/>
    <use href="#eq-panel" x="46" y="66" width="104" height="104"/>
-   <text x="98" y="222" text-anchor="middle" class="d-label">Solar plant</text><text x="98" y="239" text-anchor="middle" class="d-sub">makes 24,000 kWh</text>
+   <text x="98" y="222" text-anchor="middle" class="d-label">Solar plant</text><text x="98" y="239" text-anchor="middle" class="d-sub">generates 24,000 kWh</text>
    <path class="wire" d="M150 112H268"/><path class="flow ac" d="M150 112H268"/>
    <rect x="150" y="70" width="118" height="28" rx="14" class="fill-ac-soft"/><text x="209" y="89" text-anchor="middle" class="d-val tx-ac">18,000 kWh</text>
   </g>
-  <g data-when="view:before"><rect x="40" y="76" width="116" height="84" rx="14" class="nofill st-line" stroke-width="2" stroke-dasharray="6 6"/><text x="98" y="123" text-anchor="middle" class="d-sub">no plant yet</text></g>
+  <g data-when="view:before"><rect x="40" y="76" width="116" height="84" rx="14" class="nofill st-line" stroke-width="2" stroke-dasharray="6 6"/><text x="98" y="123" text-anchor="middle" class="d-sub">no plant</text></g>
   <use href="#eq-factory" x="268" y="62" width="110" height="110"/>
-  <text x="323" y="222" text-anchor="middle" class="d-label">The business</text><text x="323" y="239" text-anchor="middle" class="d-sub">needs 30,000 kWh</text>
+  <text x="323" y="222" text-anchor="middle" class="d-label">Site load</text><text x="323" y="239" text-anchor="middle" class="d-sub">consumes 30,000 kWh</text>
   <use href="#eq-meter" x="474" y="74" width="80" height="80"/>
   <text x="514" y="222" text-anchor="middle" class="d-label">Meter</text>
   <use href="#eq-tower" x="622" y="56" width="82" height="110"/>
@@ -34,100 +53,86 @@
    <rect x="418" y="172" width="180" height="28" rx="14" class="fill-sun-soft"/><text x="508" y="191" text-anchor="middle" class="d-val tx-sun">6,000 kWh surplus →</text>
   </g>
  </svg></div></div>
- <div class="legend"><span><i class="ac"></i>Solar used on site</span><span><i class="grid"></i>Bought from the grid</span><span><i class="sun"></i>Surplus</span></div>
+ <div class="legend"><span><i class="ac"></i>On-site use</span><span><i class="grid"></i>Import</span><span><i class="sun"></i>Surplus</span></div>
  <div class="s4-ba">
-  <div class="s4-bar2"><b>Where the 30,000 kWh comes from</b><div class="s4-split"><i class="on" style="--b:0%;--a:60%"></i><i class="imp" style="--b:100%;--a:40%"></i></div></div>
-  <div class="s4-bar2"><b>The bill<small>out of ₹2,52,000</small></b><div class="s4-split"><i class="imp" style="--b:95.24%;--a:38.1%"></i><i class="oth" style="--b:4.76%;--a:4.76%"></i></div></div>
-  <div class="s4-keys"><span><i class="on"></i>Solar used on site</span><span><i class="imp"></i>Grid units, and what they cost</span><span><i class="oth"></i>Other charges, ₹12,000</span></div>
+  <div class="s4-bar2"><b>Supply of the 30,000 kWh</b><div class="s4-split"><i class="on" style="--b:0%;--a:60%"></i><i class="imp" style="--b:100%;--a:40%"></i></div></div>
+  <div class="s4-bar2"><b>Current-period charges<small>as a share of ₹2,52,000</small></b><div class="s4-split"><i class="imp" style="--b:95.24%;--a:38.1%"></i><i class="oth" style="--b:4.76%;--a:4.76%"></i></div></div>
+  <div class="s4-keys"><span><i class="on"></i>On-site use</span><span><i class="imp"></i>Imported energy and its charge</span><span><i class="oth"></i>Other charges, ₹12,000</span></div>
  </div>
  <div class="fig-read">
-  <div class="grid"><span>Units bought</span><strong><span data-when="view:before">30,000</span><span data-when="view:after">12,000</span><small>kWh</small></strong><em data-when="view:before">Everything comes from the grid</em><em data-when="view:after">30,000 − 18,000 used on site</em></div>
-  <div class="sun"><span>Surplus</span><strong><span data-when="view:before">0</span><span data-when="view:after">6,000</span><small>kWh</small></strong><em data-when="view:before">Nothing is generated</em><em data-when="view:after">24,000 − 18,000. No credit here</em></div>
+  <div class="grid"><span>Import</span><strong><span data-when="view:before">30,000</span><span data-when="view:after">12,000</span><small>kWh</small></strong><em data-when="view:before">All consumption from the grid</em><em data-when="view:after">30,000 − 18,000 used on site</em></div>
+  <div class="sun"><span>Surplus</span><strong><span data-when="view:before">0</span><span data-when="view:after">6,000</span><small>kWh</small></strong><em data-when="view:before">No generation</em><em data-when="view:after">24,000 − 18,000; no credit here</em></div>
   <div><span>Current charges</span><strong><span data-when="view:before">₹2,52,000</span><span data-when="view:after">₹1,08,000</span></strong><em data-when="view:before">30,000 × ₹8 + ₹12,000</em><em data-when="view:after">12,000 × ₹8 + ₹12,000</em></div>
  </div>
- <figcaption><span data-when="view:before"><b>Before:</b> every unit passes through the meter and is charged.</span><span data-when="view:after"><b>After: the bill falls by ₹1,44,000.</b> That is exactly the 18,000 kWh used on site × ₹8. The business still imports, because its demand and the solar output happen at different times.</span><span class="fine">Supplied example totals with a flat ₹8 rate. They are not the default result of the lab in lesson 4.9, and not a real settlement.</span></figcaption>
+ <figcaption><span data-when="view:before"><b>Before solar:</b> all consumption passes through the meter and is charged.</span><span data-when="view:after"><b>After solar:</b> charges fall by ₹1,44,000, equal to the 18,000 kWh used on site × ₹8. The site still imports because its load and the plant’s output occur at different times.</span><span class="fine">Supplied example totals with a flat ₹8 rate. They are not the default result of the model in lesson 4.9 and do not represent any real settlement.</span></figcaption>
 </figure>
-
+<p>The table sets out each component of the comparison with the assumption made for it.</p>
 <div class="tblwrap"><table class="tbl"><thead><tr><th scope="col">Charge</th><th scope="col" class="r">Before solar</th><th scope="col" class="r">After solar</th><th scope="col">Assumption in this example</th></tr></thead><tbody>
- <tr><th scope="row">Imported energy</th><td class="r">30,000 × ₹8 = ₹2,40,000</td><td class="r">12,000 × ₹8 = ₹96,000</td><td>Flat kWh rate. On-site use reduces imports.</td></tr>
- <tr><th scope="row">Other charge</th><td class="r">₹12,000</td><td class="r">₹12,000</td><td>Held constant. No demand reduction assumed.</td></tr>
- <tr><th scope="row">Export credit</th><td class="r">₹0</td><td class="r">₹0</td><td>No value given to surplus.</td></tr>
- <tr><th scope="row">Adjustments, tax, arrears</th><td class="r">₹0</td><td class="r">₹0</td><td>Left out so the mechanism is visible.</td></tr>
+ <tr><th scope="row">Imported energy</th><td class="r">30,000 × ₹8 = ₹2,40,000</td><td class="r">12,000 × ₹8 = ₹96,000</td><td>Flat kWh rate; on-site use reduces imports.</td></tr>
+ <tr><th scope="row">Other charge</th><td class="r">₹12,000</td><td class="r">₹12,000</td><td>Held constant; no reduction in demand is assumed.</td></tr>
+ <tr><th scope="row">Export credit</th><td class="r">₹0</td><td class="r">₹0</td><td>No value assigned to surplus.</td></tr>
+ <tr><th scope="row">Adjustments, tax, arrears</th><td class="r">₹0</td><td class="r">₹0</td><td>Omitted so that the mechanism is visible.</td></tr>
  <tr class="total"><th scope="row">Current charges</th><td class="r">₹2,52,000</td><td class="r">₹1,08,000</td><td>Reduction = ₹1,44,000</td></tr>
 </tbody></table></div>
 </section>
 
 <section class="blk">
-<h2><span class="n">2</span>The tempting shortcut</h2>
-<p>The plant made 24,000 units, so surely it saved 24,000 units’ worth?</p>
-<div class="vs">
- <div class="bad"><h4><svg class="ic k-bad"><use href="#i-x"/></svg>The shortcut</h4><p>Multiply everything generated by the rate.</p><p class="calc">24,000 × ₹8 = <b>₹1,92,000</b></p><p>Overstates this example by ₹48,000.</p></div>
- <div class="vs-mid"><span>vs</span></div>
- <div class="ok"><h4><svg class="ic k-ok"><use href="#i-check"/></svg>The honest sum</h4><p>Multiply only what was used on site.</p><p class="calc">18,000 × ₹8 = <b>₹1,44,000</b></p><p>The 6,000 kWh of surplus is counted, but earns nothing here.</p></div>
-</div>
-<div class="note warn"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">About that zero</span><p>Giving surplus no value is a <b>choice we made for this example</b>. It is not an AP export rule. Where an approved arrangement does value exported energy, work out that credit from its own eligible quantity, rate, period, carry-forward and settlement rules. Never assume exports are paid at the purchase rate, or that all surplus may be exported.</p></div></div>
+<h2><span class="n">3</span>Generation is not the reduction in charges</h2>
+<p>A common shortcut values all the energy generated at the energy rate. In this example it gives 24,000 × ₹8 = ₹1,92,000, which overstates the reduction by ₹1,92,000 − ₹1,44,000 = ₹48,000. The excess is exactly the surplus valued at the energy rate, 6,000 × ₹8 = ₹48,000. Under the stated assumptions only the 18,000 kWh used on site displaces imports; the 6,000 kWh of surplus is counted in the energy balance but earns nothing.</p>
+<div class="formula"><div class="formula-main"><span class="f">Reduction</span> = <span class="f ac">U</span> × <span class="f">rate</span> + <span class="f">credit for surplus</span></div><small>Under a flat rate with no credit for surplus: reduction = U × rate. The credit term is zero in this example and, where it is not zero, is calculated under the applicable arrangement.</small></div>
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common misconception</span><p>The zero value for surplus is a modelling choice made for this example; it is not an export rule. Where an approved arrangement does value exported energy, the credit is calculated from that arrangement’s own eligible quantity, rate, period, carry-forward and settlement rules. Exported energy is not assumed to be valued at the import rate, and not all surplus can be assumed to be exportable.</p></div></div>
 </section>
 
 <section class="blk">
-<h2><span class="n">3</span>Keep three records apart</h2>
-<p>Most confusion about solar bills comes from mixing these up.</p>
-<div class="tiles t3">
- <div class="tile ac"><span class="tile-big">1</span><h4>Physical flows</h4><p>What was generated, used on site, imported and exported. Measured or modelled, in kWh.</p></div>
- <div class="tile grid"><span class="tile-big">2</span><h4>Bill quantities</h4><p>The kWh or kVAh, the time bands and the demand that each charge is worked out on.</p></div>
- <div class="tile sun"><span class="tile-big">3</span><h4>Settlement</h4><p>Credits, offsets, carry-forward and payments under the arrangement that applies.</p></div>
-</div>
-<p>For Andhra Pradesh, the third record comes from the current regulation and its amendments, the tariff category and the connection’s own metering records. A teaching model cannot tell you which arrangement applies to a real customer.</p>
-</section>
-
-<section class="blk">
-<h2><span class="n">4</span>Which lines of the bill can move?</h2>
-<div class="tblwrap"><table class="tbl"><thead><tr><th scope="col">Bill line</th><th scope="col">After solar</th><th scope="col">What you have to check</th></tr></thead><tbody>
- <tr><th scope="row">Energy</th><td><span class="s4-st ok">Usually falls</span></td><td>How much import is avoided and when, the billing unit, and the rates that apply.</td></tr>
- <tr><th scope="row">Demand or fixed</th><td><span class="s4-st est">Check</span></td><td>The actual recorded peak, billing minimums and the agreed capacity. It does not fall in step with kWh.</td></tr>
- <tr><th scope="row">Time of day</th><td><span class="s4-st est">Check</span></td><td>Imports and exports in each real time band, not a whole-month average.</td></tr>
- <tr><th scope="row">Duty and adjustments</th><td><span class="s4-st est">Check</span></td><td>Whether the quantity they are charged on changes under their own rule.</td></tr>
- <tr><th scope="row">Arrears and payments</th><td><span class="s4-st">No change</span></td><td>Account history. Solar does not clear an old balance.</td></tr>
+<h2><span class="n">4</span>The response of each bill line</h2>
+<p>The classification of lesson 4.3 determines which lines of a bill can change after commissioning. Only the lines calculated on imported energy respond directly to on-site use; every other line must be assessed under its own rule.</p>
+<div class="tblwrap"><table class="tbl"><thead><tr><th scope="col">Bill line</th><th scope="col">After solar</th><th scope="col">What must be established</th></tr></thead><tbody>
+ <tr><th scope="row">Energy</th><td><span class="s4-st ok">Usually falls</span></td><td>The imports avoided and their timing, the billing unit (kWh or kVAh) and the applicable rates.</td></tr>
+ <tr><th scope="row">Demand or fixed</th><td><span class="s4-st est">Assess</span></td><td>The recorded maximum demand after installation, any minimum billing demand and the contracted capacity. It does not fall in proportion to kWh.</td></tr>
+ <tr><th scope="row">Time of day</th><td><span class="s4-st est">Assess</span></td><td>Imports and exports in each actual band, not a monthly average.</td></tr>
+ <tr><th scope="row">Duty and adjustments</th><td><span class="s4-st est">Assess</span></td><td>Whether the quantity on which each is calculated changes under its own rule.</td></tr>
+ <tr><th scope="row">Arrears and payments</th><td><span class="s4-st">No change</span></td><td>Account history. Generation does not clear an earlier balance.</td></tr>
 </tbody></table></div>
-<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common mix-up</span><p>Using this flat ₹8 sum to promise an after-solar figure for an HT bill. HT bill C charges energy on kVAh and has demand and time-of-day lines. Its after-solar bill needs those quantities and their real treatment, not just the solar kWh.</p></div></div>
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common misconception</span><p>The flat ₹8 calculation of this lesson does not give the after-solar bill of an HT connection. HT bill C charges energy on kVAh and has demand and time-of-day lines; its after-solar bill requires the kVAh, the band energies and the billing demand after installation, and their actual treatment, not only the solar kWh.</p></div></div>
 </section>
 
 <section class="blk">
-<h2><span class="n">5</span>A fair before-and-after comparison</h2>
-<p>After commissioning, the customer will hold up a new bill next to an old one. A lower bill is good news, but on its own it does not measure what solar saved.</p>
+<h2><span class="n">5</span>Comparison of bills before and after commissioning</h2>
+<p>After commissioning, a customer will naturally compare a new bill with an earlier one. A lower bill is consistent with a working plant but does not by itself measure the effect of solar, because other factors also change between periods. A fair comparison meets three conditions.</p>
 <ul class="yesno">
- <li class="y"><svg class="ic"><use href="#i-check"/></svg><span><b>Compare like with like.</b> The same length of period, and the same level of production or occupancy.</span></li>
- <li class="y"><svg class="ic"><use href="#i-check"/></svg><span><b>Check what else changed.</b> Weather, the tariff, new machines, a shutdown, or a late adjustment can all move a bill.</span></li>
- <li class="y"><svg class="ic"><use href="#i-check"/></svg><span><b>Reconcile the meters.</b> Line up the grid meter with the plant’s generation records, and explain any change in the business load.</span></li>
+ <li class="y"><svg class="ic"><use href="#i-check"/></svg><span><b>Like periods.</b> The periods compared have the same length, or are normalised per day (lesson 4.6), and a similar level of production or occupancy.</span></li>
+ <li class="y"><svg class="ic"><use href="#i-check"/></svg><span><b>Other changes identified.</b> Weather, tariff revisions, new equipment, shutdowns and delayed adjustments are recorded, since each can change a bill independently of solar.</span></li>
+ <li class="y"><svg class="ic"><use href="#i-check"/></svg><span><b>Meters reconciled.</b> The grid meter is compared with the plant’s generation records, so that on-site use can be calculated as generation minus export and any change in the site’s own consumption explained.</span></li>
 </ul>
-<div class="note say"><svg class="ic"><use href="#i-chat"/></svg><div><span class="note-tag">Say it to a customer</span><p class="say-q">“The saving comes from the solar units your building uses directly. We will show you that number from the meters, month by month, next to anything else that changed.”</p></div></div>
-<p>This lesson covers how the monthly charges change. What the plant costs, maintenance, loans and payback come in Section 6.</p>
+<div class="note say"><svg class="ic"><use href="#i-chat"/></svg><div><span class="note-tag">In practice</span><p>The effect of the plant is reported to the customer from the meter and generation records, month by month: the energy used on site, the imports and the resulting change in the charges proportional to energy, presented alongside any other change at the site. The investment cost, maintenance, financing and payback of a plant are outside this lesson and are treated in Section 6.</p></div></div>
 </section>
 
 <div class="quiz" data-quiz>
- <div class="q"><p class="q-text">A site needs 10,000 kWh in a month. Its plant generates 8,000 kWh, of which 5,000 kWh is used on site. Imports cost ₹8 per kWh, other charges are ₹4,000 and there is no export credit. What are the after-solar charges?</p>
+ <div class="q"><p class="q-text">A site consumes 10,000 kWh in a month. Its plant generates 8,000 kWh, of which 5,000 kWh is used on site. Imports cost ₹8 per kWh, other charges are ₹4,000 and there is no export credit. What are the current-period charges after solar?</p>
   <button class="opt">₹20,000</button>
   <button class="opt">₹40,000</button>
   <button class="opt" data-correct>₹44,000</button>
-  <p class="q-why">Imports = 10,000 − 5,000 = 5,000 kWh. Charges = 5,000 × ₹8 + ₹4,000 = ₹44,000. Subtracting all 8,000 generated units would give ₹20,000, which wrongly counts the 3,000 kWh of surplus as a saving. ₹40,000 forgets the other charges.</p></div>
- <div class="q"><p class="q-text">A customer asks, “You will pay me the same ₹8 for every unit I send to the grid, right?” What is the accurate answer?</p>
-  <button class="opt">Yes, exported units are always valued at the purchase rate</button>
-  <button class="opt" data-correct>Not automatically. It depends on the approved arrangement for that connection</button>
-  <button class="opt">No, exported units never have any value</button>
-  <p class="q-why">Whether export is allowed, how much counts, at what rate and over what period all come from the arrangement that applies. This lesson’s zero credit was a modelling choice, not a rule in either direction.</p></div>
- <div class="q"><p class="q-text">The first bill after commissioning is 30% lower than the month before. Production was also down that month. Is the solar saving 30%?</p>
-  <button class="opt" data-correct>Not on its own. Compare like periods and reconcile the meter and generation records</button>
-  <button class="opt">Yes, the bill is the proof</button>
-  <button class="opt">No, solar cannot be the reason a bill falls</button>
-  <p class="q-why">Two things changed at once: the plant started and the factory used less. Only the generation and import records, compared on the same operating basis, can separate them.</p></div>
+  <p class="q-why">Import = 10,000 − 5,000 = 5,000 kWh. Charges = 5,000 × ₹8 + ₹4,000 = ₹44,000. Subtracting all 8,000 kWh generated gives 2,000 × ₹8 + ₹4,000 = ₹20,000, which wrongly counts the 3,000 kWh of surplus as a saving. ₹40,000 omits the other charges.</p></div>
+ <div class="q"><p class="q-text">A customer asks whether every unit sent to the grid will be credited at the same ₹8 paid for imported units. Which answer is accurate?</p>
+  <button class="opt">Yes; exported units are always valued at the import rate</button>
+  <button class="opt" data-correct>Not necessarily; it depends on the approved arrangement for the connection</button>
+  <button class="opt">No; exported units never have any value</button>
+  <p class="q-why">Whether export is permitted, how much counts, at what rate and over what period are all determined by the arrangement that applies. The zero credit in this lesson was a modelling choice, not a rule in either direction.</p></div>
+ <div class="q"><p class="q-text">The first bill after commissioning is 30% lower than the previous month’s, and production was also lower that month. Is the solar saving 30%?</p>
+  <button class="opt" data-correct>Not on this evidence; like periods must be compared and the meter and generation records reconciled</button>
+  <button class="opt">Yes; the bill is the measurement</button>
+  <button class="opt">No; solar cannot cause a bill to fall</button>
+  <p class="q-why">Two things changed at once: the plant began operating and the site consumed less. Only the generation and import records, compared on the same operating basis, can separate the two effects.</p></div>
 </div>
 
-<div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Remember</h3><ul>
- <li>Work out the energy balance first. Do the rupees after.</li>
- <li>On-site use reduces imports. Surplus follows its own settlement rules.</li>
- <li>Demand, time-of-day and duty lines each need their own check.</li>
- <li>A lower bill is not automatically a measured solar saving.</li>
+<div class="recap"><h3>Summary</h3><ul>
+ <li>Physical flows, bill quantities and settlement are separate records; settlement depends on the arrangement that applies to the connection.</li>
+ <li>Import = consumption − on-site use and surplus = generation − on-site use; in the example, 12,000 kWh and 6,000 kWh.</li>
+ <li>Under a flat rate with no credit for surplus, the reduction in charges is on-site use × rate: 18,000 × ₹8 = ₹1,44,000, not 24,000 × ₹8 = ₹1,92,000.</li>
+ <li>Demand, time-of-day and duty lines each require their own assessment, and arrears are not affected by generation.</li>
+ <li>A lower bill after commissioning is not a measured solar saving until like periods are compared and the meter and generation records reconciled.</li>
 </ul></div>
 
-<details class="sources"><summary>Sources and further reading</summary><p>The lesson works offline. These optional links need an internet connection. The example in this lesson is fictional and does not describe any settlement rule.</p><ul>
+<details class="sources"><summary>References and further reading</summary><p>The lesson works offline. These links require an internet connection. The example in this lesson is fictional and does not describe any settlement rule.</p><ul>
 <li><a href="https://aperc.gov.in/upload/REgulation10of2025.pdf" target="_blank" rel="noopener noreferrer">APERC · rooftop solar regulation amendment, Regulation 10 of 2025 (check applicable base regulation and errata)</a></li>
 <li><a href="https://aperc.gov.in/upload/RSTO_FY2026-27.pdf" target="_blank" rel="noopener noreferrer">APERC · corrected retail supply tariff order FY 2026–27, dated 21 April 2026</a></li></ul></details>

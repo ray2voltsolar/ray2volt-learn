@@ -1,26 +1,37 @@
-<p class="lede">A factory’s transformer is rated in kVA. Its machines are rated in kW. Its bill may charge for both. The two are linked by a number between 0 and 1 called the power factor, and mixing them up is one of the easiest ways to lose credibility with a plant engineer.</p>
+<p class="lede">In an AC system, the power converted by the loads and the loading on the cables and transformers that supply them are different quantities. The first is measured in kilowatts (kW), the second in kilovolt-amperes (kVA), and they are related by the power factor. This lesson defines real, reactive and apparent power, explains how they combine, shows why a low power factor increases the current a supply must carry, and describes in principle how power factor is corrected.</p>
 
-<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p><b>kW is the work actually done. kVA is what the wires have to carry</b> to get it done. Power factor is the share of kVA that becomes real work.</p></div>
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>Learning objectives</b><ul>
+ <li>Define real power, reactive power, apparent power and power factor, with their units.</li>
+ <li>Use the power triangle and the relation PF = kW ÷ kVA in calculations.</li>
+ <li>Explain why a low power factor increases current and losses for the same real power.</li>
+ <li>Distinguish power factor from efficiency, and explain the effect of a solar plant on the power factor measured at the grid meter.</li>
+</ul></div></div>
 
-<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>After this lesson you can</b><p>Use PF = kW ÷ kVA, convert between kW and kVA, and explain why power factor is not efficiency.</p></div></div>
+<div class="bigidea"><span class="bigidea-tag">Key concept</span><p><b>Real power</b> (kW) is the rate at which energy is converted; <b>apparent power</b> (kVA) is the product of voltage and current that the supply must carry. Their ratio, kW ÷ kVA, is the <b>power factor</b>. The difference arises from <b>reactive power</b> (kVAr), which combines with real power at right angles: kVA² = kW² + kVAr².</p></div>
 
 <section class="blk">
-<h2><span class="n">1</span>A glass of lassi</h2>
-<p>Order a lassi and the glass arrives with foam on top. You drink the lassi. The foam does nothing for your thirst, but the glass must still be big enough to hold it.</p>
-<div class="tiles t3">
- <div class="tile load"><span class="tile-ic"><svg class="ic"><use href="#i-drop"/></svg></span><h4>The lassi = kW</h4><p><b>Real power.</b> The part that turns into motion, heat and light. This is the useful work.</p><span class="unit">kilowatts</span></div>
- <div class="tile"><span class="tile-ic"><svg class="ic"><use href="#i-cloud"/></svg></span><h4>The foam = kVAr</h4><p><b>Reactive power.</b> Motors need it to build their magnetic fields. It sloshes back and forth and does no work.</p><span class="unit">kilovolt-amperes reactive</span></div>
- <div class="tile grid"><span class="tile-ic"><svg class="ic"><use href="#i-layers"/></svg></span><h4>The glass = kVA</h4><p><b>Apparent power.</b> The total the cables and transformer must be sized for.</p><span class="unit">kilovolt-amperes</span></div>
-</div>
-<p style="margin-top:16px">Where the picture breaks: in a real glass, lassi plus foam fills the glass. Electrical power does not add up that simply. kW and kVAr combine at right angles, like two sides of a triangle, so 80 kW and 60 kVAr make 100 kVA, not 140. You will see that triangle in a moment.</p>
-<div class="formula" style="margin-top:16px"><div class="formula-main"><span class="f">Power factor</span>=<span class="f load">kW</span>÷<span class="f grid">kVA</span></div><small>So kVA = kW ÷ PF, and kW = kVA × PF. Power factor has no unit. Write it as a decimal: 0.80, not 80.</small></div>
+<h2><span class="n">1</span>Real, reactive and apparent power</h2>
+<p>Lesson 1.3 noted that for most AC equipment the product of voltage and current is larger than the power actually converted. The reason lies in equipment that contains coils, chiefly motors and transformers. Such equipment must build up a magnetic field in each half-cycle of the supply and let it collapse again. The energy stored in the field is returned to the supply as the field collapses, so it flows back and forth between the supply and the equipment without being consumed. To carry this exchange the current is displaced in time from the voltage: in a coil it reaches its peak slightly after the voltage, and is said to <b>lag</b>. Three quantities are needed to describe the result.</p>
+<dl class="defs">
+ <dt>Real power</dt><dd>Symbol <i>P</i>, unit kilowatt (<b>kW</b>). The rate at which electrical energy is converted into other forms, such as motion, heat and light. It includes both the useful output and the losses, and it is the quantity that a kWh meter accumulates.</dd>
+ <dt>Reactive power</dt><dd>Symbol <i>Q</i>, unit kilovolt-ampere reactive (<b>kVAr</b>). The rate at which energy flows back and forth between the supply and the magnetic or electric fields of the equipment. Averaged over a cycle, it converts no energy.</dd>
+ <dt>Apparent power</dt><dd>Symbol <i>S</i>, unit kilovolt-ampere (<b>kVA</b>). The product of the RMS voltage and current, S = V × I for a single phase and S = √3 × V<sub>LL</sub> × I for three phases. It describes the total loading of the supply.</dd>
+</dl>
+<p>Cables, switchgear and transformers are rated in kVA, or in amperes, rather than in kW. Their heating depends on the current they carry and their insulation on the voltage they withstand, whatever the share of the current that is converting energy. A transformer rated at 250 kVA can carry 250 kVA of apparent power; how much real power that represents depends on the power factor of the load.</p>
 </section>
 
 <section class="blk">
-<h2><span class="n">2</span>Same work, more current</h2>
-<p>Keep the useful work fixed and lower the power factor. Watch what the supply has to carry.</p>
+<h2><span class="n">2</span>The power triangle and power factor</h2>
+<p>Real and reactive power cannot simply be added, because they correspond to components of current that are a quarter of a cycle apart. They combine at right angles, as the two shorter sides of a right-angled triangle whose longest side is the apparent power. This is the <b>power triangle</b>, and Pythagoras’ theorem gives the relation between its sides.</p>
+<div class="formula"><div class="formula-main"><span class="f grid">kVA²</span>=<span class="f load">kW²</span>+<span class="f">kVAr²</span></div><small>S² = P² + Q².</small></div>
+<p>The <b>power factor</b> (PF) is the ratio of real power to apparent power. It is also the cosine of the angle φ between the real-power side and the apparent-power side of the triangle, which equals the phase angle between the voltage and the current.</p>
+<div class="formula"><div class="formula-main"><span class="f">Power factor</span>=<span class="f load">kW</span>÷<span class="f grid">kVA</span></div><small>PF = P ÷ S = cos φ. Hence kVA = kW ÷ PF and kW = kVA × PF.</small></div>
+<p>Power factor has no unit. For the consuming loads in this course it lies between 0 and 1 and is written as a decimal: a power factor of 0.80 may be described as 80%, but 0.80, not 80, is the value used in a formula. The kW and kVA in a calculation must refer to the same operating condition; a kW reading from one time and a power factor from another cannot be combined.</p>
+<div class="eg"><div class="eg-tag">Worked example</div><h4>Apparent power and power factor of a motor load</h4><p>A group of motors draws 80 kW of real power and 60 kVAr of reactive power.</p><p class="calc">kVA = √(80² + 60²) = √(6,400 + 3,600) = √10,000 = <b>100 kVA</b><br>PF = 80 ÷ 100 = <b>0.80</b><small>The apparent power is 100 kVA, not 80 + 60 = 140 kVA, because the two components are at right angles.</small></p><p>If the same 80 kW load operated at a power factor of 0.95, the apparent power would be 80 ÷ 0.95 ≈ 84.2 kVA.</p></div>
+<p>The relation is sometimes illustrated by a glass of lassi with foam on top: the lassi stands for real power, the foam for reactive power and the glass, which must hold both, for apparent power. The analogy conveys that the supply must be large enough for more than the useful part. It fails on the arithmetic, since lassi and foam add directly, whereas real and reactive power add at right angles.</p>
+<p>Figure 1 draws the power triangle for a chosen real power and power factor, and compares the current in the supply cable with the current that the same real power would require at a power factor of 1.00.</p>
 <figure class="fig" data-lab="s1-pf">
- <header class="fig-head"><div><p class="eyebrow">Try it</p><h3>The power triangle</h3><p class="sub">The flat side is the real work. The long side is what the supply carries.</p></div></header>
+ <header class="fig-head"><div><p class="eyebrow">Interactive model</p><h3>The power triangle</h3><p class="sub">The horizontal side is real power; the sloping side is the apparent power the supply carries.</p></div></header>
  <div class="fig-stage"><svg viewBox="0 0 720 300" role="img" aria-label="A right-angled triangle. The base is real power in kW, the upright is reactive power in kVAr and the sloping side is apparent power in kVA. Beside it, two cables compare the current at power factor 1 and at the chosen power factor.">
   <path class="s1-tri" data-el="tri"/>
   <path class="st-load nofill" stroke-width="6" stroke-linecap="round" data-el="base"/>
@@ -31,65 +42,81 @@
   <text class="d-val tx-grid" text-anchor="end" data-el="th"></text>
   <!-- cables -->
   <text x="560" y="34" text-anchor="middle" class="d-label">Current in the supply cable</text>
-  <text x="440" y="76" class="d-sub">If power factor were 1.00</text>
+  <text x="440" y="76" class="d-sub">At power factor 1.00</text>
   <path d="M440 100H690" class="st-line nofill" stroke-linecap="round" data-el="c1bg" stroke-width="14"/><path d="M440 100H690" class="flow load" data-el="c1"/>
   <text x="440" y="160" class="d-sub" data-out="c2label">At power factor 0.80</text>
   <path d="M440 190H690" class="st-line nofill" stroke-linecap="round" data-el="c2bg"/><path d="M440 190H690" class="flow grid" data-el="c2"/>
-  <text x="440" y="244" class="d-val" style="font-size:18px" data-out="extra">25% more current</text><text x="440" y="264" class="d-sub">for exactly the same useful work</text>
+  <text x="440" y="244" class="d-val" style="font-size:18px" data-out="extra">25% more current</text><text x="440" y="264" class="d-sub">for the same real power</text>
  </svg></div>
  <div class="fig-controls">
-  <label class="slider load"><span class="slider-top"><span>Real power (the work)</span><output data-out="kwS">80 kW</output></span><input type="range" min="10" max="200" step="10" value="80" data-in="kw"><span class="slider-ends"><span>10 kW</span><span>200 kW</span></span></label>
-  <label class="slider grid"><span class="slider-top"><span>Power factor</span><output data-out="pfS">0.80</output></span><input type="range" min="0.5" max="1" step="0.01" value="0.8" data-in="pf"><span class="slider-ends"><span>0.50 poor</span><span>1.00 ideal</span></span></label>
+  <label class="slider load"><span class="slider-top"><span>Real power</span><output data-out="kwS">80 kW</output></span><input type="range" min="10" max="200" step="10" value="80" data-in="kw"><span class="slider-ends"><span>10 kW</span><span>200 kW</span></span></label>
+  <label class="slider grid"><span class="slider-top"><span>Power factor</span><output data-out="pfS">0.80</output></span><input type="range" min="0.5" max="1" step="0.01" value="0.8" data-in="pf"><span class="slider-ends"><span>0.50</span><span>1.00</span></span></label>
  </div>
  <div class="fig-read">
-  <div class="load"><span>Real power</span><strong><span data-out="kw">80</span><small>kW</small></strong><em>Does the work</em></div>
+  <div class="load"><span>Real power</span><strong><span data-out="kw">80</span><small>kW</small></strong><em>Energy converted</em></div>
   <div class="grid"><span>Apparent power</span><strong><span data-out="kva">100</span><small>kVA</small></strong><em data-out="eq">80 ÷ 0.80</em></div>
-  <div><span>Reactive power</span><strong><span data-out="kvar">60</span><small>kVAr</small></strong><em>Does no work</em></div>
-  <div><span>Extra current</span><strong><span data-out="extraN">25</span><small>%</small></strong><em>Than at power factor 1</em></div>
+  <div><span>Reactive power</span><strong><span data-out="kvar">60</span><small>kVAr</small></strong><em>Exchanged, not converted</em></div>
+  <div><span>Additional current</span><strong><span data-out="extraN">25</span><small>%</small></strong><em>Compared with PF 1.00</em></div>
  </div>
- <figcaption><span data-out="msg"><b>80 kW at power factor 0.80 needs 100 kVA.</b> Raise the power factor to 0.95 and the same 80 kW needs only about 84 kVA.</span></figcaption>
+ <figcaption><span data-out="msg"><b>80 kW at power factor 0.80 requires 100 kVA.</b> Moving the power factor towards 1.00 reduces the kVA while the kW stays the same.</span><span class="fine">A simplified consuming-load model with lagging power factors between 0.50 and 1.00. Cable thickness indicates relative current.</span></figcaption>
 </figure>
-<div class="note tip"><svg class="ic"><use href="#i-bulb"/></svg><div><span class="note-tag">Why DISCOMs care</span><p>The grid’s cables and transformers must carry the full kVA, not just the kW. A low power factor uses up grid capacity without doing more work. This is why many business tariffs bill on kVA or kVAh, or add a penalty for a poor power factor.</p></div></div>
+<p>The model shows that, with the real power held constant, lowering the power factor raises the reactive power and lengthens the sloping side of the triangle. At a power factor of 1.00 there is no reactive power, the triangle collapses to a line, and kVA equals kW.</p>
 </section>
 
 <section class="blk">
-<h2><span class="n">3</span>Three mistakes that sound right</h2>
-<div class="tiles t3">
- <div class="tile bad"><span class="tile-ic"><svg class="ic"><use href="#i-x"/></svg></span><h4>“PF 0.80 means 80% efficient”</h4><p>No. Efficiency compares useful output with the energy going in. Power factor compares kW with kVA. A motor at PF 0.80 is not wasting 20% of its energy as heat.</p></div>
- <div class="tile bad"><span class="tile-ic"><svg class="ic"><use href="#i-x"/></svg></span><h4>“100 kVA − 80 kW = 20 kW lost”</h4><p>No. They are different quantities and do not subtract. Look at the triangle: 80 and 60 make 100. The “gap” is not wasted power.</p></div>
- <div class="tile bad"><span class="tile-ic"><svg class="ic"><use href="#i-x"/></svg></span><h4>“Solar will fix my power factor”</h4><p>No. Solar and power-factor correction are separate jobs. Never promise that a plant will remove a power-factor charge.</p></div>
-</div>
-<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Worth knowing</span><p>Solar can even make the power factor at the grid meter look <b>worse</b>. The plant supplies kW, so the factory draws fewer kW from the grid, but it still draws the same kVAr for its motors. Less lassi, same foam. Engineering checks this against the tariff during design.</p></div></div>
+<h2><span class="n">3</span>Effect of power factor on current</h2>
+<p>For a given supply voltage, current is proportional to apparent power. Since kVA = kW ÷ PF, a load of fixed real power draws a current inversely proportional to its power factor: at a power factor of 0.80 it draws 1 ÷ 0.80 = 1.25 times the current it would draw at 1.00, that is, 25% more. The heating loss in cables and transformers, I² × R (lesson 1.6), grows with the square of the current, so the same load at 0.80 causes 1.25² ≈ 1.56 times the loss it would cause at 1.00.</p>
+<div class="eg"><div class="eg-tag">Worked example</div><h4>A mill drawing 72 kW at a power factor of 0.90</h4><p>Find the apparent power and the line current on a 415 V three-phase supply, and compare the current with that at a power factor of 1.00.</p><p class="calc">kVA = kW ÷ PF = 72 ÷ 0.90 = <b>80 kVA</b><br>I = S ÷ (√3 × V) = 80,000 ÷ (1.732 × 415) ≈ <b>111 A</b><br>At PF 1.00: I = 72,000 ÷ (1.732 × 415) ≈ 100 A<small>Use readings taken at the same time; a kW figure from one moment and a power factor from another cannot be combined.</small></p><p>The difference between 80 kVA and 72 kW is not 8 kW of waste. It shows that the supply carries about 11% more current than the real power alone would require.</p></div>
+<p>The distribution network must carry the full apparent power, not only the real power. A consumer with a low power factor therefore occupies more of the capacity of the DISCOM’s cables and transformers without converting more energy. For this reason many business tariffs bill demand in kVA or energy in kVAh, or apply a penalty for a low power factor. The rules depend on the tariff.</p>
 </section>
 
 <section class="blk">
-<h2><span class="n">4</span>Do one by hand</h2>
-<div class="eg"><div class="eg-tag">Worked example</div><h4>A mill draws 72 kW at a power factor of 0.90</h4><p>What apparent power must the supply carry?</p><p class="calc">kVA = kW ÷ PF = 72 ÷ 0.90 = <b>80 kVA</b><small>Use readings taken at the same moment. Do not mix a kW figure from one time with a PF from another.</small></p><p>The difference between 80 and 72 is not “8 kW of waste”. It only tells you the supply is carrying more than the work alone would need.</p></div>
+<h2><span class="n">4</span>Power factor correction</h2>
+<p>A <b>capacitor</b> stores energy in an electric field, and its current reaches its peak slightly before the voltage, so it is said to <b>lead</b>. Its reactive power is therefore opposite in direction to that of a coil. When capacitors are connected near inductive loads, they supply locally the reactive power the motors need, and the reactive power drawn from the supply falls. The real power is unchanged, the triangle becomes flatter, and the apparent power and current from the supply are reduced.</p>
+<p>In practice correction is provided by banks of capacitors, which may be switched in steps as the load changes so that the power factor stays close to the desired value; too much capacitance overcorrects and produces a leading power factor. The selection and design of correction equipment is engineering work and is separate from the design of a solar plant.</p>
+</section>
+
+<section class="blk">
+<h2><span class="n">5</span>Common errors, and the effect of solar</h2>
+<p>Three errors in the use of power factor are common enough to state separately.</p>
+<dl class="defs">
+ <dt>Power factor as efficiency</dt><dd><b>Efficiency</b> is the ratio of useful output to input power. Power factor is the ratio of real to apparent power. A motor operating at a power factor of 0.80 is not wasting 20% of its input energy as heat; its losses are a separate matter.</dd>
+ <dt>kVA minus kW as a loss</dt><dd>In the example of section 2, 100 kVA and 80 kW differ by 20, but the difference is not 20 kW of waste. The two quantities combine at right angles and cannot be subtracted to give a loss.</dd>
+ <dt>Solar as power factor correction</dt><dd>A solar plant and power factor correction are separate engineering questions. A plant does not automatically correct the power factor or remove a power factor charge, and no such undertaking should be given.</dd>
+</dl>
+<p>A solar plant can in fact lower the power factor measured at the grid meter. The plant supplies real power, so the site draws fewer kW from the grid, but the motors still draw the same reactive power, which an ordinary on-grid plant does not supply. Solar reduces kW but not kVAr.</p>
+<div class="eg"><div class="eg-tag">Worked example</div><h4>Power factor at the grid meter before and after solar</h4><p>A factory draws 80 kW and 60 kVAr from the grid, a power factor of 0.80. A solar plant then supplies 40 kW of its load.</p><p class="calc">From the grid: 80 − 40 = 40 kW and 60 kVAr<br>kVA = √(40² + 60²) = √(1,600 + 3,600) = √5,200 ≈ 72.1 kVA<br>PF at the meter = 40 ÷ 72.1 ≈ <b>0.55</b></p><p>The grid supplies less real power and less apparent power than before, but the power factor recorded at the meter has fallen from 0.80 to about 0.55. Engineering checks this effect against the tariff during design.</p></div>
 </section>
 
 <div class="quiz" data-quiz>
- <div class="q"><p class="q-text">A load draws 90 kW at a power factor of 0.90. What is the apparent power?</p>
+ <div class="q"><p class="q-text">A load draws 90 kW at a power factor of 0.90. What is its apparent power?</p>
   <button class="opt">81 kVA</button>
   <button class="opt" data-correct>100 kVA</button>
   <button class="opt">90 kVA</button>
-  <p class="q-why">kVA = kW ÷ PF = 90 ÷ 0.90 = 100 kVA. Multiplying instead of dividing gives 81, which is the usual slip.</p></div>
- <div class="q"><p class="q-text">A transformer is rated 250 kVA. The site runs at power factor 0.80. Roughly how much real power can it supply at full load?</p>
-  <button class="opt" data-correct>200 kW</button>
+  <p class="q-why">kVA = kW ÷ PF = 90 ÷ 0.90 = 100 kVA. Multiplying instead of dividing gives 81 kVA; 90 kVA would be correct only at a power factor of 1.00.</p></div>
+ <div class="q"><p class="q-text">A load draws 120 kW and 90 kVAr. What is its apparent power?</p>
+  <button class="opt" data-correct>150 kVA</button>
+  <button class="opt">210 kVA</button>
+  <button class="opt">30 kVA</button>
+  <p class="q-why">kVA = √(120² + 90²) = √(14,400 + 8,100) = √22,500 = 150 kVA. Adding gives 210 and subtracting gives 30; both ignore the right angle between real and reactive power.</p></div>
+ <div class="q"><p class="q-text">A transformer is rated at 250 kVA and the site operates at a power factor of 0.80. How much real power can it supply at full load?</p>
   <button class="opt">250 kW</button>
   <button class="opt">312 kW</button>
-  <p class="q-why">kW = kVA × PF = 250 × 0.80 = 200 kW. At full load it is also carrying 150 kVAr of reactive power, so it cannot deliver 250 kW of real power at this power factor.</p></div>
- <div class="q"><p class="q-text">A customer says, “My power factor is 0.85, so my motors waste 15% of the power.” What is the right response?</p>
-  <button class="opt">“Yes, and solar will recover that 15%.”</button>
-  <button class="opt">“Yes, that is what power factor means.”</button>
-  <button class="opt" data-correct>“Power factor is not efficiency. It tells us how much of the supply’s capacity does real work.”</button>
-  <p class="q-why">Efficiency and power factor are different ideas. A low power factor loads the supply. It does not mean energy is being burned off.</p></div>
+  <button class="opt" data-correct>200 kW</button>
+  <p class="q-why">kW = kVA × PF = 250 × 0.80 = 200 kW. At full load it also carries √(250² − 200²) = 150 kVAr. Dividing by the power factor gives 312, an error of direction.</p></div>
+ <div class="q"><p class="q-text">A customer says that a power factor of 0.85 means the motors waste 15% of their power. Which statement is correct?</p>
+  <button class="opt">The statement is correct, and a solar plant would recover the 15%</button>
+  <button class="opt" data-correct>Power factor is not efficiency; it is the ratio of real power to apparent power</button>
+  <button class="opt">The statement is correct, because that is the definition of power factor</button>
+  <p class="q-why">Efficiency compares useful output with input. A low power factor means the supply carries more current than the real power requires; it does not mean that 15% of the energy is lost. Solar does not correct power factor.</p></div>
 </div>
 
-<div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Remember</h3><ul>
- <li>kW is real work. kVA is what the supply must carry. PF = kW ÷ kVA.</li>
- <li>Lower power factor means more current for the same work.</li>
- <li>Power factor is not efficiency, and kVA − kW is not a loss.</li>
- <li>Solar does not correct power factor. Never promise that it will.</li>
+<div class="recap"><h3>Summary</h3><ul>
+ <li>Real power (kW) is the rate of energy conversion; reactive power (kVAr) is energy exchanged with magnetic and electric fields; apparent power (kVA) is the product of voltage and current.</li>
+ <li>Real and reactive power combine at right angles: kVA² = kW² + kVAr², and PF = kW ÷ kVA = cos φ.</li>
+ <li>For a fixed real power, current is inversely proportional to power factor, and losses rise with the square of the current; this is why networks and tariffs take account of kVA.</li>
+ <li>Capacitors supply reactive power locally and so raise the power factor without changing the real power.</li>
+ <li>Power factor is not efficiency, kVA minus kW is not a loss, and solar reduces kW but not kVAr, so it can lower the power factor measured at the grid meter.</li>
 </ul></div>
 
-<details class="sources"><summary>Sources and further reading</summary><p>The lesson works offline. These optional links need an internet connection.</p><ul><li><a href="https://www.energy.gov/sites/default/files/2014/04/f15/amo_motors_guidebook_web.pdf" target="_blank" rel="noopener noreferrer">US Department of Energy · Motor systems and power factor, chapter 9</a></li></ul></details>
+<details class="sources"><summary>References and further reading</summary><p>The lesson works offline. These links require an internet connection.</p><ul><li><a href="https://www.energy.gov/sites/default/files/2014/04/f15/amo_motors_guidebook_web.pdf" target="_blank" rel="noopener noreferrer">US Department of Energy · Motor systems and power factor, chapter 9</a></li></ul></details>

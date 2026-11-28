@@ -1,87 +1,106 @@
-<p class="lede">A business bill carries several “size” numbers: connected load, contract demand, maximum demand, billing demand. They look alike and customers use them loosely. Each one answers a different question, and none of them is the size of the solar plant.</p>
+<p class="lede">An electricity bill or service document for a business carries several figures that describe the size of the electrical load: connected load, sanctioned load, contract demand, recorded maximum demand and billing demand. They are expressed in similar units and are often used loosely, but each measures something different. This lesson defines each quantity, explains how a meter measures demand, and shows why none of these figures is the size of a solar plant and why solar does not necessarily reduce a demand charge.</p>
 
-<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p>Keep four things apart: what is <b>installed</b>, what is <b>agreed</b>, what was actually <b>drawn</b>, and what gets <b>billed</b>.</p></div>
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>Learning objectives</b><ul>
+ <li>Define connected load, sanctioned load, contract demand, recorded maximum demand and billing demand.</li>
+ <li>Explain how a demand meter calculates demand over an interval, and calculate demand from interval energy.</li>
+ <li>Explain how the timing of a load and the presence of solar affect recorded maximum demand.</li>
+ <li>Identify which conclusions can and cannot be drawn from a service summary.</li>
+</ul></div></div>
 
-<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>After this lesson you can</b><p>Tell connected load, contract demand, recorded maximum demand and billing demand apart, and explain why solar does not automatically lower a demand charge.</p></div></div>
+<div class="bigidea"><span class="bigidea-tag">Key concept</span><p><b>Demand</b> is the average power drawn from the supply over a short metering interval. The connected load states what is installed, the contract demand what has been agreed with the DISCOM, the recorded maximum demand the highest demand actually drawn in a billing period, and the billing demand the figure on which the demand charge is calculated.</p></div>
 
 <section class="blk">
-<h2><span class="n">1</span>Four numbers, four questions</h2>
-<p>Think of a restaurant. It owns 150 chairs, though many are stacked in the store room. It has a licence for 100 guests. Its busiest moment last month had 86 people inside. Three different numbers, all about “size”.</p>
-<div class="tiles t2">
- <div class="tile load"><span class="tile-ic"><svg class="ic"><use href="#i-plug"/></svg></span><h4>Connected load</h4><p><b>What is installed?</b> The ratings of all connected equipment added up. Like counting the chairs. It does not mean everything runs together.</p><span class="unit">installed</span></div>
- <div class="tile grid"><span class="tile-ic"><svg class="ic"><use href="#i-stamp"/></svg></span><h4>Sanctioned load / contract demand</h4><p><b>What is agreed?</b> The load the DISCOM has approved, and the maximum demand the customer has contracted for. Like the licence.</p><span class="unit">agreed with the DISCOM</span></div>
- <div class="tile sun"><span class="tile-ic"><svg class="ic"><use href="#i-gauge"/></svg></span><h4>Recorded maximum demand</h4><p><b>What was actually drawn?</b> The highest demand the meter recorded in the billing month. Like the busiest moment. Often shortened to RMD or MD.</p><span class="unit">measured by the meter</span></div>
- <div class="tile ac"><span class="tile-ic"><svg class="ic"><use href="#i-rupee"/></svg></span><h4>Billing demand</h4><p><b>What is charged?</b> The figure the tariff uses for the demand charge. It can differ from the recorded value because tariffs can set a minimum.</p><span class="unit">used on the bill</span></div>
-</div>
-<div class="note tip"><svg class="ic"><use href="#i-bulb"/></svg><div><span class="note-tag">Field tip</span><p>Names and units vary from one DISCOM and tariff to another. Copy each term and its unit, kW or kVA, exactly as the bill prints it.</p></div></div>
+<h2><span class="n">1</span>Connected load and sanctioned load</h2>
+<p>The <b>connected load</b> is the sum of the power ratings of all the equipment connected to an installation, calculated according to the definition the DISCOM applies. It is usually stated in kW, and lesson 1.3 introduced it as an upper limit: it does not indicate that all the equipment runs at full power at the same time, and the power actually drawn is normally much lower.</p>
+<p>The <b>sanctioned load</b> is the load that the DISCOM has approved for the service connection. It is a permission recorded in the supply documents, not a measurement. The terms and their units depend on the type of service, and they should be copied exactly as the approved documents state them.</p>
 </section>
 
 <section class="blk">
-<h2><span class="n">2</span>Maximum demand is a peak, not a total</h2>
-<p>The meter splits the month into short blocks, such as 15 or 30 minutes, and works out the average demand in each one. The <b>highest block of the whole month</b> becomes the recorded maximum demand. Because it is an average over the block, a motor’s brief starting surge does not set it on its own. But one bad half hour of heavy running can set the figure for the entire bill.</p>
-<p>Below is one day at a factory with a contract demand of 100 kVA. Try the three ways of starting the machines, then add solar.</p>
+<h2><span class="n">2</span>Contract demand</h2>
+<p>The <b>contract demand</b> is the maximum demand that the consumer has agreed with the DISCOM in the supply arrangement. It may be stated in kVA or in kW, as the supply documents specify. It reflects the supply capacity agreed for the connection and is fixed in advance, unlike the recorded figures described in the following sections, which are measured from operation. Many tariffs charge extra when the recorded demand exceeds the contract demand; the rules depend on the tariff.</p>
+<p>An everyday comparison illustrates the difference between the figures introduced so far. A restaurant may own 150 chairs, many of them stacked in a store room; it may be licensed for 100 guests; and its busiest moment last month may have had 86 people inside. The chairs correspond to connected load, the licence to contract demand and the busiest moment to recorded maximum demand. The comparison shows only that the three figures answer different questions. It does not describe how demand is measured, which is the subject of the next section.</p>
+</section>
+
+<section class="blk">
+<h2><span class="n">3</span>Demand and its measurement</h2>
+<p>In electricity metering, <b>demand</b> is the average power drawn over a fixed interval, called the <b>demand integration period</b>, such as 15 or 30 minutes; the interval is set by the meter and the tariff. A demand meter does not record the power at an instant. It accumulates the energy that passes during each interval, in kWh or kVAh, and divides that energy by the length of the interval to obtain the average power, in kW or kVA.</p>
+<div class="formula"><div class="formula-main"><span class="f load">Demand (kVA)</span>=<span class="f sun">Energy in interval (kVAh)</span>÷<span class="f grid">Interval length (h)</span></div><small>The same relation applies in kW, with energy in kWh.</small></div>
+<div class="eg"><div class="eg-tag">Worked example</div><h4>Demand from interval energy</h4><p>During one 30-minute interval a meter accumulates 43 kVAh.</p><p class="calc">Demand = 43 kVAh ÷ 0.5 h = <b>86 kVA</b></p><p>A 15-minute interval in which 20 kVAh is accumulated gives 20 ÷ 0.25 = 80 kVA.</p></div>
+<p>The <b>recorded maximum demand</b> (RMD, often shortened to MD) is the highest demand recorded in any interval of the billing period. It is a peak rate, not an energy total. Because each interval is an average, a surge lasting a few seconds, such as the starting current of a motor, contributes energy for only those seconds and changes the average of its interval very little. A starting surge therefore does not set the maximum demand on its own. Heavy running sustained through a whole interval, by contrast, sets the figure for the entire month.</p>
+</section>
+
+<section class="blk">
+<h2><span class="n">4</span>Billing demand and the relation between the four figures</h2>
+<p>The <b>billing demand</b> is the quantity that the tariff uses to calculate the demand charge. It is derived from the recorded maximum demand and the contract demand according to the tariff’s rules, and it can differ from the recorded maximum demand, for example because the tariff applies a minimum. Section 4 of the course reads these rules from actual bills.</p>
+<p>The four figures are therefore related in a definite way. The connected load is the sum of what is installed, and it normally exceeds what runs at any one time. The contract demand is set in advance to cover the demand the consumer expects. The recorded maximum demand is measured, and in a well-matched connection it falls below the contract demand. The billing demand is calculated from the last two. Because demand figures may be in kW or in kVA, two figures can be compared directly only when they are in the same unit. None of them is an energy figure in kWh, and none is a solar plant capacity in kWp.</p>
+<div class="note tip"><svg class="ic"><use href="#i-bulb"/></svg><div><span class="note-tag">Practical note</span><p>Names, units and rules vary from one DISCOM and tariff to another. Each term should be recorded with its unit, kW or kVA, exactly as the bill or service document prints it.</p></div></div>
+</section>
+
+<section class="blk">
+<h2><span class="n">5</span>Load timing, solar and maximum demand</h2>
+<p>Because the recorded maximum demand is set by the single highest interval, the way equipment is scheduled can change it even when the energy used does not change. Figure 1 shows one day at an illustrative factory with a contract demand of 100 kVA. Compare the three operating patterns, then add solar to each.</p>
 <figure class="fig" data-lab="s1-demand">
- <header class="fig-head"><div><p class="eyebrow">Try it</p><h3>Where does the peak come from?</h3></div>
-  <div class="fig-tools"><div class="seg" data-seg="day"><button type="button" data-v="normal" aria-pressed="true">Normal day</button><button type="button" data-v="rush">Everything starts at 9</button><button type="button" data-v="stagger">Staggered start</button></div>
+ <header class="fig-head"><div><p class="eyebrow">Interactive chart</p><h3>Demand through one day</h3></div>
+  <div class="fig-tools"><div class="seg" data-seg="day"><button type="button" data-v="normal" aria-pressed="true">Normal day</button><button type="button" data-v="rush">All machines start at 9 am</button><button type="button" data-v="stagger">Staggered start</button></div>
   <button type="button" class="tog" data-tog="solar" aria-pressed="false"><svg class="ic"><use href="#i-sun"/></svg>Add solar</button></div></header>
  <div class="fig-stage"><svg role="img" aria-label="Demand drawn from the grid for each hour of one day, compared with a contract demand of 100 kVA" data-el="chart"></svg></div>
  <div class="legend"><span><i class="bg-s-load"></i>Demand drawn from the grid</span><span data-el="legBefore" style="display:none"><i class="bg-s-muted"></i>Before solar</span><span><i class="bg-s-grid"></i>Contract demand</span></div>
  <div class="fig-read">
   <div class="load"><span>Recorded maximum demand</span><strong><span data-out="md">86</span><small>kVA</small></strong><em data-out="when">Peak hour: 5 pm</em></div>
   <div class="grid"><span>Contract demand</span><strong>100<small>kVA</small></strong><em>Agreed with the DISCOM</em></div>
-  <div><span>Result</span><strong style="font-size:22px;line-height:1.45" data-out="status">Within the limit</strong><em data-out="room">14 kVA to spare</em></div>
+  <div><span>Comparison</span><strong style="font-size:22px;line-height:1.45" data-out="status">Within the contract</strong><em data-out="room">14 kVA below the contract</em></div>
  </div>
- <figcaption><span data-out="msg"><b>The peak is 86 kVA at 5 pm.</b> That single hour sets the recorded maximum demand for the day.</span><span class="fine">Hourly teaching figures, simplified. Real meters use shorter blocks and the tariff decides the rules. With solar, the chart assumes a power factor of 0.90 before solar and the same reactive power afterwards, so kVA falls by less than the solar kW.</span><details class="datatable" style="padding:8px 0 0"><summary>Show the numbers</summary><div class="tblwrap"><table class="tbl" data-el="table"></table></div></details></figcaption>
+ <figcaption><span data-out="msg"><b>A normal day: the peak is 86 kVA at 5 pm.</b> This single interval sets the recorded maximum demand for the day.</span><span class="fine">Hourly teaching figures, simplified; real meters use shorter intervals, and the tariff decides the rules. With solar, the chart assumes a power factor of 0.90 before solar and the same reactive power afterwards, so kVA falls by less than the solar kW.</span><details class="datatable" style="padding:8px 0 0"><summary>Show the numbers</summary><div class="tblwrap"><table class="tbl" data-el="table"></table></div></details></figcaption>
 </figure>
-<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common mix-up</span><p>“Solar will bring down my demand charge.” <b>Not necessarily.</b> Press <i>Add solar</i> on the normal day. Midday demand drops a lot, but the 5–6 pm peak hardly moves because the sun is low by then. Demand savings depend on <b>when</b> the peak happens and on the tariff’s rules. Never promise them without checking.</p></div></div>
+<p>On the normal day the highest demand, 86 kVA, occurs at 5 pm. When all machines are started together at 9 am, the same factory reaches 108 kVA at 9 am and exceeds its contract demand. When the machines are started one after another, the peak falls to 78 kVA, although the machines and the energy used are the same as on the normal day.</p>
+<p>Solar reduces the demand drawn from the grid only while it is generating, and it reduces real power but not reactive power, as lesson 1.8 explained. Demand in kVA therefore falls by less than the solar output in kW, as the following example from Figure 1 shows.</p>
+<div class="eg"><div class="eg-tag">Worked example</div><h4>The 9 am peak with solar</h4><p>At 9 am the factory draws 108 kVA at a power factor of 0.90, and the plant supplies 30 kW.</p><p class="calc">Before solar: 108 × 0.90 = 97.2 kW; reactive power = √(108² − 97.2²) ≈ 47.1 kVAr<br>With solar: 97.2 − 30 = 67.2 kW, with 47.1 kVAr unchanged<br>Demand = √(67.2² + 47.1²) ≈ <b>82 kVA</b></p><p>Thirty kW of solar output lowers the demand at 9 am by 108 − 82 = 26 kVA. The morning surge now lies below the contract demand because it happens in sunshine, and the highest interval of that day becomes 84 kVA at 6 pm, when solar output has fallen to zero.</p></div>
+<p>The evening is different. On the normal day, solar lowers the midday demand considerably, but the peak near 5 to 6 pm hardly changes, because solar output is small at that hour: with solar, the highest interval is 84 kVA at 6 pm, against 86 kVA before. The recorded maximum demand, and any charge based on it, is therefore reduced only if the peak occurs during solar hours and the tariff’s rules allow the reduction to count.</p>
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common misconception</span><p>It is often assumed that solar will reduce a demand charge. It does so only when the peak falls in hours of good sunshine and the tariff’s rules, which may include a minimum billing demand, permit it. Demand savings should not be stated without checking the load pattern and the tariff.</p></div></div>
 </section>
 
 <section class="blk">
-<h2><span class="n">3</span>Read a service summary</h2>
-<p>Here are four figures from an imaginary customer. Notice the units.</p>
-<div class="tblwrap"><table class="tbl"><thead><tr><th>Field</th><th class="r">Value</th><th>What it tells you</th></tr></thead><tbody>
- <tr><th>Connected load</th><td class="r"><b>150 kW</b></td><td>Total of the equipment ratings. Not what runs at once.</td></tr>
- <tr><th>Contract demand</th><td class="r"><b>100 kVA</b></td><td>The demand agreed with the DISCOM.</td></tr>
- <tr><th>Recorded maximum demand</th><td class="r"><b>86 kVA</b></td><td>The highest recorded block this month.</td></tr>
- <tr><th>Energy this month</th><td class="r"><b>14,500 kWh</b></td><td>The units used. The odometer reading for the month.</td></tr>
+<h2><span class="n">6</span>Reading a service summary</h2>
+<p>The table below gives four figures from a fictional customer’s service summary. They are teaching figures, not an actual tariff or bill; a real service may show a sanctioned-load field, a different billing unit or different demand rules.</p>
+<div class="tblwrap"><table class="tbl"><thead><tr><th>Field</th><th class="r">Value</th><th>Interpretation</th></tr></thead><tbody>
+ <tr><th>Connected load</th><td class="r"><b>150 kW</b></td><td>Sum of the equipment ratings; not the power drawn at one time.</td></tr>
+ <tr><th>Contract demand</th><td class="r"><b>100 kVA</b></td><td>The maximum demand agreed with the DISCOM.</td></tr>
+ <tr><th>Recorded maximum demand</th><td class="r"><b>86 kVA</b></td><td>The highest interval demand recorded this month.</td></tr>
+ <tr><th>Energy this month</th><td class="r"><b>14,500 kWh</b></td><td>The real energy used in the month: the units.</td></tr>
 </tbody></table></div>
-<div class="cols2" style="margin-top:16px">
- <div class="panelbox"><h4><svg class="ic k-ok"><use href="#i-check"/></svg>You can say</h4><ul class="yesno">
-  <li class="y"><svg class="ic"><use href="#i-check"/></svg><span>The site stayed inside its contract demand.</span></li>
-  <li class="y"><svg class="ic"><use href="#i-check"/></svg><span>It used 14,500 units in the month.</span></li>
-  <li class="y"><svg class="ic"><use href="#i-check"/></svg><span>What each label means.</span></li></ul></div>
- <div class="panelbox"><h4><svg class="ic k-bad"><use href="#i-x"/></svg>You cannot say yet</h4><ul class="yesno">
-  <li class="n"><svg class="ic"><use href="#i-x"/></svg><span>The right solar plant size.</span></li>
-  <li class="n"><svg class="ic"><use href="#i-x"/></svg><span>How much is used in daylight hours.</span></li>
-  <li class="n"><svg class="ic"><use href="#i-x"/></svg><span>The bill saving.</span></li></ul></div>
-</div>
-<p style="margin-top:16px">For those you need working hours, the tariff, a year of bills and a look at the site. That is the work of Section 4.</p>
-<div class="note say"><svg class="ic"><use href="#i-chat"/></svg><div><span class="note-tag">When a customer says “I have 100 kVA, so give me 100 kW of solar”</span><p class="say-q">“Your 100 kVA is what you have agreed with the DISCOM. The right plant size comes from how many units you use in the daytime, your roof and what the connection allows. Let us start with your last twelve bills.”</p></div></div>
+<p>From these figures it can be stated that the site remained within its contract demand, since 86 kVA is below 100 kVA, that it used 14,500 units in the month, and what each label means. It cannot yet be stated what size of solar plant is appropriate, how much of the energy is used in daylight hours, or what the bill saving would be. Those require the operating hours, interval data where available, the tariff, twelve months of bills and an assessment of the site, which are the subject of Section 4.</p>
+<div class="note say"><svg class="ic"><use href="#i-users"/></svg><div><span class="note-tag">In practice</span><p>Customers sometimes propose a plant size equal to their contract demand, for example 100 kW of solar for a 100 kVA contract. The contract demand is a supply agreement in kVA, while a plant capacity is a DC module rating in kWp, so the equality has no technical basis and does not establish that such a plant is suitable or permitted. A plant size is derived from daytime consumption, the roof and the connection rules, beginning with the last twelve months of bills.</p></div></div>
 </section>
 
 <div class="quiz" data-quiz>
- <div class="q"><p class="q-text">Which of these is part of the supply agreement with the DISCOM?</p>
+ <div class="q"><p class="q-text">Which of these figures is part of the supply agreement with the DISCOM?</p>
   <button class="opt">Recorded maximum demand</button>
   <button class="opt">Monthly kWh</button>
   <button class="opt" data-correct>Contract demand</button>
-  <p class="q-why">Contract demand is agreed in advance. Recorded maximum demand and monthly kWh are both measured by the meter afterwards.</p></div>
- <div class="q"><p class="q-text">A factory’s recorded maximum demand is 86 kVA. What does that mean?</p>
+  <p class="q-why">Contract demand is agreed in advance. Recorded maximum demand and monthly kWh are both measured by the meter during operation.</p></div>
+ <div class="q"><p class="q-text">A factory’s recorded maximum demand for the month is 86 kVA. What does this mean?</p>
+  <button class="opt" data-correct>In its highest metering interval of the month, its average demand was 86 kVA</button>
   <button class="opt">It used 86 units in the month</button>
-  <button class="opt" data-correct>In its busiest metering block of the month, its average demand was 86 kVA</button>
-  <button class="opt">Its machines add up to 86 kVA</button>
-  <p class="q-why">Maximum demand is the highest block the meter recorded. It is a peak rate, not an energy total and not the installed equipment.</p></div>
- <div class="q"><p class="q-text">A factory’s demand peaks at 6:30 pm. It installs solar. What happens to its recorded maximum demand?</p>
-  <button class="opt" data-correct>It probably barely changes, because there is little solar output at 6:30 pm</button>
-  <button class="opt">It falls by the size of the solar plant</button>
-  <button class="opt">It becomes zero</button>
-  <p class="q-why">Solar only reduces grid demand while it is producing. An evening peak is untouched, so the demand charge may stay the same.</p></div>
+  <button class="opt">Its equipment ratings add up to 86 kVA</button>
+  <p class="q-why">Maximum demand is the highest interval average recorded by the meter. It is a peak rate, not an energy total and not the installed equipment.</p></div>
+ <div class="q"><p class="q-text">In its busiest 15-minute interval, a meter accumulates 25 kVAh. What demand does it record for that interval?</p>
+  <button class="opt">25 kVA</button>
+  <button class="opt">6.25 kVA</button>
+  <button class="opt" data-correct>100 kVA</button>
+  <p class="q-why">Demand = energy ÷ interval length = 25 kVAh ÷ 0.25 h = 100 kVA. Taking the energy as the demand gives 25, and multiplying by 0.25 instead of dividing gives 6.25.</p></div>
+ <div class="q"><p class="q-text">A factory’s demand peaks at 6:30 pm. It installs a solar plant. What is the most likely effect on its recorded maximum demand?</p>
+  <button class="opt">It falls by the capacity of the plant</button>
+  <button class="opt" data-correct>It changes little, because there is little solar output at 6:30 pm</button>
+  <button class="opt">It falls to zero</button>
+  <p class="q-why">Solar reduces grid demand only while it is generating, and in kVA by less than its kW output. An evening peak is largely unaffected, so the demand charge may remain the same.</p></div>
 </div>
 
-<div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Remember</h3><ul>
- <li>Installed, agreed, recorded and billed are four different numbers.</li>
- <li>Maximum demand is the highest short block of the month. It is not energy.</li>
- <li>Contract demand in kVA is not a solar plant size in kWp.</li>
- <li>Solar cuts units. It cuts a demand charge only if the peak falls in solar hours and the tariff allows it.</li>
+<div class="recap"><h3>Summary</h3><ul>
+ <li>Connected load is the sum of installed ratings, sanctioned load and contract demand are approved or agreed with the DISCOM, recorded maximum demand is measured, and billing demand is calculated by the tariff.</li>
+ <li>Demand is the average power over a demand integration period: interval energy divided by interval length.</li>
+ <li>Recorded maximum demand is the highest interval demand in the billing period; a brief starting surge does not set it, but sustained heavy running in one interval does.</li>
+ <li>Scheduling can change maximum demand without changing energy; solar reduces kW but not kVAr, and lowers maximum demand only if the peak occurs during solar hours and the tariff allows it.</li>
+ <li>None of these figures is monthly energy in kWh or a solar capacity in kWp; a contract demand of 100 kVA does not imply a 100 kWp plant.</li>
 </ul></div>
 
-<details class="sources"><summary>Sources and further reading</summary><p>The lesson works offline. These optional links need an internet connection.</p><ul><li><a href="https://www.vidyutombudsman.ap.gov.in/sites/default/files/sites/all/themes/zeropoint/content/orders/%28CPDCL%29%20order%20in%20Rep.No_.20%20of%202021-22_0.pdf" target="_blank" rel="noopener noreferrer">AP Electricity Ombudsman · Contract demand definition, clause 2.2.11</a></li><li><a href="https://aperc.gov.in/page/Tariff_Orders" target="_blank" rel="noopener noreferrer">APERC · Current tariff orders</a></li></ul></details>
+<details class="sources"><summary>References and further reading</summary><p>The lesson works offline. These links require an internet connection.</p><ul><li><a href="https://www.vidyutombudsman.ap.gov.in/sites/default/files/sites/all/themes/zeropoint/content/orders/%28CPDCL%29%20order%20in%20Rep.No_.20%20of%202021-22_0.pdf" target="_blank" rel="noopener noreferrer">AP Electricity Ombudsman · Contract demand definition, clause 2.2.11</a></li><li><a href="https://aperc.gov.in/page/Tariff_Orders" target="_blank" rel="noopener noreferrer">APERC · Current tariff orders</a></li></ul></details>

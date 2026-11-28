@@ -1,24 +1,34 @@
-<p class="lede">The energy sum gave you a candidate size. Now the real world gets a vote. The roof may not hold it, and the connection may not allow it. A good preliminary assessment shows all three limits and says plainly what is still unknown.</p>
+<p class="lede">The energy calculation of lesson 4.8 produces a candidate capacity, but it is only one of the limits on a project. The usable area of the roof and the capacity and terms of the connection impose separate limits, established from separate evidence. This lesson describes these constraints, shows how a conflict between them is recorded, and sets out how the status of every input to a preliminary assessment is stated.</p>
 
-<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p>Energy gives one boundary. <b>The roof and the connection give two more.</b> The project has to fit inside the tightest one.</p></div>
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>Learning objectives</b><ul>
+ <li>Explain why energy, roof area and the connection are independent constraints on capacity.</li>
+ <li>Calculate a space-based capacity limit from usable area and an area allowance, and distinguish gross from usable roof area.</li>
+ <li>Identify the information about the connection that must be confirmed before a capacity is accepted.</li>
+ <li>Classify the inputs to a preliminary assessment as measured, reported, estimated, assumed, modelled or missing.</li>
+</ul></div></div>
 
-<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>After this lesson you can</b><p>Explain how roof space and the connection can shrink a candidate size, and write up a preliminary result that shows which inputs are measured, reported, estimated or missing.</p></div></div>
+<div class="bigidea"><span class="bigidea-tag">Key concept</span><p>A candidate capacity must satisfy three independent constraints: the <b>energy</b> the site can use, the <b>usable roof area</b> and the <b>connection</b>. The capacity carried forward cannot exceed the most restrictive of the limits established, and a conflict between limits is recorded for engineering review rather than resolved by keeping the larger figure.</p></div>
 
 <section class="blk">
-<h2><span class="n">1</span>Three boundaries around one candidate</h2>
-<div class="tiles t3">
- <div class="tile load"><span class="tile-ic"><svg class="ic"><use href="#i-chart"/></svg></span><h4>Demand and timing</h4><p>Will the generation overlap the load, now and in the years ahead?</p><span class="unit">Lessons 4.6 to 4.9</span></div>
- <div class="tile sun"><span class="tile-ic"><svg class="ic"><use href="#i-ruler"/></svg></span><h4>Usable roof and site</h4><p>Does it fit, with safe access, a sound structure and acceptable shade?</p><span class="unit">This lesson</span></div>
- <div class="tile grid"><span class="tile-ic"><svg class="ic"><use href="#i-tower"/></svg></span><h4>Connection and rules</h4><p>Can the supply and the applicable arrangement take a plant this size?</p><span class="unit">This lesson</span></div>
-</div>
-<p>Any one of these can change the capacity, the layout or whether the project goes ahead at all. One favourable check does not approve a project.</p>
+<h2><span class="n">1</span>Three independent constraints</h2>
+<p>Each constraint answers a different question and rests on different evidence. The <b>energy and timing</b> constraint, developed in lessons 4.6 to 4.9, asks whether the generation of the candidate will coincide with the load of the site, now and in the years ahead. The <b>roof and site</b> constraint asks whether the array fits on the available area with safe access, a structure able to carry it and acceptable shading. The <b>connection</b> constraint asks whether the electrical supply and the applicable arrangement can accept a plant of that size.</p>
+<p>Because the constraints are independent, satisfying one establishes nothing about the others. A roof large enough for the candidate does not show that the load will use its generation, and a favourable energy calculation does not show that the roof or the connection can take the plant. Any one of them can reduce the capacity, change the layout or make the project infeasible, and no single favourable check amounts to approval.</p>
 </section>
 
 <section class="blk">
-<h2><span class="n">2</span>The roof gets a vote</h2>
-<p>This factory’s energy sum pointed to about 200 kWp. Now look at its roof from above. Drag the slider to change how much of it is really usable, and see what happens to the size.</p>
+<h2><span class="n">2</span>The roof constraint</h2>
+<p>The <b>gross roof area</b> is the whole footprint of the roof. The <b>usable area</b> is the part on which modules can actually be installed after deducting the areas listed below. Only the usable area determines how much capacity can be placed.</p>
+<dl class="defs">
+ <dt>Roof equipment and features</dt><dd>Water tanks, skylights, vents, air-conditioning units and parapets occupy area and may cast shade.</dd>
+ <dt>Shading</dt><dd>Neighbouring buildings, trees and the roof’s own equipment reduce the output of modules in their shadow, so shaded zones are normally excluded.</dd>
+ <dt>Access</dt><dd>Setbacks from the edges and walkways for cleaning and maintenance must remain clear.</dd>
+ <dt>Structure</dt><dd>The condition of the roof and the load it can safely carry. This is determined by structural engineers and is not established by area.</dd>
+</dl>
+<p>For a preliminary check, the usable area can be converted into a capacity using an <b>area allowance</b>, the roof area assumed to be required per kWp, in m² per kWp.</p>
+<div class="formula"><div class="formula-main"><span class="f sun">P<sub>roof</sub></span> = <span class="f">A<sub>usable</sub></span> ÷ <span class="f">a</span></div><small>P<sub>roof</sub> is the space-based capacity limit (kWp), A<sub>usable</sub> the usable area (m²) and a the area allowance (m² per kWp). This lesson uses an invented allowance of 6 m² per kWp.</small></div>
+<p>Figure 1 applies the formula to the factory whose energy calculation pointed to about 200 kWp. The slider sets the usable area of the roof plan; the bars compare the energy-based candidate with the roof limit.</p>
 <figure class="fig" data-lab="s4-roof">
- <header class="fig-head"><div><p class="eyebrow">Interactive</p><h3>How much plant fits on this roof?</h3></div></header>
+ <header class="fig-head"><div><p class="eyebrow">Interactive model</p><h3>Space-based capacity limit of a roof</h3></div></header>
  <div class="fig-controls"><label class="slider"><span class="slider-top"><span>Usable roof area</span><output></output></span><input type="range" data-in="area" data-unit=" m²" min="600" max="1440" step="60" value="1200"><span class="slider-ends"><span>600 m²</span><span>1,440 m²</span></span></label></div>
  <div class="fig-stage">
   <div class="s4-roof" role="img" aria-label="Roof plan seen from above. Four positions are taken by a water tank, two skylights and air-conditioning units. Panels fill as many of the remaining 24 positions as the usable area allows.">
@@ -27,95 +37,99 @@
    <div data-cell></div><div data-cell></div><div data-cell></div><div data-cell></div><div class="ob">Sky­light</div><div data-cell></div><div data-cell></div>
    <div data-cell></div><div data-cell></div><div data-cell></div><div data-cell></div><div data-cell></div><div class="ob">AC units</div><div data-cell></div>
   </div>
-  <div class="s4-keys" style="justify-content:center;margin-top:10px"><span><i class="s4-pvkey"></i>Panels · each block is 60 m², about 10 kWp</span><span><i style="background:repeating-linear-gradient(45deg,transparent 0 3px,var(--muted) 3px 4px);border:1px dashed var(--line-2)"></i>Shade, setbacks, walkways</span></div>
+  <div class="s4-keys" style="justify-content:center;margin-top:10px"><span><i class="s4-pvkey"></i>Modules · each block is 60 m², about 10 kWp</span><span><i style="background:repeating-linear-gradient(45deg,transparent 0 3px,var(--muted) 3px 4px);border:1px dashed var(--line-2)"></i>Shade, setbacks, walkways</span></div>
   <p class="calc" style="margin:16px 0" data-out="calc">1,200 m² ÷ 6 m²/kWp = 200 kWp</p>
   <div class="s4-bound">
-   <div class="s4-hrow"><span class="s4-hname">Energy boundary<small>from the bills</small></span><span class="s4-htrack s4-ruler"><i style="width:83.33%;background:var(--s-load)"></i></span><span class="s4-hval">200 kWp</span></div>
-   <div class="s4-hrow c"><span class="s4-hname">Roof boundary<small>from the area</small></span><span class="s4-htrack s4-ruler"><i data-bar="space"></i></span><span class="s4-hval"><span data-out="kwp">200</span> kWp</span></div>
-   <div class="s4-hrow"><span class="s4-hname">Connection boundary<small>from the records</small></span><span class="s4-htrack"><span class="s4-unknown"></span></span><span class="s4-hval" style="font-size:14px;color:var(--muted)">not confirmed</span></div>
+   <div class="s4-hrow"><span class="s4-hname">Energy-based candidate<small>from the bills</small></span><span class="s4-htrack s4-ruler"><i style="width:83.33%;background:var(--s-load)"></i></span><span class="s4-hval">200 kWp</span></div>
+   <div class="s4-hrow c"><span class="s4-hname">Roof limit<small>from the usable area</small></span><span class="s4-htrack s4-ruler"><i data-bar="space"></i></span><span class="s4-hval"><span data-out="kwp">200</span> kWp</span></div>
+   <div class="s4-hrow"><span class="s4-hname">Connection limit<small>from the records</small></span><span class="s4-htrack"><span class="s4-unknown"></span></span><span class="s4-hval" style="font-size:14px;color:var(--muted)">not confirmed</span></div>
   </div>
  </div>
- <figcaption><span data-out="verdict"></span><span class="fine">6 m² per kWp is an invented allowance for this exercise. It is not a standard. Real layouts depend on module size, mounting, tilt and row spacing.</span></figcaption>
+ <figcaption><span data-out="verdict"></span><span class="fine">The allowance of 6 m² per kWp is invented for this exercise and is not a standard. Actual layouts depend on module dimensions, mounting, tilt and row spacing.</span></figcaption>
 </figure>
-<div class="eg"><div class="eg-tag">Worked example</div><h4>Two answers, one roof</h4>
-<p class="calc">1,200 m² ÷ 6 = <b>200 kWp</b> · 900 m² ÷ 6 = <b>150 kWp</b></p>
-<p>If only 900 m² turns out to be usable, the roof says 150 kWp while the bills say 200 kWp. That is an open design question. It is not permission to ignore the smaller number. And neither figure proves the roof can carry the weight.</p></div>
-<h3>Why gross roof is never usable roof</h3>
-<div class="tiles t4">
- <div class="tile"><span class="tile-ic"><svg class="ic"><use href="#i-drop"/></svg></span><h4>Things on the roof</h4><p>Tanks, skylights, vents, AC units, parapets.</p></div>
- <div class="tile"><span class="tile-ic"><svg class="ic"><use href="#i-cloud"/></svg></span><h4>Shade</h4><p>From neighbouring buildings, trees, and the roof’s own equipment.</p></div>
- <div class="tile"><span class="tile-ic"><svg class="ic"><use href="#i-users"/></svg></span><h4>Access</h4><p>Setbacks from edges, and walkways for cleaning and repairs.</p></div>
- <div class="tile"><span class="tile-ic"><svg class="ic"><use href="#i-shield"/></svg></span><h4>Structure</h4><p>The roof’s condition and what load it can safely take. Engineers decide this.</p></div>
-</div>
+<div class="eg"><div class="eg-tag">Worked example</div><h4>Two survey results for one roof</h4><p class="calc">A<sub>usable</sub> = 1,200 m²: P<sub>roof</sub> = 1,200 ÷ 6 = <b>200 kWp</b><br>A<sub>usable</sub> = 900 m²: P<sub>roof</sub> = 900 ÷ 6 = <b>150 kWp</b></p><p>In the first case the roof does not restrict the energy-based candidate of 200 kWp. In the second, the roof limit of 150 kWp is below it, and the roof becomes the binding constraint. The conflict is recorded as an open design question; it does not permit the smaller figure to be disregarded. Neither result shows that the roof can carry the weight of the array.</p></div>
+<p>The figure demonstrates that the roof limit is proportional to the usable area, and that it can become the binding constraint without any change in the bills. The connection limit remains unconfirmed throughout, which is shown by the third bar.</p>
 </section>
 
 <section class="blk">
-<h2><span class="n">3</span>The connection gets a vote too</h2>
-<p>The third bar in the diagram was striped because nothing about the connection has been confirmed yet. These are the things to find out.</p>
+<h2><span class="n">3</span>The connection constraint</h2>
+<p>The connection has its own evidence, held in the DISCOM’s records and on site. The following items are confirmed before a capacity is accepted.</p>
 <ul class="yesno">
- <li class="ask"><svg class="ic"><use href="#i-doc"/></svg><span><b>What the records say.</b> Supply voltage, category, sanctioned load or contract demand. If two bills disagree, or a change of connection is planned, sort that out first.</span></li>
- <li class="ask"><svg class="ic"><use href="#i-panel"/></svg><span><b>What is already there.</b> Existing solar, generators, metering and switchgear. Check with the technical team. Remember that imported energy may not be the whole site load.</span></li>
- <li class="ask"><svg class="ic"><use href="#i-meter"/></svg><span><b>Which arrangement applies.</b> The metering and export arrangement, and any limits on it. A candidate size, a web example or a tariff label does not grant permission.</span></li>
- <li class="ask"><svg class="ic"><use href="#i-tower"/></svg><span><b>How reliable the grid is.</b> Our sums assumed the grid is always there. An ordinary on-grid plant switches off in a power cut, so it is not backup power, and frequent cuts mean less generation.</span></li>
+ <li class="ask"><svg class="ic"><use href="#i-doc"/></svg><span><b>Connection records.</b> The supply voltage, the tariff category and the sanctioned load or contract demand. Inconsistencies between bills, or a planned change of connection, are resolved first.</span></li>
+ <li class="ask"><svg class="ic"><use href="#i-panel"/></svg><span><b>Existing installations.</b> Existing solar plants, generators, metering and switchgear, confirmed with the technical team. Where generation already exists, imported energy is not the whole site load.</span></li>
+ <li class="ask"><svg class="ic"><use href="#i-meter"/></svg><span><b>Applicable arrangement.</b> The metering and export arrangement and any limit it imposes. Permission is not inferred from a candidate size, a published example or a tariff label.</span></li>
+ <li class="ask"><svg class="ic"><use href="#i-tower"/></svg><span><b>Grid availability.</b> The calculations of this section assume the grid is always available. An ordinary on-grid plant disconnects during a power cut, so it does not provide backup supply, and frequent interruptions reduce its generation.</span></li>
 </ul>
+<p>What a particular connection permits depends on the DISCOM, the tariff category and the arrangement that applies, and it is established from those sources for each project. A preliminary assessment therefore shows the connection limit as unconfirmed until that evidence has been obtained.</p>
 </section>
 
 <section class="blk">
-<h2><span class="n">4</span>Keep an assumption register</h2>
-<p>For every input, write where it came from and what would confirm it. Five lines are enough. This is what turns a guess into something an engineer can work with.</p>
-<div class="tblwrap"><table class="tbl"><thead><tr><th scope="col">Input</th><th scope="col">Status today</th><th scope="col">What confirms it</th></tr></thead><tbody>
- <tr><th scope="row">30,000 kWh a month</th><td><span class="s4-st ok">Measured</span> One actual bill. The year is incomplete.</td><td>Get the missing months and explain the odd ones.</td></tr>
- <tr><th scope="row">Daytime operation</th><td><span class="s4-st rep">Reported</span> Working hours from the customer. No interval data.</td><td>Representative load data and the closure calendar.</td></tr>
+<h2><span class="n">4</span>Recording the status of each input</h2>
+<p>Every input to a preliminary assessment is recorded with its source and its status. The status describes how the value was obtained and therefore how far it can be relied upon.</p>
+<dl class="defs">
+ <dt>Measured</dt><dd>Obtained from an instrument, such as an actual meter reading on a bill or interval data from a logger.</dd>
+ <dt>Reported</dt><dd>Stated by the customer, such as operating hours or closure days, without measurement.</dd>
+ <dt>Estimated</dt><dd>Derived from incomplete information by a stated method, such as a usable area marked on a preliminary drawing.</dd>
+ <dt>Assumed</dt><dd>Chosen for the purpose of calculation, such as the teaching yield of 4 kWh per kWp per day.</dd>
+ <dt>Modelled</dt><dd>Calculated from other inputs by a model, such as on-site use from the sizing model of lesson 4.9.</dd>
+ <dt>Missing</dt><dd>Not yet available, such as the export arrangement for the connection.</dd>
+</dl>
+<p>A short <b>assumption register</b> lists each input with its status and the evidence that would confirm it. It converts a calculation into a document that an engineer can examine and complete.</p>
+<div class="tblwrap"><table class="tbl"><thead><tr><th scope="col">Input</th><th scope="col">Status</th><th scope="col">Evidence that would confirm it</th></tr></thead><tbody>
+ <tr><th scope="row">30,000 kWh a month</th><td><span class="s4-st ok">Measured</span> One actual bill; the annual history is incomplete.</td><td>The missing months, with explanations of any unusual ones.</td></tr>
+ <tr><th scope="row">Daytime operation</th><td><span class="s4-st rep">Reported</span> Working hours from the customer; no interval data.</td><td>Representative load data and the closure calendar.</td></tr>
  <tr><th scope="row">Yield of 4</th><td><span class="s4-st est">Assumed</span> A teaching figure.</td><td>A dated, site-specific estimate with its loss assumptions.</td></tr>
  <tr><th scope="row">1,200 m² usable roof</th><td><span class="s4-st est">Estimated</span> A preliminary marked-up area.</td><td>Engineering layout, shading study and structural review.</td></tr>
  <tr><th scope="row">Export treatment</th><td><span class="s4-st miss">Missing</span> Not confirmed for this connection.</td><td>The applicable approval, metering arrangement and settlement terms.</td></tr>
 </tbody></table></div>
-<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common mix-up</span><p>Trusting a number because it has a decimal point. “191.8 kWp” looks exact. It is built on a reported pattern, an assumed yield and an estimated roof. Precision is not the same as certainty.</p></div></div>
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common misconception</span><p>Precision is not certainty. A figure such as 191.8 kWp appears exact, but it is calculated from a reported load pattern, an assumed yield and an estimated roof area. The number of decimal places reflects the arithmetic, not the reliability of the inputs.</p></div></div>
 </section>
 
 <section class="blk">
-<h2><span class="n">5</span>What a preliminary result should say</h2>
-<p>Hand engineering something like this. It is short, and it is honest about what is not known.</p>
+<h2><span class="n">5</span>The preliminary result</h2>
+<p>A preliminary result passed to engineering states the candidate, the evidence for each element and the questions that remain open. The example below summarises the factory used in this lesson and in lesson 4.9.</p>
 <div class="panelbox">
  <h4><svg class="ic k-sun"><use href="#i-clip"/></svg>Preliminary assessment · example</h4>
  <div class="tblwrap" style="border:0"><table class="tbl" style="min-width:0"><tbody>
   <tr><th scope="row">Candidate</th><td>200 kWp DC, to be tested</td></tr>
   <tr><th scope="row">Energy</th><td>30,000 kWh in one 30-day bill <span class="s4-st ok">Measured</span></td></tr>
-  <tr><th scope="row">Timing</th><td>Day shift, 26 working days <span class="s4-st rep">Reported</span></td></tr>
+  <tr><th scope="row">Timing</th><td>Day shift, 26 operating days <span class="s4-st rep">Reported</span></td></tr>
   <tr><th scope="row">Generation</th><td>About 24,000 kWh a month at a yield of 4 <span class="s4-st est">Assumed</span></td></tr>
   <tr><th scope="row">On-site use and surplus</th><td>About 20,650 and 3,350 kWh under those assumptions <span class="s4-st est">Modelled</span></td></tr>
   <tr><th scope="row">Space check</th><td>1,200 m² at 6 m²/kWp gives 200 kWp <span class="s4-st est">Estimated</span></td></tr>
-  <tr><th scope="row">Still open</th><td>Full-year history, interval data, structural review, export arrangement <span class="s4-st miss">Missing</span></td></tr>
+  <tr><th scope="row">Open items</th><td>Full-year history, interval data, structural review, export arrangement <span class="s4-st miss">Missing</span></td></tr>
  </tbody></table></div>
 </div>
-<div class="note say"><svg class="ic"><use href="#i-chat"/></svg><div><span class="note-tag">Say it to a customer</span><p class="say-q">“Your bills point to around 200 kWp. Your roof and your connection will confirm whether that is the final size. Here is what we still need from you to find out.”</p></div></div>
+<p>The modelled figures are rounded to the nearest 10 kWh, which is consistent with the uncertainty of the inputs on which they rest.</p>
+<div class="note say"><svg class="ic"><use href="#i-chat"/></svg><div><span class="note-tag">In practice</span><p>When the result is discussed with the customer, the candidate is described as derived from the bills, the roof and the connection are identified as the checks that will confirm or change it, and the information still required from the customer is listed: the remaining bills, operating details and access to the connection records.</p></div></div>
 </section>
 
 <div class="quiz" data-quiz>
- <div class="q"><p class="q-text">The bills point to 200 kWp. A first roof survey finds 720 m² usable, and you are using an allowance of 6 m² per kWp. What do you carry forward?</p>
-  <button class="opt">200 kWp, because energy decides the size</button>
-  <button class="opt" data-correct>Both figures: 200 kWp from energy and 120 kWp from space, flagged as a conflict for engineering</button>
+ <div class="q"><p class="q-text">The bills point to 200 kWp. A first roof survey finds 720 m² of usable area, and an allowance of 6 m² per kWp is used. What is carried forward?</p>
+  <button class="opt">200 kWp, because energy determines the size</button>
+  <button class="opt" data-correct>Both figures, 200 kWp from energy and 120 kWp from space, recorded as a conflict for engineering</button>
   <button class="opt">160 kWp, the average of the two</button>
-  <p class="q-why">720 ÷ 6 = 120 kWp. The roof is the tighter boundary under that allowance. Record both, flag the conflict and let the layout and structural review settle it. Averaging two limits has no meaning.</p></div>
- <div class="q"><p class="q-text">Which of these inputs is measured, not reported or assumed?</p>
+  <p class="q-why">P<sub>roof</sub> = 720 ÷ 6 = 120 kWp, so under that allowance the roof is the binding constraint. Both figures are recorded and the conflict is referred to the layout and structural review. An average of two limits has no physical meaning, and keeping 200 kWp ignores the roof.</p></div>
+ <div class="q"><p class="q-text">Which of these inputs is measured rather than reported or assumed?</p>
   <button class="opt">“We work nine to six, six days a week”</button>
   <button class="opt">A yield of 4 kWh per kWp per day</button>
-  <button class="opt" data-correct>Units from an actual meter reading on a bill</button>
-  <p class="q-why">An actual meter reading is a measurement. Working hours are what the customer reports. The yield is an assumption until a site-specific estimate replaces it.</p></div>
- <div class="q"><p class="q-text">The roof area turns out to be large enough for the candidate size. Can you tell the customer the project is confirmed?</p>
-  <button class="opt" data-correct>No. Structure, shading and the connection are still open</button>
-  <button class="opt">Yes, space was the last thing to check</button>
+  <button class="opt" data-correct>Energy from an actual meter reading on a bill</button>
+  <p class="q-why">An actual meter reading is a measurement. Working hours are reported by the customer. The yield is an assumption until a site-specific estimate replaces it.</p></div>
+ <div class="q"><p class="q-text">The usable roof area proves large enough for the candidate capacity. Can the project be described to the customer as confirmed?</p>
+  <button class="opt" data-correct>No; the structure, the shading and the connection remain open</button>
+  <button class="opt">Yes; space was the last item to check</button>
   <button class="opt">Yes, provided the bills also support the size</button>
-  <p class="q-why">Enough area does not prove the roof can carry the load or that it is free of shade. The connection and the applicable arrangement have their own evidence. One favourable check is not an approval.</p></div>
+  <p class="q-why">Sufficient area does not show that the roof can carry the array or that it is free of shade, and the connection and the applicable arrangement have their own evidence. One favourable check is not an approval, and agreement between two checks does not settle the third.</p></div>
 </div>
 
-<div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Remember</h3><ul>
- <li>Energy, roof and connection answer three different questions.</li>
- <li>Gross roof area is never usable area. Area alone does not prove structure.</li>
- <li>A precise number can sit on uncertain inputs. Label each one.</li>
- <li>Carry the open questions into the technical review. Do not hide them.</li>
+<div class="recap"><h3>Summary</h3><ul>
+ <li>Energy and timing, usable roof area and the connection are independent constraints; the candidate cannot exceed the most restrictive limit established.</li>
+ <li>Usable area is gross area less equipment, shaded zones and access routes; P<sub>roof</sub> = A<sub>usable</sub> ÷ a, so 900 m² at an assumed 6 m²/kWp gives 150 kWp.</li>
+ <li>A conflict between the energy-based candidate and a limit is recorded for engineering review, and area alone does not establish structural suitability.</li>
+ <li>The connection limit depends on the records, existing installations, the applicable arrangement and grid availability, and remains unconfirmed until that evidence is obtained.</li>
+ <li>Each input is recorded as measured, reported, estimated, assumed, modelled or missing; a precise figure can rest on uncertain inputs.</li>
 </ul></div>
 
-<details class="sources"><summary>Sources and further reading</summary><p>The lesson works offline. These optional links need an internet connection.</p><ul>
+<details class="sources"><summary>References and further reading</summary><p>The lesson works offline. These links require an internet connection.</p><ul>
 <li><a href="https://pvwatts.nlr.gov/" target="_blank" rel="noopener noreferrer">National Laboratory of the Rockies · PVWatts: site-specific PV energy estimation</a></li>
 <li><a href="https://aperc.gov.in/upload/RSTO_FY2026-27.pdf" target="_blank" rel="noopener noreferrer">APERC · corrected retail supply tariff order FY 2026–27, dated 21 April 2026</a></li></ul></details>

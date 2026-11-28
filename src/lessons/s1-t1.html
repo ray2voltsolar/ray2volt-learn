@@ -67,7 +67,7 @@
 <h2><span class="n">5</span>Power flow in an on-grid plant</h2>
 <p>An on-grid rooftop plant consists of a chain of equipment. The <b>modules</b> on the roof produce direct current (DC). The <b>inverter</b> converts it to alternating current (AC) of the kind used by the building; the two forms of current are the subject of lesson 1.6. The inverter output is connected to the building’s <b>main distribution board</b>, the point at which the solar supply, the grid supply and the building’s circuits meet. Between the board and the grid is the <b>net meter</b>, a bidirectional meter that records separately the energy imported from the grid and the energy exported to it.</p>
 <p>Because the solar output and the grid are connected in parallel at the board, no switching is involved in deciding which supply serves the load. The inverter delivers all the power the array can produce at that moment. The loads take the power they require. The grid, which is a very large system, supplies any difference or absorbs any surplus. Ignoring small losses, the power entering the board always equals the power leaving it:</p>
-<div class="formula"><div class="formula-main"><span class="f sun">Solar output</span>+<span class="f grid">Grid import</span>=<span class="f load">Building load</span>+<span class="f ac">Grid export</span></div><small>At any moment, either import or export is zero, depending on whether solar output is less or greater than the load.</small></div>
+<div class="formula"><div class="formula-main"><span class="f sun">Solar output</span>+<span class="f grid">Import</span>=<span class="f load">Load</span>+<span class="f ac">Export</span></div><small>Import and export are the power exchanged with the grid. At any moment one of them is zero: import when solar output is below the load, export when it is above.</small></div>
 <p>Figure 1 shows a factory with an on-grid plant and no battery under four conditions. Select each condition in turn and compare the three read-outs below the diagram.</p>
 
 <figure class="fig" data-lab="s1-plant">
@@ -139,8 +139,8 @@
   <g data-when="mode:night|outage"><rect x="386" y="174" width="92" height="30" rx="15" class="fill-soft"/><text x="432" y="194" text-anchor="middle" class="d-val tx-muted">0 kW</text></g>
   <g data-when="mode:sunny"><rect x="552" y="174" width="150" height="30" rx="15" class="fill-ac-soft"/><text x="627" y="194" text-anchor="middle" class="d-val tx-ac">40 kW to grid →</text></g>
   <g data-when="mode:cloudy|night"><rect x="552" y="174" width="150" height="30" rx="15" class="fill-grid-soft"/><text x="627" y="194" text-anchor="middle" class="d-val tx-grid" data-out="gridT">← 30 kW from grid</text></g>
-  <g data-when="mode:outage"><rect x="552" y="174" width="150" height="30" rx="15" class="fill-bad-soft"/><text x="627" y="194" text-anchor="middle" class="d-val tx-bad">Grid unavailable</text></g>
-  <g data-when="mode:outage"><rect x="330" y="344" width="88" height="24" rx="12" class="fill-bad-soft"/><text x="374" y="361" text-anchor="middle" class="d-sub tx-bad" style="font-weight:700">switched off</text></g>
+  <g data-when="mode:outage"><rect x="552" y="174" width="150" height="30" rx="15" class="fill-ink"/><text x="627" y="194" text-anchor="middle" class="d-val tx-inv">Grid unavailable</text></g>
+  <g data-when="mode:outage"><rect x="330" y="344" width="88" height="24" rx="12" class="fill-ink"/><text x="374" y="361" text-anchor="middle" class="d-sub tx-inv" style="font-weight:700">switched off</text></g>
  </svg></div></div>
  <div class="legend"><span><i class="sun"></i>DC from the array</span><span><i class="ac"></i>AC from the inverter</span><span><i class="grid"></i>Grid supply</span><span><i class="load"></i>Building load</span></div>
  <div class="fig-read">

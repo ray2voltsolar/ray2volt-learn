@@ -1,17 +1,36 @@
-<p class="lede">One panel on its own is small. Wire many of them together the right way and you have a power plant. This lesson is about the two ways of wiring and what each one does.</p>
+<p class="lede">The solar module is the component of the plant that converts light into electrical energy. A commercial plant contains hundreds of modules, connected in series and in parallel so that the array delivers a voltage and current suited to the inverter. This lesson explains how a photovoltaic cell produces direct current, how cells are assembled into modules, and how the connection of modules determines the voltage, current and power of an array.</p>
 
 <div class="s2-here" data-lab="s2-here" data-on="modules"></div>
 
-<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p>Panels joined <b>in a line</b> add up their voltage. Lines placed <b>side by side</b> add up their current.</p></div>
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>Learning objectives</b><ul>
+ <li>Explain how a photovoltaic cell produces a direct current when it is illuminated.</li>
+ <li>Distinguish a cell, a module, a string and an array, and identify the main quantities on a module datasheet.</li>
+ <li>Calculate the voltage, current and power of modules connected in series and in parallel.</li>
+ <li>Explain why shading one module can reduce the output of the whole string to which it belongs.</li>
+</ul></div></div>
 
-<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>After this lesson you can</b><p>Tell a cell, a module, a string and an array apart, and work out what series and parallel connections do to voltage and current.</p></div></div>
+<div class="bigidea"><span class="bigidea-tag">Key concept</span><p>In a <b>series</b> connection the same current flows through every module and the module voltages add. In a <b>parallel</b> connection every string has the same voltage and the string currents add. The power of an array is the product of its voltage and current, which equals the sum of the powers of its modules.</p></div>
 
-<section class="blk s2">
-<h2><span class="n">1</span>Four words, from small to big</h2>
+<section class="blk">
+<h2><span class="n">1</span>The photovoltaic cell</h2>
+<p>A <b>photovoltaic (PV) cell</b> is a semiconductor device that converts light directly into electrical energy. Most cells used in commercial plants are made of crystalline silicon. A cell consists of two thin layers of silicon treated with different impurities, so that one layer has a surplus of free electrons (n-type) and the other a deficit (p-type). Where the two layers meet, a <b>junction</b> forms, and across it there is a permanent built-in electric field.</p>
+<p>When light is absorbed in the cell, its energy frees electrons from their atoms. The field at the junction drives the freed electrons towards one side of the cell and the corresponding positive charges towards the other. Charge therefore collects at the two metal contacts and a voltage appears between them. If an external circuit is connected, a current flows through it. Because the field at the junction always acts in the same direction, the current always flows in the same direction: a PV cell is a source of <b>direct current</b>. For this reason the modules, and every circuit between them and the inverter, carry DC.</p>
+<p>The current of a cell is approximately proportional to the intensity of the light falling on it and to the area of the cell. Its voltage, in contrast, is determined mainly by the semiconductor material and changes comparatively little with light intensity, although it falls as the cell becomes hotter (lesson 2.9). A single silicon cell produces only a fraction of a volt, so useful voltages are obtained by connecting many cells in series. That connection is made inside the module.</p>
+</section>
+
+<section class="blk">
+<h2><span class="n">2</span>Cells, modules, strings and arrays</h2>
+<p>A solar array is built up in four levels, shown in Figure 1 and defined below.</p>
+<dl class="defs">
+ <dt>Cell</dt><dd>The basic element that converts light into DC.</dd>
+ <dt>Module</dt><dd>An assembly of many cells connected in series, laminated behind a glass sheet, held in a frame and fitted with a junction box from which two cable leads with connectors emerge. “Module” and “panel” mean the same thing; engineers normally say module.</dd>
+ <dt>String</dt><dd>A set of modules connected in series to form one circuit.</dd>
+ <dt>Array</dt><dd>All the modules of a plant, or of one inverter input, comprising one or more strings.</dd>
+</dl>
 <figure class="fig">
- <header class="fig-head"><div><p class="eyebrow">Zoom out</p><h3>Cell → module → string → array</h3></div></header>
+ <header class="fig-head"><div><p class="eyebrow">Diagram</p><h3>Cell, module, string and array</h3></div></header>
  <div class="fig-stage"><div class="scroll-x">
- <svg viewBox="0 0 760 240" role="img" aria-label="A cell is one square. A module holds many cells. A string is a row of modules joined in series. An array is all the strings of the plant.">
+ <svg viewBox="0 0 760 240" role="img" aria-label="A cell is one square. A module contains many cells. A string is a row of modules connected in series. An array is all the strings of the plant.">
   <defs>
    <g id="s2-mod"><rect width="30" height="44" rx="3" class="eq-pv"/><path d="M10 0v44M20 0v44M0 11h30M0 22h30M0 33h30" class="eq-pvline"/></g>
    <g id="s2-modS"><rect width="20" height="28" rx="2" class="eq-pv"/><path d="M10 0v28M0 9.300h20M0 18.700h20" class="eq-pvline"/></g>
@@ -28,53 +47,58 @@
   <!-- string -->
   <g class="s2-pop" style="--i:2"><path class="wire" d="M340 100h168" style="stroke-width:4"/><path class="flow dc" d="M340 100h168"/>
    <use href="#s2-mod" x="346" y="78"/><use href="#s2-mod" x="386" y="78"/><use href="#s2-mod" x="426" y="78"/><use href="#s2-mod" x="466" y="78"/>
-   <text x="424" y="160" text-anchor="middle" class="d-label">String</text><text x="424" y="178" text-anchor="middle" class="d-sub">modules joined in a line</text></g>
+   <text x="424" y="160" text-anchor="middle" class="d-label">String</text><text x="424" y="178" text-anchor="middle" class="d-sub">modules in series</text></g>
   <path d="M530 100h34m-9-8 9 8-9 8" class="nofill st-muted rnd" stroke-width="2.500"/>
   <!-- array -->
   <g class="s2-pop" style="--i:3">
    <g><use href="#s2-modS" x="590" y="40"/><use href="#s2-modS" x="614" y="40"/><use href="#s2-modS" x="638" y="40"/><use href="#s2-modS" x="662" y="40"/><use href="#s2-modS" x="686" y="40"/><use href="#s2-modS" x="710" y="40"/></g>
    <g><use href="#s2-modS" x="590" y="76"/><use href="#s2-modS" x="614" y="76"/><use href="#s2-modS" x="638" y="76"/><use href="#s2-modS" x="662" y="76"/><use href="#s2-modS" x="686" y="76"/><use href="#s2-modS" x="710" y="76"/></g>
    <g><use href="#s2-modS" x="590" y="112"/><use href="#s2-modS" x="614" y="112"/><use href="#s2-modS" x="638" y="112"/><use href="#s2-modS" x="662" y="112"/><use href="#s2-modS" x="686" y="112"/><use href="#s2-modS" x="710" y="112"/></g>
-   <text x="660" y="168" text-anchor="middle" class="d-label">Array</text><text x="660" y="186" text-anchor="middle" class="d-sub">every string on the roof</text></g>
+   <text x="660" y="168" text-anchor="middle" class="d-label">Array</text><text x="660" y="186" text-anchor="middle" class="d-sub">all strings of the plant</text></g>
  </svg></div></div>
- <figcaption><b>“Panel” and “module” mean the same thing.</b> Engineers say module, customers say panel. A plant's kWp is simply the Wp of all its modules added up. <a href="#s1-t5">Lesson 1.5</a> covers what that rating does and does not promise.</figcaption>
+ <figcaption>The four levels of assembly of a solar array, from the single cell to all the strings of a plant. A module is commonly called a panel. The capacity of a plant in kWp is the sum of the rated powers of its modules (<a href="#s1-t5">lesson 1.5</a>).<span class="fine">Schematic. A real module contains many more cells, and a real string many more modules.</span></figcaption>
 </figure>
+<p>A module datasheet characterises the module by a small set of quantities, all stated at standard test conditions (lesson 1.5). The <b>rated power</b>, in Wp, is the greatest power the module delivers under those conditions. The <b>open-circuit voltage</b> (V<sub>oc</sub>) is the voltage between the terminals when no current flows, and is the highest voltage the module produces in the given conditions. The <b>short-circuit current</b> (I<sub>sc</sub>) is the current that flows when the terminals are connected directly together, and is the highest current it produces. The <b>voltage and current at maximum power</b> (V<sub>mp</sub> and I<sub>mp</sub>) describe the operating point at which the rated power is delivered, so that rated power = V<sub>mp</sub> × I<sub>mp</sub>.</p>
+<p>A module can operate at any point between short circuit and open circuit. The point at which it actually operates is set by the circuit connected to it, which in a plant is the inverter; lesson 2.4 explains how the inverter selects it. Because I<sub>sc</sub> is only moderately higher than I<sub>mp</sub>, a module is a source of limited current: connecting its terminals together does not produce a large current. This property is important for the protection of the DC side (lesson 2.3).</p>
 </section>
 
-<section class="blk s2">
-<h2><span class="n">2</span>Series and parallel: try it</h2>
-<p>Each module below works at <b>40 V and 10 A</b>. Add modules to a string, then add more strings, and watch which number grows.</p>
-
+<section class="blk">
+<h2><span class="n">3</span>Series and parallel connection</h2>
+<p>In a <b>series</b> connection, modules are joined end to end, the positive lead of one to the negative lead of the next. There is only one path for the current, so the same current flows through every module, and the voltage of the string is the sum of the module voltages. In a <b>parallel</b> connection, the positive ends of two or more strings are joined together and so are the negative ends. Every string is then connected between the same two points and has the same voltage, while the string currents add.</p>
+<div class="formula"><div class="formula-main"><span class="f sun">V<sub>array</sub></span>=<span class="f">n × V<sub>module</sub></span>&nbsp;&nbsp;<span class="f sun">I<sub>array</sub></span>=<span class="f">s × I<sub>module</sub></span></div><small>For identical modules in equal conditions, with n modules in each string and s strings in parallel. Power P = V × I = n × s × P<sub>module</sub>.</small></div>
+<p>Figure 2 applies these relationships to identical modules, each operating at 40 V and 10 A, and therefore at 400 W. The first slider sets the number of modules in each string and the second the number of strings connected in parallel.</p>
 <figure class="fig" data-lab="s2-strings">
- <header class="fig-head"><div><p class="eyebrow">Lab</p><h3>Build a small array</h3><p class="sub">Identical modules in identical sunlight.</p></div></header>
+ <header class="fig-head"><div><p class="eyebrow">Interactive model</p><h3>Series and parallel connection of modules</h3><p class="sub">Identical modules in equal sunlight, each operating at 40 V and 10 A.</p></div></header>
  <div class="fig-controls">
-  <label class="slider"><span class="slider-top"><span>Modules in each string (series)</span><output data-out="nT">2</output></span><input type="range" min="1" max="6" step="1" value="2" data-in="n"><span class="slider-ends"><span>1</span><span>6</span></span></label>
-  <label class="slider"><span class="slider-top"><span>Strings side by side (parallel)</span><output data-out="sT">1</output></span><input type="range" min="1" max="4" step="1" value="1" data-in="s"><span class="slider-ends"><span>1</span><span>4</span></span></label>
+  <label class="slider"><span class="slider-top"><span>Modules per string (series)</span><output data-out="nT">2</output></span><input type="range" min="1" max="6" step="1" value="2" data-in="n"><span class="slider-ends"><span>1</span><span>6</span></span></label>
+  <label class="slider"><span class="slider-top"><span>Strings in parallel</span><output data-out="sT">1</output></span><input type="range" min="1" max="4" step="1" value="1" data-in="s"><span class="slider-ends"><span>1</span><span>4</span></span></label>
  </div>
- <div class="fig-stage"><div class="scroll-x"><svg viewBox="0 0 740 130" role="img" aria-label="Rows of modules. Each row is a string. The rows join on the right and go to the inverter." data-svg></svg></div></div>
+ <div class="fig-stage"><div class="scroll-x"><svg viewBox="0 0 740 130" role="img" aria-label="Rows of modules. Each row is a string. The rows are connected in parallel on the right and feed the inverter." data-svg></svg></div></div>
  <div class="fig-read">
   <div><span>Voltage</span><strong><span data-out="v">80</span><small>V</small></strong><em data-out="vNote">2 modules × 40 V</em></div>
   <div><span>Current</span><strong><span data-out="a">10</span><small>A</small></strong><em data-out="aNote">1 string × 10 A</em></div>
-  <div class="ok"><span>Power (V × A)</span><strong><span data-out="p">800</span><small>W</small></strong><em data-out="pNote">2 modules × 400 W each</em></div>
+  <div class="ok"><span>Power (V × I)</span><strong><span data-out="p">800</span><small>W</small></strong><em data-out="pNote">2 modules × 400 W each</em></div>
  </div>
- <figcaption><span data-out="story"><b>Series adds voltage.</b> The same 10 A passes through every module in the string, and each module adds its 40 V.</span><span class="fine">Teaching numbers only. Real strings are much longer, and their length is an engineering decision.</span></figcaption>
+ <figcaption><span data-out="story"><b>Series connection.</b> The same 10 A flows through every module in the string, and the module voltages add: 2 × 40 V = 80 V.</span><span class="fine">Illustrative operating values. Real strings contain many more modules, and their length is an engineering decision.</span></figcaption>
 </figure>
-
-<div class="tiles t2">
- <div class="tile sun"><span class="tile-ic"><svg class="ic"><use href="#i-layers"/></svg></span><h4>Series is like stacking torch cells</h4><p>Put two 1.5 V cells end to end in a torch and you get 3 V. The same current runs through both. Modules in a string behave the same way.</p><span class="unit">Voltage adds · current stays</span></div>
- <div class="tile"><span class="tile-ic"><svg class="ic"><use href="#i-swap"/></svg></span><h4>Parallel is like a second pipe</h4><p>Run a second pipe from the same water tank. The pressure stays the same, but twice as much water flows. A second string adds its current while the voltage stays the same.</p><span class="unit">Current adds · voltage stays</span></div>
-</div>
-
-<div class="note tip"><svg class="ic"><use href="#i-wrench"/></svg><div><span class="note-tag">Leave the design to design</span><p>How many modules go in a string is not your call on site. Engineers check the voltage on a cold morning, the current limits and the inverter's allowed input range. You only need to recognise the two relationships.</p></div></div>
+<p>Adding modules to a string raises the voltage and leaves the current unchanged; adding strings raises the current and leaves the voltage unchanged. In both cases the power increases in proportion to the total number of modules, because each module contributes its own 400 W whichever way it is connected.</p>
+<div class="eg"><div class="eg-tag">Worked example</div><h4>A small array of two strings</h4>
+ <p>Six modules, each operating at 40 V and 10 A, are connected as two strings of three modules, and the two strings are connected in parallel.</p>
+ <p class="calc">V = 3 × 40 V = <b>120 V</b><small>the voltages of the three modules in each string add</small></p>
+ <p class="calc">I = 2 × 10 A = <b>20 A</b><small>the currents of the two strings add</small></p>
+ <p class="calc">P = 120 V × 20 A = <b>2,400 W</b><small>check: 6 modules × 400 W = 2,400 W</small></p></div>
+<p>Modules are connected in long strings for a reason. For a given power, a higher voltage means a lower current, and the power lost as heat in a conductor of resistance <i>R</i> is I² × R. Halving the current therefore reduces the conductor loss to one quarter. Strings are made long enough to operate at several hundred volts (lesson 1.2), within the input voltage range of the inverter.</p>
+<p>Two analogies are often used. Series connection resembles the cells in a torch: two 1.5 V cells placed end to end give 3 V, and the same current passes through both. Parallel connection resembles a second pipe drawn from the same water tank: the pressure is unchanged, but twice as much water flows. The analogies show which quantity adds and nothing more. A torch cell maintains a nearly constant voltage, whereas a PV module behaves more like a source of limited current, and neither analogy describes what happens when modules receive unequal light, which is the subject of section 4.</p>
+<div class="note tip"><svg class="ic"><use href="#i-wrench"/></svg><div><span class="note-tag">Practical note</span><p>The number of modules in a string is an engineering decision. The designer checks the string voltage on a cold morning, when module voltage is highest, against the maximum input voltage of the inverter and the ratings of the DC equipment; checks the currents against the input limits; and keeps the operating voltage within the inverter’s permitted input range. Strings connected in parallel must have the same voltage, so they normally contain the same number of identical modules facing the same direction. Site staff need to recognise these relationships, not to size strings.</p></div></div>
 </section>
 
-<section class="blk s2">
-<h2><span class="n">3</span>Why the grouping matters: shade</h2>
-<p>Modules in a string are tied together, like people walking in a line holding a rope. If one slows down, the line feels it. Press the button to put a shadow on one module.</p>
-
+<section class="blk">
+<h2><span class="n">4</span>Partial shading of a series string</h2>
+<p>Because a string has a single current path, every module in it must carry the same current. A shaded cell receives less light and can generate only a reduced current, and in a series string it therefore restricts the current of all the modules connected with it. A cell forced to carry more current than it generates would also dissipate power and heat up locally, which can damage it. To prevent both effects, modules contain <b>bypass diodes</b> in the junction box, each connected across a group of cells. When a group is shaded strongly enough, its diode conducts and carries the string current around the group. The string then continues to carry close to its full current, but without the voltage of the bypassed group.</p>
+<p>In either case the string delivers less power than its unshaded modules could, and the loss can be larger than the shaded module’s share of the string. Shading also changes the shape of the string’s power characteristic, which affects how the inverter finds its operating point (lesson 2.4). Figure 3 shows two strings of five modules feeding separate inputs of one inverter, with a shadow falling on one module of string A.</p>
 <figure class="fig">
- <header class="fig-head"><div><p class="eyebrow">Animation</p><h3>Two strings, one shadow</h3></div>
-  <div class="fig-tools"><div class="seg" data-seg="shade"><button type="button" data-v="none" aria-pressed="true">No shade</button><button type="button" data-v="one">Shade one module</button></div></div></header>
+ <header class="fig-head"><div><p class="eyebrow">Diagram</p><h3>Effect of shading one module of a string</h3></div>
+  <div class="fig-tools"><div class="seg" data-seg="shade"><button type="button" data-v="none" aria-pressed="true">No shade</button><button type="button" data-v="one">One module shaded</button></div></div></header>
  <div class="fig-stage"><div class="scroll-x">
  <svg viewBox="0 0 760 250" role="img" aria-label="Two strings of five modules feed two separate inputs on an inverter. A shadow on one module of string A reduces string A. String B is not affected.">
   <text x="30" y="34" class="d-label">String A</text><text x="30" y="146" class="d-label">String B</text>
@@ -99,43 +123,48 @@
   <use href="#eq-inverter" x="616" y="72" width="112" height="112"/>
   <text x="672" y="62" text-anchor="middle" class="d-sub">Input 1 · Input 2</text>
   <g data-when="shade:none"><rect x="372" y="106" width="150" height="26" rx="13" class="d-card"/><text x="447" y="124" text-anchor="middle" class="d-sub" style="font-weight:700">A: full output</text></g>
-  <g data-when="shade:one"><rect x="372" y="106" width="150" height="26" rx="13" class="fill-ink"/><text x="447" y="124" text-anchor="middle" class="d-sub tx-inv" style="font-weight:700">A: whole string reduced</text></g>
+  <g data-when="shade:one"><rect x="372" y="106" width="150" height="26" rx="13" class="fill-ink"/><text x="447" y="124" text-anchor="middle" class="d-sub tx-inv" style="font-weight:700">A: output reduced</text></g>
   <rect x="372" y="218" width="150" height="26" rx="13" class="d-card"/><text x="447" y="236" text-anchor="middle" class="d-sub" style="font-weight:700">B: full output</text>
  </svg></div></div>
- <figcaption><span data-when="shade:none"><b>Even light, even output.</b> Both strings work at their best point.</span><span data-when="shade:one"><b>One shaded module holds back its whole string.</b> String A can drop by more than one module's share. String B is on a separate inverter input, so it carries on at full output.</span><span class="fine">Illustrative. How much is lost depends on the layout and the equipment. One shaded module does not mean the whole plant stops.</span></figcaption>
+ <figcaption><span data-when="shade:none"><b>Uniform irradiance.</b> Both strings operate at their maximum power, each on its own inverter input.</span><span data-when="shade:one"><b>One module of string A shaded.</b> Because the modules of a string carry a common current, the shaded module reduces the output of the whole string, and the loss can exceed one module’s share. String B is connected to a separate inverter input and continues at full output.</span><span class="fine">Illustrative. The size of the loss depends on the layout and the equipment. Shading of one module does not stop the plant.</span></figcaption>
 </figure>
-
-<p>This is why engineers care about <b>which modules share a string</b>. Modules that see the same light, the same tilt and the same direction are grouped together. Groups that behave differently go to separate inverter inputs.</p>
-<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common mix-up</span><p>“All the strings are joined into one pair of wires.” Not necessarily. A DCDB may combine suitable strings, or it may keep them as separate circuits all the way to the inverter. The design decides.</p></div></div>
-<div class="note say"><svg class="ic"><use href="#i-chat"/></svg><div><span class="note-tag">Say it to a customer</span><p class="say-q">“That water tank shades only one panel, but panels work in teams. Our engineers will lay out the strings so the shadow costs you as little as possible.”</p></div></div>
+<p>The figure demonstrates that the effect of the shadow is confined to the string that contains the shaded module, provided that string has its own inverter input. Engineers therefore group into one string modules that receive the same light, at the same tilt and orientation, and connect groups that behave differently to separate inverter inputs. The extent of the loss depends on the layout and the equipment, and shading of one module does not stop the plant.</p>
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common misconception</span><p>It is sometimes assumed that all the strings of a plant are joined into one pair of cables. This is not necessarily so. A DCDB may combine suitable strings, or it may keep them as separate circuits all the way to the inverter. The design decides.</p></div></div>
+<div class="note say"><svg class="ic"><use href="#i-chat"/></svg><div><span class="note-tag">In practice</span><p>A site survey should record every object that can cast a shadow on the roof, such as water tanks, parapets, lift rooms and trees, with its position and height. The effect of a shadow depends on which modules it falls on and how those modules are grouped into strings, so the design team arranges the layout and the string grouping to keep the loss small. A customer who notices a tank shading one module should be told that the loss can extend to that module’s string, and that this is taken into account in the layout.</p></div></div>
 </section>
 
 <div class="quiz" data-quiz>
- <div class="q"><p class="q-text">Three identical modules, each at 40 V and 10 A, are connected in series. What does the string give?</p>
-  <button class="opt" data-correct>120 V and 10 A</button>
+ <div class="q"><p class="q-text">Three identical modules, each operating at 40 V and 10 A, are connected in series. At what voltage and current does the string operate?</p>
   <button class="opt">40 V and 30 A</button>
+  <button class="opt" data-correct>120 V and 10 A</button>
   <button class="opt">120 V and 30 A</button>
-  <p class="q-why">Series adds voltage: 3 × 40 V = 120 V. The same 10 A flows through all three. This is arithmetic for learning, not a wiring instruction.</p></div>
- <div class="q"><p class="q-text">Two matching strings, each at 80 V and 10 A, are connected in parallel. What do you get?</p>
+  <p class="q-why">In series the voltages add: 3 × 40 V = 120 V. The same 10 A flows through all three modules. The first option treats the connection as parallel; the third adds both quantities, which would triple the power of each module.</p></div>
+ <div class="q"><p class="q-text">Two matching strings, each operating at 80 V and 10 A, are connected in parallel. What are the voltage and current of the combination?</p>
   <button class="opt">160 V and 10 A</button>
-  <button class="opt" data-correct>80 V and 20 A</button>
   <button class="opt">160 V and 20 A</button>
-  <p class="q-why">Parallel adds current: 10 A + 10 A = 20 A. The voltage stays at 80 V.</p></div>
- <div class="q"><p class="q-text">A customer says, “A tree shades just one panel in the afternoon, so I lose just one panel's output.” What is the best reply?</p>
-  <button class="opt">Correct, each panel works completely on its own</button>
-  <button class="opt">Any shade at all shuts down the entire plant</button>
-  <button class="opt" data-correct>It can affect the whole string that panel belongs to, so engineering should look at the layout</button>
-  <p class="q-why">Modules in a string interact. The loss can be bigger than one module's share, but it does not automatically stop the plant. The effect depends on the layout and equipment.</p></div>
+  <button class="opt" data-correct>80 V and 20 A</button>
+  <p class="q-why">In parallel the currents add, 10 A + 10 A = 20 A, and the voltage stays at 80 V. The first option treats the connection as series, and the second adds both quantities.</p></div>
+ <div class="q"><p class="q-text">An array has 4 modules in each string and 3 strings in parallel. Each module operates at 40 V and 10 A. Calculate the voltage, current and power of the array.</p>
+  <button class="opt" data-correct>160 V, 30 A and 4,800 W</button>
+  <button class="opt">120 V, 40 A and 4,800 W</button>
+  <button class="opt">160 V, 10 A and 1,600 W</button>
+  <p class="q-why">V = 4 × 40 V = 160 V; I = 3 × 10 A = 30 A; P = 160 × 30 = 4,800 W, which equals 12 modules × 400 W. The second option exchanges the roles of the series and parallel counts. The third ignores the two additional strings.</p></div>
+ <div class="q"><p class="q-text">A tree shades one module of a string every afternoon. Which statement is correct?</p>
+  <button class="opt">Only that module’s output is lost, because each module operates independently</button>
+  <button class="opt" data-correct>The output of the whole string can fall, possibly by more than one module’s share</button>
+  <button class="opt">The plant stops whenever any module is shaded</button>
+  <p class="q-why">The modules of a string carry a common current, so a module that can generate only a reduced current restricts the whole string; bypass diodes limit the effect but remove that section’s voltage. The loss depends on the layout and equipment, and it does not stop the plant.</p></div>
 </div>
 
-<div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Remember</h3><ul>
- <li>Cell → module → string → array: the same thing at four zoom levels.</li>
- <li>Series adds voltage. Parallel adds current.</li>
- <li>Modules in a string affect each other, so shade and grouping matter.</li>
- <li>Recognise the principle. Leave string sizing to the design team.</li>
+<div class="recap"><h3>Summary</h3><ul>
+ <li>A PV cell is a semiconductor junction whose built-in field separates the charges freed by light, so it produces a direct current.</li>
+ <li>Cells are connected in series inside a module; modules are connected in series to form strings; the strings of a plant form the array.</li>
+ <li>In series the voltages add and the current is common; in parallel the currents add and the voltage is common; the power equals the sum of the module powers.</li>
+ <li>Long strings operate at high voltage and low current, which reduces the I² × R loss in the cables; string length is set by the design.</li>
+ <li>A shaded module restricts the current of its whole string, so modules in similar conditions are grouped together and different groups use separate inverter inputs.</li>
 </ul></div>
 
-<details class="sources"><summary>Sources and further reading</summary><p>The lesson works offline. These optional links need an internet connection.</p><ul>
+<details class="sources"><summary>References and further reading</summary><p>The lesson works offline. These links require an internet connection.</p><ul>
  <li><a href="https://www.energy.gov/cmei/systems/solar-photovoltaic-cell-basics" target="_blank" rel="noopener noreferrer">US Department of Energy · Photovoltaic cell basics</a></li>
  <li><a href="https://pvpmc.sandia.gov/modeling-guide/3-dc-array-iv/" target="_blank" rel="noopener noreferrer">Sandia National Laboratories · DC array relationships</a></li>
 </ul></details>

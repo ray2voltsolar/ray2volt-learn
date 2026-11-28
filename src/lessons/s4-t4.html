@@ -1,121 +1,135 @@
-<p class="lede">Here are two months from the same small workshop: a normal month and a holiday month. Work through both and you will be able to explain any change in a bill, one layer at a time.</p>
+<p class="lede">This lesson applies the methods of lessons 4.1 to 4.3 to two consecutive bills of the same fictional workshop: LT bill A, a month with 26 operating days, and LT bill B, a month with 20. Each bill is worked from the meter readings to the amount payable. The difference between the two is then separated into a change in energy, a change in charges and a change in account balance, and the energy figures are compared with the monthly generation of a candidate plant.</p>
 
-<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p>When a bill changes, ask three separate questions. Did the <b>units</b> change? Did the <b>charges</b> change? Did the <b>account balance</b> change?</p></div>
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>Learning objectives</b><ul>
+ <li>Work an LT bill from meter readings to amount payable.</li>
+ <li>Verify that two bills are consecutive from their meter readings.</li>
+ <li>Decompose the difference between two bills into energy, current charges and account movements.</li>
+ <li>Calculate the monthly generation of a candidate plant and explain why equality of monthly totals does not determine imports.</li>
+</ul></div></div>
 
-<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>After this lesson you can</b><p>Work an LT bill from meter readings to amount payable, and explain the difference between two months without confusing lower use with a lower tariff.</p></div></div>
+<div class="bigidea"><span class="bigidea-tag">Key concept</span><p>A change in the amount payable between two bills has three separable components: a change in <b>energy consumed</b>, a change in the <b>charges</b> that follows from it, and a change in <b>account movements</b>. With unchanged rates, the change in current-period charges equals the change in energy multiplied by the sum of the per-kWh rates; charges independent of energy contribute nothing to it.</p></div>
 
 <section class="blk">
-<h2><span class="n">1</span>Bill A: a regular month</h2>
-<p>You have met this bill twice. This time, do the arithmetic yourself. Guess each answer before you press <b>Next</b>.</p>
+<h2><span class="n">1</span>LT bill A: a month of regular operation</h2>
+<p>The working of an LT bill follows a fixed order. The connection and the billing period are identified first. The energy is calculated from the register readings and the multiplying factor. Each charge line is then reproduced from its rate and its quantity, the lines are summed to give the current-period charges, and the account movements are applied to give the amount payable. Information that the bill does not contain, such as the number of operating days, is recorded separately with its source.</p>
+<p>Figure 1 applies this order to LT bill A, which was introduced in lesson 4.1. Each step highlights the regions of the bill it uses. Calculating each result before pressing <b>Next</b> is a useful check on the method.</p>
 <figure class="fig" data-lab="s4-bill" data-bill="A" data-steps>
- <header class="fig-head"><div><p class="eyebrow">Step-through bill</p><h3>LT bill A · 26 working days</h3></div></header>
+ <header class="fig-head"><div><p class="eyebrow">Worked bill, step by step</p><h3>LT bill A: 26 operating days</h3></div></header>
  <div class="fig-stage"><div class="s4-billwrap">
   <div class="s4-paper" data-paper></div>
   <div class="s4-side"><div class="s4-panel" data-panel>
-   <div class="s4-item" data-zones="id period"><h4>Check what you are holding</h4><p>One LT connection, TRAIN-LT-01, for 30 days. Everything that follows belongs to these 30 days.</p></div>
-   <div class="s4-item" data-zones="reg-kwh" data-odo="12500,15500,kWh"><h4>Units from the meter</h4><p>Present reading minus previous reading. The multiplying factor is 1.</p><p class="calc">15,500 − 12,500 = <b>3,000 kWh</b></p></div>
-   <div class="s4-item" data-zones="energy"><h4>Energy charge</h4><p>Every unit at the energy rate.</p><p class="calc">3,000 × ₹8 = <b>₹24,000</b></p></div>
-   <div class="s4-item" data-zones="load fixed"><h4>Fixed charge</h4><p>Charged on the sanctioned load, not on the units.</p><p class="calc">25 kW × ₹40 = <b>₹1,000</b></p></div>
-   <div class="s4-item" data-zones="duty adj"><h4>Two small per-unit lines</h4><p>On this teaching bill both follow the units.</p><p class="calc">3,000 × ₹0.06 = <b>₹180</b><br>3,000 × ₹0.05 = <b>₹150</b></p></div>
-   <div class="s4-item" data-zones="energy fixed duty adj current"><h4>What April cost</h4><p>Add the four charge lines.</p><p class="calc">24,000 + 1,000 + 180 + 150 = <b>₹25,330</b></p></div>
-   <div class="s4-item" data-zones="current arrears credit payable"><h4>What the customer pays</h4><p>Bring in the account history.</p><p class="calc">25,330 + 1,200 − 200 = <b>₹26,330</b></p></div>
-   <div class="s4-item" data-zones="site"><h4>One fact from outside the bill</h4><p>The workshop worked 26 of the 30 days. The customer told us that. It matters for solar, because the panels keep producing on the four closed days.</p></div>
+   <div class="s4-item" data-zones="id period"><h4>Connection and period</h4><p>One LT connection, TRAIN-LT-01, billed for 30 days. Every quantity that follows belongs to these 30 days.</p></div>
+   <div class="s4-item" data-zones="reg-kwh" data-odo="12500,15500,kWh"><h4>Energy from the register</h4><p>Present reading minus previous reading, multiplied by the multiplying factor of 1.</p><p class="calc">(15,500 − 12,500) × 1 = <b>3,000 kWh</b></p></div>
+   <div class="s4-item" data-zones="energy"><h4>Energy charge</h4><p>The billed energy at the energy rate.</p><p class="calc">3,000 × ₹8 = <b>₹24,000</b></p></div>
+   <div class="s4-item" data-zones="load fixed"><h4>Fixed charge</h4><p>Calculated on the sanctioned load, not on the energy.</p><p class="calc">25 kW × ₹40 = <b>₹1,000</b></p></div>
+   <div class="s4-item" data-zones="duty adj"><h4>Duty and period adjustment</h4><p>On this teaching bill both lines are charged per kWh.</p><p class="calc">3,000 × ₹0.06 = <b>₹180</b><br>3,000 × ₹0.05 = <b>₹150</b></p></div>
+   <div class="s4-item" data-zones="energy fixed duty adj current"><h4>Current-period charges</h4><p>The sum of the four charge lines: the cost of the electricity supplied in April.</p><p class="calc">24,000 + 1,000 + 180 + 150 = <b>₹25,330</b></p></div>
+   <div class="s4-item" data-zones="current arrears credit payable"><h4>Amount payable</h4><p>The account movements are applied to the current-period charges.</p><p class="calc">25,330 + 1,200 − 200 = <b>₹26,330</b></p></div>
+   <div class="s4-item" data-zones="site"><h4>Operating days</h4><p>The workshop operated on 26 of the 30 days, as reported by the customer. The figure matters for solar because a plant continues to generate on the four closed days.</p></div>
   </div></div>
  </div></div>
- <figcaption><b>Teaching bill, invented rates.</b> No solar is installed in this example.</figcaption>
+ <figcaption>LT bill A worked in eight steps, from the identification of the connection to the amount payable.<span class="fine">Teaching bill with invented rates. No solar plant is installed in this example.</span></figcaption>
 </figure>
 </section>
 
 <section class="blk">
-<h2><span class="n">2</span>Bill B: the holiday month</h2>
-<p>Same workshop, same connection, same rates, the following 30 days. This time it only worked 20 days.</p>
+<h2><span class="n">2</span>LT bill B: a month with fewer operating days</h2>
+<p>LT bill B covers the following 30 days for the same connection at the same rates. The workshop operated on 20 days, because of holidays. Figure 2 works this bill in the same order. Its first step introduces a check that applies to any pair of bills: because the register is cumulative, the previous reading of a bill must equal the present reading of the bill before it. If the two readings agree, no days are missing between the periods.</p>
 <figure class="fig" data-lab="s4-bill" data-bill="B" data-steps>
- <header class="fig-head"><div><p class="eyebrow">Step-through bill</p><h3>LT bill B · 20 working days</h3></div></header>
+ <header class="fig-head"><div><p class="eyebrow">Worked bill, step by step</p><h3>LT bill B: 20 operating days</h3></div></header>
  <div class="fig-stage"><div class="s4-billwrap">
   <div class="s4-paper" data-paper></div>
   <div class="s4-side"><div class="s4-panel" data-panel>
-   <div class="s4-item" data-zones="reg-kwh" data-odo="15500,17900,kWh"><h4>The odometer carries on</h4><p>Bill B’s previous reading is bill A’s present reading: 15,500. That is a quick way to check that two bills are consecutive.</p><p class="calc">17,900 − 15,500 = <b>2,400 kWh</b></p></div>
-   <div class="s4-item" data-zones="energy"><h4>Energy charge</h4><p>Same rate, fewer units.</p><p class="calc">2,400 × ₹8 = <b>₹19,200</b></p></div>
-   <div class="s4-item" data-zones="load fixed"><h4>Fixed charge: unchanged</h4><p>The sanctioned load is still 25 kW, so this line does not care that the workshop was closed more often.</p><p class="calc">25 kW × ₹40 = <b>₹1,000</b></p></div>
-   <div class="s4-item" data-zones="duty adj"><h4>The per-unit lines shrink</h4><p class="calc">2,400 × ₹0.06 = <b>₹144</b><br>2,400 × ₹0.05 = <b>₹120</b></p></div>
-   <div class="s4-item" data-zones="current"><h4>What this month cost</h4><p class="calc">19,200 + 1,000 + 144 + 120 = <b>₹20,464</b></p></div>
-   <div class="s4-item" data-zones="arrears credit payable"><h4>No account history this time</h4><p>Earlier amounts were cleared, so nothing is added or subtracted. The amount payable equals the current charges.</p><p class="calc">20,464 + 0 − 0 = <b>₹20,464</b></p></div>
-   <div class="s4-item" data-zones="site"><h4>Closed is not the same as zero</h4><p>The workshop worked 20 days. On the ten closed days something was still running: security lights, a compressor on standby, a fridge. Closed days use less, not nothing.</p></div>
+   <div class="s4-item" data-zones="reg-kwh" data-odo="15500,17900,kWh"><h4>Continuity of readings and energy</h4><p>The previous reading of bill B, 15,500, equals the present reading of bill A, so the two periods are consecutive.</p><p class="calc">(17,900 − 15,500) × 1 = <b>2,400 kWh</b></p></div>
+   <div class="s4-item" data-zones="energy"><h4>Energy charge</h4><p>The same rate applied to less energy.</p><p class="calc">2,400 × ₹8 = <b>₹19,200</b></p></div>
+   <div class="s4-item" data-zones="load fixed"><h4>Fixed charge</h4><p>The sanctioned load is still 25 kW, so this line is unaffected by the additional closed days.</p><p class="calc">25 kW × ₹40 = <b>₹1,000</b></p></div>
+   <div class="s4-item" data-zones="duty adj"><h4>Duty and period adjustment</h4><p>Both lines are per kWh and fall in proportion to the energy.</p><p class="calc">2,400 × ₹0.06 = <b>₹144</b><br>2,400 × ₹0.05 = <b>₹120</b></p></div>
+   <div class="s4-item" data-zones="current"><h4>Current-period charges</h4><p class="calc">19,200 + 1,000 + 144 + 120 = <b>₹20,464</b></p></div>
+   <div class="s4-item" data-zones="arrears credit payable"><h4>Amount payable</h4><p>The earlier balance has been cleared and no credit is held, so there are no account movements and the amount payable equals the current-period charges.</p><p class="calc">20,464 + 0 − 0 = <b>₹20,464</b></p></div>
+   <div class="s4-item" data-zones="site"><h4>Consumption on closed days</h4><p>On the ten closed days some equipment still operated, such as security lighting, refrigeration and standby equipment. A closed day has a lower consumption than an operating day, not zero consumption.</p></div>
   </div></div>
  </div></div>
- <figcaption><b>Teaching bill, invented rates.</b> Both bills cover 30 days, so they can be compared directly.</figcaption>
+ <figcaption>LT bill B worked in seven steps, beginning with the continuity check against bill A.<span class="fine">Teaching bill with invented rates. Both bills cover 30 days, so their totals can be compared directly.</span></figcaption>
 </figure>
 </section>
 
 <section class="blk">
-<h2><span class="n">3</span>Explain the difference in three layers</h2>
-<p>The customer asks, “Why was my second bill almost ₹6,000 lower?” There are three different answers stacked on top of each other. Switch between them.</p>
+<h2><span class="n">3</span>Decomposition of the difference between two bills</h2>
+<p>The amount payable falls from ₹26,330 on bill A to ₹20,464 on bill B, a difference of ₹5,866. This single figure combines three changes of different kinds, and an explanation of the bill must keep them apart. When the rates are unchanged, the change in current-period charges follows from the change in energy and the rates of the lines proportional to energy.</p>
+<div class="formula"><div class="formula-main"><span class="f">ΔC</span> = <span class="f sun">ΔE</span> × <span class="f">Σ per-kWh rates</span></div><div class="formula-main" style="margin-top:10px"><span class="f">ΔPayable</span> = <span class="f">ΔC</span> + <span class="f">Δ account movements</span></div><small>ΔE is the change in energy (kWh), ΔC the change in current-period charges (₹). Charges independent of energy do not appear in ΔC.</small></div>
+<div class="eg"><div class="eg-tag">Worked example</div><h4>From bill A to bill B</h4><p class="calc">ΔE = 3,000 − 2,400 = <b>600 kWh</b>, a fall of 600 ÷ 3,000 = 20%<br>ΔC = 600 × (₹8 + ₹0.06 + ₹0.05) = 600 × ₹8.11 = <b>₹4,866</b><br>Check: 25,330 − 20,464 = ₹4,866<br>Δ account movements = (1,200 − 200) − 0 = <b>₹1,000</b><br>ΔPayable = 4,866 + 1,000 = <b>₹5,866</b></p><p>The current-period charges fell by ₹4,866 ÷ ₹25,330, about 19.2%, which is less than the 20% fall in energy because the ₹1,000 fixed charge did not change.</p></div>
+<p>Figure 3 presents the three layers of the comparison. Each view shows the two bills on one quantity.</p>
 <figure class="fig" data-lab="s4-bars" data-fmt="kwh,inr,inr" data-units="kWh">
- <header class="fig-head"><div><p class="eyebrow">Compare</p><h3>Bill A against bill B</h3></div>
-  <div class="fig-tools"><div class="seg" data-seg="view"><button type="button" data-v="0" aria-pressed="true">1 · Units</button><button type="button" data-v="1">2 · Current charges</button><button type="button" data-v="2">3 · Amount payable</button></div></div></header>
+ <header class="fig-head"><div><p class="eyebrow">Comparison</p><h3>LT bill A and LT bill B</h3></div>
+  <div class="fig-tools"><div class="seg" data-seg="view"><button type="button" data-v="0" aria-pressed="true">1 · Energy</button><button type="button" data-v="1">2 · Current charges</button><button type="button" data-v="2">3 · Amount payable</button></div></div></header>
  <div class="fig-stage"><div class="s4-hrows">
-  <div class="s4-hrow" data-vals="3000,25330,26330"><span class="s4-hname">Bill A<small>regular month</small></span><span class="s4-htrack"><i></i></span><span class="s4-hval"></span></div>
-  <div class="s4-hrow b" data-vals="2400,20464,20464"><span class="s4-hname">Bill B<small>holiday month</small></span><span class="s4-htrack"><i></i></span><span class="s4-hval"></span></div>
+  <div class="s4-hrow" data-vals="3000,25330,26330"><span class="s4-hname">Bill A<small>26 operating days</small></span><span class="s4-htrack"><i></i></span><span class="s4-hval"></span></div>
+  <div class="s4-hrow b" data-vals="2400,20464,20464"><span class="s4-hname">Bill B<small>20 operating days</small></span><span class="s4-htrack"><i></i></span><span class="s4-hval"></span></div>
  </div></div>
  <figcaption>
-  <span data-when="view:0"><b>Layer 1: the workshop used less.</b> 3,000 − 2,400 = 600 kWh less, which is 20% lower. Nothing about the tariff changed.</span>
-  <span data-when="view:1"><b>Layer 2: only the per-unit lines followed.</b> Current charges fell by ₹25,330 − ₹20,464 = ₹4,866. That is exactly 600 × (₹8 + ₹0.06 + ₹0.05). The ₹1,000 fixed charge did not move, so the charges fell by less than 20%.</span>
-  <span data-when="view:2"><b>Layer 3: bill A was carrying old money.</b> The payable amounts differ by ₹5,866. The extra ₹1,000 is bill A’s old balance less its credit (₹1,200 − ₹200). It has nothing to do with electricity.</span>
+  <span data-when="view:0"><b>Energy.</b> Consumption fell by 3,000 − 2,400 = 600 kWh, or 20%. The tariff did not change.</span>
+  <span data-when="view:1"><b>Current-period charges.</b> The charges fell by ₹25,330 − ₹20,464 = ₹4,866, which equals 600 × (₹8 + ₹0.06 + ₹0.05). The ₹1,000 fixed charge did not change, so the charges fell by less than 20%.</span>
+  <span data-when="view:2"><b>Amount payable.</b> The amounts payable differ by ₹5,866. The additional ₹1,000 is bill A’s net account movement (₹1,200 − ₹200), which is unrelated to the electricity consumed.</span>
  </figcaption>
 </figure>
-<div class="note say"><svg class="ic"><use href="#i-chat"/></svg><div><span class="note-tag">Say it to a customer</span><p class="say-q">“You used 600 fewer units, which saved ₹4,866. The other ₹1,000 is because last month’s bill included an old balance. Your rate per unit did not change.”</p></div></div>
+<p>The three views demonstrate that the largest of the three differences, ₹5,866, is the least informative about consumption, because it contains an account movement. The difference in energy is the measure of the change in the workshop’s activity, and the difference in current-period charges is its financial consequence under the tariff.</p>
+<div class="note say"><svg class="ic"><use href="#i-chat"/></svg><div><span class="note-tag">In practice</span><p>When a customer asks why one bill is lower than another, the explanation is given in this order: the change in energy (600 kWh), the resulting change in charges (₹4,866), and any change in account movements (₹1,000). The energy rate itself did not change between the two bills.</p></div></div>
 </section>
 
 <section class="blk">
-<h2><span class="n">4</span>Per-day figures: useful, but handle with care</h2>
-<div class="vs">
- <div class="ok"><h4>Per calendar day</h4><p>Divide by all the days in the bill.</p><p class="calc">A: 3,000 ÷ 30 = <b>100 kWh/day</b><br>B: 2,400 ÷ 30 = <b>80 kWh/day</b></p><p>A fair way to compare months of different lengths.</p></div>
- <div class="vs-mid"><span>vs</span></div>
- <div class="load"><h4>Per working day</h4><p>Divide by working days only.</p><p class="calc">A: 3,000 ÷ 26 = <b>115.4</b><br>B: 2,400 ÷ 20 = <b>120</b></p><p>Looks precise, but both totals include what the closed days used. This is a rough ratio, not the real working-day load.</p></div>
-</div>
+<h2><span class="n">4</span>Per-day figures</h2>
+<p>Dividing the energy of a bill by a number of days gives a daily rate of consumption. Two divisors are possible, and they answer different questions.</p>
+<div class="tblwrap"><table class="tbl"><thead><tr><th scope="col">Measure</th><th scope="col">Bill A</th><th scope="col">Bill B</th><th scope="col">Interpretation</th></tr></thead><tbody>
+ <tr><th scope="row">Energy per calendar day</th><td>3,000 ÷ 30 = <b>100 kWh/day</b></td><td>2,400 ÷ 30 = <b>80 kWh/day</b></td><td>A consistent basis for comparing periods of different length.</td></tr>
+ <tr><th scope="row">Energy per operating day</th><td>3,000 ÷ 26 = <b>115.4 kWh/day</b></td><td>2,400 ÷ 20 = <b>120 kWh/day</b></td><td>An allocation ratio only. Both totals include closed-day consumption, so neither is the actual load of an operating day.</td></tr>
+</tbody></table></div>
+<p>The energy per calendar day is the normalisation used for twelve-month histories in lesson 4.6. The energy per operating day appears more precise but is biased upwards, because it attributes the consumption of the closed days to the operating days. Separating the two kinds of day requires an assumption about closed-day consumption, which lesson 4.7 introduces.</p>
 </section>
 
 <section class="blk">
-<h2><span class="n">5</span>Put a 30 kWp plant next to these bills</h2>
-<p>Suppose someone suggests 30 kWp for this workshop. With a teaching yield of 4 kWh per kWp per day, how much would it generate in a 30-day month?</p>
-<div class="formula"><div class="formula-main"><span class="f sun">30 kWp</span> × <span class="f">4 kWh/kWp/day</span> × <span class="f">30 days</span> = <span class="f sun">3,600 kWh</span></div><small>Generated energy under an invented yield. Not the same thing as energy the workshop uses.</small></div>
+<h2><span class="n">5</span>Comparison with the generation of a candidate plant</h2>
+<p>The monthly generation of a plant can be estimated from its capacity, an assumed specific yield and the number of days. <b>Specific yield</b>, defined fully in lesson 4.8, is the energy generated per kWp of capacity per day; this course uses a teaching figure of 4 kWh per kWp per day.</p>
+<div class="formula"><div class="formula-main"><span class="f sun">G</span> = <span class="f">P</span> × <span class="f">Y</span> × <span class="f">N</span></div><small>G is generation (kWh), P capacity (kWp), Y specific yield (kWh per kWp per day) and N the number of days. For a 30 kWp candidate: 30 kWp × 4 kWh/kWp/day × 30 days = 3,600 kWh.</small></div>
+<p>Figure 4 compares this generation with the consumption recorded on the two bills.</p>
 <figure class="fig">
- <header class="fig-head"><div><p class="eyebrow">Compare</p><h3>One month of solar against one month of use</h3></div></header>
+ <header class="fig-head"><div><p class="eyebrow">Comparison</p><h3>Monthly generation of 30 kWp and monthly consumption</h3></div></header>
  <div class="fig-stage"><div class="s4-hrows">
   <div class="s4-hrow c"><span class="s4-hname">30 kWp generates</span><span class="s4-htrack"><i style="width:100%"></i></span><span class="s4-hval">3,600 kWh</span></div>
-  <div class="s4-hrow"><span class="s4-hname">Bill A uses</span><span class="s4-htrack"><i style="width:83.3%"></i></span><span class="s4-hval">3,000 kWh</span></div>
-  <div class="s4-hrow"><span class="s4-hname">Bill B uses</span><span class="s4-htrack"><i style="width:66.7%"></i></span><span class="s4-hval">2,400 kWh</span></div>
+  <div class="s4-hrow"><span class="s4-hname">Bill A consumption</span><span class="s4-htrack"><i style="width:83.3%"></i></span><span class="s4-hval">3,000 kWh</span></div>
+  <div class="s4-hrow"><span class="s4-hname">Bill B consumption</span><span class="s4-htrack"><i style="width:66.7%"></i></span><span class="s4-hval">2,400 kWh</span></div>
  </div></div>
- <figcaption><b>The plant would make more than the workshop uses in a whole month.</b> That does not mean the grid bill goes to zero. Solar arrives in daylight. The workshop also uses power early, late and on closed days, and on those closed days most of the solar has nowhere to go. In the holiday month the overlap is weaker still.</figcaption>
+ <figcaption>Estimated generation of a 30 kWp plant in a 30-day month, at the teaching yield, against the consumption of LT bills A and B.<span class="fine">Generation under an invented yield; it is not energy used by the workshop.</span></figcaption>
 </figure>
-<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common mix-up</span><p>“Monthly generation is close to monthly consumption, so the size is right.” A match on the monthly total says nothing about the match hour by hour. Lessons 4.7 to 4.9 show how to check the timing. 30 kWp is a good case to learn on. That does not make it the right size for this workshop.</p></div></div>
+<p>The plant’s monthly generation exceeds the consumption of either month, yet this does not imply that the workshop would draw nothing from the grid. Generation occurs only in daylight, whereas the workshop also consumes energy in the early morning, in the evening and on closed days. Conversely, generation in hours when the load is smaller than the output, and on closed days in particular, cannot be used on site and becomes surplus. In bill B, with ten closed days, the coincidence of load and generation is weaker still. The comparison of monthly totals therefore leaves both the imports and the surplus undetermined.</p>
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common misconception</span><p>Agreement between monthly generation and monthly consumption does not show that a plant is correctly sized. The match must be examined interval by interval, which lessons 4.7 to 4.9 develop. The 30 kWp case is a useful example for learning the method; it is not a recommended size for this workshop.</p></div></div>
 </section>
 
 <div class="quiz" data-quiz>
- <div class="q"><p class="q-text">You are given two bills for the same connection. How can you quickly check that they are consecutive months?</p>
-  <button class="opt" data-correct>The previous reading on the second equals the present reading on the first</button>
-  <button class="opt">Both show the same amount payable</button>
-  <button class="opt">Both show the same sanctioned load</button>
-  <p class="q-why">The meter never resets. Bill A ends at 15,500 and bill B starts at 15,500, so no days are missing between them.</p></div>
- <div class="q"><p class="q-text">Units fell by 20% from bill A to bill B, with the same rates. Why did the current charges fall by less than 20%?</p>
-  <button class="opt">The energy rate went up in the holiday month</button>
-  <button class="opt" data-correct>The ₹1,000 fixed charge stayed the same</button>
-  <button class="opt">Bill B has an extra late-payment charge</button>
-  <p class="q-why">Only the per-unit lines shrink with the units. ₹25,330 → ₹20,464 is a fall of ₹4,866, about 19.2%. The fixed charge of 25 kW × ₹40 is still ₹1,000.</p></div>
- <div class="q"><p class="q-text">A 30 kWp plant at the teaching yield generates 3,600 kWh in 30 days. The workshop uses 3,000 kWh. What can you conclude?</p>
-  <button class="opt">The workshop will buy nothing from the grid</button>
+ <div class="q"><p class="q-text">Two bills for the same connection are provided. Which observation confirms that they cover consecutive periods?</p>
+  <button class="opt" data-correct>The previous reading on the second bill equals the present reading on the first</button>
+  <button class="opt">Both bills show the same amount payable</button>
+  <button class="opt">Both bills show the same sanctioned load</button>
+  <p class="q-why">The register is cumulative and never reset. Bill A ends at 15,500 and bill B starts at 15,500, so no days are missing between them. The sanctioned load is the same on every bill of the connection and says nothing about continuity, and equal amounts payable would be a coincidence.</p></div>
+ <div class="q"><p class="q-text">Energy fell by 20% from bill A to bill B at unchanged rates. Why did the current-period charges fall by less than 20%?</p>
+  <button class="opt">The energy rate rose in the second month</button>
+  <button class="opt" data-correct>The ₹1,000 fixed charge did not change</button>
+  <button class="opt">Bill B includes a late-payment charge</button>
+  <p class="q-why">Only the lines proportional to energy fall with it. The charges fell from ₹25,330 to ₹20,464, by ₹4,866 or about 19.2%. The fixed charge of 25 kW × ₹40 = ₹1,000 is present in both bills, so it dilutes the percentage fall.</p></div>
+ <div class="q"><p class="q-text">A 30 kWp plant at the teaching yield generates 3,600 kWh in 30 days, and the workshop consumes 3,000 kWh. What can be concluded about the workshop’s imports from the grid?</p>
+  <button class="opt">The workshop will import nothing</button>
   <button class="opt">The plant is exactly the right size</button>
-  <button class="opt" data-correct>Nothing about the grid bill yet. The timing has to be checked</button>
-  <p class="q-why">Generation happens in daylight. Any use outside those hours still comes from the grid, and any solar the workshop cannot use at that moment becomes surplus. Monthly totals hide both.</p></div>
+  <button class="opt" data-correct>Nothing yet; the coincidence of load and generation must be examined</button>
+  <p class="q-why">Generation occurs in daylight. Consumption outside those hours is still supplied by the grid, and generation that exceeds the load at the time becomes surplus. Monthly totals conceal both effects.</p></div>
 </div>
 
-<div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Remember</h3><ul>
- <li>Meter readings give the units. Everything else is built on them.</li>
- <li>Explain a change in three layers: units, charges, account balance.</li>
- <li>Fixed charges do not shrink when the units do.</li>
- <li>A plant that matches the monthly total still needs a timing check.</li>
+<div class="recap"><h3>Summary</h3><ul>
+ <li>An LT bill is worked in a fixed order: connection and period, energy from readings, each charge line, current-period charges, account movements and amount payable.</li>
+ <li>Two bills are consecutive when the previous reading of the second equals the present reading of the first.</li>
+ <li>With unchanged rates, the change in current-period charges equals the change in energy multiplied by the sum of the per-kWh rates: 600 × ₹8.11 = ₹4,866 between bills A and B.</li>
+ <li>The difference in amounts payable, ₹5,866, also contains a ₹1,000 account movement and is therefore not a measure of the change in consumption.</li>
+ <li>Monthly generation is capacity × yield × days; equality of monthly generation and consumption leaves imports and surplus undetermined.</li>
 </ul></div>
 
-<details class="sources"><summary>Sources and further reading</summary><p>The lesson works offline. These optional links need an internet connection. The bills in this lesson are fictional and do not reproduce any tariff.</p><ul>
+<details class="sources"><summary>References and further reading</summary><p>The lesson works offline. These links require an internet connection. The bills in this lesson are fictional and do not reproduce any tariff.</p><ul>
 <li><a href="https://aperc.gov.in/upload/RSTO_FY2026-27.pdf" target="_blank" rel="noopener noreferrer">APERC · corrected retail supply tariff order FY 2026–27, dated 21 April 2026</a></li>
 <li><a href="https://www.apeasternpower.com/MqKfcSkRsjsSlg0NlDDHYCT7dKQ%3D?fileName=TSFY2026-27.pdf&amp;filePath=%2Fupload%2FExternal_Files%2F%2FRegulatory%2FTARIFFORDERS%2F" target="_blank" rel="noopener noreferrer">APEPDCL · FY 2026–27 tariff schedule (printed pages 172–173: category, voltage, billing units and time-of-day distinctions)</a></li></ul></details>

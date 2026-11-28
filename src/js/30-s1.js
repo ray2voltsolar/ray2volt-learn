@@ -5,10 +5,10 @@ const {lab,vals,out,raf,fmt,inr,clamp,svgEl,$,$$}=R2V;
 /* 1.1 plant scene: four situations */
 lab('s1-plant',root=>{
  const S={
-  sunny:{solar:120,load:80,grid:40,gl:'Sent to the grid',sn:'Bright sun on the panels',ln:'Solar covers all of it',gn:'The extra is exported',gt:'',story:'<b>Solar feeds the business first.</b> The panels make more than the factory needs, so the extra 40 kW flows out through the net meter to the grid.'},
-  cloudy:{solar:50,load:80,grid:30,gl:'Bought from the grid',sn:'Clouds cut the output',ln:'50 from solar + 30 from grid',gn:'The grid fills the gap',gt:'← 30 kW from grid',story:'<b>Solar and grid share the work.</b> The panels now make only 50 kW. The grid supplies the missing 30 kW automatically. Inside the factory, nothing changes.'},
-  night:{solar:0,load:60,grid:60,gl:'Bought from the grid',sn:'No sunlight, no output',ln:'Night shift load',gn:'The grid supplies everything',gt:'← 60 kW from grid',story:'<b>After sunset the grid takes over.</b> The panels rest. All 60 kW comes in through the net meter, exactly as it did before the plant was built. There is no battery.'},
-  outage:{solar:0,load:0,grid:0,gl:'Grid exchange',sn:'Inverter has shut down',ln:'Nothing is powered',gn:'The grid is not available',gt:'',story:'<b>No grid means no solar either.</b> The sun is shining, but the inverter switches off the moment the grid fails. This protects the people repairing the lines. The panels and DC cables are still live, so they stay dangerous.'}
+  sunny:{solar:120,load:80,grid:40,gl:'Exported to the grid',sn:'Full sun on the array',ln:'Supplied entirely by solar',gn:'Surplus over the load',gt:'',story:'<b>Solar output exceeds the load.</b> The array supplies 120 kW and the building uses 80 kW, so the surplus of 40 kW is exported through the net meter to the grid.'},
+  cloudy:{solar:50,load:80,grid:30,gl:'Imported from the grid',sn:'Output reduced by cloud',ln:'50 kW solar + 30 kW grid',gn:'Shortfall supplied by the grid',gt:'← 30 kW from grid',story:'<b>Solar output is below the load.</b> The array supplies 50 kW and the grid supplies the remaining 30 kW, without any switching. The supply to the building is unaffected.'},
+  night:{solar:0,load:60,grid:60,gl:'Imported from the grid',sn:'No sunlight, no output',ln:'Night-shift load',gn:'Whole load supplied by the grid',gt:'← 60 kW from grid',story:'<b>No solar output.</b> After sunset the array produces nothing, and the grid supplies the whole 60 kW load through the net meter, as it did before the plant was installed. This plant has no battery.'},
+  outage:{solar:0,load:0,grid:0,gl:'Grid exchange',sn:'Inverter disconnected',ln:'No supply to the loads',gn:'Grid unavailable',gt:'',story:'<b>Grid outage: the plant stops.</b> Although the sun is shining, the inverter disconnects as soon as the grid fails, so that it cannot energise lines that workers believe to be dead. The modules and DC cables remain live in daylight.'}
  };
  function paint(mode){const s=S[mode]||S.sunny;
   out(root,'solar',s.solar);out(root,'load',s.load);out(root,'grid',s.grid);out(root,'gridLabel',s.gl);
@@ -44,11 +44,11 @@ lab('s1-power',root=>{
  function upd(){
   const on=devs.filter(d=>d.getAttribute('aria-pressed')==='true'),kw=on.reduce((a,d)=>a+Number(d.dataset.kw),0),pct=Math.round(kw/total*100);
   out(root,'kw',fmt(kw,1));out(root,'kwT',fmt(kw,1));out(root,'w','= '+fmt(kw*1000)+' W');out(root,'pct',pct);
-  out(root,'pctNote',pct===0?'Nothing is running':pct<35?'Most equipment is off':pct<80?'A typical working moment':pct<100?'Close to the maximum':'Everything at once');
+  out(root,'pctNote',pct===0?'No equipment running':pct<35?'Small share of connected load':pct<80?'Typical part-load operation':pct<100?'Close to the connected load':'All equipment running');
   arc.setAttribute('stroke-dasharray',(kw/30*100)+' 100');needle.style.transform='rotate('+(-90+kw/30*180)+'deg)';
-  $('[data-out=msg]',root).innerHTML=!on.length?'<b>Everything is off: 0 kW.</b> The equipment is still installed, but it is drawing nothing.'
-   :on.length===devs.length?'<b>Everything on together: '+fmt(total,1)+' kW.</b> This is the most the workshop could draw. In real life it rarely happens.'
-   :'<b>On now: '+on.map(d=>$('b',d).textContent).join(' + ')+' = '+fmt(kw,1)+' kW.</b> The needle shows the rate of use at this instant.';
+  $('[data-out=msg]',root).innerHTML=!on.length?'<b>All equipment off: 0 kW.</b> The equipment remains connected but draws no power.'
+   :on.length===devs.length?'<b>All equipment on: '+fmt(total,1)+' kW.</b> This equals the connected load, the most the workshop could draw. In normal operation all loads rarely run together.'
+   :'<b>Running: '+on.map(d=>$('b',d).textContent).join(' + ')+' = '+fmt(kw,1)+' kW.</b> The gauge shows the total power drawn at this instant.';
  }
  root.addEventListener('click',e=>{const d=e.target.closest('.s1-dev'),a=e.target.closest('[data-act]');
   if(d)d.setAttribute('aria-pressed',String(d.getAttribute('aria-pressed')!=='true'));
@@ -72,7 +72,7 @@ lab('s1-energy',root=>{
   hLine.setAttribute('d','M'+X0+' '+(Y0-ht)+'H'+(X0+w));
   const inside=w>150&&ht>44,wide=w>150;lbl.setAttribute('x',inside||wide?X0+w/2:Math.min(X0+w+70,640));lbl.setAttribute('y',inside?Y0-ht/2+8:wide?Y0-ht-12:Y0-ht/2+8);lbl.textContent=e+' kWh';
   out(root,'p',p+' kW');out(root,'h',h+(h===1?' hour':' hours'));out(root,'e',e);out(root,'u',e);out(root,'eq',p+' kW × '+h+(h===1?' hour':' hours'));out(root,'rs',inr(e*8));
-  $('[data-out=msg]',root).innerHTML='<b>'+p+' kW for '+h+(h===1?' hour':' hours')+' is '+e+' kWh.</b> Count the squares: '+p+' high, '+h+' wide. Different shapes can have the same area: 10 kW × 2 hours and 5 kW × 4 hours are both 20 kWh.';}
+  $('[data-out=msg]',root).innerHTML='<b>'+p+' kW for '+h+(h===1?' hour':' hours')+' gives '+e+' kWh.</b> The block is '+p+(p===1?' square':' squares')+' high and '+h+(h===1?' square':' squares')+' wide, and each square is 1 kWh.';}
  root.addEventListener('input',upd);upd();
 });
 
@@ -89,12 +89,12 @@ lab('s1-kwp',root=>{
 lab('s1-day',root=>{
  const W=[0,1,3,6,9,12,14,15,14,11,8,5,2,0,0],hours=W.map((_,i)=>i+5),kw=W.map(w=>w*1.2);
  const name=h=>h===12?'12 noon':h<12?h+' am':(h-12)+' pm',svg=$('[data-el=chart]',root);
- const sc=R2V.plot(svg,{xLabels:hours.map(name),xEvery:2,yUnit:'kW',yMax:30,yTicks:3,h:280,series:[{name:'AC output',data:kw,color:'ac',type:'area'}],refs:[{v:30,label:'Label: 30 kWp',color:'muted'}],table:$('[data-el=table]',root),xTitle:'Time'});
+ const sc=R2V.plot(svg,{xLabels:hours.map(name),xEvery:2,yUnit:'kW',yMax:30,yTicks:3,h:280,series:[{name:'AC output',data:kw,color:'ac',type:'area'}],refs:[{v:30,label:'Rating: 30 kWp',color:'muted'}],table:$('[data-el=table]',root),xTitle:'Time'});
  const line=svgEl('path',{class:'plot-hair'},svg),dot=svgEl('circle',{r:8,class:'s1-mark',style:'stroke:var(--s-ac)'},svg);
  function upd(){const t=vals(root).t,i=t-5,v=kw[i];let e=0;for(let k=1;k<=i;k++)e+=(kw[k]+kw[k-1])/2;
   line.setAttribute('d','M'+sc.x(i)+' '+sc.y(0)+'V'+sc.y(30));dot.setAttribute('cx',sc.x(i));dot.setAttribute('cy',sc.y(v));
   out(root,'t',name(t));out(root,'kw',fmt(v,1));out(root,'kwh',fmt(e));
-  out(root,'kwNote',v===0?'No light, no output':t===12?'The best moment of the day':v<6?'Low sun, low output':t<12?'Climbing with the sun':'Falling with the sun');}
+  out(root,'kwNote',v===0?'No sunlight, no output':t===12?'Highest output of the day':v<6?'Low sun, low output':t<12?'Rising with the sun':'Falling with the sun');}
  root.addEventListener('input',upd);upd();
 });
 
@@ -131,9 +131,9 @@ lab('s1-volt2',root=>{
   $('[data-el=pa]',root).setAttribute('d','M220 '+ya+'C330 '+ya+' 350 95 420 95');$('[data-el=pb]',root).setAttribute('d','M290 '+yb+'C370 '+yb+' 370 135 420 135');
   $('[data-el=ca]',root).setAttribute('cx',220);$('[data-el=ca]',root).setAttribute('cy',ya);$('[data-el=cb]',root).setAttribute('cx',290);$('[data-el=cb]',root).setAttribute('cy',yb);
   const v=a===b?0:(a==='N'||b==='N')?230:415;out(root,'volt',v+' V');
-  $('[data-out=msg]',root).innerHTML=v===0?'<b>Both probes on the same wire: 0 V.</b> Voltage is always a difference between two points.'
-   :v===230?'<b>Phase to neutral: about 230 V.</b> This is what a normal socket gives. Single-phase equipment connects this way.'
-   :'<b>Phase to phase: about 415 V.</b> Measured between '+name[a]+' and '+name[b]+'. Three-phase motors and inverters connect across the phases.';}
+  $('[data-out=msg]',root).innerHTML=v===0?'<b>Both probes on the same conductor: 0 V.</b> Voltage is a difference between two points, and a conductor has no potential difference with itself.'
+   :v===230?'<b>Phase to neutral: about 230 V.</b> This is the voltage at an ordinary socket outlet, and single-phase equipment is connected in this way.'
+   :'<b>Phase to phase: about 415 V.</b> Measured between '+name[a]+' and '+name[b]+'. Three-phase motors and inverters are connected across the three phases.';}
  root.addEventListener('seg',upd);upd();
 });
 
@@ -149,9 +149,9 @@ lab('s1-pf',root=>{
   el('c2bg').setAttribute('stroke-width',14/pf);el('c2').setAttribute('stroke-width',4/pf);
   const extra=Math.round((1/pf-1)*100);
   out(root,'kwS',kw+' kW');out(root,'pfS',pf.toFixed(2));out(root,'kw',kw);out(root,'kva',fmt(kva,1));out(root,'kvar',fmt(kvar));out(root,'eq',kw+' ÷ '+pf.toFixed(2));
-  out(root,'c2label','At power factor '+pf.toFixed(2));out(root,'extra',extra?extra+'% more current':'No extra current');out(root,'extraN',extra);
-  $('[data-out=msg]',root).innerHTML=pf>=.995?'<b>At power factor 1.00, kVA equals kW.</b> Every bit of the supply’s capacity is doing real work. The triangle is flat.'
-   :'<b>'+kw+' kW at power factor '+pf.toFixed(2)+' needs '+fmt(kva,1)+' kVA.</b> '+(pf<.75?'That is a poor power factor. The supply carries far more than the work requires.':'Slide the power factor towards 1.00 and watch the kVA fall while the kW stays the same.');}
+  out(root,'c2label','At power factor '+pf.toFixed(2));out(root,'extra',extra?extra+'% more current':'No additional current');out(root,'extraN',extra);
+  $('[data-out=msg]',root).innerHTML=pf>=.995?'<b>At power factor 1.00, kVA equals kW.</b> There is no reactive power, and the triangle collapses to a line.'
+   :'<b>'+kw+' kW at power factor '+pf.toFixed(2)+' requires '+fmt(kva,1)+' kVA.</b> '+(pf<.75?'At this low power factor the supply carries much more current than the real power alone would require.':'Moving the power factor towards 1.00 reduces the kVA while the kW stays the same.');}
  root.addEventListener('input',upd);upd();
 });
 
@@ -170,14 +170,14 @@ lab('s1-demand',root=>{
   svgEl('circle',{cx:sc.x(h),cy:sc.y(md),r:8,class:'s1-mark',style:'stroke:var(--s-load)'},svg);
   svgEl('text',{x:sc.x(h),y:sc.y(md)-14,'text-anchor':'middle',class:'d-val'},svg).textContent=md;
   $('[data-el=legBefore]',root).style.display=solar?'':'none';
-  out(root,'md',md);out(root,'when','Peak hour: '+name(h));out(root,'status',md>100?'Over the limit':'Within the limit');out(root,'room',md>100?(md-100)+' kVA above the contract':(100-md)+' kVA to spare');
-  const head={normal:'A normal day',rush:'Everything switched on at 9 am',stagger:'Machines started one after another'}[key];
+  out(root,'md',md);out(root,'when','Peak hour: '+name(h));out(root,'status',md>100?'Above the contract':'Within the contract');out(root,'room',md>100?(md-100)+' kVA above the contract':(100-md)+' kVA below the contract');
+  const head={normal:'A normal day',rush:'All machines started at 9 am',stagger:'Machines started one after another'}[key];
   $('[data-out=msg]',root).innerHTML='<b>'+head+(solar?', with solar':'')+': the peak is '+md+' kVA at '+name(h)+'.</b> '+
-   (md>100?'That is above the 100 kVA contract. Many tariffs charge extra when this happens.'
-    :solar?(baseMax>100?'Without solar this day went over the contract. Solar was producing during the 9 am surge, so it pulled that spike down. The highest block is now in the evening, after the sun has gone. This only works when the surge happens in sunshine.'
-     :h>=17?'Solar cut the midday demand, but the evening peak is still there, so the recorded maximum demand has hardly changed.':'Solar lowered the daytime demand. Whether the bill follows depends on the tariff.')
-    :key==='stagger'?'Same machines and the same units as a normal day, but a lower peak, simply by not starting everything together.'
-    :'That single hour sets the recorded maximum demand for the day.');}
+   (md>100?'This exceeds the contract demand of 100 kVA. Many tariffs charge extra when the contract demand is exceeded.'
+    :solar?(baseMax>100?'Without solar this day exceeded the contract demand. Solar was generating during the 9 am surge and reduced it, so the highest interval now occurs in the evening, when solar output has fallen. The reduction depends on the surge occurring in sunshine.'
+     :h>=17?'Solar reduced the midday demand, but the evening peak remains, so the recorded maximum demand has changed very little.':'Solar reduced the daytime demand. Whether the bill falls with it depends on the tariff.')
+    :key==='stagger'?'The machines and the energy used are the same as on a normal day, but starting them in sequence gives a lower peak.'
+    :'This single interval sets the recorded maximum demand for the day.');}
  root.addEventListener('seg',upd);root.addEventListener('tog',upd);upd();
 });
 

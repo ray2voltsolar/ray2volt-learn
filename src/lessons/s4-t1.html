@@ -1,116 +1,140 @@
-<p class="lede">An electricity bill is a monthly report card for one connection. It looks crowded, but only a handful of boxes matter for solar. This lesson shows you where they are.</p>
+<p class="lede">An electricity bill records the quantities measured on one service connection over one billing period and the charges calculated from them. Before a bill can be used to estimate the size of a solar plant, the reader must identify the connection, the period and the energy consumed, and must separate that consumption from the amount payable. This lesson describes the layout of a bill, the calculation of energy from meter readings and the role of the multiplying factor.</p>
 
-<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p>Read the <b>units before the rupees</b>. The meter tells you what was used. The total at the bottom mixes that with old dues and credits.</p></div>
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>Learning objectives</b><ul>
+ <li>Identify the service connection, the tariff category and the billing period of a bill.</li>
+ <li>Calculate the energy for a period from two meter readings and a multiplying factor.</li>
+ <li>Explain why metering through current and voltage transformers requires a multiplying factor.</li>
+ <li>Distinguish energy quantities (kWh, kVAh) from capacity and demand quantities (kW, kVA), and consumption from the amount payable.</li>
+</ul></div></div>
 
-<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>After this lesson you can</b><p>Find the connection, the billing period and the units on any bill, work out units from two meter readings, and separate what was <i>used</i> from what is <i>payable</i>.</p></div></div>
+<div class="bigidea"><span class="bigidea-tag">Key concept</span><p>The energy billed for a period is the difference between the present and previous readings of a cumulative meter register, multiplied by the <b>multiplying factor</b>. This quantity, in kWh, describes the consumption of one connection over the billing period. The <b>amount payable</b> is a different quantity: it adds earlier balances and subtracts credits, and so cannot be used as a measure of consumption.</p></div>
 
 <section class="blk">
-<h2><span class="n">1</span>Tap around a real-looking bill</h2>
-<p>This is the bill of a small daytime workshop. It is invented for practice, but it is laid out like the bills you will be handed. <b>Tap any box</b> to see what it means and what you do with it. Or use Next to walk through it top to bottom.</p>
+<h2><span class="n">1</span>The bill as a record of one connection</h2>
+<p>A <b>service connection</b> is a single point of supply from the DISCOM to a consumer, with its own meter and its own account. Each connection is identified on the bill by a <b>service number</b> and is assigned a <b>tariff category</b>, which determines the schedule of rates used to calculate the charges. A business with two service connections in one compound therefore receives two bills, and each must be analysed as a separate history, because a solar plant is connected to one of them.</p>
+<p>The category also states the voltage class of the supply. <b>LT</b> (low tension) denotes supply at low voltage; <b>HT</b> (high tension) denotes supply at high voltage, usually to larger consumers who have their own transformer. LT and HT describe the connection. They are read from the bill and the connection records and are not determined by the capacity of a proposed solar plant.</p>
+<p>The <b>billing period</b> is the interval between the two meter readings on which the bill is based. All energy and demand quantities on the bill belong to this interval, and the number of days it contains, the <b>days billed</b>, is needed whenever periods of different length are compared. The issue date and the payment due date are administrative dates: they indicate when the bill was raised and when it must be paid, not how many days of consumption it covers.</p>
+<p>Some quantities on a bill describe the connection rather than the period. The <b>sanctioned load</b> is the load, in kW, that the DISCOM has authorised the connection to draw. It remains the same from month to month until it is formally revised, and it is not a measure of the energy used.</p>
+</section>
+
+<section class="blk">
+<h2><span class="n">2</span>The layout of a bill</h2>
+<p>Figure 1 reproduces the bill of a small daytime workshop, LT bill A. The layout is simplified but contains the regions found on most business bills: identification, billing period, connection quantities, meter readings, charge lines and account movements. Selecting a region displays its definition and the use made of it in analysis. Each panel also states whether the item responds to solar generation, a distinction developed in lesson 4.3.</p>
 
 <figure class="fig" data-lab="s4-bill" data-bill="A">
- <header class="fig-head"><div><p class="eyebrow">Interactive bill</p><h3>LT bill A · a daytime workshop</h3><p class="sub">Tap a box on the bill.</p></div></header>
+ <header class="fig-head"><div><p class="eyebrow">Interactive bill</p><h3>LT bill A: a daytime workshop</h3><p class="sub">Select a region of the bill, or use Next and Back.</p></div></header>
  <div class="fig-stage"><div class="s4-billwrap">
   <div class="s4-paper" data-paper></div>
   <div class="s4-side"><div class="s4-panel" data-panel>
-   <div class="s4-item" data-zones="id" data-solar="no"><h4>Which connection is this?</h4><p>The service number and category point to <b>one connection</b> and the tariff it is billed under. LT means low tension and HT means high tension: the voltage class of the supply. It is not the size of a solar plant.</p><span class="use"><b>What you do</b>Check that every bill you collect carries the same service number. Two connections means two separate histories.</span></div>
-   <div class="s4-item" data-zones="period"><h4>Which days does it cover?</h4><p>This bill covers 1 to 30 April, which is <b>30 days</b>. The pay-by date is only a deadline. It tells you nothing about how many days of electricity are inside.</p><span class="use"><b>What you do</b>Write down the number of days. You need it to compare months fairly.</span></div>
-   <div class="s4-item" data-zones="load" data-solar="no"><h4>Sanctioned load: a permission</h4><p>The DISCOM has authorised this connection for 25 kW. Think of the seating capacity painted on a bus. It says what is allowed, not how many people rode today.</p><span class="use"><b>What you do</b>Note it. It is not the month’s consumption. The connection’s limits come back when you test a plant size in lesson 4.10.</span></div>
-   <div class="s4-item" data-zones="reg-kwh" data-solar="yes" data-odo="12500,15500,kWh"><h4>Meter readings: where units come from</h4><p>The meter never resets, like a car’s odometer. The bill subtracts last month’s reading from this month’s.</p><p class="calc">(15,500 − 12,500) × 1 = <b>3,000 kWh</b></p><span class="use"><b>What you do</b>Take this number. It is the most useful one on the page.</span></div>
-   <div class="s4-item" data-zones="energy" data-solar="yes"><h4>Energy charge: paying for units</h4><p>Units multiplied by the rate. This is the line that moves when consumption moves.</p><p class="calc">3,000 kWh × ₹8 = <b>₹24,000</b></p><span class="use"><b>What you do</b>Note the rate and what it is charged on. Here it is kWh.</span></div>
-   <div class="s4-item" data-zones="fixed" data-solar="no"><h4>Fixed charge: paying for the connection</h4><p>Like the monthly rental on a phone plan. It is charged on the sanctioned load, whether the workshop uses one unit or ten thousand.</p><p class="calc">25 kW × ₹40 = <b>₹1,000</b></p></div>
-   <div class="s4-item" data-zones="duty" data-solar="part"><h4>Duty: a small add-on</h4><p>A levy charged on top of the main charges. On this teaching bill it is worked out per kWh, so it follows the units. On real bills the name and the working vary.</p><p class="calc">3,000 kWh × ₹0.06 = <b>₹180</b></p></div>
-   <div class="s4-item" data-zones="adj" data-solar="part"><h4>Period adjustment</h4><p>Another per-unit add-on in this example. Real bills carry adjustment lines under different names. Read what each one is charged on.</p><p class="calc">3,000 kWh × ₹0.05 = <b>₹150</b></p></div>
-   <div class="s4-item" data-zones="current"><h4>Current-period charges: April only</h4><p>Add the four charge lines. This is what April’s electricity actually cost.</p><p class="calc">24,000 + 1,000 + 180 + 150 = <b>₹25,330</b></p></div>
-   <div class="s4-item" data-zones="arrears" data-solar="no"><h4>Previous balance: old money</h4><p>₹1,200 was left unpaid from an earlier bill. It is rupees, not electricity, and it belongs to a different month.</p></div>
-   <div class="s4-item" data-zones="credit" data-solar="no"><h4>Credit already recorded</h4><p>₹200 sitting in the account in the customer’s favour. It is an account entry. It has nothing to do with solar export.</p></div>
-   <div class="s4-item" data-zones="payable"><h4>Amount payable: the number on the cheque</h4><p>April’s charges, plus old dues, minus the credit.</p><p class="calc">25,330 + 1,200 − 200 = <b>₹26,330</b></p><span class="use"><b>What you do</b>Never size a plant or estimate savings from this figure. It mixes this month with account history.</span></div>
-   <div class="s4-item" data-zones="site"><h4>What the bill cannot tell you</h4><p>The workshop ran on 26 of the 30 days. We know that because we asked. No bill prints working days or working hours.</p><span class="use"><b>What you do</b>Ask the customer, and write down that it is <i>reported</i>, not measured.</span></div>
+   <div class="s4-item" data-zones="id" data-solar="no"><h4>Service number and category</h4><p>The service number identifies one service connection, and the category identifies the tariff schedule under which it is billed. LT (low tension) denotes the voltage class of the supply. It describes the connection, not the size of a solar plant.</p><span class="use"><b>Use in analysis</b>Confirm that every bill in a history carries the same service number. Two service numbers are two connections and require two separate histories.</span></div>
+   <div class="s4-item" data-zones="period"><h4>Billing period and days billed</h4><p>The billing period, 1 to 30 April, is the interval between the two meter readings and contains <b>30 days</b>. Every quantity on the bill belongs to it. The pay-by date is a payment deadline and carries no information about consumption.</p><span class="use"><b>Use in analysis</b>Record the number of days. It is required to compare periods of different length (lesson 4.6).</span></div>
+   <div class="s4-item" data-zones="load" data-solar="no"><h4>Sanctioned load</h4><p>The DISCOM has authorised this connection to draw up to 25 kW. The sanctioned load is a property of the connection, unchanged from month to month, and is not the energy consumed in the period.</p><span class="use"><b>Use in analysis</b>Record it separately from consumption. The limits of the connection are examined in lesson 4.10.</span></div>
+   <div class="s4-item" data-zones="reg-kwh" data-solar="yes" data-odo="12500,15500,kWh"><h4>Energy register</h4><p>The register is cumulative and is never reset. The energy for the period is the present reading minus the previous reading, multiplied by the multiplying factor (MF), which is 1 for this directly connected meter.</p><p class="calc">(15,500 − 12,500) × 1 = <b>3,000 kWh</b></p><span class="use"><b>Use in analysis</b>This is the consumption of the period and the basic input to every later calculation.</span></div>
+   <div class="s4-item" data-zones="energy" data-solar="yes"><h4>Energy charge</h4><p>The billed energy multiplied by the energy rate. Because it is proportional to consumption, it is the line that changes when the energy drawn from the grid changes.</p><p class="calc">3,000 kWh × ₹8 = <b>₹24,000</b></p><span class="use"><b>Use in analysis</b>Record the rate and the quantity to which it is applied, here kWh. Some tariffs apply the energy rate to kVAh (lesson 4.5).</span></div>
+   <div class="s4-item" data-zones="fixed" data-solar="no"><h4>Fixed charge</h4><p>Charged on the sanctioned load at a rate per kW per month. It is independent of consumption: the amount is the same whether the workshop uses one unit or ten thousand.</p><p class="calc">25 kW × ₹40 = <b>₹1,000</b></p></div>
+   <div class="s4-item" data-zones="duty" data-solar="part"><h4>Duty (illustrative)</h4><p>A levy added to the charges. On this teaching bill it is calculated per kWh and therefore varies with consumption. On real bills the name, the basis and the rate of such levies vary and must be read from the bill.</p><p class="calc">3,000 kWh × ₹0.06 = <b>₹180</b></p></div>
+   <div class="s4-item" data-zones="adj" data-solar="part"><h4>Period adjustment</h4><p>A second per-kWh line in this example. Real bills carry adjustment lines under various names and on various bases, and each must be read for the quantity on which it is charged.</p><p class="calc">3,000 kWh × ₹0.05 = <b>₹150</b></p></div>
+   <div class="s4-item" data-zones="current"><h4>Current-period charges</h4><p>The sum of the four charge lines. It is the cost of the electricity supplied during this billing period.</p><p class="calc">24,000 + 1,000 + 180 + 150 = <b>₹25,330</b></p></div>
+   <div class="s4-item" data-zones="arrears" data-solar="no"><h4>Previous balance</h4><p>₹1,200 left unpaid from an earlier bill and brought forward. It is an account movement: it belongs to an earlier period and represents no electricity consumed in April.</p></div>
+   <div class="s4-item" data-zones="credit" data-solar="no"><h4>Credit already recorded</h4><p>₹200 held in the account in the customer’s favour. It is an account movement and is unrelated to solar export.</p></div>
+   <div class="s4-item" data-zones="payable"><h4>Amount payable</h4><p>The current-period charges plus the previous balance minus the credit.</p><p class="calc">25,330 + 1,200 − 200 = <b>₹26,330</b></p><span class="use"><b>Use in analysis</b>Not used for sizing or for estimating savings, because it combines the charges of the period with account history.</span></div>
+   <div class="s4-item" data-zones="site"><h4>Information not printed on the bill</h4><p>The workshop operated on 26 of the 30 days. This figure was reported by the customer. A bill does not record operating days or operating hours.</p><span class="use"><b>Use in analysis</b>Obtain operating information from the customer and record it as reported, not measured.</span></div>
   </div></div>
  </div></div>
- <figcaption><b>A teaching bill.</b> Every rate, charge and adjustment on it is invented for arithmetic practice. It is not a real tariff. You will meet this same bill again in lessons 4.3 and 4.4.</figcaption>
+ <figcaption>LT bill A, a fictional low-tension bill for a small daytime workshop, with an explanation of each region.<span class="fine">A teaching bill: every rate, charge and adjustment is invented for arithmetic practice and does not represent any tariff. The same bill is used again in lessons 4.3 and 4.4.</span></figcaption>
 </figure>
+<p>The bill contains two totals that must not be confused. The <b>current-period charges</b>, ₹25,330, are the charges for electricity supplied in April. The <b>amount payable</b>, ₹26,330, is the sum the customer must pay, which also includes an unpaid balance from an earlier bill and a credit already held in the account. Only the first is related to the electricity used in the period, and only the energy figure of 3,000 kWh measures that use directly.</p>
 </section>
 
 <section class="blk">
-<h2><span class="n">2</span>The meter is an odometer</h2>
-<p>A car’s odometer shows the total distance since the car was new. To know how far you drove this month, you subtract. An energy meter works the same way.</p>
-<div class="formula"><div class="formula-main"><span class="f sun">Units</span> = ( <span class="f">present reading</span> − <span class="f">previous reading</span> ) × <span class="f grid">MF</span></div><small>MF is the multiplying factor printed on the bill. For small connections it is 1.</small></div>
+<h2><span class="n">3</span>Energy from meter readings</h2>
+<p>An energy meter contains a <b>register</b> that accumulates the energy passing through it from the time of installation. The register is never reset, so a single reading has no meaning for one month. The energy for a billing period is obtained from the readings taken at its start and end.</p>
+<div class="formula"><div class="formula-main"><span class="f sun">E</span> = ( <span class="f">R<sub>present</sub></span> − <span class="f">R<sub>previous</sub></span> ) × <span class="f grid">MF</span></div><small>E is the energy for the period in kWh (or kVAh for an apparent-energy register); R are register readings; MF is the multiplying factor stated on the bill. For a directly connected meter MF = 1.</small></div>
+<div class="eg"><div class="eg-tag">Worked example</div><h4>Energy for LT bill A</h4><p>The kWh register read 12,500 at the start of April and 15,500 at the end. The meter is connected directly, so the bill states MF = 1.</p><p class="calc">E = (15,500 − 12,500) × 1 = <b>3,000 kWh</b></p><p>The present reading of this bill becomes the previous reading of the next one, so the readings of consecutive bills form a continuous chain. This property is used in lesson 4.4 to check that no period is missing.</p></div>
+<p>Figure 2 animates the calculation. The register rolls from the previous to the present reading, and the result is formed by subtraction and multiplication. The two factory cases use the meter of HT bill C, which is introduced in the next section.</p>
 
 <figure class="fig" data-lab="s4-odo">
- <header class="fig-head"><div><p class="eyebrow">Watch it roll</p><h3>From two readings to units</h3></div>
+ <header class="fig-head"><div><p class="eyebrow">Interactive model</p><h3>Energy from two register readings</h3></div>
   <div class="fig-tools"><div class="seg" data-seg="ex"><button type="button" data-v="a" aria-pressed="true">Workshop meter</button><button type="button" data-v="c">Factory · kWh</button><button type="button" data-v="v">Factory · kVAh</button></div></div></header>
  <div class="fig-stage"><div class="s4-odolab">
   <div data-meter></div>
-  <div><div class="s4-sumrow"><span><i>Present</i><b data-out="pres">15,500</b></span>−<span><i>Previous</i><b data-out="prev">12,500</b></span>=<span><i>Difference</i><b data-out="diff">3,000</b></span>×<span><i>MF</i><b data-out="mf">1</b></span>=<span class="res"><i>Units</i><b data-out="units">3,000 kWh</b></span></div></div>
+  <div><div class="s4-sumrow"><span><i>Present</i><b data-out="pres">15,500</b></span>−<span><i>Previous</i><b data-out="prev">12,500</b></span>=<span><i>Difference</i><b data-out="diff">3,000</b></span>×<span><i>MF</i><b data-out="mf">1</b></span>=<span class="res"><i>Energy</i><b data-out="units">3,000 kWh</b></span></div></div>
  </div></div>
- <figcaption><span data-out="note">LT bill A. The meter is connected directly, so the multiplying factor is 1.</span></figcaption>
+ <figcaption><span data-out="note">LT bill A. The meter is connected directly to the supply, so the multiplying factor is 1 and the difference of readings is the energy.</span></figcaption>
 </figure>
+<p>The figure shows that the method is the same for every register: subtract, then multiply once. As an analogy, the register behaves like the odometer of a car, which shows the total distance since the car was new; the distance travelled in a month is the difference of two odometer readings. The analogy does not extend to the multiplying factor, for which an odometer has no equivalent.</p>
+</section>
 
-<h3>Why would a meter need a multiplying factor?</h3>
-<p>A factory’s supply is too large to run straight through a meter. Small transformers, called CTs and PTs (current and voltage transformers), hand the meter a small, safe copy of the real supply. The MF scales the reading back up to the real quantity.</p>
+<section class="blk">
+<h2><span class="n">4</span>The multiplying factor</h2>
+<p>A meter can be connected directly only where the current and voltage of the supply are within its own ratings, as on a small LT connection. On a large LT connection or an HT connection, the current, and on HT the voltage, are too high to pass through the meter. The meter is then supplied through instrument transformers. A <b>current transformer</b> (CT) produces a small secondary current in a fixed ratio to the current in the supply conductor; a <b>voltage transformer</b>, also called a potential transformer (PT), produces a low secondary voltage in a fixed ratio to the supply voltage. The meter measures these reduced quantities and therefore registers only a fixed fraction of the energy actually supplied.</p>
+<p>The <b>multiplying factor</b> (MF) is the number by which the difference of register readings must be multiplied to obtain the energy actually supplied. It is fixed by the ratios of the instrument transformers relative to the ratings of the meter, and it is stated on the bill or in the metering records. Figure 3 shows the arrangement for HT bill C, whose meter has an MF of 80.</p>
 <figure class="fig">
- <div class="fig-stage"><svg viewBox="0 0 720 190" role="img" aria-label="A large supply cable passes through a current transformer. The meter receives a small sample, one eightieth of the real supply. The bill multiplies the meter reading by 80.">
+ <header class="fig-head"><div><p class="eyebrow">Diagram</p><h3>Metering through a current transformer</h3></div></header>
+ <div class="fig-stage"><svg viewBox="0 0 720 190" role="img" aria-label="A large supply cable passes through a current transformer. The meter receives a small signal, one eightieth of the real supply. The bill multiplies the meter reading by 80.">
   <path class="wire" d="M30 70H690" style="stroke-width:16"/><path class="flow grid" d="M30 70H690" style="stroke-width:6"/>
-  <text x="36" y="40" class="d-label">Factory supply cable</text><text x="36" y="104" class="d-sub">the real, large flow</text>
+  <text x="36" y="40" class="d-label">Supply conductor</text><text x="36" y="104" class="d-sub">full supply current</text>
   <circle cx="300" cy="70" r="30" class="nofill st-ink" stroke-width="7"/><text x="300" y="24" text-anchor="middle" class="d-label">CT</text>
   <path class="wire" d="M300 100V150H452" style="stroke-width:3"/><path class="flow grid slow" d="M300 100V150H452" style="stroke-width:2"/>
-  <text x="318" y="140" class="d-sub">a 1/80 sample</text>
+  <text x="318" y="140" class="d-sub">1/80 scaled signal</text>
   <use href="#eq-meter" x="452" y="108" width="74" height="74"/>
-  <text x="540" y="140" class="d-label">Meter counts 375</text><text x="540" y="160" class="d-sub">Bill: 375 × 80 = 30,000 kWh</text>
+  <text x="540" y="140" class="d-label">Registered: 375</text><text x="540" y="160" class="d-sub">Billed: 375 × 80 = 30,000 kWh</text>
  </svg></div>
- <figcaption><b>The meter sees a sample, the bill restores the real number.</b> The bill or the metering record states the MF. Do not guess it from a photo of the meter, and never apply it twice. If a bill already shows multiplied units, multiplying again overstates consumption.</figcaption>
+ <figcaption>The meter registers a scaled-down signal from the instrument transformers; the multiplying factor restores the energy actually supplied.<span class="fine">Simplified: the single factor of 80 stands for the combined effect of the CT and PT ratios in this teaching example.</span></figcaption>
 </figure>
+<div class="eg"><div class="eg-tag">Worked example</div><h4>Active energy for HT bill C</h4><p>The kWh register of HT bill C moved from 50,000 to 50,375, and the bill states MF = 80.</p><p class="calc">E = (50,375 − 50,000) × 80 = 375 × 80 = <b>30,000 kWh</b></p><p>Recording the register difference of 375 as the consumption would understate it by a factor of 80. Multiplying the present reading itself by 80 would be a different error: it would count all the energy registered since the meter was installed.</p></div>
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common misconception</span><p>The multiplying factor is not read from a photograph of the meter, and it is not applied twice. Some bills print the raw readings and the MF; others print units that have already been multiplied. The factor is applied once, and only to raw readings. Multiplying an already multiplied figure overstates consumption by the factor itself.</p></div></div>
 </section>
 
 <section class="blk">
-<h2><span class="n">3</span>Three kinds of number, three different jobs</h2>
-<p>Bills use several units that look alike. Each one answers a different question.</p>
-<div class="tiles t3">
- <div class="tile grid"><span class="tile-big">kWh</span><h4>How much energy</h4><p>Active energy added up over the month. One “unit” usually means one kWh.</p><span class="unit">Your consumption history</span></div>
- <div class="tile load"><span class="tile-big">kVAh</span><h4>Apparent energy</h4><p>Also added up over the month, but measured differently. Some tariffs bill energy on this instead.</p><span class="unit">Keep in its own column</span></div>
- <div class="tile sun"><span class="tile-big">kW · kVA</span><h4>How hard at once</h4><p>Not energy at all. These describe capacity or demand: sanctioned load, contract demand, recorded demand.</p><span class="unit">Fixed and demand charges</span></div>
-</div>
-<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common mix-up</span><p>“Units” on a bill is not always kWh. Read the label next to the energy line. If it says kVAh, the customer is paying on kVAh, and that number is different from the kWh the plant will offset. Lesson 4.5 works through one.</p></div></div>
+<h2><span class="n">5</span>Energy, capacity and demand quantities</h2>
+<p>A business bill can carry several quantities with similar-looking units. They measure different things and are used for different charges, so each is recorded in its own column.</p>
+<dl class="defs">
+ <dt>kWh</dt><dd><b>Active energy</b>: the energy converted into useful work, heat or light over the period. One kilowatt-hour is the energy delivered by a power of one kilowatt for one hour, and one kWh is what is usually meant by one “unit”. Active energy forms the consumption history and is the quantity a solar plant produces.</dd>
+ <dt>kVAh</dt><dd><b>Apparent energy</b>: the product of voltage and current accumulated over the period. It is equal to or greater than the active energy for the same period, and the ratio of the two depends on the power factor (lesson 4.2). Some tariffs apply the energy rate to kVAh instead of kWh.</dd>
+ <dt>kW, kVA</dt><dd><b>Power</b> quantities: rates of energy transfer rather than accumulated energy. On a bill they describe the capacity of the connection (sanctioned load, contract demand) or the demand measured during the period (recorded maximum demand). They form the basis of fixed and demand charges.</dd>
+</dl>
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common misconception</span><p>“Units” on a bill are not always kWh. The label of the register and of the energy line must be read. If the energy rate is applied to kVAh, the billed quantity differs from the kWh that a solar plant would replace. Lesson 4.5 works through such a bill.</p></div></div>
 </section>
 
 <section class="blk">
-<h2><span class="n">4</span>When the subtraction does not work</h2>
-<p>Most months, present minus previous gives clean units. Sometimes a bill carries a flag that breaks the simple sum. Spot these before you trust a number.</p>
-<div class="tiles t2">
- <div class="tile sun"><span class="tile-ic"><svg class="ic"><use href="#i-question"/></svg></span><h4>Estimated or provisional bill</h4><p>The reading was not actually taken. The units are a guess that gets corrected later.</p></div>
- <div class="tile sun"><span class="tile-ic"><svg class="ic"><use href="#i-meter"/></svg></span><h4>Meter changed</h4><p>The old meter’s final reading and the new meter’s first reading do not subtract from each other.</p></div>
- <div class="tile sun"><span class="tile-ic"><svg class="ic"><use href="#i-calendar"/></svg></span><h4>Odd reading date</h4><p>A bill that covers 24 days or 37 days will look low or high without anything changing at the site.</p></div>
- <div class="tile sun"><span class="tile-ic"><svg class="ic"><use href="#i-panel"/></svg></span><h4>Solar already on the roof</h4><p>The bill then shows only what was bought from the grid, which is less than what the site really used.</p></div>
-</div>
-<div class="note tip"><svg class="ic"><use href="#i-check"/></svg><div><span class="note-tag">Field tip</span><p>For each bill, write four things side by side: <b>service number, days, units and “actual or estimated”</b>. A figure of 3,000 kWh is only useful once you know which connection, which period and which register it came from.</p></div></div>
+<h2><span class="n">6</span>Readings that require explanation</h2>
+<p>In most periods the subtraction of readings gives the consumption directly. Four situations interrupt it, and each must be identified before the figure is used.</p>
+<dl class="defs">
+ <dt>Estimated or provisional bill</dt><dd>No actual reading was taken. The energy is an estimate that will be corrected in a later bill, so neither period is reliable on its own.</dd>
+ <dt>Meter replacement</dt><dd>The final reading of the old meter and the first reading of the new meter belong to different registers and cannot be subtracted from each other. The energy recorded by each meter during the period must be obtained separately and the two added.</dd>
+ <dt>Unusual period length</dt><dd>A bill covering 24 or 37 days shows less or more energy than a 30-day bill without any change in the activity of the site. Comparison requires the per-day normalisation of lesson 4.6.</dd>
+ <dt>Existing solar generation</dt><dd>Where a plant is already installed, the import register records only the energy taken from the grid. This is less than the total consumption of the site.</dd>
+</dl>
+<div class="note say"><svg class="ic"><use href="#i-chat"/></svg><div><span class="note-tag">In practice</span><p>For each bill collected, four items are recorded side by side: the service number, the days billed, the energy with its unit and register, and whether the reading was actual or estimated. A figure such as 3,000 kWh is usable only when its connection, period and register are known.</p></div></div>
 </section>
 
 <div class="quiz" data-quiz>
- <div class="q"><p class="q-text">A meter’s previous reading is 21,400 and its present reading is 21,950. The bill states MF 40. How many units were used?</p>
+ <div class="q"><p class="q-text">A meter’s previous reading is 21,400 and its present reading is 21,950. The bill states MF 40. What is the energy for the period?</p>
   <button class="opt">550 kWh</button>
   <button class="opt" data-correct>22,000 kWh</button>
   <button class="opt">8,78,000 kWh</button>
-  <p class="q-why">Subtract first, then multiply once: (21,950 − 21,400) × 40 = 550 × 40 = 22,000 kWh. Multiplying the whole present reading by 40 counts every month since the meter was installed.</p></div>
- <div class="q"><p class="q-text">LT bill A shows 25 kW sanctioned load, 3,000 kWh and ₹26,330 payable. Which figure tells you how much electricity April used?</p>
+  <p class="q-why">Subtract first, then multiply once: (21,950 − 21,400) × 40 = 550 × 40 = 22,000 kWh. Omitting the multiplying factor gives 550 kWh. Multiplying the present reading by 40 gives 8,78,000 kWh, which counts all the energy registered since installation.</p></div>
+ <div class="q"><p class="q-text">LT bill A shows a sanctioned load of 25 kW, an energy figure of 3,000 kWh and an amount payable of ₹26,330. Which figure measures the electricity used in April?</p>
   <button class="opt">25 kW</button>
   <button class="opt">₹26,330</button>
   <button class="opt" data-correct>3,000 kWh</button>
-  <p class="q-why">kWh is energy used in the period. 25 kW is a permission attached to the connection. ₹26,330 includes ₹1,200 of old dues and a ₹200 credit, so it is not even April’s cost.</p></div>
- <div class="q"><p class="q-text">A customer hands you bills with two different service numbers for the same factory compound. What do you do?</p>
-  <button class="opt" data-correct>Keep a separate history for each service number</button>
-  <button class="opt">Add them together into one history</button>
-  <button class="opt">Use the larger bill and ignore the other</button>
-  <p class="q-why">Each service number is its own connection with its own meter, category and charges. A plant connects to one of them, so the histories must stay separate.</p></div>
+  <p class="q-why">Energy in kWh is the consumption of the period. 25 kW is an authorised capacity of the connection. ₹26,330 includes a ₹1,200 previous balance and a ₹200 credit, so it is not even the cost of April’s electricity, which is ₹25,330.</p></div>
+ <div class="q"><p class="q-text">A customer provides bills with two different service numbers for the same factory compound. How should they be treated?</p>
+  <button class="opt" data-correct>As two separate consumption histories, one for each service number</button>
+  <button class="opt">Added together into one history</button>
+  <button class="opt">By using the larger bill and setting the other aside</button>
+  <p class="q-why">Each service number is a separate connection with its own meter, category and charges. A plant is connected to one of them, so the histories are kept separate. Adding them would describe a connection that does not exist.</p></div>
 </div>
 
-<div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Remember</h3><ul>
- <li>First find the connection, the days covered and the units. Then look at rupees.</li>
- <li>Units = (present − previous) × MF. Apply the MF once.</li>
- <li>kWh, kVAh and kW/kVA are different things. Keep them in separate columns.</li>
- <li>The amount payable includes account history. It is not consumption.</li>
+<div class="recap"><h3>Summary</h3><ul>
+ <li>A bill records the quantities and charges of one service connection, identified by its service number and tariff category, over one billing period.</li>
+ <li>The energy for a period is (present reading − previous reading) × MF; for LT bill A this is (15,500 − 12,500) × 1 = 3,000 kWh.</li>
+ <li>Meters supplied through current and voltage transformers register a fixed fraction of the energy, and the multiplying factor, applied once to the raw readings, restores the actual quantity.</li>
+ <li>kWh and kVAh are energy quantities; kW and kVA are capacity or demand quantities. Each is recorded separately and supports a different charge.</li>
+ <li>The amount payable combines the current-period charges with account movements and is not a measure of consumption.</li>
 </ul></div>
 
-<details class="sources"><summary>Sources and further reading</summary><p>The lesson works offline. These optional links need an internet connection. The bill in this lesson is fictional and does not reproduce any tariff.</p><ul>
+<details class="sources"><summary>References and further reading</summary><p>The lesson works offline. These links require an internet connection. The bills in this lesson are fictional and do not reproduce any tariff.</p><ul>
 <li><a href="https://aperc.gov.in/upload/RSTO_FY2026-27.pdf" target="_blank" rel="noopener noreferrer">APERC · corrected retail supply tariff order FY 2026–27, dated 21 April 2026</a></li>
 <li><a href="https://www.apeasternpower.com/MqKfcSkRsjsSlg0NlDDHYCT7dKQ%3D?fileName=TSFY2026-27.pdf&amp;filePath=%2Fupload%2FExternal_Files%2F%2FRegulatory%2FTARIFFORDERS%2F" target="_blank" rel="noopener noreferrer">APEPDCL · FY 2026–27 tariff schedule (printed pages 172–173: category, voltage, billing units and time-of-day distinctions)</a></li></ul></details>

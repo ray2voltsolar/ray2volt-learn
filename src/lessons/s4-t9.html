@@ -1,46 +1,58 @@
-<p class="lede">This is the sizing lab. It takes a plant size, a month of demand and a daily pattern, matches them hour by hour, and shows you where every unit ends up. Change one thing at a time and watch what moves.</p>
+<p class="lede">This lesson uses a simple sizing model to examine how generation, on-site use, surplus and import respond to the capacity of a plant and to the timing of the load. The model applies the hourly balance of lesson 4.7 to a repeated average day and sums the result over a 30-day month. Its assumptions are stated in full, its working is displayed, and it is used here for controlled experiments in which one input is changed at a time.</p>
 
-<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p>Every unit of solar is either <b>used on site</b> or <b>surplus</b>. Every unit of demand comes from <b>solar</b> or from <b>the grid</b>. Two balances, and they share one number.</p></div>
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>Learning objectives</b><ul>
+ <li>State the inputs, assumptions and outputs of the sizing model.</li>
+ <li>Distinguish generation, on-site use, surplus and import, and verify the two energy balances from the model’s results.</li>
+ <li>Explain how on-site use responds to a change in load timing and to a change in capacity.</li>
+ <li>Interpret the operating-days input correctly and distinguish possible surplus from permitted export.</li>
+</ul></div></div>
 
-<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>After this lesson you can</b><p>Tell generation, on-site use, surplus and grid import apart, and explain how each one moves when capacity or timing changes.</p></div></div>
+<div class="bigidea"><span class="bigidea-tag">Key concept</span><p>Every kWh generated is either <b>used on site</b> or <b>surplus</b>, and every kWh consumed is supplied either <b>by solar</b> or <b>by the grid</b>. On-site use is common to both balances and can never exceed the generation or the load in any hour, so beyond a certain capacity additional generation becomes almost entirely surplus.</p></div>
 
 <section class="blk">
-<h2><span class="n">1</span>The lab</h2>
-<p>It starts on a mid-sized daytime factory: 200 kWp, 30,000 kWh a month, 26 working days. Results update as you move a control.</p>
+<h2><span class="n">1</span>Structure of the sizing model</h2>
+<p>The model takes five inputs: the plant capacity in kWp, the monthly consumption of the site in kWh, a load profile (day shift, night shift or continuous), the number of operating days in a 30-day month and the specific yield in kWh per kWp per day. From these it constructs one operating day and one closed day, each divided into 24 hourly intervals.</p>
+<dl class="defs">
+ <dt>Generation</dt><dd>Daily generation is capacity × yield, distributed over the hours by a fixed solar profile that is the same on every day. Monthly generation is capacity × yield × 30.</dd>
+ <dt>Load</dt><dd>A closed day consumes 15% of an operating day’s energy, spread evenly over 24 hours. The operating-day load is therefore monthly consumption ÷ (operating days + closed days × 0.15), distributed over the hours by the selected profile.</dd>
+ <dt>Balance</dt><dd>In each hour, on-site use = min(generation, load); surplus and import follow as in lesson 4.7. The monthly totals are the operating-day totals × operating days plus the closed-day totals × closed days.</dd>
+ <dt>Teaching bill</dt><dd>A flat ₹8 per kWh imported plus ₹12,000 of other charges that do not change. Surplus is assigned no value.</dd>
+</dl>
+<p>The model makes further simplifying assumptions: there is no battery, the grid is always available, there is no seasonal variation, no variation within an hour and no equipment limit. Figure 1 is the model. It opens on a mid-sized daytime factory: 200 kWp, 30,000 kWh a month and 26 operating days, at the teaching yield of 4.</p>
 
 <figure class="fig" data-lab="s4-lab">
- <header class="fig-head"><div><p class="eyebrow">Sizing lab · 30-day month · no battery</p><h3>Change the plant. Watch the overlap.</h3></div>
+ <header class="fig-head"><div><p class="eyebrow">Interactive model · 30-day month · no storage</p><h3>Sizing model: generation, on-site use, surplus and import</h3></div>
   <div class="fig-tools"><button class="btn sm" type="button" data-preset="reset">Reset</button></div></header>
  <div class="fig-controls">
-  <label class="slider"><span class="slider-top"><span>Solar capacity</span><output></output></span><input type="range" data-in="capacity" data-unit=" kWp" min="20" max="950" step="10" value="200"><span class="slider-ends"><span>20 kWp</span><span>950 kWp</span></span></label>
-  <label class="field">Monthly site demand (kWh)<input type="number" data-in="monthly" min="0" max="1000000" step="1" value="30000" inputmode="numeric"></label>
-  <label class="slider load"><span class="slider-top"><span>Working days in the month</span><output></output></span><input type="range" data-in="open" data-unit=" days" min="1" max="30" step="1" value="26"><span class="slider-ends"><span>1</span><span>30 (seven-day week)</span></span></label>
-  <label class="slider"><span class="slider-top"><span>Yield</span><output></output></span><input type="range" data-in="yield" data-unit=" kWh/kWp/day" min="1" max="6" step="0.1" value="4"><span class="slider-ends"><span>1</span><span>6</span></span></label>
+  <label class="slider"><span class="slider-top"><span>Plant capacity</span><output></output></span><input type="range" data-in="capacity" data-unit=" kWp" min="20" max="950" step="10" value="200"><span class="slider-ends"><span>20 kWp</span><span>950 kWp</span></span></label>
+  <label class="field">Monthly site consumption (kWh)<input type="number" data-in="monthly" min="0" max="1000000" step="1" value="30000" inputmode="numeric"></label>
+  <label class="slider load"><span class="slider-top"><span>Operating days in the month</span><output></output></span><input type="range" data-in="open" data-unit=" days" min="1" max="30" step="1" value="26"><span class="slider-ends"><span>1</span><span>30 (seven-day week)</span></span></label>
+  <label class="slider"><span class="slider-top"><span>Specific yield</span><output></output></span><input type="range" data-in="yield" data-unit=" kWh/kWp/day" min="1" max="6" step="0.1" value="4"><span class="slider-ends"><span>1</span><span>6</span></span></label>
  </div>
- <div style="padding:14px 22px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center"><span style="font-weight:700;font-size:15px">When does the business run?</span><div class="seg" data-seg="pattern"><button type="button" data-v="day" aria-pressed="true"><svg class="ic"><use href="#i-sun"/></svg>Day shift</button><button type="button" data-v="night"><svg class="ic"><use href="#i-moon"/></svg>Night shift</button><button type="button" data-v="continuous"><svg class="ic"><use href="#i-clock"/></svg>Round the clock</button></div></div>
+ <div style="padding:14px 22px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center"><span style="font-weight:700;font-size:15px">Load profile</span><div class="seg" data-seg="pattern"><button type="button" data-v="day" aria-pressed="true"><svg class="ic"><use href="#i-sun"/></svg>Day shift</button><button type="button" data-v="night"><svg class="ic"><use href="#i-moon"/></svg>Night shift</button><button type="button" data-v="continuous"><svg class="ic"><use href="#i-clock"/></svg>Continuous</button></div></div>
  <p class="fig-story k-bad" data-err role="alert" style="min-height:0;font-weight:700"></p>
 
  <div data-results>
   <div class="s4-bal">
-   <div><h4>Where the solar goes <span><b data-out="gen">24,000</b> kWh generated · <span data-out="selfuse"></span></span></h4><div class="s4-split"><i class="on" data-bar="g-on"></i><i class="sur" data-bar="g-sur"></i></div>
+   <div><h4>Disposal of the generation <span><b data-out="gen">24,000</b> kWh generated · <span data-out="selfuse"></span></span></h4><div class="s4-split"><i class="on" data-bar="g-on"></i><i class="sur" data-bar="g-sur"></i></div>
     <div class="s4-keys"><span><i class="on"></i>Used on site <b data-out="on"></b> kWh</span><span><i class="sur"></i>Surplus <b data-out="sur"></b> kWh</span></div></div>
-   <div><h4>Where the demand is fed from <span><b data-out="dem">30,000</b> kWh needed · <span data-out="cover"></span></span></h4><div class="s4-split"><i class="on" data-bar="d-on"></i><i class="imp" data-bar="d-imp"></i></div>
+   <div><h4>Supply of the consumption <span><b data-out="dem">30,000</b> kWh consumed · <span data-out="cover"></span></span></h4><div class="s4-split"><i class="on" data-bar="d-on"></i><i class="imp" data-bar="d-imp"></i></div>
     <div class="s4-keys"><span><i class="on"></i>From solar <b data-out="on"></b> kWh</span><span><i class="imp"></i>From the grid <b data-out="imp"></b> kWh</span></div></div>
   </div>
   <div class="fig-read">
-   <div class="sun"><span>Solar generation</span><strong><span data-out="gen"></span><small>kWh</small></strong><em>capacity × yield × 30</em></div>
-   <div class="ac"><span>Used on site</span><strong><span data-out="on"></span><small>kWh</small></strong><em>replaces grid units</em></div>
-   <div class="sun"><span>Possible surplus</span><strong><span data-out="sur"></span><small>kWh</small></strong><em>no value given to it here</em></div>
-   <div class="grid"><span>Still bought from grid</span><strong><span data-out="imp"></span><small>kWh</small></strong><em>nights, edges, closed days</em></div>
+   <div class="sun"><span>Generation</span><strong><span data-out="gen"></span><small>kWh</small></strong><em>capacity × yield × 30</em></div>
+   <div class="ac"><span>On-site use</span><strong><span data-out="on"></span><small>kWh</small></strong><em>replaces grid import</em></div>
+   <div class="sun"><span>Possible surplus</span><strong><span data-out="sur"></span><small>kWh</small></strong><em>assigned no value here</em></div>
+   <div class="grid"><span>Import</span><strong><span data-out="imp"></span><small>kWh</small></strong><em>night, morning, evening, closed days</em></div>
   </div>
 
-  <div class="fig-head" style="padding-top:20px"><div><h3 style="font-size:18px">One day, hour by hour</h3></div><div class="fig-tools"><div class="seg" data-seg="dayview"><button type="button" data-v="open" aria-pressed="true">A working day</button><button type="button" data-v="closed">A closed day</button></div></div></div>
+  <div class="fig-head" style="padding-top:20px"><div><h3 style="font-size:18px">Hourly balance for one day</h3></div><div class="fig-tools"><div class="seg" data-seg="dayview"><button type="button" data-v="open" aria-pressed="true">Operating day</button><button type="button" data-v="closed">Closed day</button></div></div></div>
   <div class="fig-stage"><svg data-plot role="img" aria-label="Stacked bars of hourly load, split into solar used on site and energy bought from the grid, with the solar generation curve drawn over them. The full numbers are in the hourly table below."></svg></div>
-  <div class="legend"><span><i class="bg-s-ac"></i>Solar used on site</span><span><i class="bg-s-grid"></i>Bought from grid</span><span><i class="bg-s-sun"></i>Solar generation (line)</span></div>
+  <div class="legend"><span><i class="bg-s-ac"></i>On-site use</span><span><i class="bg-s-grid"></i>Import</span><span><i class="bg-s-sun"></i>Generation (line)</span></div>
   <p class="fig-story" data-out="daycap" style="font-size:15px;color:var(--muted);min-height:0;padding-top:10px"></p>
-  <details class="datatable" style="margin-top:10px"><summary>Show the hourly table</summary><div class="tblwrap"><table class="tbl"><thead><tr><th scope="col">Hour</th><th scope="col" class="r">Load</th><th scope="col" class="r">Solar</th><th scope="col" class="r">On site</th><th scope="col" class="r">Surplus</th><th scope="col" class="r">Import</th><th scope="col" class="r">Closed-day load</th><th scope="col" class="r">Closed-day on site</th></tr></thead><tbody data-hourly></tbody></table></div><p style="margin:8px 0 0">All values in kWh for a one-hour interval. Solar is the same on working and closed days.</p></details>
+  <details class="datatable" style="margin-top:10px"><summary>Show the hourly table</summary><div class="tblwrap"><table class="tbl"><thead><tr><th scope="col">Hour</th><th scope="col" class="r">Load</th><th scope="col" class="r">Solar</th><th scope="col" class="r">On site</th><th scope="col" class="r">Surplus</th><th scope="col" class="r">Import</th><th scope="col" class="r">Closed-day load</th><th scope="col" class="r">Closed-day on site</th></tr></thead><tbody data-hourly></tbody></table></div><p style="margin:8px 0 0">All values in kWh for a one-hour interval. Generation is the same on operating and closed days.</p></details>
 
-  <div class="fig-head" style="padding-top:8px"><div><h3 style="font-size:18px">The teaching bill</h3><p class="sub">A flat ₹8 per kWh bought, plus ₹12,000 of other charges that do not change. Surplus earns ₹0.</p></div></div>
+  <div class="fig-head" style="padding-top:8px"><div><h3 style="font-size:18px">Teaching bill</h3><p class="sub">A flat ₹8 per kWh imported, plus ₹12,000 of other charges that do not change. Surplus is valued at ₹0.</p></div></div>
   <div class="s4-ba" style="padding-top:12px">
    <div class="s4-bar2"><b>Before solar<small data-out="before"></small></b><div class="s4-split"><i class="imp" style="width:100%"></i></div></div>
    <div class="s4-bar2"><b>After solar<small data-out="after"></small></b><div class="s4-split"><i class="imp" data-bar="b-after"></i></div></div>
@@ -48,81 +60,85 @@
   <div class="fig-read">
    <div><span>Bill before</span><strong data-out="before"></strong></div>
    <div><span>Bill after</span><strong data-out="after"></strong></div>
-   <div class="ok"><span>Monthly reduction</span><strong data-out="cut"></strong><em>on-site units × ₹8</em></div>
+   <div class="ok"><span>Monthly reduction</span><strong data-out="cut"></strong><em>on-site use × ₹8</em></div>
   </div>
 
-  <details class="datatable" style="margin-top:14px" open><summary>Compare 30, 200 and 750 kWp with these same inputs</summary><div class="tblwrap"><table class="tbl"><thead><tr><th scope="col">Capacity</th><th scope="col" class="r">Generation</th><th scope="col" class="r">On site</th><th scope="col" class="r">Surplus</th><th scope="col" class="r">Import</th><th scope="col" class="r">Solar used on site</th></tr></thead><tbody data-compare></tbody></table></div><p style="margin:8px 0 0">kWh for the 30-day month. Only the capacity changes between rows.</p></details>
-  <details class="datatable"><summary>Follow the calculation step by step</summary><ol class="steps" data-work style="margin-top:14px"></ol></details>
+  <details class="datatable" style="margin-top:14px" open><summary>Comparison of 30, 200 and 750 kWp with the same inputs</summary><div class="tblwrap"><table class="tbl"><thead><tr><th scope="col">Capacity</th><th scope="col" class="r">Generation</th><th scope="col" class="r">On site</th><th scope="col" class="r">Surplus</th><th scope="col" class="r">Import</th><th scope="col" class="r">Generation used on site</th></tr></thead><tbody data-compare></tbody></table></div><p style="margin:8px 0 0">kWh for the 30-day month. Only the capacity differs between rows.</p></details>
+  <details class="datatable"><summary>Calculation, step by step</summary><ol class="steps" data-work style="margin-top:14px"></ol></details>
  </div>
- <figcaption><b>What this lab does not know.</b> It repeats one average day. There are no seasons, no power cuts, no changes inside an hour, no battery and no equipment limits. Surplus is only <i>possible</i> surplus: real export needs an approved arrangement and may be limited. The bill is a flat teaching bill. It does not reproduce the HT bills from lesson 4.5 or any real settlement rule.</figcaption>
+ <figcaption>A sizing model that matches generation and load hour by hour over a repeated average day and reports the monthly balances and a teaching bill.<span class="fine">Limitations: one average day repeated, with no seasons, power cuts, variation within the hour, battery or equipment limits. Surplus is possible surplus only; actual export requires an approved arrangement and may be limited. The flat teaching bill does not reproduce the HT bills of lesson 4.5 or any real settlement rule.</span></figcaption>
 </figure>
+<p>With the default inputs the model reports 24,000 kWh generated, 20,653 kWh used on site, 3,347 kWh of surplus and 9,347 kWh imported. Both balances can be verified directly from these figures.</p>
+<div class="eg"><div class="eg-tag">Worked example</div><h4>Balances and bill for the default case</h4><p class="calc">Generation: 24,000 = 20,653 + 3,347<br>Consumption: 30,000 = 20,653 + 9,347<br>Bill before = 30,000 × ₹8 + ₹12,000 = <b>₹2,52,000</b><br>Bill after = 9,347 × ₹8 + ₹12,000 ≈ <b>₹86,776</b><br>Reduction = 20,653 × ₹8 ≈ ₹1,65,224</p><p>Two ratios summarise the result. The share of generation used on site is 20,653 ÷ 24,000 ≈ 86%; the share of consumption supplied by solar is 20,653 ÷ 30,000 ≈ 69%. The reduction in the teaching bill depends only on on-site use, because surplus is valued at zero.</p></div>
 </section>
 
 <section class="blk">
-<h2><span class="n">2</span>Experiment 1: change only the timing</h2>
-<p>Press <b>Reset</b>. Then switch between the three patterns and touch nothing else.</p>
-<div class="tiles t3">
- <div class="tile ac"><span class="tile-big">86%</span><h4>Day shift</h4><p>About 20,653 of the 24,000 kWh is used on site. The load is running when the sun is.</p></div>
- <div class="tile sun"><span class="tile-big">52%</span><h4>Round the clock</h4><p>About 12,401 kWh used on site. An even load is too small at midday to take the whole solar peak.</p></div>
- <div class="tile grid"><span class="tile-big">18%</span><h4>Night shift</h4><p>About 4,247 kWh used on site. Most of the plant’s output has no load to meet.</p></div>
-</div>
-<p>Generation stayed at 24,000 kWh every time. Monthly demand stayed at 30,000 kWh. Only the <b>hours</b> moved, and the share of solar used on site fell from 86% to 18%.</p>
-</section>
-
-<section class="blk">
-<h2><span class="n">3</span>Experiment 2: change only the capacity</h2>
-<p>Reset again. Keep the day shift and look at the comparison table inside the lab. It applies three sizes to the same business.</p>
-<div class="tblwrap"><table class="tbl"><thead><tr><th scope="col">Capacity</th><th scope="col" class="r">Generates</th><th scope="col" class="r">Used on site</th><th scope="col" class="r">Surplus</th><th scope="col">What it tells you</th></tr></thead><tbody>
- <tr><th scope="row">30 kWp</th><td class="r">3,600</td><td class="r">3,398</td><td class="r">202</td><td>Nearly all used, but it barely dents a 30,000 kWh demand.</td></tr>
- <tr><th scope="row">200 kWp</th><td class="r">24,000</td><td class="r">20,653</td><td class="r">3,347</td><td>Most is used. Surplus appears at midday and on closed days.</td></tr>
- <tr><th scope="row">750 kWp</th><td class="r">90,000</td><td class="r">25,996</td><td class="r">64,004</td><td>On-site use hardly grew. Almost everything extra is surplus.</td></tr>
+<h2><span class="n">2</span>Experiment 1: a change in load timing only</h2>
+<p>After <b>Reset</b>, the three load profiles are selected in turn with all other inputs unchanged. Generation remains 24,000 kWh and monthly consumption 30,000 kWh in every case; only the distribution of the load over the hours changes.</p>
+<div class="tblwrap"><table class="tbl"><thead><tr><th scope="col">Load profile</th><th scope="col" class="r">On-site use (kWh)</th><th scope="col" class="r">Surplus (kWh)</th><th scope="col" class="r">Import (kWh)</th><th scope="col" class="r">Generation used on site</th></tr></thead><tbody>
+ <tr><th scope="row">Day shift</th><td class="r">20,653</td><td class="r">3,347</td><td class="r">9,347</td><td class="r">86%</td></tr>
+ <tr><th scope="row">Continuous</th><td class="r">12,401</td><td class="r">11,599</td><td class="r">17,599</td><td class="r">52%</td></tr>
+ <tr><th scope="row">Night shift</th><td class="r">4,247</td><td class="r">19,753</td><td class="r">25,753</td><td class="r">18%</td></tr>
 </tbody></table></div>
-<p>Going from 200 to 750 kWp added 66,000 kWh of generation and only about 5,300 kWh of on-site use. The building cannot use more than its own load in any hour, however large the plant is.</p>
-<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common mix-up</span><p>Reading a large surplus as extra income. In this lab surplus earns nothing. A big surplus is evidence that the candidate is too large for this load. It is not evidence that the excess will be paid for.</p></div></div>
+<p>The share of generation used on site falls from 86% to 18% although capacity, yield and monthly energy are unchanged. In the day-shift case the load is present while the plant generates. In the continuous case the load is spread evenly over 24 hours, so in the middle of the day it is smaller than the generation peak and part of that peak becomes surplus. In the night-shift case most of the load occurs when generation is zero.</p>
 </section>
 
 <section class="blk">
-<h2><span class="n">4</span>Three different businesses</h2>
-<p>These buttons load three contrasting cases into the lab above. Each one teaches something different. None of them is a recommendation.</p>
+<h2><span class="n">3</span>Experiment 2: a change in capacity only</h2>
+<p>With the day shift restored, the comparison table inside the model applies three capacities to the same business. Its values for the default inputs are reproduced below.</p>
+<div class="tblwrap"><table class="tbl"><thead><tr><th scope="col">Capacity</th><th scope="col" class="r">Generation</th><th scope="col" class="r">On-site use</th><th scope="col" class="r">Surplus</th><th scope="col">Interpretation</th></tr></thead><tbody>
+ <tr><th scope="row">30 kWp</th><td class="r">3,600</td><td class="r">3,398</td><td class="r">202</td><td>Almost all generation is used, but it supplies a small part of a 30,000 kWh consumption.</td></tr>
+ <tr><th scope="row">200 kWp</th><td class="r">24,000</td><td class="r">20,653</td><td class="r">3,347</td><td>Most generation is used; surplus arises at midday and on closed days.</td></tr>
+ <tr><th scope="row">750 kWp</th><td class="r">90,000</td><td class="r">25,996</td><td class="r">64,004</td><td>On-site use has barely increased; almost all additional generation is surplus.</td></tr>
+</tbody></table></div>
+<p>Increasing the capacity from 200 to 750 kWp adds 90,000 − 24,000 = 66,000 kWh of generation but only 25,996 − 20,653 ≈ 5,300 kWh of on-site use. The reason is the constraint U = min(G, L): in every hour on-site use is limited by the load, and once generation exceeds the load in most daylight hours, further capacity adds almost nothing to it. On-site use therefore rises steeply with capacity at first and then levels off, while surplus continues to grow.</p>
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common misconception</span><p>A large surplus is not additional income. In this model surplus is valued at zero, and in practice its treatment depends on the arrangement for the connection. A large surplus is evidence that the candidate is too large for the load; it is not evidence that the excess will be paid for.</p></div></div>
+</section>
+
+<section class="blk">
+<h2><span class="n">4</span>Three contrasting cases</h2>
+<p>The buttons below load three different businesses into the model in Figure 1. Each illustrates a different relationship between load and generation; none is a recommendation.</p>
 <div class="tiles t3" data-lab="s4-presetlinks">
- <div class="tile sun"><span class="tile-ic"><svg class="ic"><use href="#i-wrench"/></svg></span><h4>Small daytime workshop</h4><p>30 kWp · 3,000 kWh · day shift · 26 days</p><p><b>Look for:</b> a daytime business that still has surplus, because the plant makes more than the month’s use and keeps going on closed days.</p><button class="btn sm" type="button" data-load="workshop">Load into the lab</button></div>
- <div class="tile grid"><span class="tile-ic"><svg class="ic"><use href="#i-moon"/></svg></span><h4>Mid-sized night operation</h4><p>200 kWp · 30,000 kWh · night shift · 26 days</p><p><b>Look for:</b> plenty of monthly demand, and still very little overlap with daylight.</p><button class="btn sm" type="button" data-load="night">Load into the lab</button></div>
- <div class="tile ac"><span class="tile-ic"><svg class="ic"><use href="#i-factory"/></svg></span><h4>Larger seven-day plant</h4><p>750 kWp · 1,50,000 kWh · round the clock · 30 days</p><p><b>Look for:</b> a steady base load that helps overlap, with a midday solar peak that still overshoots it.</p><button class="btn sm" type="button" data-load="seven">Load into the lab</button></div>
+ <div class="tile sun"><span class="tile-ic"><svg class="ic"><use href="#i-wrench"/></svg></span><h4>Small daytime workshop</h4><p>30 kWp · 3,000 kWh · day shift · 26 days</p><p><b>Illustrates:</b> a daytime business can still have surplus when monthly generation exceeds monthly consumption and the plant continues to generate on closed days.</p><button class="btn sm" type="button" data-load="workshop">Load into the model</button></div>
+ <div class="tile grid"><span class="tile-ic"><svg class="ic"><use href="#i-moon"/></svg></span><h4>Mid-sized night operation</h4><p>200 kWp · 30,000 kWh · night shift · 26 days</p><p><b>Illustrates:</b> a large monthly consumption can coexist with weak coincidence with daylight.</p><button class="btn sm" type="button" data-load="night">Load into the model</button></div>
+ <div class="tile ac"><span class="tile-ic"><svg class="ic"><use href="#i-factory"/></svg></span><h4>Larger seven-day operation</h4><p>750 kWp · 1,50,000 kWh · continuous · 30 days</p><p><b>Illustrates:</b> a steady base load improves coincidence, while the midday generation peak still exceeds it.</p><button class="btn sm" type="button" data-load="seven">Load into the model</button></div>
 </div>
-<p>After loading a case, change just one input and see why the result moves. The three sizes do not decide the voltage class, the sanctioned capacity or the approval route. Those come from the connection.</p>
+<p>Within each case, changing a single input shows the cause of any change in the result. The three capacities do not determine the voltage class, the sanctioned load or contract demand, or the approval route of a project; those are properties of the connection (lesson 4.10).</p>
 </section>
 
 <section class="blk">
-<h2><span class="n">5</span>Read the two balances</h2>
-<div class="formula"><div class="formula-main"><span class="f sun">Generation</span> = <span class="f ac">on-site use</span> + <span class="f">surplus</span></div><div class="formula-main" style="margin-top:10px"><span class="f load">Demand</span> = <span class="f ac">on-site use</span> + <span class="f grid">grid import</span></div><small>On-site use appears in both. It can never be bigger than the generation or the load in any hour.</small></div>
-<div class="note warn"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">The working-days slider is not a holiday</span><p>If you lower the working days and leave monthly kWh alone, the lab squeezes the <b>same energy into fewer days</b>, so each working day gets busier. A real holiday month, like LT bill B, also uses <b>less energy</b>. To study that, lower the monthly kWh as well.</p></div></div>
+<h2><span class="n">5</span>The two balances and the operating-days input</h2>
+<div class="formula"><div class="formula-main"><span class="f sun">Generation</span> = <span class="f ac">on-site use</span> + <span class="f">surplus</span></div><div class="formula-main" style="margin-top:10px"><span class="f load">Consumption</span> = <span class="f ac">on-site use</span> + <span class="f grid">import</span></div><small>On-site use appears in both balances and cannot exceed the generation or the load in any hour. Small differences in displayed sums arise from rounding.</small></div>
+<p>The operating-days input requires care. The monthly consumption is an input held fixed by the user, so reducing the number of operating days does not reduce the energy; the model redistributes the same energy over fewer operating days, each of which becomes more heavily loaded. With 20 operating days instead of 26, for example, the operating-day load rises from about 1,127.8 kWh to 30,000 ÷ (20 + 10 × 0.15) ≈ 1,395.3 kWh.</p>
+<div class="note tip"><svg class="ic"><use href="#i-check"/></svg><div><span class="note-tag">Note</span><p>Reducing the operating days does not model a holiday month. A real holiday month, such as that of LT bill B, also has a lower monthly consumption. To represent it, the monthly consumption is reduced together with the operating days.</p></div></div>
 </section>
 
 <div class="quiz" data-quiz>
- <div class="q"><p class="q-text">The lab shows 24,000 kWh generated and 20,653 kWh used on site. How much is possible surplus?</p>
+ <div class="q"><p class="q-text">The model shows 24,000 kWh generated and 20,653 kWh used on site. What is the possible surplus?</p>
   <button class="opt" data-correct>3,347 kWh</button>
   <button class="opt">9,347 kWh</button>
   <button class="opt">44,653 kWh</button>
-  <p class="q-why">Generation = on-site use + surplus, so surplus = 24,000 − 20,653 = 3,347 kWh. 9,347 kWh is the grid import: 30,000 − 20,653.</p></div>
- <div class="q"><p class="q-text">For the same day-shift business, the capacity is raised from 200 to 750 kWp. What happens to solar used on site?</p>
+  <p class="q-why">Generation = on-site use + surplus, so surplus = 24,000 − 20,653 = 3,347 kWh. 9,347 kWh is the import, 30,000 − 20,653, obtained by using the wrong balance. 44,653 kWh results from adding instead of subtracting.</p></div>
+ <div class="q"><p class="q-text">For the same day-shift business, the capacity is raised from 200 to 750 kWp. What happens to on-site use?</p>
   <button class="opt">It rises in proportion, to almost four times as much</button>
-  <button class="opt" data-correct>It rises a little, because the load limits it in every hour</button>
-  <button class="opt">It falls, because bigger plants are less efficient</button>
-  <p class="q-why">On-site use goes from about 20,653 to about 25,996 kWh while generation goes from 24,000 to 90,000 kWh. In each hour the building can only take as much as it is using.</p></div>
- <div class="q"><p class="q-text">You lower the working days from 26 to 20 and leave monthly demand at 30,000 kWh. What has the lab done?</p>
-  <button class="opt">Modelled a holiday month with lower consumption</button>
-  <button class="opt">Reduced the solar generation for the month</button>
-  <button class="opt" data-correct>Packed the same 30,000 kWh into fewer, busier working days</button>
-  <p class="q-why">Monthly kWh is an input you control. Holding it fixed with fewer working days raises the load on each working day. A real holiday month also lowers the monthly kWh, so change that too. Generation does not depend on working days.</p></div>
+  <button class="opt" data-correct>It rises slightly, because the load limits it in every hour</button>
+  <button class="opt">It falls, because larger plants are less efficient</button>
+  <p class="q-why">On-site use rises from about 20,653 to about 25,996 kWh while generation rises from 24,000 to 90,000 kWh. In each hour on-site use cannot exceed the load. Assuming proportionality confuses generation with on-site use.</p></div>
+ <div class="q"><p class="q-text">The operating days are reduced from 26 to 20 with monthly consumption left at 30,000 kWh. What has the model represented?</p>
+  <button class="opt">A holiday month with lower consumption</button>
+  <button class="opt">A reduction in the month’s generation</button>
+  <button class="opt" data-correct>The same 30,000 kWh concentrated in fewer, more heavily loaded operating days</button>
+  <p class="q-why">Monthly consumption is an input. Holding it fixed with fewer operating days raises the load on each operating day. A real holiday month also lowers the monthly consumption, which must be changed as well. Generation does not depend on operating days.</p></div>
 </div>
 
-<div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Remember</h3><ul>
- <li>Change one input at a time, so you know what caused the change.</li>
- <li>On-site use cannot exceed the generation or the load in any hour.</li>
- <li>Timing can matter as much as capacity.</li>
- <li>Possible surplus is not automatically permitted export, or a credit.</li>
+<div class="recap"><h3>Summary</h3><ul>
+ <li>The sizing model matches generation and load hour by hour over a repeated average day, with stated assumptions for closed days, the bill and the absence of storage.</li>
+ <li>Generation = on-site use + surplus and consumption = on-site use + import; for the default case, 24,000 = 20,653 + 3,347 and 30,000 = 20,653 + 9,347.</li>
+ <li>With capacity and monthly energy fixed, the share of generation used on site falls from 86% for a day shift to 18% for a night shift.</li>
+ <li>On-site use is limited by the load in every hour, so increasing capacity from 200 to 750 kWp adds 66,000 kWh of generation but only about 5,300 kWh of on-site use.</li>
+ <li>Reducing operating days with fixed monthly energy concentrates the load; possible surplus is not automatically permitted export or a credit.</li>
 </ul></div>
 
-<details class="sources"><summary>Sources and further reading</summary><p>The lesson works offline. These optional links need an internet connection. The lab is a teaching model, not a design tool.</p><ul>
+<details class="sources"><summary>References and further reading</summary><p>The lesson works offline. These links require an internet connection. The model is a teaching tool, not a design tool.</p><ul>
 <li><a href="https://pvwatts.nlr.gov/" target="_blank" rel="noopener noreferrer">National Laboratory of the Rockies · PVWatts: site-specific PV energy estimation</a></li>
 <li><a href="https://aperc.gov.in/upload/REgulation10of2025.pdf" target="_blank" rel="noopener noreferrer">APERC · rooftop solar regulation amendment, Regulation 10 of 2025 (check applicable base regulation and errata)</a></li></ul></details>

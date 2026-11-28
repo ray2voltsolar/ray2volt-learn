@@ -1,21 +1,52 @@
-<p class="lede">Between the panels and the inverter sits a plain grey box that most customers never notice. It is there for the day something goes wrong, and for the day someone needs to work safely.</p>
+<p class="lede">The DC distribution box (DCDB) is the enclosure between the strings of modules and the inverter. It converts nothing: DC enters it and DC leaves it. Its purpose is to connect the string circuits and to provide the means of isolating them and protecting them against overcurrent and voltage surges. This lesson explains each of these functions, the device that performs it and the reason the device must be rated for DC.</p>
 
 <div class="s2-here" data-lab="s2-here" data-on="dcdb"></div>
 
-<div class="bigidea"><span class="bigidea-tag"><svg class="ic"><use href="#i-bulb"/></svg>The big idea</span><p>The DCDB changes nothing about the electricity. <b>DC goes in, DC comes out.</b> Its three jobs are to protect, to isolate and to absorb surges.</p></div>
+<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>Learning objectives</b><ul>
+ <li>State the position and the functions of the DCDB.</li>
+ <li>Explain the principle of operation of a string fuse, a DC isolator and a surge protective device.</li>
+ <li>Distinguish devices connected in line with the power path from devices connected on a branch to earth.</li>
+ <li>Explain why opening the DC isolator or stopping the inverter does not make the array safe.</li>
+</ul></div></div>
 
-<div class="goal"><svg class="ic"><use href="#i-target"/></svg><div><b>After this lesson you can</b><p>Say what a DCDB is for, and tell a fuse, a DC isolator and a surge protective device apart by the job each one does.</p></div></div>
+<div class="bigidea"><span class="bigidea-tag">Key concept</span><p>The DCDB connects the strings to the inverter and performs three separate protective functions: <b>overcurrent protection</b> by fuses, <b>isolation</b> by a DC-rated switch and <b>surge protection</b> by a surge protective device (SPD). DC enters and DC leaves; the array side remains live in daylight whatever is switched off.</p></div>
 
-<section class="blk s2">
-<h2><span class="n">1</span>Open the box</h2>
-<p>Here is a simple DCDB with two strings coming in. Press each button to see which part reacts.</p>
+<section class="blk">
+<h2><span class="n">1</span>Position and functions of the DCDB</h2>
+<p>A <b>DC distribution box</b> (DCDB, also called a DC distribution board) is an enclosure on the DC side of the plant, between the array and the inverter. The cables of the strings terminate in it, and one or more circuits leave it for the inverter inputs. Inside are terminals for the connections, the protective and switching devices, and the cable entries through which the conductors pass.</p>
+<p>The box performs four functions. It <b>connects</b> the string circuits, either combining suitable strings into fewer outgoing circuits or passing each string through separately. It provides <b>isolation</b>, so that the inverter and downstream equipment can be separated from the array. It provides <b>overcurrent protection</b> where the design requires it. It provides <b>surge protection</b> against transient overvoltages. The enclosure, terminals and cable entries also contribute: they keep the connections secure and keep water and dust out, and on a roof exposed to the monsoon this protection is as important as the devices inside.</p>
+<p>Every device in the box carries a DC voltage rating and a current rating. Both must exceed the highest voltage and current that the array can produce at that point. The highest voltage occurs at open circuit on a cold morning, because module voltage rises as temperature falls (lesson 2.2), and determining these values is part of the design.</p>
+</section>
 
+<section class="blk">
+<h2><span class="n">2</span>Isolation</h2>
+<p><b>Isolation</b> is the separation of a circuit from its source of supply by an open gap that reliably prevents current from flowing, so that work can be done on the circuit downstream. On the DC side it is provided by a <b>DC isolator</b> (DC switch-disconnector): a manually operated switch whose contacts separate to open the circuit and which can be locked in the open position. An isolator is opened deliberately; unless an automatic trip function is also fitted, it does not open by itself on a fault.</p>
+<p>The isolator must be rated for DC. Interrupting a direct current is more difficult than interrupting an alternating current of similar value, because the arc that forms between separating contacts is not helped to extinguish itself; lesson 2.5 explains the mechanism. A switch designed for AC can therefore fail to break a DC circuit safely, even though the two may look alike.</p>
+<p>Isolation has a strict limit on the DC side. The isolator separates the inverter from the array; it does not de-energise the array. Modules produce voltage whenever light falls on them and cannot be switched off at source, so the conductors between the modules and the isolator remain live throughout daylight.</p>
+<div class="note warn"><svg class="ic"><use href="#i-shield"/></svg><div><span class="note-tag">Safety</span><p>Stopping the inverter or opening an AC breaker does not make the modules safe. While there is daylight, the array and its DC cables can carry dangerous voltage. This lesson teaches recognition of the equipment only. Opening enclosures and operating isolators is work for authorised electrical staff following the proper procedure.</p></div></div>
+</section>
+
+<section class="blk">
+<h2><span class="n">3</span>Overcurrent protection</h2>
+<p>A <b>fuse</b> is a protective device containing a calibrated metal element through which the circuit current flows. The current heats the element in proportion to I² × R. At or below its rated current the element remains intact; when the current exceeds the rating for long enough, the element melts and the gap that forms interrupts the circuit. The larger the overcurrent, the faster the fuse operates. A blown fuse must be replaced, and only after the cause of the fault has been found. A fuse is not an on/off switch and must not be used as one.</p>
+<p>On the DC side of a solar plant the source of a dangerous overcurrent needs explanation. A module is a source of limited current: its short-circuit current is only moderately higher than its normal operating current (lesson 2.2). A fault within one string therefore does not draw a large current from that string itself. Where several strings are connected in parallel, however, a fault in one string allows the other strings to drive current backwards into it, and that <b>reverse current</b> is the sum of their contributions. With enough strings in parallel, it can exceed what the modules and cables of the faulted string can withstand. <b>String fuses</b> interrupt it. Whether string fuses are needed, and their rating, therefore depends on how many strings are paralleled and on the module and cable ratings; they are fitted where the design calls for them.</p>
+</section>
+
+<section class="blk">
+<h2><span class="n">4</span>Surge protection</h2>
+<p>A <b>surge</b> is a transient overvoltage lasting a very short time. On the DC side the commonest cause is lightning: a strike nearby induces voltage in the long conductors of the array, which form large loops, and a direct strike on or near the building is more severe still. A surge can damage the insulation of cables and the electronics of the inverter.</p>
+<p>A <b>surge protective device</b> (SPD) limits such overvoltages. It is connected between the conductors and earth, in parallel with the equipment it protects. At normal operating voltage it has a very high resistance and carries practically no current. When the voltage rises above its threshold, its resistance falls sharply, so that it conducts the surge current to earth and limits the voltage across the protected equipment. When the surge has passed, it returns to its non-conducting state. Each surge it diverts can wear an SPD, so its condition is checked during maintenance. An SPD protects equipment against induced surges; it is not a complete lightning protection system for the building, it is not a fuse, and it does not save energy.</p>
+</section>
+
+<section class="blk">
+<h2><span class="n">5</span>The DCDB in operation</h2>
+<p>Figure 1 shows a simple DCDB with two strings entering. Each string passes through a fuse; the two circuits are combined; the combined circuit passes through the DC isolator to the inverter; and an SPD is connected on a branch to earth. The buttons select normal operation and three abnormal conditions.</p>
 <figure class="fig">
- <header class="fig-head"><div><p class="eyebrow">Interactive</p><h3>Three parts, three different days</h3></div></header>
+ <header class="fig-head"><div><p class="eyebrow">Interactive diagram</p><h3>Devices inside a DC distribution box</h3></div></header>
  <div class="fig-controls" style="display:block;padding-bottom:0"><div class="seg" data-seg="event">
-  <button type="button" data-v="normal" aria-pressed="true"><svg class="ic"><use href="#i-sun"/></svg>Normal day</button>
-  <button type="button" data-v="fault"><svg class="ic"><use href="#i-alert"/></svg>Too much current</button>
-  <button type="button" data-v="isolate"><svg class="ic"><use href="#i-wrench"/></svg>Maintenance</button>
+  <button type="button" data-v="normal" aria-pressed="true"><svg class="ic"><use href="#i-sun"/></svg>Normal operation</button>
+  <button type="button" data-v="fault"><svg class="ic"><use href="#i-alert"/></svg>Overcurrent</button>
+  <button type="button" data-v="isolate"><svg class="ic"><use href="#i-wrench"/></svg>Isolation</button>
   <button type="button" data-v="surge"><svg class="ic"><use href="#i-bolt"/></svg>Voltage surge</button>
  </div></div>
  <div class="fig-stage"><div class="scroll-x">
@@ -55,71 +86,63 @@
   <!-- inverter -->
   <use href="#eq-inverter" x="666" y="118" width="88" height="88"/><text x="710" y="226" text-anchor="middle" class="d-label">Inverter</text>
   <!-- badges -->
-  <g data-when="event:isolate"><rect x="84" y="146" width="150" height="28" rx="14" class="fill-ink"/><text x="159" y="165" text-anchor="middle" class="d-sub tx-inv" style="font-weight:700">⚠ this side still live</text></g>
-  <g data-when="event:isolate"><rect x="596" y="84" width="150" height="26" rx="13" class="d-card"/><text x="671" y="102" text-anchor="middle" class="d-sub" style="font-weight:700">cut off from array</text></g>
+  <g data-when="event:isolate"><rect x="84" y="146" width="150" height="28" rx="14" class="fill-ink"/><text x="159" y="165" text-anchor="middle" class="d-sub tx-inv" style="font-weight:700">array side still live</text></g>
+  <g data-when="event:isolate"><rect x="596" y="84" width="150" height="26" rx="13" class="d-card"/><text x="671" y="102" text-anchor="middle" class="d-sub" style="font-weight:700">isolated from array</text></g>
  </svg></div></div>
  <figcaption>
-  <span data-when="event:normal"><b>Normal day: everything simply passes through.</b> DC from each string runs through its fuse, through the closed isolator and on to the inverter. The SPD sits on a side branch and does nothing.</span>
-  <span data-when="event:fault"><b>The fuse on string 2 has blown.</b> A fault let far too much current flow in that circuit, so its fuse melted and cut it off before the cable could overheat. String 1 keeps working. Someone must find the cause before the fuse is replaced.</span>
-  <span data-when="event:isolate"><b>The isolator is open and locked.</b> The inverter side is now separated from the array, so authorised staff can work on it. The array side is still live, because nobody can switch off the sun.</span>
-  <span data-when="event:surge"><b>The SPD catches the spike.</b> A sudden voltage surge, for example from nearby lightning, is diverted down the side branch to earth in a fraction of a second. Normal power keeps flowing to the inverter.</span>
-  <span class="fine">A teaching sketch with the front open, not a wiring drawing. Real boxes differ in the number of inputs and the parts fitted.</span></figcaption>
+  <span data-when="event:normal"><b>Normal operation.</b> The DC from each string passes through its fuse and the closed isolator to the inverter. The SPD is connected on a side branch to earth and carries no current.</span>
+  <span data-when="event:fault"><b>Overcurrent in string 2.</b> A fault caused a current above the fuse rating to flow in the string 2 circuit. The fuse element melted and disconnected that circuit before the cable could overheat. String 1 continues to operate. The cause of the fault must be found and corrected before the fuse is replaced.</span>
+  <span data-when="event:isolate"><b>Isolator open and locked off.</b> The inverter is separated from the array, so that authorised staff can work on the downstream equipment. The array side of the isolator remains live, because the modules produce voltage whenever light falls on them.</span>
+  <span data-when="event:surge"><b>Voltage surge.</b> A transient overvoltage, for example one induced by a nearby lightning strike, raises the voltage across the SPD above its threshold. The SPD conducts and diverts the surge current to earth within a fraction of a second, then returns to its non-conducting state. Normal power continues to flow to the inverter.</span>
+  <span class="fine">Schematic of an open enclosure, not a wiring drawing. Real boxes differ in the number of inputs and the devices fitted.</span></figcaption>
 </figure>
+<p>The four conditions show that each device responds to a different condition and that none can substitute for another. The fuse responds to excessive current in its own circuit, the isolator responds only to deliberate operation, and the SPD responds only to excessive voltage. The figure also shows a difference of connection. The fuses and the isolator are connected <b>in line</b>, so the whole power of the string passes through them. The SPD is connected on a <b>side branch</b> to earth and carries current only during a surge.</p>
+<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common misconception</span><p>It is sometimes said that the solar power flows through the SPD. It does not. The normal power path runs through the terminals, the fuses and the isolator. The SPD is a protective branch across the conductors and conducts only while a surge is present.</p></div></div>
 </section>
 
-<section class="blk s2">
-<h2><span class="n">2</span>Three jobs you should never mix up</h2>
-<div class="tiles t3">
- <div class="tile sun"><span class="tile-ic"><svg class="ic"><use href="#i-dc"/></svg></span><h4>String fuse</h4><p><b>The sacrificial link.</b> If too much current flows in its circuit, it melts and breaks the path. Fitted where the design calls for one.</p><span class="unit">Not an on/off switch</span></div>
- <div class="tile"><span class="tile-ic"><svg class="ic"><use href="#i-key"/></svg></span><h4>DC isolator</h4><p><b>The gate you shut and lock.</b> A DC-rated switch that separates the array from the inverter for safe work.</p><span class="unit">Not an automatic trip, unless that is also fitted</span></div>
- <div class="tile"><span class="tile-ic"><svg class="ic"><use href="#i-bolt"/></svg></span><h4>SPD</h4><p><b>The safety valve for voltage.</b> A surge protective device diverts a brief voltage spike to earth.</p><span class="unit">Not a fuse, not an energy saver, not full lightning protection</span></div>
-</div>
-<p>The box also holds the <b>terminals, enclosure and cable entries</b>. They keep the connections tight and keep water and dust out. On a roof in the monsoon, that matters as much as the parts inside.</p>
-<div class="note mix"><svg class="ic"><use href="#i-alert"/></svg><div><span class="note-tag">Common mix-up</span><p>“The power flows through the SPD.” It does not. Fuses and the isolator sit <b>in line</b> with the power. The SPD hangs on a <b>side branch</b> and only carries current during a surge.</p></div></div>
-</section>
-
-<section class="blk s2">
-<h2><span class="n">3</span>Same job, many names and shapes</h2>
-<p>DCDB means <b>DC distribution board</b> (or box). On site you will also hear <i>array junction box</i> and <i>string combiner box</i>. People use the names loosely, so the name on the door tells you very little.</p>
-<div class="tiles t3">
- <div class="tile"><span class="tile-ic"><svg class="ic"><use href="#i-layers"/></svg></span><h4>A combiner</h4><p>Joins several suitable strings into fewer outgoing circuits.</p></div>
- <div class="tile"><span class="tile-ic"><svg class="ic"><use href="#i-dc"/></svg></span><h4>A pass-through box</h4><p>Keeps every string separate and only adds switching or surge protection.</p></div>
- <div class="tile"><span class="tile-ic"><svg class="ic"><use href="#i-inverter"/></svg></span><h4>No separate box</h4><p>Some inverters have the DC switch and surge protection built in.</p></div>
-</div>
-<div class="note tip"><svg class="ic"><use href="#i-clip"/></svg><div><span class="note-tag">On the job</span><p>Do not judge a quote by whether it shows a separate DCDB. An external box is a design choice, not a mark of quality. To know what is really fitted, read the <b>equipment schedule</b>: number of inputs, fuses, isolator, SPD.</p></div></div>
-</section>
-
-<section class="blk s2">
-<h2><span class="n">4</span>The rule that keeps people alive</h2>
-<div class="note warn"><svg class="ic"><use href="#i-shield"/></svg><div><span class="note-tag">Safety</span><p><b>You cannot switch off the sun.</b> Stopping the inverter or opening an AC breaker does not make the panels safe. While there is daylight, the array and its DC cables can carry dangerous voltage.</p><p>This lesson teaches you to recognise the equipment. Opening enclosures and operating isolators is only for authorised electrical staff following the proper procedure.</p></div></div>
+<section class="blk">
+<h2><span class="n">6</span>Names and arrangements</h2>
+<p>The equipment is known by several names: DCDB, array junction box and string combiner box. The names are used loosely, so the label on the door says little about what is inside. Three arrangements are common.</p>
+<dl class="defs">
+ <dt>Combiner</dt><dd>Joins several suitable strings into fewer outgoing circuits, usually with a fuse in each string where the design requires one.</dd>
+ <dt>Pass-through box</dt><dd>Keeps every string separate as far as the inverter and adds only switching or surge protection.</dd>
+ <dt>Integrated functions</dt><dd>No separate box. Some inverters contain the DC switch and the surge protection internally.</dd>
+</dl>
+<div class="note say"><svg class="ic"><use href="#i-clip"/></svg><div><span class="note-tag">In practice</span><p>A separate external DCDB is a design choice for the particular system, not in itself a mark of quality, so a quotation should not be judged by whether it shows one. What is actually fitted is stated in the equipment schedule: the number of inputs, whether fuses are fitted and their ratings, the isolator and the SPD.</p></div></div>
 </section>
 
 <div class="quiz" data-quiz>
- <div class="q"><p class="q-text">What kind of electricity leaves the DCDB?</p>
-  <button class="opt" data-correct>DC, the same kind that entered</button>
-  <button class="opt">AC, because the DCDB converts it</button>
-  <button class="opt">Neither, the DCDB stores it</button>
-  <p class="q-why">The DCDB only connects, protects and isolates. The conversion to AC happens in the next box, the inverter.</p></div>
- <div class="q"><p class="q-text">Lightning strikes nearby and causes a brief voltage spike on the DC cables. Which part is designed to deal with it?</p>
+ <div class="q"><p class="q-text">What form of electricity leaves the DCDB?</p>
+  <button class="opt">AC, because the DCDB converts the DC from the strings</button>
+  <button class="opt" data-correct>DC, the same form that entered</button>
+  <button class="opt">None, because the DCDB stores the energy until the inverter needs it</button>
+  <p class="q-why">The DCDB connects, isolates and protects; it contains no converter and no storage. Conversion to AC takes place in the next component, the inverter.</p></div>
+ <div class="q"><p class="q-text">A lightning strike nearby induces a brief voltage spike in the DC cables. Which device is designed to limit it?</p>
   <button class="opt">The string fuse</button>
   <button class="opt">The DC isolator</button>
-  <button class="opt" data-correct>The surge protective device (SPD)</button>
-  <p class="q-why">An SPD limits short voltage surges by diverting them to earth. A fuse reacts to too much current, and an isolator is a manual switch. They are not substitutes for each other.</p></div>
- <div class="q"><p class="q-text">At noon the inverter is switched off and the AC breaker is open. Are the DC cables on the roof safe to handle?</p>
-  <button class="opt">Yes, the plant is off</button>
-  <button class="opt" data-correct>No, sunlit panels still put voltage on the DC side</button>
-  <button class="opt">Yes, as long as the net meter shows zero</button>
-  <p class="q-why">Panels produce voltage whenever light falls on them. Switching off the AC side does nothing to the DC side. Only authorised staff with the right procedure work there.</p></div>
+  <button class="opt" data-correct>The surge protective device</button>
+  <p class="q-why">An SPD becomes conductive above its threshold voltage and diverts the surge current to earth. A fuse responds to excessive current over a period, not to a brief overvoltage, and an isolator is operated by hand.</p></div>
+ <div class="q"><p class="q-text">An array has several strings connected in parallel, and a fault develops in one of them. Where does the overcurrent that its string fuse interrupts come from?</p>
+  <button class="opt" data-correct>From the other strings connected in parallel, which drive current backwards into the faulted string</button>
+  <button class="opt">From the faulted string itself, whose modules produce a very large short-circuit current</button>
+  <button class="opt">From the inverter, which feeds DC back into the array</button>
+  <p class="q-why">A module’s short-circuit current is only moderately above its operating current, so the faulted string cannot produce a large current by itself. The healthy strings in parallel can, and their combined reverse current is what the fuse is there to interrupt. This is why string fuses depend on the number of paralleled strings.</p></div>
+ <div class="q"><p class="q-text">At noon the inverter is stopped and the DC isolator is open. Are the DC cables between the modules and the DCDB safe to handle?</p>
+  <button class="opt">Yes, because the plant has been switched off</button>
+  <button class="opt">Yes, provided the net meter reads zero</button>
+  <button class="opt" data-correct>No, because the sunlit modules still apply voltage to them</button>
+  <p class="q-why">The isolator separates the inverter from the array but cannot de-energise the array, which produces voltage whenever light falls on it. The net meter is on the AC side and indicates nothing about the DC side. Only authorised staff following the proper procedure work there.</p></div>
 </div>
 
-<div class="recap"><h3><svg class="ic"><use href="#i-flag"/></svg>Remember</h3><ul>
- <li>DC enters the DCDB and DC leaves it. Nothing is converted.</li>
- <li>Fuse = too much current. Isolator = safe separation. SPD = voltage surges.</li>
- <li>The box name does not tell you what is inside. Check the equipment schedule.</li>
- <li>The DC side stays live in daylight, whatever is switched off.</li>
+<div class="recap"><h3>Summary</h3><ul>
+ <li>The DCDB lies between the strings and the inverter; DC enters and DC leaves, and nothing is converted.</li>
+ <li>A fuse melts and breaks its circuit when the current exceeds its rating; on the DC side string fuses protect against reverse current from parallel strings and are fitted where the design calls for them.</li>
+ <li>A DC isolator is a manually operated, lockable switch rated for DC that separates the inverter from the array; it does not de-energise the array.</li>
+ <li>An SPD is connected on a branch to earth and conducts only when a surge raises the voltage above its threshold; fuses and the isolator are in line with the power.</li>
+ <li>The name of the box does not reveal its contents, which are stated in the equipment schedule.</li>
 </ul></div>
 
-<details class="sources"><summary>Sources and further reading</summary><p>The lesson works offline. These optional links need an internet connection.</p><ul>
+<details class="sources"><summary>References and further reading</summary><p>The lesson works offline. These links require an internet connection.</p><ul>
  <li><a href="https://www.phoenixcontact.com/en-de/products/surge-protection/surge-protection-for-photovoltaic-systems/string-combiner-boxes-for-photovoltaic-systems?p=11" target="_blank" rel="noopener noreferrer">Phoenix Contact · String combiner equipment</a></li>
  <li><a href="https://www.electrical-installation.org/enwiki/Elementary_switching_devices" target="_blank" rel="noopener noreferrer">Schneider Electric · Switching and isolation devices</a></li>
  <li><a href="https://www.electrical-installation.org/enwiki/SPD_for_photovoltaic_applications" target="_blank" rel="noopener noreferrer">Schneider Electric · PV surge protection and bonding</a></li>

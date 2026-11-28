@@ -19,6 +19,7 @@ No dependencies beyond Python 3.
 | `sprite.svg` | Icons (`#i-…`, 24px line icons) and diagram equipment (`#eq-…`). |
 | `css/00-base.css` | Colour tokens (light and dark), top bar, home page, reader layout. |
 | `css/10-kit.css` | The lesson component kit. |
+| `css/11-mono.css` | The black-and-white interface skin and the textbook typography (numbered sections and figures, key concept, definitions). |
 | `css/20-scene.css` | Shared scene pieces: sky, building, sun, clouds. |
 | `css/30-s1.css` … `60-s4.css` | Styles for one section's own diagrams (classes prefixed `s1-` … `s4-`). |
 | `js/00-course.js` | The course map (section and lesson titles, summaries, minutes) and the glossary terms. |
@@ -29,16 +30,18 @@ No dependencies beyond Python 3.
 
 ## Writing a lesson
 
-Every lesson follows the same shape (see `lessons/s1-t1.html`):
+The prose standard is in `STYLE.md`, and `lessons/s1-t2.html` is the reference lesson. In outline, every lesson has:
 
-1. `<p class="lede">`: why this matters, in two or three sentences.
-2. `<div class="bigidea">`: the one thing to remember.
-3. `<div class="goal">`: what the learner can do afterwards.
-4. Numbered blocks: `<section class="blk"><h2><span class="n">1</span>Title</h2> … </section>`.
-5. `<div class="quiz" data-quiz>` with two or three `.q` questions.
-6. `<div class="recap">` and `<details class="sources">`.
+1. `<p class="lede">`: an overview of what the lesson covers and why.
+2. `<div class="goal">` headed "Learning objectives", with a list.
+3. `<div class="bigidea">` tagged "Key concept": the central definition or principle.
+4. Numbered sections: `<section class="blk"><h2><span class="n">1</span>Title</h2> … </section>` (shown as 1.2.1).
+5. `<div class="quiz" data-quiz>` with three or four review questions.
+6. `<div class="recap"><h3>Summary</h3>` and `<details class="sources">`.
 
-The lesson title is rendered by the shell from `00-course.js`, so do not repeat it.
+The lesson title is rendered by the shell from `00-course.js`, so do not repeat it. Figures are numbered automatically from their captions.
+
+The interface is black, white and grey (`css/11-mono.css`). Colour is used only inside diagrams, charts and animation.
 
 ### Building blocks
 
@@ -54,6 +57,7 @@ The lesson title is rendered by the shell from `00-course.js`, so do not repeat 
 | Steps | `<ol class="steps"><li><h4>…</h4><p>…</p><span class="out">…</span></li></ol>` |
 | Callouts | `<div class="note mix|tip|warn|say|sun"><svg class="ic">…</svg><div><span class="note-tag">…</span><p>…</p></div></div>` |
 | Formula | `<div class="formula"><div class="formula-main"><span class="f sun">A</span>=<span class="f load">B</span>…</div><small>…</small></div>` |
+| Definition | `<div class="def"><span class="def-term">Term</span><p>…</p></div>`, or a list of terms: `<dl class="defs"><dt>…</dt><dd>…</dd></dl>` |
 | Worked example | `<div class="eg"><div class="eg-tag">…</div><h4>…</h4><p class="calc">…</p></div>` |
 | Table | `<div class="tblwrap"><table class="tbl">…` (`.r` right-aligns numbers, `tr.total` is a total row) |
 | Yes / no list | `<ul class="yesno"><li class="y|n"><svg class="ic">…</svg><span>…</span></li></ul>` |
